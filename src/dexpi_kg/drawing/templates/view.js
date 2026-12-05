@@ -187,6 +187,29 @@
   }
   frames.drawing.addEventListener('load', function () { if (path.length) { forwardPath(path); } });
 
+  // The piping route: the two route ends a pane reports are passed on to the other
+  // pane, and sent again when a frame loads, so that both panes show the same route. Only
+  // identifiers (strings) are passed; the other pane checks that they are possible route ends.
+  var routeEnds = { from: '', to: '' };
+  function forwardRoute(from, ends) {
+    routeEnds = {
+      from: typeof ends.from === 'string' ? ends.from.slice(0, 2000) : '',
+      to: typeof ends.to === 'string' ? ends.to.slice(0, 2000) : ''
+    };
+    ['drawing', 'graph'].forEach(function (name) {
+      var target = frames[name].contentWindow;
+      if (name !== from && target) { target.postMessage({ type: 'dexpi-kg-route', from: routeEnds.from, to: routeEnds.to }, '*'); }
+    });
+  }
+  ['drawing', 'graph'].forEach(function (name) {
+    frames[name].addEventListener('load', function () {
+      var target = frames[name].contentWindow;
+      if ((routeEnds.from || routeEnds.to) && target) {
+        target.postMessage({ type: 'dexpi-kg-route', from: routeEnds.from, to: routeEnds.to }, '*');
+      }
+    });
+  });
+
   window.addEventListener('message', function (event) {
     var from = null;
     ['drawing', 'graph'].forEach(function (name) {
@@ -196,6 +219,10 @@
     if (from === 'drawing' && message && typeof message === 'object' &&
         message.type === 'dexpi-kg-describe' && typeof message.node === 'string') {
       describe(message);
+      return;
+    }
+    if (from && message && typeof message === 'object' && message.type === 'dexpi-kg-route') {
+      forwardRoute(from, message);
       return;
     }
     if (from === 'graph' && message && typeof message === 'object' &&

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +42,32 @@ def test_a_wider_tolerance_reaches_the_valve_that_the_default_misses() -> None:
     assert [f.evidence["segment"] for f in findings] == ["S-7"]
     assert findings[0].evidence["endTouches"] == "V-10"
     assert findings[0].evidence["endTouchesClass"] == "PipingComponent"
+
+
+def test_centre_lines_with_their_own_ids_still_fire(tmp_path: Path) -> None:
+    """A centre line with an ``ID`` is filed under its segment (a regression test).
+
+    The drawing reader makes a centre line that carries its own ``ID`` the owner of
+    its points, so the rule looked them up under the segment and found nothing. The variant is the
+    positive fixture with an ``ID`` on every centre line; it must give the same findings.
+    """
+    positive = FIXTURES / "DEXPI-CONF-036" / "positive.xml"
+    text = positive.read_text(encoding="utf-8")
+    numbers = iter(range(1, 100))
+    text, count = re.subn(r"<CenterLine ", lambda _: f'<CenterLine ID="CL-{next(numbers)}" ', text)
+    variant = tmp_path / "positive-with-centre-line-ids.xml"
+    variant.write_text(text, encoding="utf-8")
+    assert count == 4
+
+    def summary(path: Path) -> list[tuple[str, str, str]]:
+        return [
+            (f.evidence["segment"], f.evidence["startTouches"], f.evidence["endTouches"])
+            for f in _run("DEXPI-CONF-036", path)
+        ]
+
+    expected = [("S-1", "N-1", "V-9"), ("S-3", "", "S-4")]
+    assert summary(positive) == expected
+    assert summary(variant) == expected
 
 
 @pytest.mark.parametrize("bad", [-0.1, 1.5, True])

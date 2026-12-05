@@ -33,11 +33,11 @@ def entry(data: dict[str, Any], section: str, name: str) -> dict[str, Any]:
 def test_packaged_schema_loads() -> None:
     schema = load_schema()
     assert schema is load_schema()
-    assert schema.version == "0.3.1"
+    assert schema.version == "0.4.0"
     assert len(schema.classes) == 34  # schema 0.3.0: ActuatingElectricalFunction
     assert sum(c.abstract for c in schema.classes) == 4
     assert len(schema.relationships) == 35
-    assert len(schema.properties) == 86
+    assert len(schema.properties) == 87
     assert check_integrity(schema) == []
 
 
@@ -53,7 +53,14 @@ def test_lookups_and_hierarchy() -> None:
     assert schema.is_a("Nozzle", "ConceptualObject")
     assert not schema.is_a("DexpiModel", "ConceptualObject")
     assert schema.subclasses("ConnectionNode") == ("PipingNode", "SignalNode")
-    assert [c.version for c in schema.changes] == ["0.3.1", "0.3.0", "0.2.0", "0.1.1", "0.1.0"]
+    assert [c.version for c in schema.changes] == [
+        "0.4.0",
+        "0.3.1",
+        "0.3.0",
+        "0.2.0",
+        "0.1.1",
+        "0.1.0",
+    ]
     assert set(schema.subclasses("PipingNodeOwner")) == {
         "Nozzle",
         "PipingComponent",
@@ -69,7 +76,7 @@ def test_lookups_and_hierarchy() -> None:
     assert "origin" in edge
     assert schema.relationship_properties("UNKNOWN")[0].name == "iri"
     assert schema.get_projection("flowNetwork") is not None
-    assert len(list(schema.iter_named())) == 34 + 35 + 86
+    assert len(list(schema.iter_named())) == 34 + 35 + 87
     fulfilled = schema.relationship_for_dexpi_attribute("ProcessSignalGeneratingFunction.Systems")
     assert fulfilled is not None
     assert fulfilled.name == "FULFILLED_BY"
@@ -268,7 +275,7 @@ def test_change_list_must_lead_with_the_schema_version() -> None:
     def mutate(data: dict[str, Any]) -> None:
         data["changes"][0]["version"] = "9.9.9"
 
-    assert "is not the schema version 0.3.1" in _problems(mutate)
+    assert "is not the schema version 0.4.0" in _problems(mutate)
 
 
 def test_change_and_out_of_scope_structure() -> None:

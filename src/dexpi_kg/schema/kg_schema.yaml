@@ -33,8 +33,8 @@
 schema:
   id: dexpi-kg
   title: DEXPI knowledge-graph schema
-  version: 0.3.1
-  status: draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); see the change list at the end of this file
+  version: 0.4.0
+  status: draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); order evidence of piping network segments, brief 098 (0.4.0); see the change list at the end of this file
   base_namespace: https://w3id.org/dexpi-kg/
   term_namespace: https://w3id.org/dexpi-kg/def/
   instance_namespace: https://w3id.org/dexpi-kg/id/
@@ -130,6 +130,18 @@ enumerations:
   - name: directionEvidence
     values: [segmentOrientation, dualFlow]
     source: FR-MOD-005 evidence ranks 1 and 3; digest 2.7
+  - name: orderEvidence
+    values: [stated, fileOrder, unknown, contradicted]
+    note: >-
+      How far the order of the items inside a piping network segment is stated by the file (brief 098).
+      stated: the connection names a resolved source item and a resolved target item, and at most one
+      piping item that is not a pipe in the segment's own chain is neither of them. fileOrder: both ends are stated and
+      resolved and two or more such items lie between them, so their order rests on the order of the
+      elements in the file (DEXPI 1.3 does not state it explicitly). unknown: no connection, or the
+      source item or the target item is missing or unresolved. contradicted: a stated end is an
+      item (not a pipe) of the segment's own chain but not at the matching end of it; it takes precedence over
+      unknown and fileOrder. Pipes (centre lines) are not judged, so a pipe before a stated end leaves the value stated while the chain still holds a link the file does not support (a pipe branch with opposite flow relationships); unsupported chain links are therefore not limited to contradicted. A description of the file, not a finding.
+    source: brief 098; digest 2.7 (the order of the children runs from the source item towards the target item)
   - name: referenceAttribute
     values: [FromID, ToID, FromNode, ToNode, ItemID, TagName, Name, ItemURI, PersistentIDIdentifier, FlowIn, FlowOut]
     note: >-
@@ -837,6 +849,19 @@ properties:
     required: false
     group: dexpi
     dexpi_attribute: PipingNetworkSegment.FlowDirection, generic attribute FlowDirectionSpecialization (spec13 8.54.4, p. 838; digest 2.6)
+  - name: orderEvidence
+    label: order evidence
+    definition: >-
+      An order evidence property is a process property that tells how far the file states the order
+      of the items of a piping network segment.
+    datatype: string
+    enumeration: orderEvidence
+    applies_to: [PipingNetworkSegment]
+    required: true
+    group: dexpi
+    note: >-
+      Computed by the analyser from the connection and the item order of the segment (brief 098);
+      it has no DEXPI attribute, describes the file and is not a finding.
   - name: dualFlow
     label: dual flow
     definition: >-
@@ -1197,7 +1222,7 @@ classes:
       breaks or connectors, and that holds an ordered sequence of items and pipes.
     abstract: false
     parents: [ConceptualObject]
-    properties: [segmentNumber, fluidCode, pipingClassCode, flowDirection, dualFlow]
+    properties: [segmentNumber, fluidCode, pipingClassCode, flowDirection, dualFlow, orderEvidence]
     identifier_property: segmentNumber
     dexpi:
       concept: PipingNetworkSegment
@@ -2324,6 +2349,11 @@ out_of_scope:
 # Change list of the schema, newest first. Every change of a class, relationship type, property or
 # enumeration is listed here and in schema.status (brief 035 constraint).
 changes:
+  - version: 0.4.0
+    date: '2026-11-06'
+    brief: '098'
+    items:
+      - 'New enumeration orderEvidence (stated, fileOrder, unknown, contradicted) and new required property orderEvidence of PipingNetworkSegment: how far the file states the order of the items inside the segment, judged on the piping items that are not pipes. It describes the file; no rule uses it. No class or relationship type is added or removed.'
   - version: 0.3.1
     date: '2026-10-13'
     brief: '077'

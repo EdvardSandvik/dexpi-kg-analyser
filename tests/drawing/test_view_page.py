@@ -8,6 +8,8 @@ answer to a selection message from either frame are checked without a browser. T
 real browser was checked by hand. The drawing page's own message is checked here too.
 """
 
+# ruff: noqa: E501, PT018
+
 from __future__ import annotations
 
 import dataclasses
@@ -166,6 +168,7 @@ const [dataText, stepsText] = process.argv.slice(-2);
 const listeners = {};
 const queue = [];
 const posted = [];
+const postedGraph = [];
 function node(attrs) {
   return { attrs: Object.assign({}, attrs || {}), textContent: '', className: '', children: [],
     listeners: {},
@@ -179,7 +182,10 @@ function node(attrs) {
 const frames = { drawing: node(), graph: node() };
 frames.drawing.contentWindow = { frame: 'drawing',
   postMessage(message, origin) { posted.push([message, origin]); } };
-frames.graph.contentWindow = { frame: 'graph', postMessage() { throw new Error('not here'); } };
+frames.graph.contentWindow = { frame: 'graph', postMessage(message, origin) {
+  if (message.type !== 'dexpi-kg-route') { throw new Error('not here'); }
+  postedGraph.push([message, origin]);
+} };
 const elements = { 'view-data': { textContent: dataText }, 'drawing-frame': frames.drawing,
   'graph-frame': frames.graph, current: node(), links: node() };
 let hash = '';
@@ -213,7 +219,7 @@ function snapshot() {
     graphLink: link('graph-link'), reportLink: link('report-link'), viewLink: link('view-link'),
     sourceLink: link('source-link'),
     current: elements.current.textContent, ready: document.body.getAttribute('data-ready'),
-    posted: posted.slice() };
+    posted: posted.slice(), postedGraph: postedGraph.slice() };
 }
 const steps = JSON.parse(stepsText);
 const out = [];
@@ -227,7 +233,10 @@ steps.forEach((step) => {
     const source = step.from === 'other' ? { frame: 'other' } : frames[step.from].contentWindow;
     fire('message', { source: source, data: step.data });
   }
-  if ('load' in step) { (frames.drawing.listeners.load || []).forEach((fn) => fn({})); }
+  if ('load' in step) {
+    const loaded = step.load === 'graph' ? frames.graph : frames.drawing;
+    (loaded.listeners.load || []).forEach((fn) => fn({}));
+  }
   flush();
   out.push(snapshot());
 });
@@ -401,7 +410,8 @@ def test_the_drawing_page_announces_a_selection_to_the_side_by_side_page() -> No
     # only a click announces; a fragment read on load or on hashchange does not
     pick = script[script.index("function pick(") : script.index("function hashNode(")]
     assert "announce(iri);" in pick
-    assert script.count("announce(") == 2  # the definition and the click
+    # the definition, the click and the entries of the route list
+    assert script.count("announce(") == 3
 
 
 def test_the_view_script_checks_where_a_message_comes_from() -> None:
@@ -409,8 +419,10 @@ def test_the_view_script_checks_where_a_message_comes_from() -> None:
     assert "event.source === frames[name].contentWindow" in script
     assert "message.type !== 'dexpi-kg-select'" in script
     # the page itself sends only the graph's path on to the drawing frame
-    assert script.count("postMessage(") == 1
+    # and the two equipment items of a piping route to the other pane
+    assert script.count("postMessage(") == 3
     assert "target.postMessage({ type: 'dexpi-kg-path', nodes: path }, '*');" in script
+    assert "message.type === 'dexpi-kg-route'" in script
     assert "if (from === 'graph' && message && typeof message === 'object' &&" in script
 
 
@@ -444,3 +456,81 @@ def test_the_header_links_follow_the_element_and_offer_the_source_page() -> None
     assert first["sourceLink"] == "source.html"
     assert after["sourceLink"] == f"source.html#node={ENCODED}"
     assert after["viewLink"] == "current"
+
+
+ROUTE = {"type": "dexpi-kg-route", "from": IRI, "to": OTHER}
+
+
+@needs_node
+def test_a_route_is_passed_to_the_other_pane_only_and_again_when_a_frame_loads() -> None:
+    """Behaviour of the message passing (the sender is never answered)."""
+    steps: list[dict[str, Any]] = [
+        {"initial": ""},
+        {"from": "drawing", "data": ROUTE},
+        {"from": "graph", "data": ROUTE},
+        {"from": "other", "data": ROUTE},
+        {"from": "graph", "data": {"type": "dexpi-kg-route", "from": 7, "to": "x" * 3000}},
+        {"load": True},
+        {"load": "graph"},
+        {"from": "drawing", "data": {"type": "dexpi-kg-route", "from": "", "to": ""}},
+        {"load": "graph"},
+    ]
+    first, from_drawing, from_graph, other, odd, drawing_loaded, graph_loaded, cleared, after = (
+        run_view(steps)
+    )
+    assert first["posted"] == first["postedGraph"] == []
+    # a route from the drawing goes to the graph pane only, and one from the graph to the drawing only
+    assert from_drawing["postedGraph"] == [[ROUTE, "*"]] and from_drawing["posted"] == []
+    assert from_graph["posted"] == [[ROUTE, "*"]] and len(from_graph["postedGraph"]) == 1
+    # a window that is not one of the two frames is ignored
+    assert (
+        other["posted"] == from_graph["posted"]
+        and other["postedGraph"] == from_graph["postedGraph"]
+    )
+    # only strings are passed, and no more than 2 000 characters
+    assert odd["posted"][-1] == [{"type": "dexpi-kg-route", "from": "", "to": "x" * 2000}, "*"]
+    # a frame that loads is told the route again
+    assert len(drawing_loaded["posted"]) == len(odd["posted"]) + 1
+    assert len(graph_loaded["postedGraph"]) == len(drawing_loaded["postedGraph"]) + 1
+    # clearing sends two empty strings to the other pane and the route is forgotten for the next load
+    empty = [{"type": "dexpi-kg-route", "from": "", "to": ""}, "*"]
+    assert cleared["postedGraph"][-1] == empty
+    assert after["postedGraph"] == cleared["postedGraph"]
+    # a route does not change the element in focus
+    assert cleared["hash"] == first["hash"]
+
+
+@needs_node
+def test_a_route_with_a_component_end_is_passed_on_like_any_other() -> None:
+    """The side-by-side page passes identifiers on without knowing their kind."""
+    component = {"type": "dexpi-kg-route", "from": IRI + "/valve", "to": OTHER + "/tee"}
+    first, from_drawing, from_graph = run_view(
+        [
+            {"initial": ""},
+            {"from": "drawing", "data": component},
+            {"from": "graph", "data": component},
+        ]
+    )
+    assert first["postedGraph"] == []
+    assert from_drawing["postedGraph"] == [[component, "*"]]
+    assert from_graph["posted"] == [[component, "*"]]
+
+
+@needs_node
+def test_a_click_in_the_drawing_keeps_the_route_and_asks_the_graph_for_the_neighbourhood() -> None:
+    """The route lives in both panes; a selection only moves the graph fragment
+    (the graph pane then adds the neighbourhood to the route) and never clears or re-sends it."""
+    steps: list[dict[str, Any]] = [
+        {"initial": ""},
+        {"from": "drawing", "data": ROUTE},
+        {"from": "drawing", "data": {"type": "dexpi-kg-select", "node": OTHER}},
+        {"from": "drawing", "data": {"type": "dexpi-kg-select", "node": IRI}},
+        {"load": "graph"},
+    ]
+    _, route, one, two, loaded = run_view(steps)
+    assert route["postedGraph"] == [[ROUTE, "*"]]
+    assert one["postedGraph"] == route["postedGraph"]  # nothing clears the route
+    assert two["postedGraph"] == route["postedGraph"]
+    assert one["graph"].endswith(f"#node={OTHER_ENCODED}&hops=2")
+    assert two["graph"].endswith(f"#node={ENCODED}&hops=2")
+    assert loaded["postedGraph"][-1] == [ROUTE, "*"]  # a reloaded graph frame is told the route

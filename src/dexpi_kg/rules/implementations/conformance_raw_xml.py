@@ -918,14 +918,17 @@ def _inside(point: Point, box: Box, tolerance: float) -> bool:
 class _DrawnEnds:
     """What a drawn segment end can touch in one drawing, read once per file (DEXPI-CONF-036)."""
 
-    def __init__(self, drawing: DrawingModel) -> None:
+    def __init__(self, drawing: DrawingModel, line_segments: dict[str, str]) -> None:
         tags = {located.element_id: located.tag for located in drawing.elements}
-        #: The centre lines of each element, as point lists in document order.
+        #: The centre lines of each element, as point lists in document order. A centre line with
+        #: an ID of its own is the owner of its points in the drawing; its points are
+        #: filed under the segment that holds it (``line_segments``: centre line ID to segment ID).
         self.center_lines: dict[str, list[tuple[Point, ...]]] = defaultdict(list)
         for item in drawing.items:
             primitive = item.primitive
             if primitive is not None and primitive.source == "CenterLine" and item.owner:
-                self.center_lines[item.owner].append(primitive.points)
+                owner = line_segments.get(item.owner, item.owner)
+                self.center_lines[owner].append(primitive.points)
         #: The own boxes of the elements a segment end may be attached to, in document order.
         self.boxes: list[tuple[str, str, Box]] = [
             (located.element_id, located.tag, located.box)
@@ -993,7 +996,14 @@ def segment_drawn_attached_without_connection(ctx: RuleContext) -> Iterator[Viol
     if isinstance(share, bool) or not isinstance(share, int | float):
         raise TypeError(f"expected a number, got {share!r}")
     tolerance = float(share) * hypot(sheet.width, sheet.height)
-    ends = _DrawnEnds(drawing)
+    line_segments: dict[str, str] = {
+        line_id: holder_id
+        for holder in raw.xpath("//PipingNetworkSegment")
+        if (holder_id := holder.get("ID"))
+        for line in holder
+        if line.tag == "CenterLine" and (line_id := line.get("ID"))
+    }
+    ends = _DrawnEnds(drawing, line_segments)
     for segment in candidates:
         segment_id: str = segment.get("ID") or ""
         lines = ends.center_lines.get(segment_id)

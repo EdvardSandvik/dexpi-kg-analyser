@@ -284,6 +284,13 @@ every node typed, full provenance and an origin on every edge.
 
 **Drawing and source views**
 
+- **A piping route covers one file, and its order rests on file order where the file states only the ends.**
+  The route between two piping elements (equipment, nozzle, component, pipe or off page connector; `drawing.html`, `graph.html`) never continues on another drawing; it
+  lists the off page connectors reachable from each end when there is no route. DEXPI 1.3 does not state the
+  order of the items inside a piping network segment explicitly: the connection of a segment names only its two
+  ends, so the order of items between them is the order of the elements in the file. Each segment in the list
+  says how far its order is stated (`orderEvidence`: `stated`, `fileOrder`, `unknown`, `contradicted`); check a
+  `fileOrder` segment on the drawing. The route is the one with the fewest steps, and longer routes may exist.
 - **Few public files have graphics.** Only 3 of the 35 public DEXPI 1.3 examples (C01V04, C02V03, C03V04)
   carry drawing information; the other 32 get a notice instead of a drawing
   (`docs/research/proteus-graphics.md`). No public DEXPI 1.4 file was available, so the drawing of 1.4 files

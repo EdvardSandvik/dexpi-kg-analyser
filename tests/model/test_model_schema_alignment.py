@@ -31,8 +31,14 @@ FIELD_EXCEPTIONS = {
     ("UnresolvedReference", "referenceValue"): "value",
 }
 # Properties that are not entity fields: identity is minted by the builder; provenance is the
-# ElementProvenance record.
-NOT_FIELDS = {"iri", "displayName", *PROVENANCE_PROPERTY_FIELDS, "sourceDocumentLink"}
+# ElementProvenance record; the order evidence of a segment is computed by the builder.
+NOT_FIELDS = {
+    "iri",
+    "displayName",
+    *PROVENANCE_PROPERTY_FIELDS,
+    "sourceDocumentLink",
+    "orderEvidence",
+}
 
 
 def snake_case(name: str) -> str:

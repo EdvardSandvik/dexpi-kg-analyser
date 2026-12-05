@@ -35,9 +35,9 @@ EDGE_KEYS = {
 }
 
 
-def test_the_top_level_has_exactly_the_four_keys_of_the_decision_record() -> None:
+def test_the_top_level_has_exactly_the_keys_of_the_decision_record_and_the_routes() -> None:
     data = build_view_data(view_of(COMPLETE_14), SCHEMA, make_report([]))
-    assert sorted(data) == ["edges", "findings", "meta", "nodes"]
+    assert sorted(data) == ["edges", "findings", "meta", "nodes", "routes"]
     assert data["findings"] == []
 
 

@@ -38,7 +38,9 @@ SCRIPT = ROOT / "src" / "dexpi_kg" / "drawing" / "templates" / "drawing.js"
 #: The page script starts with the shared links between the views.
 SCRIPT_START = "/* Links between the views"
 NODE = shutil.which("node")
-_DATA = re.compile(r'<script type="application/json" id="drawing-data">(.*?)</script>', re.S)
+_DATA = re.compile(
+    r'<script type="application/json" id="(?:drawing|route)-data">(.*?)</script>', re.S
+)
 
 Analysed = tuple[KnowledgeGraph, Mapping[str, Any]]
 

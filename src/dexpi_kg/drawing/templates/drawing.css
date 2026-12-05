@@ -32,6 +32,8 @@ main { flex: 1; display: flex; min-height: 0; }
   position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none;
   user-select: none;
 }
+/* over an element that a click would select; the drag hand wins while dragging */
+#stage svg.dexpi-drawing.pickable { cursor: pointer; }
 #stage svg.dexpi-drawing.dragging { cursor: grabbing; }
 #stage svg .sheet { stroke: #b0b0b0; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #empty-message {
@@ -77,15 +79,10 @@ ul.legend .swatch { flex: none; margin-top: 2px; background: #ffffff; border: 1p
 summary { font-weight: 600; cursor: pointer; }
 details { padding: 0.2rem 0; }
 .noscript { padding: 0.5rem 1rem; margin: 0; }
-/* the highlight: everything faded, the element in focus in its colour, neighbours in black */
-svg.dimmed .content > * { opacity: 0.18; }
-svg.dimmed .content > .near, svg.dimmed .content > .focus { opacity: 1; }
-.content > .near, .content > .near * { stroke: #000000; }
-.content > .near[fill], .content > .near [fill] { fill: #000000; }
+/* the highlight: the rest of the sheet is not faded; the element in focus is drawn in
+   its colour, neighbours with a sky blue halo behind their own colours, the path and the route in
+   amber, each bold (below) */
 /* the path found in the graph pane of view.html: amber, between the neighbours and the focus */
-svg.pathing .content > * { opacity: 0.18; }
-svg.pathing .content > .onpath, svg.pathing .content > .near, svg.pathing .content > .focus,
-svg.dimmed .content > .onpath { opacity: 1; }
 .content > .onpath, .content > .onpath * { stroke: #e69f00; }
 .content > .onpath[fill], .content > .onpath [fill] { fill: #e69f00; }
 .content > text.onpath, .content > .onpath text { stroke: none; }
@@ -94,15 +91,36 @@ svg.dimmed .content > .onpath { opacity: 1; }
 .content > text.near, .content > text.focus, .content > .near text, .content > .focus text {
   stroke: none;
 }
+.content > text.near, .content > text.focus, .content > text.onpath,
+.content > .near text, .content > .focus text, .content > .onpath text { font-weight: 700; }
 #focus-box { stroke: var(--focus); stroke-width: 2px; stroke-dasharray: 6 4; }
 /* the element in focus is easy to find at any zoom: a wide outline in the focus
    colour on copies of its own primitives, a short pulse of the box when the focus changes, and
    two lines through it to the edges of the sheet that fade after a moment */
-#focus-halo { opacity: 0.4; pointer-events: none; }
-#focus-halo * {
-  stroke: var(--focus) !important; stroke-width: 7px !important; fill: none !important;
-  vector-effect: non-scaling-stroke; stroke-dasharray: none !important;
+#focus-halo, #near-halo, #path-halo { pointer-events: none; }
+#focus-halo *, #near-halo *, #path-halo * {
+  fill: none !important; vector-effect: non-scaling-stroke; stroke-dasharray: none !important;
+  stroke-linejoin: round; stroke-linecap: round;
 }
+/* the order of strength: the focus, then the path and the route, then the neighbours */
+/* no group opacity: a group with opacity is painted into a layer of its own on every
+   change of view; the copies carry the transparency themselves */
+#focus-halo * { stroke: var(--focus) !important; stroke-width: 10px !important; stroke-opacity: 0.6 !important; }
+#path-halo * { stroke: #e69f00 !important; stroke-width: 8px !important; stroke-opacity: 0.85 !important; }
+#near-halo * { stroke: #56b4e9 !important; stroke-width: 6px !important; stroke-opacity: 0.5 !important; }
+/* the hover preview: a light outline of the element a click would select, thinner
+   and lighter than the neighbours' halo, no group opacity; and its name beside the pointer */
+#hover-halo { pointer-events: none; }
+#hover-halo * {
+  fill: none !important; stroke: #7f8fa6 !important; stroke-width: 4px !important;
+  stroke-opacity: 0.45 !important; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round;
+}
+#hover-label {
+  position: absolute; z-index: 2; pointer-events: none; max-width: 45%; padding: 1px 6px;
+  border: 1px solid #8a8a8a; border-radius: 3px; background: rgba(255, 255, 255, 0.95); color: #1b1b1b;
+  font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#hover-label[hidden] { display: none; }
 #focus-box.pulse { animation: focus-pulse 0.5s ease-in-out 3; }
 @keyframes focus-pulse { 50% { stroke-width: 9px; } }
 .overlay line.cross {
@@ -131,5 +149,25 @@ svg.dimmed .content > .onpath { opacity: 1; }
   stroke: none; fill: none; stroke-width: 1.5px; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke;
 }
 .content > .focus .empty-box { stroke: var(--focus); }
-.content > .near .empty-box { stroke: #000000; }
+.content > .near .empty-box { stroke: #56b4e9; }
 .content > .onpath .empty-box { stroke: #e69f00; }
+/* the start and end of the piping route: not clickable, above the drawing */
+#route-marks { pointer-events: none; }
+/* the piping route list (routes.js) */
+#route-panel[hidden] { display: none; }
+#route-result .route-text { margin: 0.25rem 0; }
+#route-result .route-head { font-weight: 600; }
+#route-result ol { margin: 0.2rem 0; padding-left: 1.3rem; }
+/* the segment heads carry their own numbers; only the components inside a segment are numbered */
+#route-result ol.route-list { padding-left: 0; }
+#route-result ol.route-list > li { list-style: none; }
+#route-result .route-segment { margin: 0.35rem 0; }
+#route-result .route-segment-head { display: block; }
+#route-result .route-about { margin-top: 0.3rem; }
+#route-result .route-about summary { font-weight: normal; color: var(--accent); }
+.route-through { font-style: italic; }
+.route-entry { display: block; margin: 0; border: none; background: none; color: var(--accent); text-align: left; padding: 0; cursor: pointer; }
+.route-buttons { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.3rem 0; }
+.route-warning { background: #fff4d6; border-left: 4px solid #e69f00; padding: 0.2rem 0.4rem; }
+.route-pass { list-style: none; }
+.route-none { margin: 0.3rem 0; }

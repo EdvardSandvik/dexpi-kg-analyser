@@ -21,6 +21,7 @@ keys, numbers are written by :func:`~dexpi_kg.drawing.svg.number`.
 
 from __future__ import annotations
 
+import colorsys
 import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -38,6 +39,7 @@ from dexpi_kg.export.safe_write import safe_write_text
 from dexpi_kg.kg import KnowledgeGraph
 from dexpi_kg.viz.navigation import links_html, navigation_script
 from dexpi_kg.viz.render import SEVERITY_COLOURS, embed_json, force_layout_types
+from dexpi_kg.viz.routes import build_route_data, route_script
 from dexpi_kg.viz.view_data import FINDING_FIELDS, SEVERITY_ORDER
 
 DRAWING_FILE = "drawing.html"
@@ -55,8 +57,17 @@ NO_GRAPHICS_NOTICE = (
 )
 #: How many element names the "shown at the position of" note and the lists name at most.
 NAMES_SHOWN = 5
+#: A sheet darker than this relative luminance gets the "Light sheet" switch (practice).
+DARK_SHEET_LIMIT = 0.2
+#: The contrast ratio against white a colour keeps on the light sheet: 4.5 to 1, the minimum for
+#: text in the Web Content Accessibility Guidelines 2.1 (success criterion 1.4.3), because most of
+#: a drawing is thin lines and small text.
+LIGHT_SHEET_CONTRAST = 4.5
+#: The highest relative luminance with that contrast against white: (1.05 / 4.5) - 0.05.
+LIGHT_SHEET_LIMIT = 1.05 / LIGHT_SHEET_CONTRAST - 0.05
 
 _MARKER = re.compile(r"%%([A-Z_]+)%%")
+_COLOUR = re.compile(r"#[0-9a-f]{6}")
 _BORROWED_PHRASE = {
     "label": "its label",
     "children": "its parts",
@@ -129,6 +140,59 @@ def shown_at_note(located: Located) -> str:
     if located.how not in _BORROWED_PHRASE:
         return ""
     return f"Shown at the position of {_BORROWED_PHRASE[located.how]}: {_names(located.via)}."
+
+
+def luminance(colour: str) -> float:
+    """The relative luminance of ``#rrggbb`` (Web Content Accessibility Guidelines 2.1)."""
+
+    def channel(part: str) -> float:
+        value = int(part, 16) / 255
+        return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+
+    red, green, blue = (channel(colour[i : i + 2]) for i in (1, 3, 5))
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def _hex(red: float, green: float, blue: float) -> str:
+    return "#{:02x}{:02x}{:02x}".format(*(round(255 * value) for value in (red, green, blue)))
+
+
+def light_colour(colour: str) -> str:
+    """``colour`` as drawn on a white sheet: unchanged when it already stands out against white
+    (contrast ratio at least :data:`LIGHT_SHEET_CONTRAST`), black when it is nearly grey, and
+    otherwise the same hue and saturation made darker until it stands out."""
+    if luminance(colour) <= LIGHT_SHEET_LIMIT:
+        return colour
+    red, green, blue = (int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5))
+    hue, lightness, saturation = colorsys.rgb_to_hls(red, green, blue)
+    if saturation < 0.15:
+        return "#000000"
+    steps = round(lightness * 100)
+    for step in range(steps, -1, -1):
+        darker = _hex(*colorsys.hls_to_rgb(hue, step / 100, saturation))
+        if luminance(darker) <= LIGHT_SHEET_LIMIT:
+            return darker
+    return "#000000"
+
+
+def has_dark_sheet(model: DrawingModel) -> bool:
+    """Whether the file declares a dark sheet, so that the page offers the "Light sheet" switch."""
+    return model.has_graphics and luminance(model.sheet.background) < DARK_SHEET_LIMIT
+
+
+def light_colours(model: DrawingModel) -> dict[str, str]:
+    """The colours to swap for the "Light sheet" switch, or ``{}`` when the sheet is already light.
+
+    Files exported from some drawing tools declare a dark sheet and
+    bright lines meant for it; on a white sheet those lines would be nearly invisible. Only the
+    colours that change are listed.
+    """
+    if not has_dark_sheet(model):
+        return {}
+    used = {item.primitive.style.colour for item in model.items if item.primitive is not None}
+    used.update(p.style.colour for entry in model.catalogue.values() for p in entry)
+    swaps = {c: light_colour(c) for c in sorted(used) if _COLOUR.fullmatch(c)}
+    return {c: swapped for c, swapped in swaps.items() if swapped != c}
 
 
 def _finding_entry(finding: Mapping[str, Any]) -> dict[str, Any]:
@@ -222,7 +286,21 @@ def _graph_data(
         "findings": findings,
         "details": details,
         "attributeNames": pack_attribute_names(details),
+        "pipes": _pipes(graph, index, ids),
     }
+
+
+def _pipes(graph: KnowledgeGraph, index: Mapping[str, int], ids: Sequence[str]) -> list[list[Any]]:
+    """``[pipe node index, Proteus ID of its segment]``: a pipe is drawn as the centre line of the
+    segment that holds it (it has no ``ID`` of its own)."""
+    pairs = []
+    for edge in graph.edges():
+        if edge.type != "HAS_PIPE" or edge.source not in index or edge.target not in index:
+            continue
+        segment_id = ids[index[edge.source]]
+        if segment_id and not ids[index[edge.target]]:
+            pairs.append([index[edge.target], segment_id])
+    return sorted(pairs)
 
 
 #: The finding fields the side panel shows; a page without graphics keeps only these.
@@ -281,6 +359,8 @@ def build_page_data(
             "sourceHref": _text(options.source_href or ""),
             "pages": _pages(options),
             "file": source_file(graph),
+            "darkSheet": has_dark_sheet(model),
+            "lightColours": light_colours(model),
         },
         "elements": located,
         "severities": list(SEVERITY_ORDER),
@@ -412,19 +492,27 @@ def legend_section() -> str:
             "blue when it has none.",
         ),
         (
-            _sample("#000000"),
-            "Black drawing (while an element is in focus): its neighbours within two steps in the "
-            "knowledge graph.",
+            _sample("#56b4e9", "0.5"),
+            "Sky blue halo (while an element is in focus): behind its neighbours within two steps "
+            "in the knowledge graph, which keep their own colours.",
         ),
         (
             _sample("#e69f00"),
-            "Amber drawing (in the side-by-side view): the elements of the shortest path found by "
-            "the path finder of the graph pane.",
+            "Amber drawing: the elements of the shortest path found by the path finder of the "
+            "graph pane (side-by-side view), or the piping route between two elements on a piping "
+            'connection set with "Route starts here" and "Route ends here" (the start is outlined '
+            "in bluish green and the end in reddish purple, each with its word). The list of the "
+            "route is in the panel on the right.",
         ),
         (
-            _sample("#000000", "0.18"),
-            "Faded drawing: everything else while an element is in focus. Without a focus the "
-            "drawing is shown in the file's own colours.",
+            _sample("#000000"),
+            "Bold drawing: what is highlighted (the element in focus, its neighbours, a path or a "
+            "route) has a wide halo at every zoom level, the focus widest, then the path and the "
+            "route (amber, with the centre lines of its pipes), then the neighbours; the rest of "
+            "the sheet keeps its normal look. Without a focus the "
+            "drawing is shown in the file's own colours. A file that declares a dark sheet gets "
+            'a "Light sheet" button: it draws the sheet white and darkens the colours that would '
+            'be hard to see on white (keeping their hue); "File colours" switches back.',
         ),
     ]
     items = "".join(f"<li>{picture} {_html(text)}</li>" for picture, text in rows)
@@ -435,6 +523,13 @@ def legend_section() -> str:
         f"<ul class='legend'>{severities}<li>{_sample(NO_FINDING_COLOUR.lower())} no finding</li>"
         "</ul></details>"
     )
+
+
+def _route_data(model: DrawingModel, graph: KnowledgeGraph | None) -> dict[str, Any]:
+    """The piping route data of the page; none without a graph or without graphics."""
+    if graph is None or not model.has_graphics:
+        return {}
+    return build_route_data(graph.view(), graph.schema)
 
 
 def render_drawing_page(
@@ -449,14 +544,18 @@ def render_drawing_page(
     _, unlocated = _element_data(model)
     svg = render_svg(model, standalone=False)
     # the marks of the element in focus: a wide outline on its own primitives (copies
-    # filled in by the script), the dashed box, and two lines through it to the sheet edges
+    # filled in by the script), the dashed box, and two lines through it to the sheet edges; below
+    # them the light outline of the element under the mouse pointer
     overlay = (
-        '<g class="overlay"><g id="focus-halo"></g>'
+        '<g class="overlay"><g id="hover-halo"></g><g id="path-halo"></g><g id="focus-halo"></g>'
+        '<g id="route-marks"></g>'
         '<line id="cross-h" class="cross" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/>'
         '<line id="cross-v" class="cross" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/>'
         '<rect id="focus-box" x="0" y="0" width="0" height="0" '
         'fill="none" vector-effect="non-scaling-stroke" visibility="hidden"/></g>\n'
     )
+    # the halo of the neighbours lies under the drawing, so that their own colours stay
+    svg = svg.replace('<g class="content"', '<g id="near-halo"></g><g class="content"', 1)
     svg = svg.removesuffix("</svg>\n") + overlay + "</svg>"
     notice = notice_text(model)
     values = {
@@ -479,7 +578,8 @@ def render_drawing_page(
             + "</div>"
         ),
         "DATA": embed_json(data),
-        "SCRIPT": navigation_script() + _asset("drawing.js"),
+        "ROUTES": embed_json(_route_data(model, graph)),
+        "SCRIPT": navigation_script() + route_script() + _asset("drawing.js"),
     }
     return _MARKER.sub(lambda match: values[match.group(1)], _asset("drawing.html"))
 

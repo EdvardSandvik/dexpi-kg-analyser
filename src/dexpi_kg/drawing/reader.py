@@ -405,6 +405,18 @@ class _Walk:
         if not tag or tag == "ShapeCatalogue":
             return
         if tag in DRAWN_TAGS:
+            # the centre line of a segment may carry an ID of its own (it is then a pipe node of
+            # its own): it is the owner of its drawing and is located
+            line_id = element.get("ID") or ""
+            parent_element = element.getparent()
+            if (
+                tag == "CenterLine"
+                and line_id
+                and parent_element is not None
+                and local_name(parent_element) == "PipingNetworkSegment"
+            ):
+                owner = line_id
+                self.elements.append(_Element(line_id, tag, parent, (), None))
             primitive = read_primitive(element, self.reading)
             if child(element, "Position") is not None:
                 self.positions += 1

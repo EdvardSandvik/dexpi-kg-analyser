@@ -6,9 +6,10 @@ dictionaries, lists, strings, numbers and booleans. The renderer and any later w
 structure. Every key is a schema name or a findings-report name in camel case; no key is renamed on
 the way.
 
-The top level has exactly four keys: ``meta``, ``nodes``, ``edges`` and ``findings``. A finding is
-attached to a node or an edge through its ``location.iri``; a finding without one, or with one that
-names nothing in the graph, is listed but not drawn.
+The top level has exactly five keys: ``meta``, ``nodes``, ``edges``, ``findings`` and ``routes``
+(the compact piping route data of :mod:`dexpi_kg.viz.routes`, which the page embeds in its own
+block). A finding is attached to a node or an edge through its ``location.iri``; a finding without
+one, or with one that names nothing in the graph, is listed but not drawn.
 
 Above the node limit (requirement FR-VIZ-004) the structure holds only the nodes with findings and
 their one-hop neighbours, and ``meta`` says so with the counts.
@@ -24,6 +25,7 @@ from dexpi_kg.config.model import DEFAULT_GRAPH_NODE_LIMIT
 from dexpi_kg.export.common import clean_text
 from dexpi_kg.kg import EdgeRecord, GraphView, NodeRecord, PropertyValue
 from dexpi_kg.schema import Schema
+from dexpi_kg.viz.routes import build_route_data
 
 #: The default node limit of requirement FR-VIZ-004 (a project choice, provisional).
 DEFAULT_NODE_LIMIT = DEFAULT_GRAPH_NODE_LIMIT
@@ -259,7 +261,15 @@ def build_view_data(
             _text(file): [_text(drawing), _text(view)]
             for file, (drawing, view) in opts.drawing_pages
         }
-    return {"meta": meta, "nodes": nodes, "edges": edges, "findings": findings}
+    # the piping route data covers the whole graph, also above the node limit; the page
+    # embeds it in its own block
+    return {
+        "meta": meta,
+        "nodes": nodes,
+        "edges": edges,
+        "findings": findings,
+        "routes": build_route_data(view, schema),
+    }
 
 
 def highlighted_node_count(data: Mapping[str, Any]) -> int:

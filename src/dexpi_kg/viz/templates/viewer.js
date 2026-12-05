@@ -61,8 +61,11 @@
   // The two ends of the path finder are marked by an outline and a small label: bluish
   // green for the start and reddish purple for the end (Okabe-Ito colours, apart from the red ramp
   // of the severities and the blue of the selection).
-  var PATH_COLOURS = { pathFrom: '#009E73', pathTo: '#CC79A7' };
-  var PATH_WORDS = { pathFrom: 'start', pathTo: 'end' };
+  var PATH_COLOURS = { pathFrom: '#009E73', pathTo: '#CC79A7', routeFrom: '#009E73', routeTo: '#CC79A7' };
+  var PATH_WORDS = { pathFrom: 'start', pathTo: 'end', routeFrom: 'start', routeTo: 'end' };
+  // The piping route finder shares its search and its list with drawing.html
+  // (routes.js); the ends of a route are marked like the ends of the path finder.
+  var routes = dexpiRoutes.fromPage();
 
   // ------------------------------------------------------------------------------ small helpers
 
@@ -186,9 +189,18 @@
     connectedOnly: false,
     neighbourhood: null,
     neighbourhoodKey: null,
+    routeIds: null,       // the nodes of the route found: they stay visible
+    routeOrder: null,     // the route's nodes in route order
+    routeKey: null,
+    lineActive: false,    // the graph shows the route as a line with bands
+    levels: null, sides: null, rows: null,
+    pendingAdd: null,     // nodes added by the last click while a route is set: placed, not re-arranged
+    addAnchor: null,
     quiet: false,
     pathFrom: null,
     pathTo: null,
+    routeFrom: null,
+    routeTo: null,
     selected: null
   };
   SEVERITIES.forEach(function (s) { state.severities[s] = true; });
@@ -236,14 +248,24 @@
       { selector: 'edge.faint', style: { 'opacity': 0.25 } },
       { selector: '.hidden', style: { 'display': 'none' } },
       { selector: '.dim', style: { 'opacity': 0.14 } },
+      // several relationships between two consecutive route nodes: a slight bundle, not a loop
+      { selector: 'edge.routeline', style: { 'control-point-step-size': 8 } },
+      // route nodes and the clicked elements stay labelled when the whole route is in view
+      { selector: 'node.onroute, node.clicked', style: { 'min-zoomed-font-size': 0 } },
       { selector: 'node.match', style: { 'overlay-color': '#f0e442', 'overlay-opacity': 0.55, 'overlay-padding': 7 } },
-      { selector: '.onpath', style: { 'opacity': 1, 'z-index': 99 } },
+      { selector: '.onpath, .onroute', style: { 'opacity': 1, 'z-index': 99 } },
+      { selector: 'edge.onroute', style: { 'line-color': '#000000', 'target-arrow-color': '#000000', 'width': 4 } },
+      { selector: 'node.onroute', style: { 'overlay-color': '#000000', 'overlay-opacity': 0.18, 'overlay-padding': 6 } },
       { selector: 'edge.onpath', style: { 'line-color': '#000000', 'target-arrow-color': '#000000', 'width': 4 } },
       { selector: 'node.onpath', style: { 'overlay-color': '#000000', 'overlay-opacity': 0.18, 'overlay-padding': 6 } },
       { selector: ':selected', style: { 'overlay-color': '#0072b2', 'overlay-opacity': 0.3, 'overlay-padding': 9 } },
       { selector: 'node.pathstart', style: { 'outline-width': 5, 'outline-color': PATH_COLOURS.pathFrom,
         'outline-offset': 3, 'outline-opacity': 1, 'z-index': 100 } },
       { selector: 'node.pathend', style: { 'outline-width': 5, 'outline-color': PATH_COLOURS.pathTo,
+        'outline-offset': 3, 'outline-opacity': 1, 'z-index': 100 } },
+      { selector: 'node.routestart', style: { 'outline-width': 5, 'outline-color': PATH_COLOURS.routeFrom,
+        'outline-offset': 3, 'outline-opacity': 1, 'z-index': 100 } },
+      { selector: 'node.routeend', style: { 'outline-width': 5, 'outline-color': PATH_COLOURS.routeTo,
         'outline-offset': 3, 'outline-opacity': 1, 'z-index': 100 } }
     ].concat(SEVERITIES.map(function (severity) {
       return { selector: 'node[sev = "' + severity + '"]', style: {
@@ -337,7 +359,7 @@
   // The labels "start" and "end" above the two ends of the path finder.
   var pathLabels = {};
   function updatePathLabels() {
-    ['pathFrom', 'pathTo'].forEach(function (which) {
+    ['pathFrom', 'pathTo', 'routeFrom', 'routeTo'].forEach(function (which) {
       var id = state[which];
       var node = id ? cy.getElementById(id) : null;
       var label = pathLabels[which];
@@ -355,7 +377,8 @@
       var position = node.renderedPosition();
       var above = node.renderedOuterHeight() / 2 + 20;
       // both ends on one node: the end label sits a little lower, so both can be read
-      var shift = which === 'pathTo' && state.pathFrom === state.pathTo ? 16 : 0;
+      var shift = (which === 'pathTo' && state.pathFrom === state.pathTo) ||
+        (which === 'routeTo' && state.routeFrom === state.routeTo) ? 16 : 0;
       label.style.left = Math.round(position.x) + 'px';
       label.style.top = Math.round(position.y - above + shift) + 'px';
     });
@@ -740,6 +763,10 @@
     var shown = visibleElements();
     var count = shown.nodes().length;
     if (count === 0) { statusBox.textContent = 'No visible nodes'; return; }
+    if (state.routeIds && routeShown().length) { routeLayout(); return; }
+    state.lineActive = false;
+    cy.edges('.routeline').removeClass('routeline');
+    clearRouteStyles();
     statusBox.textContent = 'Arranging ' + plural(count, 'node', 'nodes');
     window.setTimeout(function () {
       try {
@@ -970,7 +997,18 @@
     around.addEventListener('click', function () { showNeighbourhood(); });
     var note = el('p', { id: 'path-note', 'class': 'path-note', 'aria-live': 'polite', text: pathNote() });
     note.hidden = !note.textContent;
-    return el('div', {}, [from, to, around, note]);
+    var box = el('div', {}, [from, to, around, note]);
+    if (routes.available && routes.noteFor(node.id())) {
+      box.appendChild(el('p', { 'class': 'muted route-none', text: routes.noteFor(node.id()) }));
+    }
+    if (routes.available && routes.canRoute(node.id())) {
+      box.appendChild(el('div', {}, [routeButton('routeFrom', node.id(), 'Route starts here'),
+        routeButton('routeTo', node.id(), 'Route ends here')]));
+      var routeNote = el('p', { id: 'route-note', 'class': 'path-note', 'aria-live': 'polite', text: routeNoteText() });
+      routeNote.hidden = !routeNote.textContent;
+      box.appendChild(routeNote);
+    }
+    return box;
   }
 
   // Inside the side-by-side page (view.html) a selection made here is sent to that page, which
@@ -1088,13 +1126,200 @@
   // ------------------------------------------------------------------------ neighbourhood, path
 
   // Restricts the view to the nodes within depth steps of the node id; the layout is not rerun.
+  // While a route is set the neighbourhood is added to what is shown instead: the route
+  // and the earlier additions stay, the new nodes are placed near the nodes they hang on
+  // (placeAdded, called by runLayout), and nothing already shown moves.
+  // The shortest connection, in the whole graph, from node id to the nearest node that is shown (the
+  // hidden nodes on the way, nearest to id first); empty when id is shown or nothing connects.
+  function connectionToShown(id) {
+    var root = cy.getElementById(id);
+    if (!root.length || !root.hasClass('hidden')) { return []; }
+    var previous = {};
+    previous[id] = null;
+    var queue = [id];
+    for (var c = 0; c < queue.length; c += 1) {
+      var current = cy.getElementById(queue[c]);
+      var next = undirectedNeighbours(current, function (edge) {
+        return !state.hiddenTypes[edge.data('type')] && !headerType[edge.data('type')];
+      }).sort(function (a, b) { return a.id() < b.id() ? -1 : a.id() > b.id() ? 1 : 0; });
+      for (var k = 0; k < next.length; k += 1) {
+        var other = next[k];
+        if (other.id() in previous) { continue; }
+        previous[other.id()] = queue[c];
+        if (!other.hasClass('hidden')) {
+          var path = [];
+          for (var at = queue[c]; at !== null; at = previous[at]) { path.push(at); }
+          return path;
+        }
+        queue.push(other.id());
+      }
+    }
+    return [];
+  }
+
   function setNeighbourhood(id, depth) {
-    state.neighbourhood = neighbourhoodOf(id, depth);
     state.neighbourhoodKey = id + '\n' + depth;
     document.getElementById('neighbourhood-reset').disabled = false;
+    if (state.routeIds) {
+      // with a route set a selection adds the element, its shortest connection to what is shown and its
+      // direct neighbours, not a neighbourhood of the pane's depth: nothing is detached
+      var found = {};
+      found[id] = true;
+      // direct neighbours, without the header relationships (they would join the element to the drawing
+      // and the model nodes, which hang on every plant item)
+      undirectedNeighbours(cy.getElementById(id), function (edge) {
+        return !state.hiddenTypes[edge.data('type')] && !headerType[edge.data('type')];
+      }).forEach(function (other) { found[other.id()] = true; });
+      connectionToShown(id).forEach(function (node) { found[node] = true; });
+      var before = {};
+      cy.nodes().not('.hidden').forEach(function (node) { before[node.id()] = true; });
+      if (state.neighbourhood) {
+        state.neighbourhood = Object.assign({}, state.neighbourhood, found);
+        applyVisibility();
+      }
+      state.pendingAdd = cy.nodes().not('.hidden').filter(function (node) { return !before[node.id()]; })
+        .map(function (node) { return node.id(); });
+      state.addAnchor = id;
+      cy.getElementById(id).addClass('clicked');
+      document.getElementById('neighbourhood-status').textContent = 'Showing the route and, for each element ' +
+        'selected since, the element, its shortest connection to what is shown and its direct neighbours ' +
+        '(added, nothing removed); the last was ' + nodeById[id].displayName + '. "Reset" returns to the route alone.';
+      return;
+    }
+    state.neighbourhood = neighbourhoodOf(id, depth);
+    state.pendingAdd = null;
     document.getElementById('neighbourhood-status').textContent = 'Showing nodes within ' + depth +
       ' step(s) of ' + nodeById[id].displayName + '.';
     applyVisibility();
+  }
+
+  // The route as a line, the other nodes in bands. With a route set the route's nodes lie
+  // on one horizontal line in route order, from the start on the left to the end on the right, evenly
+  // spaced: the edges between consecutive route nodes are straight pieces of that line and cannot
+  // cross. Every other shown node lies above or below the line, never on it: next to the route node it
+  // hangs on (its x position, or the middle of the route nodes it hangs on), the farther out the more
+  // steps it is from the route. Segments and systems go above, everything else below; a node that hangs
+  // on a node placed on one side stays on that side. Nodes of one row are one slot apart; a crowded row
+  // sends the node to the next row outward. A node joined to nothing shown goes in an outer band. A
+  // preset layout computed here: no layout library, the same input gives the same positions.
+  var ROUTE_SPACING = 100;
+  var BAND_START = 90;
+  var BAND_STEP = 60;
+  var SLOT = 80;
+  var MAX_SHIFT = 5;
+  var OUTER_LEVEL = 13;
+  var ABOVE_CLASS = /(Segment|System)$/;
+
+  function placeRouteLine(order) {
+    cy.batch(function () {
+      order.forEach(function (id, i) { cy.getElementById(id).position({ x: i * ROUTE_SPACING, y: 0 }); });
+    });
+  }
+
+  // Places the shown nodes `ids` that are not on the route. `reset` forgets the earlier placement
+  // (the route was set or reset); otherwise only the new nodes are placed and the others stay.
+  function placeBands(ids, reset, order) {
+    if (reset || !state.levels) { state.levels = {}; state.sides = {}; state.rows = {}; }
+    var levels = state.levels, sides = state.sides, rows = state.rows;
+    order.forEach(function (id) { levels[id] = 0; });
+    function take(side, row, slot) {
+      var key = side + ':' + row;
+      rows[key] = rows[key] || {};
+      if (rows[key][slot]) { return false; }
+      rows[key][slot] = true;
+      return true;
+    }
+    function put(id, side, level, x, limit) {
+      var slot = Math.round(x / SLOT);
+      for (var row = Math.max(0, level - 1); ; row += 1) {
+        for (var shift = 0; shift <= limit; shift += 1) {
+          var tries = shift === 0 ? [0] : [shift, -shift];
+          for (var t = 0; t < tries.length; t += 1) {
+            if (take(side, row, slot + tries[t])) {
+              cy.getElementById(id).position({ x: (slot + tries[t]) * SLOT, y: side * (BAND_START + row * BAND_STEP) });
+              levels[id] = level; sides[id] = side;
+              return;
+            }
+          }
+        }
+      }
+    }
+    var pending = ids.filter(function (id) { return !(id in levels); }).sort();
+    cy.batch(function () {
+      while (pending.length) {
+        var rest = [];
+        var progress = false;
+        pending.forEach(function (id) {
+          var parents = [];
+          cy.getElementById(id).neighborhood('node').not('.hidden').forEach(function (other) {
+            if (other.id() in levels) { parents.push(other); }
+          });
+          if (!parents.length) { rest.push(id); return; }
+          var low = Math.min.apply(null, parents.map(function (p) { return levels[p.id()]; }));
+          var attached = parents.filter(function (p) { return levels[p.id()] === low; });
+          var x = attached.reduce(function (sum, p) { return sum + p.position().x; }, 0) / attached.length;
+          var side = low === 0 ? (ABOVE_CLASS.test(cy.getElementById(id).data('cls') || '') ? -1 : 1)
+            : (sides[attached[0].id()] || 1);
+          put(id, side, low + 1, x, MAX_SHIFT);
+          progress = true;
+        });
+        if (!progress && rest.length) {
+          // joined to nothing placed: the outer band, below the lowest row, from the left of the route
+          put(rest[0], 1, OUTER_LEVEL, 0, 400);
+          rest = rest.slice(1);
+        }
+        pending = rest;
+      }
+    });
+  }
+
+  // The view of a route: everything shown, the whole route and its bands, at any zoom.
+  function fitRoute() {
+    var shown = visibleElements();
+    if (!shown.length) { return; }
+    cy.fit(shown, PANE_MARGIN);
+    // the whole route and its bands are in view whatever the zoom; the route nodes and the clicked
+    // elements keep a label of about ten pixels on the screen (at most 16 units in the drawing)
+    var size = Math.max(10, Math.min(16, 10 / Math.max(cy.zoom(), 0.01)));
+    cy.nodes('.onroute, .clicked').addClass('routefont').style('font-size', size);
+    refreshMarks();
+  }
+
+  function clearRouteStyles() {
+    cy.nodes('.routefont').removeStyle('font-size').removeClass('routefont');
+    cy.nodes('.clicked').removeClass('clicked');
+  }
+
+  function routeShown() {
+    return (state.routeOrder || []).filter(function (id) {
+      var node = cy.getElementById(id);
+      return node.length && !node.hasClass('hidden');
+    });
+  }
+
+  // Arranges the route and the bands: all anew, or only the nodes added by the last click.
+  function routeLayout() {
+    var order = routeShown();
+    var onRoute = {};
+    order.forEach(function (id) { onRoute[id] = true; });
+    var added = state.pendingAdd;
+    state.pendingAdd = null;
+    state.lineActive = true;
+    if (added) {
+      placeBands(added.filter(function (id) { return !onRoute[id]; }), false, order);
+    } else {
+      cy.edges('.routeline').removeClass('routeline');
+      order.forEach(function (id, i) {
+        if (i > 0) { cy.getElementById(id).edgesWith(cy.getElementById(order[i - 1])).addClass('routeline'); }
+      });
+      placeRouteLine(order);
+      var others = [];
+      cy.nodes().not('.hidden').forEach(function (node) { if (!onRoute[node.id()]) { others.push(node.id()); } });
+      placeBands(others, true, order);
+    }
+    fitRoute();
+    statusBox.textContent = 'Route as a line, ' + plural(visibleElements().nodes().length - order.length, 'other node', 'other nodes') +
+      ' around it';
   }
 
   function showNeighbourhood() {
@@ -1104,7 +1329,23 @@
     runLayout();
   }
 
+  // The graph pane shows the route alone: what was added by earlier selections goes.
+  function startFromRoute() {
+    state.neighbourhood = Object.assign({}, state.routeIds);
+    state.neighbourhoodKey = null;
+    state.pendingAdd = null;
+    cy.nodes('.clicked').removeClass('clicked');
+    document.getElementById('neighbourhood-reset').disabled = true;
+    document.getElementById('neighbourhood-status').textContent = 'Showing the route alone.';
+    applyVisibility();
+  }
+
   function resetNeighbourhood() {
+    if (state.routeIds && state.neighbourhood) {
+      startFromRoute();   // with a route set, back to the route alone
+      runLayout();
+      return;
+    }
     state.neighbourhood = null;
     state.neighbourhoodKey = null;
     document.getElementById('neighbourhood-reset').disabled = true;
@@ -1198,6 +1439,7 @@
 
   function findPath() {
     clearPath();
+    dropRoute();   // the route finder and the path finder show one result at a time
     var follow = document.getElementById('path-directed').checked;
     var start = state.pathFrom;
     var goal = state.pathTo;
@@ -1257,7 +1499,169 @@
     announcePath(nodeIds);
   }
 
+  // --------------------------------------------------------------------------- piping route
+  // "Route starts here" and "Route ends here" on a node on a piping connection. The search and the
+  // list come from routes.js, from the route data of the page (the whole graph, also when the view
+  // is filtered); the route is drawn as the path is, on the nodes that are shown. Inside view.html
+  // the two ends are sent to the side-by-side page, which passes them on to the drawing, and the
+  // drawing's choice arrives the same way (quietly: it is not sent back).
+  function routeButton(which, id, words) {
+    var button = el('button', { type: 'button', text: words });
+    button.addEventListener('click', function () { setRouteEnd(which, id); });
+    return button;
+  }
+
+  function routeName(id) { return routes.endName(id); }
+
+  function routeNoteText() {
+    var from = state.routeFrom ? routeName(state.routeFrom) : '';
+    var to = state.routeTo ? routeName(state.routeTo) : '';
+    if (from && to) { return 'Route from ' + from + ' to ' + to + '. "Clear route" under Piping route removes it.'; }
+    if (from) { return 'Route start: ' + from + '. Now select another element and press "Route ends here".'; }
+    if (to) { return 'Route end: ' + to + '. Now select another element and press "Route starts here".'; }
+    return '';
+  }
+
+  function announceRoute() {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'dexpi-kg-route', from: state.routeFrom || '', to: state.routeTo || '' }, '*');
+    }
+  }
+
+  function clearRouteDisplay() {
+    cy.elements().removeClass('onroute');
+    clear(document.getElementById('route-result'));
+    document.getElementById('route-shown').textContent = '';
+  }
+
+  function markRouteEnds() {
+    cy.batch(function () {
+      cy.nodes('.routestart').removeClass('routestart');
+      cy.nodes('.routeend').removeClass('routeend');
+      if (state.routeFrom) { cy.getElementById(state.routeFrom).addClass('routestart'); }
+      if (state.routeTo) { cy.getElementById(state.routeTo).addClass('routeend'); }
+    });
+    updatePathLabels();
+  }
+
+  function showRoute() {
+    var wasLine = state.lineActive;
+    state.routeIds = null;
+    state.routeOrder = null;
+    clearPath();
+    clearRouteDisplay();
+    [['route-from', state.routeFrom], ['route-to', state.routeTo]].forEach(function (pair) {
+      var field = document.getElementById(pair[0]);
+      field.textContent = pair[1] ? routeName(pair[1]) : 'not set';
+      field.className = pair[1] ? '' : 'muted';
+    });
+    markRouteEnds();
+    var note = document.getElementById('route-note');
+    if (note) { note.textContent = routeNoteText(); note.hidden = !note.textContent; }
+    if (!(state.routeFrom && state.routeTo)) { leaveRouteLine(wasLine); return; }
+    var result = routes.find(state.routeFrom, state.routeTo);
+    var box = document.getElementById('route-result');
+    routes.render(result, box, function (iri) { focusNode(iri); });
+    if (!result.ok) { leaveRouteLine(wasLine); statusBox.textContent = 'No route found'; return; }
+    var ids = routes.iris(result);
+    // the whole route stays visible, whatever is clicked later; a node a filter hides
+    // stays hidden and is counted below
+    state.routeIds = {};
+    state.routeOrder = ids.filter(function (id) { return nodeById[id]; });
+    ids.forEach(function (id) { if (nodeById[id]) { state.routeIds[id] = true; } });
+    var grew = false;
+    var fresh = !state.lineActive || state.routeOrder.join('\n') !== state.routeKey;
+    if (fresh && (state.neighbourhood || IN_PANE)) {
+      // a route newly set: the pane starts from the route alone, not from the neighbourhood of the
+      // click made before it; later clicks add to it
+      startFromRoute();
+      grew = true;
+    } else if (state.neighbourhood) {
+      ids.forEach(function (id) {
+        if (nodeById[id] && !state.neighbourhood[id]) { state.neighbourhood[id] = true; grew = true; }
+      });
+      if (grew) { applyVisibility(); }
+    }
+    var onRoute = cy.collection();
+    var shown = 0;
+    ids.forEach(function (id, i) {
+      var node = cy.getElementById(id);
+      if (node.length && !node.hasClass('hidden')) {
+        shown += 1;
+        onRoute = onRoute.union(node);
+        if (i > 0) {
+          var before = cy.getElementById(ids[i - 1]);
+          if (before.length) {
+            onRoute = onRoute.union(node.edgesWith(before).filter(function (edge) {
+              var type = edge.data('type');
+              return type === 'CONNECTED_TO' || type === 'HAS_NOZZLE';
+            }));
+          }
+        }
+      }
+    });
+    onRoute.addClass('onroute');   // not faded: the rest of the graph keeps its look
+    statusBox.textContent = 'Route: ' + plural(ids.length, 'node', 'nodes') + ' (' + shown + ' shown in this graph).';
+    if (shown < ids.length) {
+      document.getElementById('route-shown').textContent = (ids.length - shown) +
+        ' of the ' + ids.length + ' nodes of the route are not shown in this graph (a filter or the node limit hides them); the list below is complete.';
+    }
+    document.getElementById('route-section').open = true;
+    var key = state.routeOrder.join('\n');
+    cy.stop(true);
+    if (!state.lineActive || key !== state.routeKey || grew) {
+      state.routeKey = key;
+      state.pendingAdd = null;
+      if (routeShown().length) { routeLayout(); } else { leaveRouteLine(wasLine); }
+    } else {
+      fitRoute();
+    }
+    queueMarkLabels();
+  }
+
+  // the route is gone: the layouts of the graph come back
+  function leaveRouteLine(was) {
+    state.lineActive = false;
+    state.routeKey = null;
+    if (was) { runLayout(); }
+  }
+
+  function setRouteEnd(which, id, quiet) {
+    if (id && !routes.canRoute(id)) { return; }
+    state[which] = id || null;
+    document.getElementById('route-section').open = true;
+    showRoute();
+    if (!quiet) { announceRoute(); }
+  }
+
+  function clearRoute(quiet) {
+    state.routeFrom = null; state.routeTo = null;
+    showRoute();
+    statusBox.textContent = 'Route cleared';
+    if (!quiet) { announceRoute(); }
+  }
+
+  // the display, the ends and the other pane, when something else takes over the highlight
+  function dropRoute() {
+    if (state.routeFrom || state.routeTo) { clearRoute(false); }
+  }
+
+  window.addEventListener('message', function (event) {
+    var message = event.data;
+    if (!routes.available || event.source !== window.parent || window.parent === window || !message ||
+        typeof message !== 'object' || message.type !== 'dexpi-kg-route') { return; }
+    var from = typeof message.from === 'string' && routes.canRoute(message.from) ? message.from : null;
+    var to = typeof message.to === 'string' && routes.canRoute(message.to) ? message.to : null;
+    if (from === state.routeFrom && to === state.routeTo) { return; }
+    state.routeFrom = from; state.routeTo = to;
+    showRoute();
+  });
+
   function buildFocus() {
+    if (routes.available) {
+      document.getElementById('route-section').hidden = false;
+      document.getElementById('route-clear').addEventListener('click', function () { clearRoute(false); });
+    }
     document.getElementById('neighbourhood').addEventListener('click', showNeighbourhood);
     document.getElementById('neighbourhood-reset').addEventListener('click', resetNeighbourhood);
     document.getElementById('path-find').addEventListener('click', findPath);
@@ -1314,6 +1718,7 @@
   function fitPane() {
     var shown = visibleElements();
     if (!shown.length) { return; }
+    if (state.lineActive) { fitRoute(); return; }
     cy.fit(shown, PANE_MARGIN);
     refreshMarks();       // the marks follow the zoom, so fit once more with them in place
     cy.fit(shown, PANE_MARGIN);
@@ -1367,6 +1772,13 @@
   buildFocus();
 
   cy.on('tap', 'node, edge', function (event) { showSelection(event.target); });
+  // with a route set, a node selected in the graph adds its neighbourhood too
+  cy.on('tap', 'node', function (event) {
+    if (!state.routeIds || !state.neighbourhood) { return; }
+    var depth = Math.max(1, Math.min(8, parseInt(document.getElementById('depth').value, 10) || 1));
+    setNeighbourhood(event.target.id(), depth);
+    runLayout();
+  });
   cy.on('tap', function (event) {
     if (event.target === cy) { cy.elements().unselect(); showNothing(); }
   });

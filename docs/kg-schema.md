@@ -31,8 +31,8 @@ Abbreviations used in the schema text:
 |---|---|
 | Identifier | dexpi-kg |
 | Title | DEXPI knowledge-graph schema |
-| Version | 0.3.1 |
-| Status | draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); see the change list at the end of this file |
+| Version | 0.4.0 |
+| Status | draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); order evidence of piping network segments, brief 098 (0.4.0); see the change list at the end of this file |
 | Base namespace | https://w3id.org/dexpi-kg/ |
 | Term namespace | https://w3id.org/dexpi-kg/def/ |
 | Instance namespace | https://w3id.org/dexpi-kg/id/ |
@@ -41,7 +41,7 @@ Abbreviations used in the schema text:
 | Label language | en |
 | Namespace note | The w3id.org base IRI is provisional until v1.0.0 (user decision of 2026-10-08); registration at w3id.org, a publication outside the repository, is decided at Phase 7 (ADR-0005 section 1). |
 | Decision records | ADR-0003, ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0009 |
-| Contents | 34 classes (4 abstract), 35 relationship types, 86 properties, 13 enumerations |
+| Contents | 34 classes (4 abstract), 35 relationship types, 87 properties, 14 enumerations |
 
 ## Naming conventions
 
@@ -556,6 +556,7 @@ Properties:
 | `pipingClassCode` | piping class code | string | no | own |
 | `flowDirection` | flow direction | string | no | own |
 | `dualFlow` | dual flow | boolean | no | own |
+| `orderEvidence` | order evidence | string | yes | own |
 | `dexpiClass` | DEXPI class | string | no | inherited from ConceptualObject |
 | `dexpiClassUri` | DEXPI class URI | iri | no | inherited from ConceptualObject |
 | `componentName` | component name | string | no | inherited from ConceptualObject |
@@ -3122,6 +3123,20 @@ A flow direction property is a process property that gives the verbatim PipingNe
 | Group | dexpi |
 | DEXPI attribute | PipingNetworkSegment.FlowDirection, generic attribute FlowDirectionSpecialization (spec13 8.54.4, p. 838; digest 2.6) |
 
+### order evidence (`orderEvidence`)
+
+An order evidence property is a process property that tells how far the file states the order of the items of a piping network segment.
+
+| Field | Value |
+|---|---|
+| Name | `orderEvidence` |
+| Datatype | string |
+| Enumeration | `orderEvidence` |
+| Applies to | `PipingNetworkSegment` |
+| Required | yes |
+| Group | dexpi |
+| Note | Computed by the analyser from the connection and the item order of the segment (brief 098); it has no DEXPI attribute, describes the file and is not a finding. |
+
 ### dual flow (`dualFlow`)
 
 A dual flow property is a process property that gives the Proteus DualFlow attribute of a segment.
@@ -3358,6 +3373,7 @@ A direction evidence property is an edge property that names the source construc
 | `referenceForm` | `id`, `tag` | Proteus-4.1.1rc1 L913-920 (tag form allowed by Proteus); spec13 8.54.26 (XML ID); digest 2.3 | - |
 | `declaredBy` | `forward`, `inverse`, `both` | ADR-0004 (association pairs); digest 2.10 | - |
 | `directionEvidence` | `segmentOrientation`, `dualFlow` | FR-MOD-005 evidence ranks 1 and 3; digest 2.7 | - |
+| `orderEvidence` | `stated`, `fileOrder`, `unknown`, `contradicted` | brief 098; digest 2.7 (the order of the children runs from the source item towards the target item) | How far the order of the items inside a piping network segment is stated by the file (brief 098). stated: the connection names a resolved source item and a resolved target item, and at most one piping item that is not a pipe in the segment's own chain is neither of them. fileOrder: both ends are stated and resolved and two or more such items lie between them, so their order rests on the order of the elements in the file (DEXPI 1.3 does not state it explicitly). unknown: no connection, or the source item or the target item is missing or unresolved. contradicted: a stated end is an item (not a pipe) of the segment's own chain but not at the matching end of it; it takes precedence over unknown and fileOrder. Pipes (centre lines) are not judged, so a pipe before a stated end leaves the value stated while the chain still holds a link the file does not support (a pipe branch with opposite flow relationships); unsupported chain links are therefore not limited to contradicted. A description of the file, not a finding. |
 | `referenceAttribute` | `FromID`, `ToID`, `FromNode`, `ToNode`, `ItemID`, `TagName`, `Name`, `ItemURI`, `PersistentIDIdentifier`, `FlowIn`, `FlowOut` | digest 2.3, 2.6, 2.7, 2.10; review 025 m10 (Proteus-4.1.1rc1 ItemReferenceGroup, L542-549); ConnectionPoints@FlowIn and @FlowOut, Proteus-4.1.1rc1 L930 | Values are the verbatim XML attribute names of the referencing Proteus attribute. FlowIn and FlowOut are the node indices of ConnectionPoints (XSD L930), resolved like FromNode and ToNode (added in schema 0.2.0). TagName, Name, ItemURI and PersistentIDIdentifier are the by-name forms an Association may use instead of ItemID (Proteus ItemReferenceGroup); v1 records them as unresolved with reason unsupportedForm (ADR-0008 stage 4). Their exact spelling is as quoted in review 025 m10 and is re-checked against the XSD in the Phase 3 reader brief. |
 | `unresolvedReason` | `notFound`, `indexOutOfRange`, `noConnectionPoints`, `ambiguousTag`, `unsupportedForm`, `noReference`, `targetNotModelled` | FR-ING-007, FR-MOD-006; ADR-0008 stage 4; spec13 3.5 (references by XML ID; digest 2.10) | unsupportedForm - an Association that references by a by-name form, which v1 does not resolve; noReference - an Association with no reference attribute at all (ADR-0008 stage 4); targetNotModelled - the value is the XML ID of an element of the file that the reader does not map (added in schema 0.3.0, brief 076); notFound is kept for a value that matches no XML ID of the file and, for FromID and ToID, no tag-form reference. |
 | `targetKind` | `dexpiClass`, `connectionPoint`, `graphics`, `outOfScope`, `proteus` | brief 076; class tables (xml_tag); src/dexpi_kg/readers/proteus/graphics.py | What a targetNotModelled reference names. dexpiClass - an element whose tag is the XML tag of a class of the DEXPI 1.3 or 1.4 class tables that the reader does not map; connectionPoint - a Node of a ConnectionPoints element that is not a node of the graph; graphics - a Proteus drawing element; outOfScope - an element inside an out_of_scope part; proteus - any other element, such as the Proteus ProcessInstrument, which is not a DEXPI class (added in schema 0.3.0, brief 076). |
@@ -3399,6 +3415,10 @@ Source elements that are not part of the knowledge graph. Readers skip them, tog
 | `shapeCatalogue` | shape catalogue | `ShapeCatalogue` | A Proteus &lt;ShapeCatalogue> holds symbol definitions for the graphics, not plant items. Its &lt;Equipment>, &lt;Nozzle>, &lt;PipingComponent> and other children look like plant items but are templates; mapping them would add phantom elements to the graph. In the public examples C01, C02 and C03 it holds 7 Equipment, 4 Nozzle, 19 PipingComponent, 4 ProcessInstrumentationFunction and other elements (public-examples inventory; counted in brief 035). | Proteus-4.1.1rc1 PlantModel sequence (ShapeCatalogue); spec13 chapter 13 graphics (tables, uncovered area) |
 
 ## Change list
+
+### 0.4.0 (2026-11-06, brief 098)
+
+- New enumeration orderEvidence (stated, fileOrder, unknown, contradicted) and new required property orderEvidence of PipingNetworkSegment: how far the file states the order of the items inside the segment, judged on the piping items that are not pipes. It describes the file; no rule uses it. No class or relationship type is added or removed.
 
 ### 0.3.1 (2026-10-13, brief 077)
 

@@ -35,7 +35,9 @@ from dexpi_kg.kg import KnowledgeGraph
 C01 = PUBLIC / "C01V04-VER.EX01.xml"
 C03 = PUBLIC / "C03V04-VER.EX02.xml"
 NO_GRAPHICS = PUBLIC / "E01V02-VER.EX01.xml"
-_DATA = re.compile(r'<script type="application/json" id="drawing-data">(.*?)</script>', re.S)
+_DATA = re.compile(
+    r'<script type="application/json" id="(?:drawing|route)-data">(.*?)</script>', re.S
+)
 
 
 def page_data(page: str) -> dict[str, Any]:
@@ -298,7 +300,7 @@ def test_every_string_is_escaped(tmp_path: Path) -> None:
     options = PageOptions(title=hostile, report_href=hostile, graph_href="g.html?a=1&b=2")
     page = render_drawing_page(read_drawing_file(path), None, None, options)
     assert "<script>alert" not in page
-    assert page.count("</script>") == 2  # the data block and the page script, nothing else
+    assert page.count("</script>") == 3  # two data blocks and the page script, nothing else
     assert "&lt;/script&gt;&lt;b&gt;x&amp;amp;" not in page  # escaped once, not twice
     assert "&lt;/script&gt;&lt;b&gt;x&amp;</text>" in page
     assert 'data-owner="E-&lt;1&gt;&amp;&quot;"' in page

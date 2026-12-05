@@ -261,6 +261,7 @@ var nodeById = { a: { displayName: 'a' }, m: { displayName: 'model' }, x: { disp
 var state = { pathFrom: 'a', pathTo: 'b', neighbourhood: null };
 var statusBox = { textContent: '' };
 function clearPath() {}
+function dropRoute() {}
 function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 function el() { return { addEventListener: function () {} }; }
 function focusNode() {}

@@ -18,12 +18,14 @@
   <div id="stage">
     %%SVG%%
     %%EMPTY%%
+    <div id="hover-label" hidden></div>
     <div id="tools">
       <button id="reset" type="button">Reset view</button>
       <button id="clear" type="button">Clear highlight</button>
+      <button id="sheet-mode" type="button" aria-pressed="false" hidden>Light sheet</button>
     </div>
-    <div id="help" class="muted">Mouse wheel: zoom around the pointer. Drag: pan. Click a drawn
-      item to select it.</div>
+    <div id="help" class="muted">Mouse wheel: zoom around the pointer. Drag: pan. Click on or inside a
+      drawn item, or just beside a line, to select it.</div>
   </div>
   <aside id="side" aria-label="Details">
     <section id="focus-panel">
@@ -38,6 +40,12 @@
         <p id="focus-neighbours" class="muted"></p>
       </div>
       <p id="path-info" hidden></p>
+    </section>
+    <section id="route-panel" aria-label="Piping route" hidden>
+      <h2>Piping route</h2>
+      <p id="route-ends" class="muted"></p>
+      <button id="route-clear" type="button">Clear route</button>
+      <div id="route-result" aria-live="polite"></div>
     </section>
     <section id="findings-panel">
       <h2>Findings of the element</h2>
@@ -55,6 +63,7 @@
 <noscript><p class="noscript">Zooming and highlighting need JavaScript; the drawing above is
 complete without it.</p></noscript>
 <script type="application/json" id="drawing-data">%%DATA%%</script>
+<script type="application/json" id="route-data">%%ROUTES%%</script>
 <script>
 %%SCRIPT%%
 </script>

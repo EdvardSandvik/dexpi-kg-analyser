@@ -13,7 +13,7 @@
     a owl:Ontology ;
     dcterms:license <https://spdx.org/licenses/Apache-2.0> ;
     dcterms:title "DEXPI knowledge-graph schema" ;
-    owl:versionInfo "0.3.1" .
+    owl:versionInfo "0.4.0" .
 
 dkg:ActuatingElectricalFunction
     a owl:Class ;
@@ -712,6 +712,12 @@ dkg:order
     rdfs:label "order"@en ;
     rdfs:range xsd:integer ;
     skos:definition "An order property is an edge property that gives the one-based position of a part within its composition, in document order."@en .
+
+dkg:orderEvidence
+    a owl:DatatypeProperty ;
+    rdfs:label "order evidence"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An order evidence property is a process property that tells how far the file states the order of the items of a piping network segment."@en .
 
 dkg:origin
     a owl:DatatypeProperty ;

@@ -134,8 +134,12 @@ var box = mark(), crossH = mark(), crossV = mark();
 def test_the_outline_copies_drop_identifiers_and_take_no_clicks() -> None:
     outline = _function("outline")
     assert "list.slice(0, HALO_LIMIT)" in outline
+    assert "node.localName === 'text'" in outline  # no stroke on text
     assert "['data-owner', 'data-annotation', 'id', 'class']" in outline
-    assert "#focus-halo { opacity: 0.4; pointer-events: none; }" in STYLE
+    assert "#focus-halo, #near-halo, #path-halo { pointer-events: none; }" in STYLE
+    assert "svg.dimmed" not in STYLE  # no fading
+    assert "svg.pathing" not in STYLE
+    assert "opacity: 0.18" not in STYLE
     assert "vector-effect: non-scaling-stroke;" in STYLE
     clear = _function("clearHighlight")
     assert "box.classList.remove('pulse');" in clear
@@ -154,7 +158,8 @@ def test_the_overlay_holds_the_outline_the_lines_and_the_box() -> None:
     overlay = page[page.index('<g class="overlay">') :]
     overlay = overlay[: overlay.index("</svg>")]
     order = [
-        overlay.index(f'id="{name}"') for name in ("focus-halo", "cross-h", "cross-v", "focus-box")
+        overlay.index(f'id="{name}"')
+        for name in ("path-halo", "focus-halo", "cross-h", "cross-v", "focus-box")
     ]
     assert order == sorted(order)
 
@@ -163,9 +168,25 @@ def test_the_drawing_takes_the_path_only_from_the_side_by_side_page() -> None:
     listener = SCRIPT[SCRIPT.index("window.addEventListener('message'") :]
     listener = listener[: listener.index("});") + 3]
     assert "event.source !== window.parent || window.parent === window" in listener
-    assert "message.type !== 'dexpi-kg-path' || !Array.isArray(message.nodes)" in listener
+    assert "message.type === 'dexpi-kg-path' && Array.isArray(message.nodes)" in listener
     assert "typeof n === 'string' && n" in listener
     show = _function("showPath")
-    assert "svg.classList.remove('pathing');" in show
+    assert "pathing" not in show
+    assert "dimmed" not in SCRIPT
     assert "framed = true;" in show
-    assert "svg.pathing .content > .onpath" in STYLE
+    assert ".content > .onpath, .content > .onpath * { stroke: #e69f00; }" in STYLE
+
+
+def test_the_halo_of_the_neighbours_lies_under_the_drawing_and_keeps_their_colours() -> None:
+    page = render_drawing_page(read_drawing_file(PUBLIC / "C01V04-VER.EX01.xml"), None)
+    assert page.index('id="near-halo"') < page.index('<g class="content"')
+    assert "stroke: #000000;" not in STYLE.split("#focus-box")[0].split("the highlight")[1]
+    assert "#near-halo * { stroke: #56b4e9 !important;" in STYLE
+    assert "are drawn in black" not in SCRIPT
+
+
+def test_only_the_drawing_of_a_node_itself_is_highlighted() -> None:
+    body = _function("nodeEntries")
+    assert "OWN_PLACE[element.how]" in body
+    assert "pipeSegment" in body  # a pipe is drawn as the centre line of its segment
+    assert "OWN_PLACE = { own: true, label: true, children: true }" in SCRIPT

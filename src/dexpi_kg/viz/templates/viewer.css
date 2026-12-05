@@ -126,3 +126,21 @@ body.in-pane header#top { padding: 0.3rem 0.6rem; }
 .views { display: inline-flex; flex-wrap: wrap; gap: 0.25rem 0.7rem; }
 .views a { color: var(--accent); }
 .views .current { font-weight: 600; }
+/* the piping route list (routes.js) */
+#route-result { margin-top: 0.3rem; }
+.route-text { margin: 0.25rem 0; }
+.route-head { font-weight: 600; }
+.route-list, .route-components { margin: 0.2rem 0; padding-left: 1.3rem; }
+/* the segment heads carry their own numbers; only the components inside a segment are numbered */
+.route-list { padding-left: 0; }
+.route-list > li { list-style: none; }
+.route-segment { margin: 0.35rem 0; }
+.route-segment-head { display: block; }
+.route-entry { display: block; margin: 0; border: none; background: none; color: var(--accent); text-align: left; padding: 0; cursor: pointer; }
+.route-connectors { margin: 0.2rem 0; padding-left: 1.2rem; }
+.route-warning { background: #fff4d6; border-left: 4px solid #e69f00; padding: 0.2rem 0.4rem; }
+.route-pass { list-style: none; }
+.route-about { margin-top: 0.3rem; }
+.route-about summary { cursor: pointer; color: var(--accent); }
+.route-through { font-style: italic; }
+.route-none { margin: 0.3rem 0; }

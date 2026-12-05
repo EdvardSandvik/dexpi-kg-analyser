@@ -94,7 +94,7 @@ def test_the_data_block_is_present_and_parseable() -> None:
     assert len(data["nodes"]) == len(view.nodes)  # type: ignore[arg-type]
     assert len(data["edges"]) == len(view.edges)  # type: ignore[arg-type]
     types = [attrs.get("type") for attrs, _ in parse(page).scripts]
-    assert types.count("application/json") == 2
+    assert types.count("application/json") == 3
 
 
 def test_the_page_loads_nothing_from_the_network() -> None:
@@ -125,10 +125,10 @@ def test_the_six_mit_notices_are_in_a_comment() -> None:
 def test_the_inlined_scripts_cannot_end_their_script_element() -> None:
     page = page_of(view_of(COMPLETE_14))
     parsed = parse(page)
-    # json x2, cytoscape, cytoscape-dagre, layout-base, cose-base, cytoscape-fcose, viewer: eight
-    # script elements, as the template has.
-    assert len(parsed.scripts) == 8
-    assert page.count("</script>") == 8
+    # json x3 (graph, route data, style), cytoscape, cytoscape-dagre, layout-base, cose-base,
+    # cytoscape-fcose, viewer: nine script elements, as the template has.
+    assert len(parsed.scripts) == 9
+    assert page.count("</script>") == 9
 
 
 def test_the_class_colours_come_from_the_sorted_class_list() -> None:
@@ -204,7 +204,7 @@ def test_hostile_strings_are_escaped() -> None:
     for forbidden in ("<", ">", "&", "\u2028", "\u2029"):
         assert forbidden not in block.group(1)
     assert "<img src=x" not in page
-    assert page.count("</script>") == 8
+    assert page.count("</script>") == 9
 
 
 TEXT = st.text(alphabet=st.characters(blacklist_categories=("Cs",)), min_size=1, max_size=40)
@@ -222,7 +222,7 @@ def test_awkward_strings_round_trip_through_the_page(text: str) -> None:
     changed = replace(view, nodes=(replace(first, properties=props), *view.nodes[1:]))
     page = page_of(changed)
     assert embedded(page)["nodes"][0]["displayName"] == text  # type: ignore[index]
-    assert page.count("</script>") == 8
+    assert page.count("</script>") == 9
 
 
 def test_a_lone_surrogate_is_replaced_not_written() -> None:

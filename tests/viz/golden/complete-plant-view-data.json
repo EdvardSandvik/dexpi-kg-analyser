@@ -1005,7 +1005,7 @@
   "filterReason": "none",
   "filtered": false,
   "findingCount": 3,
-  "kgSchemaVersion": "0.3.1",
+  "kgSchemaVersion": "0.4.0",
   "nodeLimit": 5000,
   "shownEdgeCount": 47,
   "shownNodeCount": 31,
@@ -1135,6 +1135,7 @@
    "label": "PipingNetworkSegment",
    "properties": {
     "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass\",\"format\":\"string\",\"name\":\"SegmentNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"1\"}]",
+    "orderEvidence": "stated",
     "segmentNumber": "1"
    },
    "provenance": {

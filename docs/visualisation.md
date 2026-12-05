@@ -100,6 +100,41 @@ node, at that depth, then arranges the remaining nodes and centres the node; the
   plant item; brief 093), because through the model node they would join almost any two nodes in a few steps
   and hide the plant's own connections; the path finder section says so. A node that is reached only through
   them, such as the model node itself, therefore has no path. In the graph pane of `view.html` the path is also shown on the drawing (see "Side-by-side view").
+- **Piping route** (briefs 098, 101): select a node on a piping connection (an equipment item, a nozzle, a valve, a
+  tee, a pipe or an off page connector) and press "Route starts here", then another and press "Route ends here" (the
+  two buttons are in the node panel of such nodes; any other node says "No route possible: this element is not on a
+  piping connection in this file."). The route is
+  drawn as the path is (the route is drawn in black and fitted to the window; since brief 105 the rest of the graph is not faded), the two ends get
+  the outline and the words "start" and "end", and the "Piping route" section lists it in route order (see
+  "Piping route between two elements" in the drawing view section). "Clear route" removes it. The generic
+  path finder above is unchanged; the two show one result at a time. The route is searched in the route data of
+  the page, which covers the whole graph, so a filter or the node limit does not hide a way; nodes of the route that
+  the page does not show are counted under the section heading, and the list is complete. **A route stays in the graph pane** (brief 105): while a route is set, every node of the
+  route that no filter hides stays visible, whatever is selected. Selecting an element (in the drawing, through the
+  fragment of the graph frame, or in the graph pane) then adds its neighbourhood, at the depth of the pane (`hops`,
+  default 2), to what is shown instead of replacing it; the route and the earlier additions stay, and "Showing the
+  route and the nodes within 2 step(s) of the elements selected since" says so. The new nodes are placed next to a
+  node they hang on; the nodes already shown do not move. **Layout of a route** (brief 106): the route's nodes lie on
+  one straight horizontal line in route order, start on the left, 100 pixels apart, so the route edges cannot cross
+  (several relationships between two consecutive nodes are drawn as a slight bundle). Every other shown node lies
+  above or below the line, never on it: segments and systems above, everything else below, at the x position of the
+  route node it hangs on (the middle of several), one row farther out for each step from the route; nodes of a row are
+  80 pixels apart, a crowded row sends a node to the next row outward, a node that hangs on a node placed on one side
+  stays on that side, and a node joined to nothing shown goes in an outer band below. A click adds nodes into the bands
+  on free places and moves nothing; the layout is a preset one computed by the script (the vendored layouts cannot keep
+  positions fixed through their packing and folding steps). The line is not wrapped: a long route is one line, and the
+  view is always fitted to the whole route and everything added, at any zoom; the route nodes and the clicked elements
+  keep their labels (the minimum font size for drawing a label is lifted for them, and their font grows to about ten
+  screen pixels, at most 16 units), other nodes may lose theirs when the view is far out. **A selection while a route is
+  set** adds the element, its shortest connection in the whole graph to the nearest node already shown (the header
+  relationships are not followed), and its direct neighbours (one step, not the pane depth), so that nothing is detached;
+  the added nodes hang in the bands at the x position of the route node they connect to, outward from what is there. A
+  node joined to nothing shown (only when the graph has no connection) goes in the outer band. Setting the route (both ends, a route found) starts the pane from the route alone, dropping the
+  neighbourhood of the click made before it, and runs the placement once; without a route the layouts (dagre, clustered) are used as before, and "Clear route"
+  returns to them. "Reset" under the neighbourhood
+  returns to the route alone. "Clear route" restores the old behaviour: the next selection replaces what is shown.
+  Without a route nothing changes. Nodes outside the route are not faded either; the route keeps its black thick
+  line and its start and end marks.
 - **Component statistics** for what is visible.
 - Clicking a node or edge shows its class, name, tag, identifier, attached findings, properties and
   provenance. Under the node's name, and under each finding, are the links to the same element or finding in
@@ -336,7 +371,7 @@ counts are 0.
 **Legend.** "What the marks mean" (collapsed, in "About this drawing") explains every mark the page can show: the
 magenta cross, the small dotted box of a symbol without geometry (brief 093), the dashed focus box with its pulse and
 the fading lines to the sheet edges, the wide outline of the element in focus (brief 091), the element in focus in its
-colour, the neighbours in black, the faded rest, the amber path from the graph pane, and the severity colours
+colour, the neighbours (a sky blue halo behind their own colours; the rest of the sheet not faded), the amber path from the graph pane or the piping route (brief 098), and the severity colours
 (critical, important, minor, and blue for no finding).
 
 **Compared with the reference pictures.** `tests/drawing/test_drawing_reference.py` compares our rendering of
@@ -352,6 +387,147 @@ SVG renderer. For a turned text the references apply the drop along the sheet's 
 text; we apply it across the text (the 15 turned texts of C02V03 are compared by their anchors only). Font size =
 `Height` matches the references, so no size factor is needed. Golden SVGs of C01V04, C02V03 and C03V04 are in `tests/drawing/golden/`
 (regenerate with `UPDATE_GOLDEN=1`).
+
+## Piping route between two elements (briefs 098, 101, 107)
+
+When the element in focus is on a piping connection, its panel offers **Route starts here** and **Route ends here**.
+Once both are set, the route between them is drawn in amber (class `onpath`, as a path from the graph pane), the
+view fits it, the start is outlined in bluish green and the end in reddish purple, each with its word, and the
+list is shown in the panel "Piping route". **Clear route** removes it. The page works on its own; inside
+`view.html` the route is also shown in the graph pane (see "Side-by-side view").
+
+**What a route is.** An end is any element that is a node of the route data and has a piping connection: an
+equipment item (the route starts or ends at any of its nozzles with a piping connection), a nozzle with a piping
+connection, a pipe off page connector, or any other piping item (valve, tee, pipe and other components). A nozzle,
+component, pipe or connector end starts or ends at that node itself. A route follows the `CONNECTED_TO` links
+between piping items (nozzles, pipes, components, off page connectors) and the links between an equipment item and
+its nozzles; no other relationship (piping system membership, instrumentation, associations, header relationships).
+It may pass through an equipment item that is not an end (brief 107): in by one of its nozzles and out by another.
+Such a pass counts as two steps, into the equipment item and out of it, and both have no stated flow (the links between
+an equipment item and its nozzles carry none), so they count as "flow unknown". A nozzle of an equipment item that is
+not an end is entered only to pass through its equipment item, or left only after passing through it; a route does
+not go from one piping link to another through such a nozzle. A nozzle end may pass through its own equipment item
+(from Nozzle N1 of a pump through the pump and out by Nozzle N2). A route never passes through an equipment item that
+is itself an end, and never through an off page connector, because a route covers one file; a connector may be an
+end. The same element as start and end gives "The start and the end are the same element." and an end that lies on
+the other (a nozzle and its own equipment item) gives "No route: Nozzle N1 is a nozzle of Pump P-101, so one end lies
+on the other." without a search. A nozzle end is named with its equipment item ("Nozzle N1 of Pump P-101") in the
+route header, in the "From … to …" line, in the "Start:" and "End:" entries and in the "no route" sentences, because
+many nozzles share the name "Nozzle N1"; other elements keep their class and tag, or "(untagged)".
+
+**Which route.** The route with the fewest passes through equipment is taken, then among those the one with the
+fewest steps (a step is one `CONNECTED_TO` link, or the step into or out of an equipment item); among routes alike in
+both, the one with the lowest identifiers. So a route that stays in the piping is always preferred when one exists,
+even when a route through an equipment item would be shorter, and the routes that stay in the piping are the same as
+before brief 107 (checked on all 1 266 ordered pairs of route ends of public example C01V04 that have such a route).
+The search is a shortest-path search (Dijkstra) on the cost "passes, then steps", from the end side, followed by a
+walk from the start side that takes the move to the lowest identifier at each step. The comments (see below) say
+"This is the shortest route found; longer routes may exist." or, when another route alike in passes and steps
+exists, "This is the shortest of several routes with the same number of steps (the one with the lowest identifiers
+is shown); longer routes may exist."
+
+**The list.** It opens with one head line, "Route from A to B: 64 steps in 18 segments, through 1 equipment item."
+(the last part only when the route passes through equipment), then the warning about contradicted links when there
+is one (see below), then the list itself. For an equipment end: the equipment item, its nozzle, and at the other end
+the last nozzle and the equipment item; a nozzle end is listed alone ("Start: Nozzle N1 of Pump P-101"). An end that
+is a component, a pipe or an off page connector is listed inside its own segment, in the group with that segment's
+heading, with the word "Start: " or "End: " on it (it is never listed outside the segments). When the end item's own
+segment is not the segment of the adjacent link, it opens a group of its own, with that segment's heading, as a
+junction component does. In between, for every segment entered a heading "Segment 3 of 18, line tag S1" ("Segment
+3 of 18" when the segment has no line tag, "Segment 3 of 18: not identified" when the file does not say which segment
+produced the link), then the components passed in that segment (class and tag, or "(untagged)"; pipes are listed as
+components too), then the end as above. The line tag is the DEXPI segment number (`segmentNumber`); when that is
+missing and the segment has a generic attribute `PipelineTag` (written by some exporters, not a DEXPI attribute), its
+value is used. The heading no longer names the source of the line tag, the piping system line number or the order
+evidence, and no sentence stands under a segment heading (brief 107). Each component carries the flow direction of the
+step into it: "with the flow", "against the flow", "both ways (dual flow)", "direction contradictory in the file" or
+"flow unknown", read from `FLOWS_TO` and its `directionEvidence` (a step has a direction only where the file states
+the orientation of the segment or says dual flow). "Both ways (dual flow)" is shown only when the evidence is
+`dualFlow`; when flow relationships exist in both directions for any other reason (the file's orientations
+contradict each other, as in a `contradicted` segment) the step says "direction contradictory in the file" and the
+flow line counts it separately. Pressing an entry selects that element.
+
+**A pass through an equipment item** is its own entry between the two segments, "Passes through equipment item
+Vessel V1 (in by Nozzle N1, out by Nozzle N3)", and, like every entry, a button that selects the equipment item. The
+nozzle the route enters by is the last entry of the segment before, with the flow of the link into it; the nozzle it
+leaves by is the first entry of the segment after, without a flow. The pass takes the place of the line "The route
+passes from segment 2 into segment 3". `iris()` holds the equipment item in its place between the two nozzles, so the
+drawing draws it in amber and the graph pane puts it on the route line; in the graph pane the two `HAS_NOZZLE` edges
+of the pass are drawn as route edges.
+
+**About this route.** Below the list one closed `<details>` element, "About this route", holds the general comments:
+the shortest-route sentence, a sentence on the passes through equipment (when there are any), the number of segments
+for each kind of order evidence ("Order evidence of the 18 segments on the route: 12 stated by the file, 6 taken from
+the file order."), one sentence that explains the order evidence words, the flow line for the whole route ("with the
+route on every step", "against the route on every step", "both ways on every step", "contradictory on every step",
+"not stated on any step", or "mixed" with the counts), the one-file note and, when the route has a pipe, the note that
+the place of the pipe pieces between components follows the file order. The element is built with `createElement` and
+`textContent`. It keeps its open or closed state when the same route is shown again in the same page (for example when
+a message from the other pane repeats it); a new route starts closed. Both `drawing.html` and `graph.html` use the
+same list.
+
+**Which segment a component is listed under.** A link of a route belongs to the segment that produced it, but a
+component belongs to the segment that holds it (`HAS_ITEM`, `HAS_PIPE`; the route data lists them per item). When a
+segment ends on an item of the next segment (end-to-end segments, a branch ending on a tee), the route enters that
+item by a link of the first segment; the item is listed under its own segment, and a segment the route passes without
+a component of its own says "The route passes this segment without a component of its own." Several segments often
+share one line tag, so the segments are told apart by their number along the route: the headings read "Segment 1 of 7,
+line tag …" (the full tag stays in each heading), the list says "The route passes from segment 1 into segment 2
+(same line tag)." between two segments (with "(same line tag)" when they share it, instead of repeating it), and a component that belongs to another segment says "also an item of segment 3 of the
+route" or "an item of segment 3 of the route", or "an item of a segment not on this route".
+
+**A link the file does not support.** A step over a link that comes from a `contradicted` segment is kept in the
+route and marked ("MARKED: this step uses a link of a contradicted segment"); the header then carries a warning
+("This route uses a link the file does not support: …") with the number of marked steps; the warning stays above the
+list, outside "About this route". Check them on the drawing.
+
+**Elements that cannot be a route end.** The two buttons are offered only on an element that is on a piping
+connection in the file: an equipment item with a nozzle that has a piping connection, or a node with a
+`CONNECTED_TO` link. On an equipment item without such a nozzle (such as an impeller, a tube bundle or a displacer,
+which have no nozzles) the panel says "No route possible: this equipment item has no nozzle with a piping
+connection."; on any other element that has a node in the knowledge graph but is not in the route data
+(instruments, signal lines, piping systems, a piping item without a `CONNECTED_TO` link, a nozzle without a piping
+connection) it says "No route possible: this element is not on a piping connection in this file." Both in
+`drawing.html` and in `graph.html`. An element without a node in the knowledge graph gets neither buttons nor note.
+The route data holds every equipment item, nozzle and piped item; it is built whenever the file has at least one
+`CONNECTED_TO` link, also without equipment (a file of piping only has route buttons on its components), and is
+empty (`{}`) only when there is neither equipment nor a link.
+
+**The meaning of each order evidence value** (`orderEvidence` of the segment in the knowledge graph; a description
+of the file, not a finding):
+
+Since brief 107 the list no longer carries these sentences under each segment; one sentence in "About this route"
+says what each word of the order evidence count means (in the words of the second column).
+
+| Value | Meaning | When |
+|---|---|---|
+| `stated` | Order stated by the file: the segment's connection names both ends, and at most one component lies between them. | The connection names a resolved source item and a resolved target item, and at most one piping item that is not a pipe (centre line) in the segment's own chain is neither of them. |
+| `fileOrder` | Order taken from the order of the elements in the file. DEXPI 1.3 does not state it explicitly; check it on the drawing. | Both ends are stated and resolved, and two or more such items lie between them (pipes are not counted: the place of a pipe piece between components follows the file order). |
+| `unknown` | Order unknown: the file does not state where this segment starts or ends. | No connection, or the source item or the target item is missing or unresolved. |
+| `contradicted` | Order not reliable: a stated end of the segment lies inside it. | A stated end is an item (not a pipe) of the segment's own chain but not at the matching end of it. Tested first, so it wins over `unknown` and `fileOrder`. The chain is built as before and then holds an edge the file does not support. |
+
+The chain can hold a link that the file does not support in other cases too, not only in `contradicted` segments. When a
+pipe stands before a stated end in the file (chain: pipe, V1; stated start V1), the order evidence stays `stated`, because
+pipes are not judged, but the builder puts V1 in front of the chain again, so the pipe becomes a side branch of V1 with
+two opposite flow relationships: the step is shown as "direction contradictory in the file", and the route over V1 does not
+pass the pipe.
+
+
+**No route.** The panel says why in plain words: "there is no piping connection between A and B in this file" (not
+even through equipment), or "has no nozzle with a piping connection". Since brief 107 there is no failure "the route
+would have to pass through another equipment item": such a route is now found and marked. It then lists, for each end, the off page connectors reachable from it without passing through any
+equipment item, with their segment (its line tag, when it has one), the piping system line number and the target drawing and connector
+number, because the route may continue on another sheet. The target drawing is the DEXPI referenced drawing number
+of the connector reference; when that is missing, the value of a generic attribute of the connector with an empty
+name (written by some exporters; the list says "from a generic attribute with an empty name, not a DEXPI
+attribute"); when neither exists the list says "target drawing not in a DEXPI attribute". The label text of the
+connector is not in the knowledge graph, so it is not used as a further fallback. A route covers one file.
+
+**Data.** The route data is its own block (`<script type="application/json" id="route-data">`, written by
+`dexpi_kg.viz.routes.build_route_data`, the same in `drawing.html` and `graph.html`): equipment, nozzles and the
+piping items with a connection, the `CONNECTED_TO` links with their segment and direction, the segments with
+their order evidence, and the off page connectors. It holds only what the list shows, is sorted, and is the same
+bytes for the same input. The search and the list are one script, `routes.js`, in both pages.
 
 ## Where an element is
 
@@ -373,7 +549,14 @@ knowledge graph node (or edge) identifier, percent-encoded. The page data maps e
 source element (`sourceElementId`, through `KnowledgeGraph.source_index()`), and that `ID` to where it is drawn. A
 highlighted element is drawn in the colour of its most severe finding (the colours of `graph.html`: critical
 `#67000D`, important `#CB181D`, minor `#EF6548`; blue `#0072B2` when it has no finding) with a dashed box around
-it; its neighbours within two steps in the knowledge graph are drawn in black, and the rest of the sheet is faded.
+it; its neighbours within two steps in the knowledge graph keep their own colours and get a sky blue halo (`#56b4e9`, half opaque) behind them. The rest of the sheet is not faded
+(brief 104): what is highlighted gets a wide outline on copies of its own drawn lines that keeps its width on screen at
+every zoom level (focus 10 pixels, path and route 8, neighbours 6; text stays unstroked and is set in bold). Only the
+drawing of the node itself is highlighted: an element shown at the place of its parent or of associated items is not,
+because that drawing belongs to other nodes. A pipe has no Proteus ID; its centre line is drawn by the segment that
+holds it, and is highlighted as the pipe (page data `pipes`); a `CenterLine` that carries an `ID` of its own is drawn
+and located under that `ID`, so only that pipe piece lights up. A node's own drawing excludes the labels and the
+annotation items (symbols, bubbles, arrows) nested in it, which may be the drawing of other nodes.
 The header relationships (has model, has metadata, has drawing, has plant item) are not followed, because through
 the model node they would make every element a neighbour. The first element in focus (while the whole sheet is
 shown) is framed: the view zooms to the union of the boxes of the element and its neighbours plus a margin. After
@@ -413,7 +596,42 @@ the 50 000-item benchmark plant (no graphics: only the elements with findings ar
 2 893 199 bytes. Every text is written with `textContent`. A click on a drawn item selects its element (it sets the
 fragment); "Clear highlight" removes it.
 
-Pan and zoom: the mouse wheel zooms around the pointer, dragging pans, "Reset view" shows the whole sheet.
+Selecting in the drawing (brief 108). Most symbols are unfilled outlines and many lines are one pixel wide, so a click
+does not have to land exactly on a drawn line. A click (or a tap) selects the element the user most likely means:
+- an element whose drawing is under the pointer, or within 8 screen pixels of it (measured from the drawn edge of
+  the line; the same 8 pixels at every zoom level);
+- or an element whose area holds the point: the box of a symbol (a valve, an instrument bubble, a vessel) or a closed
+  shape (a circle, a text), so the inside of a symbol is clickable;
+- when several qualify, the most specific: an element under the pointer or touched inside its own area, smallest
+  first (a valve wins over the segment that holds it, a nozzle over its equipment item); else the nearest within the
+  8 pixels, then the smallest; else the smallest area that holds the point. An element's size is the larger side of
+  the box of its drawing; equal candidates are ordered by identifier.
+- A click on empty paper (nothing within 8 pixels, inside no area) selects nothing; an open line, such as an
+  L-shaped pipe, has no area, so the paper inside its corner stays empty.
+
+The drawn geometry is read once, at the first hover or click, in one walk over the drawing (transforms composed
+along the way, arcs computed from the path data, text as its box), and kept in a grid of square cells (1/64 of the
+sheet's larger side) in drawing units. On a synthetic sheet of 5 657 drawn shapes in headless Chrome that first read
+takes about 31 milliseconds, a click about 1 millisecond and a hover frame about 0.3 milliseconds (median; handoff
+108).
+
+Hover preview: while the mouse moves over the drawing, the element that a click would select gets a light grey-blue
+outline (the overlay group `hover-halo`, 4 pixels, thinner and lighter than the neighbours' halo, without group
+opacity), its name appears beside the pointer in the same words as the panel's element name, and the cursor becomes a
+pointer (the grab hand elsewhere). It is updated at most once per animation frame and hidden when the pointer leaves
+the drawing, while dragging and on the wheel. It changes nothing else: not the focus, the route, the halos or the
+fragment, and it sends no message to `view.html`. A touch screen or pen has no hover: a tap uses the same tolerant
+pick. Dragging still pans and a click that does not move still selects (brief 107).
+
+Pan and zoom: the mouse wheel zooms around the pointer, dragging pans, "Reset view" shows the whole sheet. The view
+changes at most once per animation frame (brief 107): the wheel steps and drags that arrive between two frames are
+queued and applied in order at the next frame, from one reading of the drawing's place on the screen
+(`getBoundingClientRect`, with the fitting of the viewBox computed as `preserveAspectRatio` "xMidYMid meet" does), so
+the final view is the same as when each event was applied at once; anything else that sets the view applies what is
+queued first. Before, each event set `viewBox` at once and the next event read `getScreenCTM`, which made the browser
+lay out the whole sheet again for every event; a trackpad sends several events per frame. The halo groups have no group
+opacity (the copies carry `stroke-opacity`), and on a file with a dark sheet the stage behind and around the sheet
+takes the sheet's colour while the file colours are shown, so a part not yet painted shows dark, not white.
 
 ## Files without graphics
 
@@ -443,7 +661,7 @@ The same drawing opened at `#node=` of piping network segment `PipingNetworkSegm
 after opening, so the box is still pulsing and the two lines through it to the sheet edges have not yet faded), which
 has a minor finding (DEXPI-CONF-031, a connection with only one end): the segment in the colour of a minor finding
 with its wide outline and its box, its neighbours within two steps (the heat exchanger H1007 with its nozzle N3 and
-data table, the piping network system label) in black, the rest faded. The header shows the link set with "Drawing"
+data table, the piping network system label) with a sky blue halo, the rest of the sheet unchanged. The header shows the link set with "Drawing"
 as the current page. The panel names it "S1 — PipingNetworkSegment", "piping network segment S1 of piping network
 system 47130", with its Proteus `ID`, file and line 1946, the links to the other views, its eight attributes
 (collapsed) and its finding with the same links:
@@ -516,10 +734,17 @@ every node is in the page, as in `source.html`). The header link "XML" opens the
 `{type: "dexpi-kg-path", nodes: [<identifier>, ...]}` to `view.html`, which accepts it only from the graph frame,
 keeps only non-empty strings (at most 5 000) and posts it on to the drawing frame (again when the drawing frame
 loads). The drawing accepts it only from its parent window: the drawn elements of the path's nodes turn amber, the
-rest of the sheet fades, the view fits the drawn part of the path, and the panel says how many of the path's nodes
+rest of the sheet keeps its look and the amber elements get a bold outline, the view fits the drawn part of the path, and the panel says how many of the path's nodes
 are drawn ("Path from the graph: 4 node(s), 3 of them drawn in amber; the others have no place on this drawing."):
 nodes without a place on the drawing, such as the model node, are counted but not drawn. "Clear" in the path
 finder sends an empty list, which removes it. The element in focus does not change.
+
+**The piping route in both panes** (brief 098). When a pane sets a route, it posts `{type: "dexpi-kg-route", from:
+<identifier or "">, to: <identifier or "">}` to `view.html`, which accepts it from the window of one of its two
+frames only, keeps only strings (at most 2 000 characters) and posts it on to the other pane (again when a frame
+loads). A pane accepts it only from its parent window and only for identifiers of elements that can be a route end (an equipment item with a piped nozzle, or a node with a piping link), searches the
+route itself in the same data with the same script, and does not send it back; so both panes draw the same route
+and both lists agree. "Clear route" in either pane sends two empty strings.
 
 **How the panes talk.** Pages opened from the file system cannot read each other's content in Chrome, so the panes
 send messages: a selection inside a pane posts `{type: "dexpi-kg-select", node: <identifier>}` to `view.html`
@@ -700,6 +925,9 @@ which the module writes the list, placed before each page's own script in the sa
 server's Content-Security-Policy, inline scripts by hash, is unchanged). A test runs the script with Node.js and
 compares its links and fragments with the Python ones (`tests/viz/test_navigation.py`). The identifiers are
 percent-encoded as `encodeURIComponent` does it.
+
+The piping route and its list are described under "Piping route between two elements" in the drawing view
+section.
 
 The path finder of `graph.html`, after "Path starts here" on P4711 and "Path ends here" on T4750 (public example
 C01V04-VER.EX01, from the output folder, headless Chrome, 1 600 by 1 000): both ends are outlined and labelled, the

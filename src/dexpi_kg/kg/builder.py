@@ -85,7 +85,7 @@ FIELD_NAMES: Mapping[tuple[str, str], str] = {
     ("UnresolvedReference", "unresolvedReason"): "reason",
 }
 #: Properties that the builder computes instead of reading a field.
-COMPUTED = frozenset({"iri", "displayName"})
+COMPUTED = frozenset({"iri", "displayName", "orderEvidence"})
 DUAL_FLOW_CLASSIFICATION = "DualFlowPipingNetworkSegment"
 _CAMEL = re.compile(r"(?<!^)(?=[A-Z])")
 
@@ -322,6 +322,8 @@ class _Builder:
     def add_entity(self, entity: Entity) -> None:
         label = schema_class_name(entity)
         properties = self.entity_properties(entity, label)
+        if isinstance(entity, PipingNetworkSegment):
+            properties["orderEvidence"] = order_evidence(entity, self.model)
         properties["displayName"] = self.display_name(
             label, entity.key, properties, entity.provenance.element_id
         )
@@ -547,6 +549,35 @@ class _Builder:
             edge_index=self.edge_index,
         )
         return BuildResult(graph=graph, findings=tuple(self.findings))
+
+
+def order_evidence(segment: PipingNetworkSegment, model: CanonicalModel) -> str:
+    """How far the file states the order of the items inside a segment.
+
+    Only piping items that are not pipes (centre lines) are judged: the place of a pipe piece
+    between components follows the file order and is said so in the route list.
+    ``stated``: the connection names a resolved source item and a resolved target item, and at
+    most one such item of the segment's own chain is neither of them. ``fileOrder``: both ends are
+    stated, and two or more such items lie between them, so their order rests on the order of the
+    elements in the file. ``unknown``: no connection, or a source item or target item that is
+    missing or unresolved. ``contradicted``: a stated end is an item of the segment's own chain,
+    but not at the matching end of it; this is tested first, on each end that is stated and
+    resolved.
+    """
+    connection = segment.connection
+    source = connection.source_item if connection is not None else None
+    target = connection.target_item if connection is not None else None
+    own = [key for key in segment.chain if not isinstance(model.get(key), Pipe)]
+    start = source.target if isinstance(source, ResolvedReference) else None
+    end = target.target if isinstance(target, ResolvedReference) else None
+    if (start is not None and start in own and own[0] != start) or (
+        end is not None and end in own and own[-1] != end
+    ):
+        return "contradicted"
+    if start is None or end is None:
+        return "unknown"
+    between = sum(1 for key in own if key != start and key != end)
+    return "stated" if between <= 1 else "fileOrder"
 
 
 def build_graph(

@@ -94,6 +94,22 @@
       <div id="path-result" class="muted" aria-live="polite"></div>
       <ol id="path-steps" class="results"></ol>
     </details>
+    <details id="route-section" hidden>
+      <summary>Piping route</summary>
+      <p class="muted">Select an element on a piping connection (an equipment item, a nozzle, a valve, a tee,
+      a pipe or an off page connector) and press "Route starts here", then another and press
+      "Route ends here"; the piping route between them is shown at once. A route follows the piping
+      connections; where the piping alone does not join the two ends it passes through an equipment
+      item, in by one nozzle and out by another, and the list marks each such pass. A route covers
+      one file.</p>
+      <div>From: <span id="route-from" class="muted">not set</span></div>
+      <div>To: <span id="route-to" class="muted">not set</span></div>
+      <div class="inline-buttons">
+        <button id="route-clear" type="button">Clear route</button>
+      </div>
+      <p id="route-shown" class="muted" aria-live="polite"></p>
+      <div id="route-result" aria-live="polite"></div>
+    </details>
     <details>
       <summary>Component statistics</summary>
       <div id="stats"></div>
@@ -117,6 +133,7 @@
   </aside>
 </main>
 <script type="application/json" id="graph-data">%%DATA%%</script>
+<script type="application/json" id="route-data">%%ROUTES%%</script>
 <script type="application/json" id="viewer-style">%%STYLEDATA%%</script>
 <script>%%CYTOSCAPE%%</script>
 <script>%%CYTOSCAPE_DAGRE%%</script>

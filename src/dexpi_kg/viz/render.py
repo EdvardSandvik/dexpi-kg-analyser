@@ -22,6 +22,7 @@ from typing import Any
 
 from dexpi_kg.schema import Schema, load_schema
 from dexpi_kg.viz.navigation import navigation_script
+from dexpi_kg.viz.routes import route_script
 from dexpi_kg.viz.view_data import SEVERITY_ORDER
 
 #: The Okabe-Ito palette, which is distinguishable under the common forms of colour blindness
@@ -244,6 +245,8 @@ def bars(data: Mapping[str, Any]) -> dict[str, Any]:
 
 def render_graph_html(data: Mapping[str, Any]) -> str:
     """The complete ``graph.html`` text for view data built by ``build_view_data``."""
+    routes = data.get("routes", {})
+    data = {key: value for key, value in data.items() if key != "routes"}
     labels = [node["label"] for node in data["nodes"]]
     style = {
         "classColours": class_colours(labels),
@@ -264,13 +267,14 @@ def render_graph_html(data: Mapping[str, Any]) -> str:
         "HINT_BUTTON_HIDDEN": "" if shown["button"] else " hidden",
         "NOTICE_HIDDEN": "" if data["meta"]["filtered"] else " hidden",
         "DATA": embed_json(data),
+        "ROUTES": embed_json(routes),
         "STYLEDATA": embed_json(style),
         "CYTOSCAPE": _asset("vendor/cytoscape.min.js"),
         "CYTOSCAPE_DAGRE": _asset("vendor/cytoscape-dagre.min.js"),
         "LAYOUT_BASE": _asset("vendor/layout-base.js"),
         "COSE_BASE": _asset("vendor/cose-base.js"),
         "CYTOSCAPE_FCOSE": _asset("vendor/cytoscape-fcose.js"),
-        "VIEWER": navigation_script() + _asset("templates/viewer.js"),
+        "VIEWER": navigation_script() + route_script() + _asset("templates/viewer.js"),
     }
     template = _asset("templates/viewer.html")
     return _MARKER.sub(lambda match: values[match.group(1)], template)

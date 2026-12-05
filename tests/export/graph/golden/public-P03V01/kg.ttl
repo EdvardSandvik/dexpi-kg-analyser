@@ -13,7 +13,7 @@
     a owl:Ontology ;
     dcterms:license <https://spdx.org/licenses/Apache-2.0> ;
     dcterms:title "DEXPI knowledge-graph schema" ;
-    owl:versionInfo "0.3.1" .
+    owl:versionInfo "0.4.0" .
 
 dkg:ActuatingElectricalFunction
     a owl:Class ;
@@ -713,6 +713,12 @@ dkg:order
     rdfs:range xsd:integer ;
     skos:definition "An order property is an edge property that gives the one-based position of a part within its composition, in document order."@en .
 
+dkg:orderEvidence
+    a owl:DatatypeProperty ;
+    rdfs:label "order evidence"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An order evidence property is a process property that tells how far the file states the order of the items of a piping network segment."@en .
+
 dkg:origin
     a owl:DatatypeProperty ;
     rdfs:label "origin"@en ;
@@ -1150,6 +1156,7 @@ id:ncf4lxct5wsfqpg5fiqiztnvyyi
     dkg:hasPipe id:ng24ndmyyhlbuyowpmnjusasmi2 ;
     dkg:hasSourceItem id:n2vy2v7w5gh5dxdwztwmbzrpngo ;
     dkg:hasSourceNode id:nqbnbhpnaa6p64l7koxp2o5vjdx ;
+    dkg:orderEvidence "unknown" ;
     dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
     dkg:sourceElementId "PipingNetworkSegment-1" ;
     dkg:sourceElementType "PipingNetworkSegment" ;

@@ -44,6 +44,7 @@
   <key id="n_lineNumber" for="node" attr.name="lineNumber" attr.type="string"/>
   <key id="n_nodeIndex" for="node" attr.name="nodeIndex" attr.type="long"/>
   <key id="n_nodeType" for="node" attr.name="nodeType" attr.type="string"/>
+  <key id="n_orderEvidence" for="node" attr.name="orderEvidence" attr.type="string"/>
   <key id="n_originatingSystem" for="node" attr.name="originatingSystem" attr.type="string"/>
   <key id="n_originatingSystemVendor" for="node" attr.name="originatingSystemVendor" attr.type="string"/>
   <key id="n_originatingSystemVersion" for="node" attr.name="originatingSystemVersion" attr.type="string"/>
@@ -66,7 +67,7 @@
   <graph id="G" edgedefault="directed">
       <data key="g_analyserVersion">0.0.0-test</data>
       <data key="g_dexpiVersions">["1.4"]</data>
-      <data key="g_kgSchemaVersion">0.3.1</data>
+      <data key="g_kgSchemaVersion">0.4.0</data>
       <data key="g_toolLicense">Apache-2.0</data>
     <node id="https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2">
       <data key="n_label">DexpiModel</data>
@@ -161,6 +162,7 @@
       <data key="n_displayName">1</data>
       <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass","format":"string","name":"SegmentNumberAssignmentClass","set":"DexpiAttributes","value":"1"}]</data>
       <data key="n_iri">https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh</data>
+      <data key="n_orderEvidence">stated</data>
       <data key="n_segmentNumber">1</data>
       <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi</data>
       <data key="n_sourceElementId">PipingNetworkSegment-1</data>
