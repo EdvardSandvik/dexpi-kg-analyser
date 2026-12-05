@@ -1,0 +1,19 @@
+{
+  "ruleId": "META-FAIR-002",
+  "findings": [
+    {
+      "file": "META-FAIR-002/positive.kg.json",
+      "line": 4,
+      "xpath": "/PlantModel[1]/MetaData[1]",
+      "elementId": "MetaData-1",
+      "iri": "https://example.org/fixture/n3",
+      "messageContains": "revisionNumber, drawingName",
+      "evidence": {
+        "missingItems": [
+          "revisionNumber",
+          "drawingName"
+        ]
+      }
+    }
+  ]
+}

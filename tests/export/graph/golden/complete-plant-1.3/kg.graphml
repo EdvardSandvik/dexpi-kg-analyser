@@ -1,0 +1,1184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="e_analyserVersion" for="edge" attr.name="analyserVersion" attr.type="string"/>
+  <key id="e_associationType" for="edge" attr.name="associationType" attr.type="string"/>
+  <key id="e_declaredBy" for="edge" attr.name="declaredBy" attr.type="string"/>
+  <key id="e_dexpiVersion" for="edge" attr.name="dexpiVersion" attr.type="string"/>
+  <key id="e_directionEvidence" for="edge" attr.name="directionEvidence" attr.type="string"/>
+  <key id="e_flowRole" for="edge" attr.name="flowRole" attr.type="string"/>
+  <key id="e_iri" for="edge" attr.name="iri" attr.type="string"/>
+  <key id="e_order" for="edge" attr.name="order" attr.type="long"/>
+  <key id="e_origin" for="edge" attr.name="origin" attr.type="string"/>
+  <key id="e_referenceForm" for="edge" attr.name="referenceForm" attr.type="string"/>
+  <key id="e_sourceDocumentLink" for="edge" attr.name="sourceDocumentLink" attr.type="string"/>
+  <key id="e_sourceElementId" for="edge" attr.name="sourceElementId" attr.type="string"/>
+  <key id="e_sourceElementType" for="edge" attr.name="sourceElementType" attr.type="string"/>
+  <key id="e_sourceFile" for="edge" attr.name="sourceFile" attr.type="string"/>
+  <key id="e_sourceLine" for="edge" attr.name="sourceLine" attr.type="long"/>
+  <key id="e_sourceXpath" for="edge" attr.name="sourceXpath" attr.type="string"/>
+  <key id="e_type" for="edge" attr.name="type" attr.type="string"/>
+  <key id="g_analyserVersion" for="graph" attr.name="analyserVersion" attr.type="string"/>
+  <key id="g_dexpiVersions" for="graph" attr.name="dexpiVersions" attr.type="string"/>
+  <key id="g_kgSchemaVersion" for="graph" attr.name="kgSchemaVersion" attr.type="string"/>
+  <key id="g_toolLicense" for="graph" attr.name="toolLicense" attr.type="string"/>
+  <key id="n_analyserVersion" for="node" attr.name="analyserVersion" attr.type="string"/>
+  <key id="n_application" for="node" attr.name="application" attr.type="string"/>
+  <key id="n_applicationVersion" for="node" attr.name="applicationVersion" attr.type="string"/>
+  <key id="n_dexpiClass" for="node" attr.name="dexpiClass" attr.type="string"/>
+  <key id="n_dexpiClassUri" for="node" attr.name="dexpiClassUri" attr.type="string"/>
+  <key id="n_dexpiVersion" for="node" attr.name="dexpiVersion" attr.type="string"/>
+  <key id="n_discipline" for="node" attr.name="discipline" attr.type="string"/>
+  <key id="n_displayName" for="node" attr.name="displayName" attr.type="string"/>
+  <key id="n_documentKey" for="node" attr.name="documentKey" attr.type="string"/>
+  <key id="n_drawingName" for="node" attr.name="drawingName" attr.type="string"/>
+  <key id="n_drawingNumber" for="node" attr.name="drawingNumber" attr.type="string"/>
+  <key id="n_exportDate" for="node" attr.name="exportDate" attr.type="string"/>
+  <key id="n_exportTime" for="node" attr.name="exportTime" attr.type="string"/>
+  <key id="n_fileFormat" for="node" attr.name="fileFormat" attr.type="string"/>
+  <key id="n_fluidCode" for="node" attr.name="fluidCode" attr.type="string"/>
+  <key id="n_genericAttributes" for="node" attr.name="genericAttributes" attr.type="string"/>
+  <key id="n_instrumentationLoopFunctionNumber" for="node" attr.name="instrumentationLoopFunctionNumber" attr.type="string"/>
+  <key id="n_iri" for="node" attr.name="iri" attr.type="string"/>
+  <key id="n_is3d" for="node" attr.name="is3d" attr.type="string"/>
+  <key id="n_label" for="node" attr.name="label" attr.type="string"/>
+  <key id="n_lineNumber" for="node" attr.name="lineNumber" attr.type="string"/>
+  <key id="n_nodeIndex" for="node" attr.name="nodeIndex" attr.type="long"/>
+  <key id="n_nodeType" for="node" attr.name="nodeType" attr.type="string"/>
+  <key id="n_originatingSystem" for="node" attr.name="originatingSystem" attr.type="string"/>
+  <key id="n_originatingSystemVendor" for="node" attr.name="originatingSystemVendor" attr.type="string"/>
+  <key id="n_originatingSystemVersion" for="node" attr.name="originatingSystemVersion" attr.type="string"/>
+  <key id="n_pipingComponentNumber" for="node" attr.name="pipingComponentNumber" attr.type="string"/>
+  <key id="n_processInstrumentationFunctionCategory" for="node" attr.name="processInstrumentationFunctionCategory" attr.type="string"/>
+  <key id="n_processInstrumentationFunctionNumber" for="node" attr.name="processInstrumentationFunctionNumber" attr.type="string"/>
+  <key id="n_revisionNumber" for="node" attr.name="revisionNumber" attr.type="string"/>
+  <key id="n_schemaVersion" for="node" attr.name="schemaVersion" attr.type="string"/>
+  <key id="n_segmentNumber" for="node" attr.name="segmentNumber" attr.type="string"/>
+  <key id="n_sourceDocumentLink" for="node" attr.name="sourceDocumentLink" attr.type="string"/>
+  <key id="n_sourceElementId" for="node" attr.name="sourceElementId" attr.type="string"/>
+  <key id="n_sourceElementType" for="node" attr.name="sourceElementType" attr.type="string"/>
+  <key id="n_sourceFile" for="node" attr.name="sourceFile" attr.type="string"/>
+  <key id="n_sourceLine" for="node" attr.name="sourceLine" attr.type="long"/>
+  <key id="n_sourceSha256" for="node" attr.name="sourceSha256" attr.type="string"/>
+  <key id="n_sourceXpath" for="node" attr.name="sourceXpath" attr.type="string"/>
+  <key id="n_subTagName" for="node" attr.name="subTagName" attr.type="string"/>
+  <key id="n_tagName" for="node" attr.name="tagName" attr.type="string"/>
+  <key id="n_units" for="node" attr.name="units" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+      <data key="g_analyserVersion">0.0.0-test</data>
+      <data key="g_dexpiVersions">["1.3"]</data>
+      <data key="g_kgSchemaVersion">0.2.0</data>
+      <data key="g_toolLicense">Apache-2.0</data>
+    <node id="https://w3id.org/dexpi-kg/id/n2zoe6wfe5fh4jqhlvdofnxqw4z">
+      <data key="n_label">SignalOffPageConnector</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">FlowOutSignalOffPageConnector</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/FlowOutSignalOffPageConnector</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">FlowOutSignalOffPageConnector-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/n2zoe6wfe5fh4jqhlvdofnxqw4z</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">FlowOutSignalOffPageConnector-1</data>
+      <data key="n_sourceElementType">SignalOffPageConnector</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">130</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/SignalOffPageConnector[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/n3t7ygwij2ullqjqyqxylclnrql">
+      <data key="n_label">Nozzle</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">Nozzle</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS415214</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">N1</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass","format":"string","name":"SubTagNameAssignmentClass","set":"DexpiAttributes","value":"N1"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/n3t7ygwij2ullqjqyqxylclnrql</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">P-101-N1</data>
+      <data key="n_sourceElementType">Nozzle</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">44</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[1]</data>
+      <data key="n_subTagName">N1</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv">
+      <data key="n_label">PipingComponent</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">GlobeValve</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS416204</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">HV 01</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass","format":"string","name":"PipingComponentNumberAssignmentClass","set":"DexpiAttributes","value":"HV 01"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv</data>
+      <data key="n_pipingComponentNumber">HV 01</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">GlobeValve-1</data>
+      <data key="n_sourceElementType">PipingComponent</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">73</data>
+      <data key="n_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/n6ybv6g2pus43f7wzd2zqfyfai7">
+      <data key="n_label">PipingNode</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">V-101-N1-PipingNode</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/n6ybv6g2pus43f7wzd2zqfyfai7</data>
+      <data key="n_nodeIndex">1</data>
+      <data key="n_nodeType">process</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">V-101-N1-PipingNode</data>
+      <data key="n_sourceElementType">Node</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">24</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/neukqwzhicposrb5jb7y4jajqmj">
+      <data key="n_label">ActuatingSystemComponent</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">ControlledActuator</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/ControlledActuator</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">ControlledActuator-1</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/DeviceTypeNameAssignmentClass","format":"string","name":"DeviceTypeNameAssignmentClass","set":"DexpiAttributes","value":"Spring-diaphragm"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/neukqwzhicposrb5jb7y4jajqmj</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">ControlledActuator-1</data>
+      <data key="n_sourceElementType">ActuatingSystemComponent</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">89</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4">
+      <data key="n_label">DexpiModel</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_application">Dexpi</data>
+      <data key="n_applicationVersion">1.3</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_discipline">PID</data>
+      <data key="n_displayName">DEXPI model rzoxu4</data>
+      <data key="n_exportDate">2026-10-08</data>
+      <data key="n_exportTime">12:00:00</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4</data>
+      <data key="n_is3d">no</data>
+      <data key="n_originatingSystem">Hand-written synthetic fixture</data>
+      <data key="n_originatingSystemVendor">dexpi-kg-analyser tests</data>
+      <data key="n_originatingSystemVersion">1.0</data>
+      <data key="n_schemaVersion">4.1.1</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementType">PlantModel</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">3</data>
+      <data key="n_sourceXpath">/PlantModel[1]</data>
+      <data key="n_units">mm</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nezj6n55l2m7bor5eyncqvlzvom">
+      <data key="n_label">PipingNode</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">P-101-N1-PipingNode</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nezj6n55l2m7bor5eyncqvlzvom</data>
+      <data key="n_nodeIndex">1</data>
+      <data key="n_nodeType">process</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">P-101-N1-PipingNode</data>
+      <data key="n_sourceElementType">Node</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">47</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/Node[2]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv">
+      <data key="n_label">SourceDocument</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_documentKey">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_fileFormat">proteusXml</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementType">PlantModel</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">3</data>
+      <data key="n_sourceSha256">2ddc176a774153cffc6da372e09f45a53f553120032a8d9d6835456671c66f2d</data>
+      <data key="n_sourceXpath">/PlantModel[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/ng3covkkuzpyjpwdjk3yzpkiowu">
+      <data key="n_label">Nozzle</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">Nozzle</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS415214</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">N2</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass","format":"string","name":"SubTagNameAssignmentClass","set":"DexpiAttributes","value":"N2"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/ng3covkkuzpyjpwdjk3yzpkiowu</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">P-101-N2</data>
+      <data key="n_sourceElementType">Nozzle</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">53</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[2]</data>
+      <data key="n_subTagName">N2</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/ngzwqdzej7ygtls2ro25vzi4r74">
+      <data key="n_label">PipingNetworkSystem</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">PipingNetworkSystem</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS270359</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">L-0101</data>
+      <data key="n_fluidCode">PW</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass","format":"string","name":"LineNumberAssignmentClass","set":"DexpiAttributes","value":"L-0101"},{"attributeUri":"http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass","format":"string","name":"FluidCodeAssignmentClass","set":"DexpiAttributes","value":"PW"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/ngzwqdzej7ygtls2ro25vzi4r74</data>
+      <data key="n_lineNumber">L-0101</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">PipingNetworkSystem-1</data>
+      <data key="n_sourceElementType">PipingNetworkSystem</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">63</data>
+      <data key="n_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/ni62fo4qjoxz7txqo7zghng222l">
+      <data key="n_label">MeasuringSystem</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">ProcessSignalGeneratingSystem</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingSystem</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">MeasuringSystem-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/ni62fo4qjoxz7txqo7zghng222l</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">MeasuringSystem-1</data>
+      <data key="n_sourceElementType">ProcessSignalGeneratingSystem</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">98</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ProcessSignalGeneratingSystem[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nidnkveicnffz3hmnupubutylko">
+      <data key="n_label">PipingNode</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">P-101-N2-PipingNode</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nidnkveicnffz3hmnupubutylko</data>
+      <data key="n_nodeIndex">1</data>
+      <data key="n_nodeType">process</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">P-101-N2-PipingNode</data>
+      <data key="n_sourceElementType">Node</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">56</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[2]/ConnectionPoints[1]/Node[2]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/niube65ze5mo3xcuelggm5d4orp">
+      <data key="n_label">PipingNode</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">GlobeValve-1-PipingNode-2</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/niube65ze5mo3xcuelggm5d4orp</data>
+      <data key="n_nodeIndex">2</data>
+      <data key="n_nodeType">process</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">GlobeValve-1-PipingNode-2</data>
+      <data key="n_sourceElementType">Node</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">77</data>
+      <data key="n_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[3]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nix57dpgveeqbq22kjq2rcc5crz">
+      <data key="n_label">PipingNode</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">V-101-N2-PipingNode</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nix57dpgveeqbq22kjq2rcc5crz</data>
+      <data key="n_nodeIndex">1</data>
+      <data key="n_nodeType">process</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">V-101-N2-PipingNode</data>
+      <data key="n_sourceElementType">Node</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">33</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[2]/ConnectionPoints[1]/Node[2]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nj7uhruf6fqvj2o4p5mqktapgtl">
+      <data key="n_label">Pipe</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">pipe tapgtl</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nj7uhruf6fqvj2o4p5mqktapgtl</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementType">CenterLine</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">72</data>
+      <data key="n_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nja6q44ioipidjxpgib44jlfm3h">
+      <data key="n_label">Equipment</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">Vessel</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS414674</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">V-101</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/TagNameAssignmentClass","format":"string","name":"TagNameAssignmentClass","set":"DexpiAttributes","value":"V-101"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nja6q44ioipidjxpgib44jlfm3h</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">Vessel-1</data>
+      <data key="n_sourceElementType">Equipment</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">17</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[1]</data>
+      <data key="n_tagName">V-101</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nlzp36inlzvubzwuslpjwan7jr7">
+      <data key="n_label">MeasuringSystemComponent</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">PrimaryElement</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/PrimaryElement</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">TE-101</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass","format":"string","name":"SubTagNameAssignmentClass","set":"DexpiAttributes","value":"TE-101"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nlzp36inlzvubzwuslpjwan7jr7</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">MeasuringElement-1</data>
+      <data key="n_sourceElementType">ProcessSignalGeneratingSystemComponent</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">100</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ProcessSignalGeneratingSystem[1]/ProcessSignalGeneratingSystemComponent[1]</data>
+      <data key="n_subTagName">TE-101</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nmjkciorwxhhd5xihagkgumxfr2">
+      <data key="n_label">ActuatingSystem</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">ActuatingSystem</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/ActuatingSystem</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">ActuatingSystem-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nmjkciorwxhhd5xihagkgumxfr2</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">ActuatingSystem-1</data>
+      <data key="n_sourceElementType">ActuatingSystem</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">87</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ActuatingSystem[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/no4fhpipjid3auzerfvaxafztkl">
+      <data key="n_label">ProcessSignalGeneratingFunction</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">ProcessSignalGeneratingFunction</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">ProcessSignalGeneratingFunction-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/no4fhpipjid3auzerfvaxafztkl</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">ProcessSignalGeneratingFunction-1</data>
+      <data key="n_sourceElementType">ProcessSignalGeneratingFunction</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">118</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nofobxsj2qhcq3wb27nyafqxmk7">
+      <data key="n_label">Nozzle</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">Nozzle</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS415214</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">N1</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass","format":"string","name":"SubTagNameAssignmentClass","set":"DexpiAttributes","value":"N1"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nofobxsj2qhcq3wb27nyafqxmk7</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">V-101-N1</data>
+      <data key="n_sourceElementType">Nozzle</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">21</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[1]</data>
+      <data key="n_subTagName">N1</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7">
+      <data key="n_label">ProcessInstrumentationFunction</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">ProcessInstrumentationFunction</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">01</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass","format":"string","name":"ProcessInstrumentationFunctionNumberAssignmentClass","set":"DexpiAttributes","value":"01"},{"attributeUri":"http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass","format":"string","name":"ProcessInstrumentationFunctionCategoryAssignmentClass","set":"DexpiAttributes","value":"F"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7</data>
+      <data key="n_processInstrumentationFunctionCategory">F</data>
+      <data key="n_processInstrumentationFunctionNumber">01</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">ProcessInstrumentationFunction-1</data>
+      <data key="n_sourceElementType">ProcessInstrumentationFunction</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">112</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i">
+      <data key="n_label">PipingNetworkSegment</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">PipingNetworkSegment</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS267704</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">1</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass","format":"string","name":"SegmentNumberAssignmentClass","set":"DexpiAttributes","value":"1"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i</data>
+      <data key="n_segmentNumber">1</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">PipingNetworkSegment-1</data>
+      <data key="n_sourceElementType">PipingNetworkSegment</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">68</data>
+      <data key="n_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/npek3r65yamoffpptrcwor5xpba">
+      <data key="n_label">Nozzle</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">Nozzle</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS415214</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">N2</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass","format":"string","name":"SubTagNameAssignmentClass","set":"DexpiAttributes","value":"N2"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/npek3r65yamoffpptrcwor5xpba</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">V-101-N2</data>
+      <data key="n_sourceElementType">Nozzle</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">30</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[2]</data>
+      <data key="n_subTagName">N2</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nporcisofhqtyjkyu7img4vrdoe">
+      <data key="n_label">InstrumentationLoopFunction</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">InstrumentationLoopFunction</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">01</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumberAssignmentClass","format":"string","name":"InstrumentationLoopFunctionNumberAssignmentClass","set":"DexpiAttributes","value":"01"}]</data>
+      <data key="n_instrumentationLoopFunctionNumber">01</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nporcisofhqtyjkyu7img4vrdoe</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">InstrumentationLoopFunction-1</data>
+      <data key="n_sourceElementType">InstrumentationLoopFunction</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">106</data>
+      <data key="n_sourceXpath">/PlantModel[1]/InstrumentationLoopFunction[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nr4obksdf2drm65v7scxeajv43a">
+      <data key="n_label">PipingNode</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">GlobeValve-1-PipingNode-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nr4obksdf2drm65v7scxeajv43a</data>
+      <data key="n_nodeIndex">1</data>
+      <data key="n_nodeType">process</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">GlobeValve-1-PipingNode-1</data>
+      <data key="n_sourceElementType">Node</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">76</data>
+      <data key="n_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[2]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nrxtxphemf3vg5h3sunxwyr3nap">
+      <data key="n_label">ActuatingFunction</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">ActuatingFunction</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/ActuatingFunction</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">ActuatingFunction-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nrxtxphemf3vg5h3sunxwyr3nap</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">ActuatingFunction-1</data>
+      <data key="n_sourceElementType">ActuatingFunction</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">122</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nuq5hqxsi3tyche7wizhmyhiuov">
+      <data key="n_label">Equipment</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">Pump</data>
+      <data key="n_dexpiClassUri">http://data.posccaesar.org/rdl/RDS327239</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">P-101</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/TagNameAssignmentClass","format":"string","name":"TagNameAssignmentClass","set":"DexpiAttributes","value":"P-101"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nuq5hqxsi3tyche7wizhmyhiuov</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">Pump-1</data>
+      <data key="n_sourceElementType">Equipment</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">40</data>
+      <data key="n_sourceXpath">/PlantModel[1]/Equipment[2]</data>
+      <data key="n_tagName">P-101</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nvop5cy3ducavagvtxdrwgi7fzt">
+      <data key="n_label">SignalConveyingFunction</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">SignalLineFunction</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/SignalLineFunction</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">SignalLineFunction-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nvop5cy3ducavagvtxdrwgi7fzt</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">SignalLineFunction-1</data>
+      <data key="n_sourceElementType">InformationFlow</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">126</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/ny2jmqvfqq6ucn4tzn6huut2rrg">
+      <data key="n_label">ActuatingSystemComponent</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">OperatedValveReference</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/OperatedValveReference</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">OperatedValveReference-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/ny2jmqvfqq6ucn4tzn6huut2rrg</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">OperatedValveReference-1</data>
+      <data key="n_sourceElementType">ActuatingSystemComponent</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">94</data>
+      <data key="n_sourceXpath">/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nyhdocsuoowsgwcy65sqwcl6zgw">
+      <data key="n_label">PlantStructureItem</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">PlantSectionIso102092012</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/PlantSectionIso102092012</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">PlantSection-1</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nyhdocsuoowsgwcy65sqwcl6zgw</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">PlantSection-1</data>
+      <data key="n_sourceElementType">PlantStructureItem</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">14</data>
+      <data key="n_sourceXpath">/PlantModel[1]/PlantStructureItem[1]</data>
+    </node>
+    <node id="https://w3id.org/dexpi-kg/id/nzqjeqimuqqtvs7lduuuq3wv76c">
+      <data key="n_label">MetaData</data>
+      <data key="n_analyserVersion">0.0.0-test</data>
+      <data key="n_dexpiClass">MetaData</data>
+      <data key="n_dexpiClassUri">http://sandbox.dexpi.org/rdl/MetaData</data>
+      <data key="n_dexpiVersion">1.3</data>
+      <data key="n_displayName">MetaData-1</data>
+      <data key="n_drawingName">Synthetic plant</data>
+      <data key="n_drawingNumber">SYN-001</data>
+      <data key="n_genericAttributes">[{"attributeUri":"http://sandbox.dexpi.org/rdl/DrawingNumberAssignmentClass","format":"string","name":"DrawingNumberAssignmentClass","set":"DexpiAttributes","value":"SYN-001"},{"attributeUri":"http://data.posccaesar.org/rdl/RDS2102503531","format":"string","name":"DrawingNameAssignmentClass","set":"DexpiAttributes","value":"Synthetic plant"},{"attributeUri":"http://sandbox.dexpi.org/rdl/RevisionNumberAssignmentClass","format":"string","name":"RevisionNumberAssignmentClass","set":"DexpiAttributes","value":"A"}]</data>
+      <data key="n_iri">https://w3id.org/dexpi-kg/id/nzqjeqimuqqtvs7lduuuq3wv76c</data>
+      <data key="n_revisionNumber">A</data>
+      <data key="n_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="n_sourceElementId">MetaData-1</data>
+      <data key="n_sourceElementType">MetaData</data>
+      <data key="n_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="n_sourceLine">7</data>
+      <data key="n_sourceXpath">/PlantModel[1]/MetaData[1]</data>
+    </node>
+    <edge id="https://w3id.org/dexpi-kg/id/e4muuufnbwvmuxqo6lpcjj3mo7n" source="https://w3id.org/dexpi-kg/id/n3t7ygwij2ullqjqyqxylclnrql" target="https://w3id.org/dexpi-kg/id/nezj6n55l2m7bor5eyncqvlzvom">
+      <data key="e_type">HAS_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e4muuufnbwvmuxqo6lpcjj3mo7n</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">P-101-N1-PipingNode</data>
+      <data key="e_sourceElementType">Node</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">47</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/Node[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ev4qqsi3g5zgr4vnspljmnodnhh" source="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv" target="https://w3id.org/dexpi-kg/id/n3t7ygwij2ullqjqyqxylclnrql">
+      <data key="e_type">CONNECTED_TO</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ev4qqsi3g5zgr4vnspljmnodnhh</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">PipingNetworkSegment-1</data>
+      <data key="e_sourceElementType">PipingNetworkSegment</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">68</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/emfctribtpeegymg3ec6oki2o5q" source="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv" target="https://w3id.org/dexpi-kg/id/n3t7ygwij2ullqjqyqxylclnrql">
+      <data key="e_type">FLOWS_TO</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_directionEvidence">segmentOrientation</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/emfctribtpeegymg3ec6oki2o5q</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Connection</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">84</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/e3zornn2gnwgmb4datmnxsb2ho3" source="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv" target="https://w3id.org/dexpi-kg/id/niube65ze5mo3xcuelggm5d4orp">
+      <data key="e_type">HAS_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_flowRole">out</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e3zornn2gnwgmb4datmnxsb2ho3</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">GlobeValve-1-PipingNode-2</data>
+      <data key="e_sourceElementType">Node</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">77</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[3]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eg6dw4o7awvfi3kgprknvhlvee4" source="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv" target="https://w3id.org/dexpi-kg/id/nr4obksdf2drm65v7scxeajv43a">
+      <data key="e_type">HAS_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_flowRole">in</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eg6dw4o7awvfi3kgprknvhlvee4</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">GlobeValve-1-PipingNode-1</data>
+      <data key="e_sourceElementType">Node</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">76</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eewld5c3jvipu6piwmzcworyfk6" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/ngzwqdzej7ygtls2ro25vzi4r74">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eewld5c3jvipu6piwmzcworyfk6</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">PipingNetworkSystem-1</data>
+      <data key="e_sourceElementType">PipingNetworkSystem</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">63</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eko7bf54c7yk5gyafuktaq4w2td" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/ni62fo4qjoxz7txqo7zghng222l">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eko7bf54c7yk5gyafuktaq4w2td</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">MeasuringSystem-1</data>
+      <data key="e_sourceElementType">ProcessSignalGeneratingSystem</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">98</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessSignalGeneratingSystem[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ezdfpvyxns7gspeysg2os2zwkr2" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/nja6q44ioipidjxpgib44jlfm3h">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ezdfpvyxns7gspeysg2os2zwkr2</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">Vessel-1</data>
+      <data key="e_sourceElementType">Equipment</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">17</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ecxb6pj7i4aaeys53vvwjpffmzz" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/nmjkciorwxhhd5xihagkgumxfr2">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ecxb6pj7i4aaeys53vvwjpffmzz</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">ActuatingSystem-1</data>
+      <data key="e_sourceElementType">ActuatingSystem</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">87</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ActuatingSystem[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/e6lagwwtgzgflyphl6jx5wk3zp5" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e6lagwwtgzgflyphl6jx5wk3zp5</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">ProcessInstrumentationFunction-1</data>
+      <data key="e_sourceElementType">ProcessInstrumentationFunction</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">112</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ev4tzl6mxvjulnhl4yd7onslzir" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/nporcisofhqtyjkyu7img4vrdoe">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ev4tzl6mxvjulnhl4yd7onslzir</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">InstrumentationLoopFunction-1</data>
+      <data key="e_sourceElementType">InstrumentationLoopFunction</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">106</data>
+      <data key="e_sourceXpath">/PlantModel[1]/InstrumentationLoopFunction[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eorcziufllyfsrpv2jx5qzcdarh" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/nuq5hqxsi3tyche7wizhmyhiuov">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eorcziufllyfsrpv2jx5qzcdarh</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">Pump-1</data>
+      <data key="e_sourceElementType">Equipment</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">40</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/edgbmknqawiaugdydir3o6cuw35" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/nyhdocsuoowsgwcy65sqwcl6zgw">
+      <data key="e_type">HAS_PLANT_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/edgbmknqawiaugdydir3o6cuw35</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">PlantSection-1</data>
+      <data key="e_sourceElementType">PlantStructureItem</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">14</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PlantStructureItem[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eatmmybkhbcfvbvfuhuqy3dybmd" source="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4" target="https://w3id.org/dexpi-kg/id/nzqjeqimuqqtvs7lduuuq3wv76c">
+      <data key="e_type">HAS_METADATA</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eatmmybkhbcfvbvfuhuqy3dybmd</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">MetaData-1</data>
+      <data key="e_sourceElementType">MetaData</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">7</data>
+      <data key="e_sourceXpath">/PlantModel[1]/MetaData[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/e2spx5sh3vmiix6ghxwwplskkpo" source="https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv" target="https://w3id.org/dexpi-kg/id/ney3qhktac2kd4vpitoiirzoxu4">
+      <data key="e_type">HAS_MODEL</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e2spx5sh3vmiix6ghxwwplskkpo</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">PlantModel</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">3</data>
+      <data key="e_sourceXpath">/PlantModel[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ehjfixgo6xq3p2l4ntdunmwfjek" source="https://w3id.org/dexpi-kg/id/ng3covkkuzpyjpwdjk3yzpkiowu" target="https://w3id.org/dexpi-kg/id/nidnkveicnffz3hmnupubutylko">
+      <data key="e_type">HAS_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ehjfixgo6xq3p2l4ntdunmwfjek</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">P-101-N2-PipingNode</data>
+      <data key="e_sourceElementType">Node</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">56</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[2]/ConnectionPoints[1]/Node[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eaznp6hcqflhzq43dfjh77dw4wq" source="https://w3id.org/dexpi-kg/id/ngzwqdzej7ygtls2ro25vzi4r74" target="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i">
+      <data key="e_type">HAS_SEGMENT</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eaznp6hcqflhzq43dfjh77dw4wq</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">PipingNetworkSegment-1</data>
+      <data key="e_sourceElementType">PipingNetworkSegment</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">68</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ewane4sq3fqpalxpsenhdoklqb5" source="https://w3id.org/dexpi-kg/id/ni62fo4qjoxz7txqo7zghng222l" target="https://w3id.org/dexpi-kg/id/nlzp36inlzvubzwuslpjwan7jr7">
+      <data key="e_type">HAS_SYSTEM_COMPONENT</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ewane4sq3fqpalxpsenhdoklqb5</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">MeasuringElement-1</data>
+      <data key="e_sourceElementType">ProcessSignalGeneratingSystemComponent</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">100</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessSignalGeneratingSystem[1]/ProcessSignalGeneratingSystemComponent[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ek42c6qrijekxp4s7s6scipmslb" source="https://w3id.org/dexpi-kg/id/nj7uhruf6fqvj2o4p5mqktapgtl" target="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv">
+      <data key="e_type">CONNECTED_TO</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ek42c6qrijekxp4s7s6scipmslb</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">PipingNetworkSegment-1</data>
+      <data key="e_sourceElementType">PipingNetworkSegment</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">68</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ejukxatcrmzaf4j5hemzmo5l3fs" source="https://w3id.org/dexpi-kg/id/nj7uhruf6fqvj2o4p5mqktapgtl" target="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv">
+      <data key="e_type">FLOWS_TO</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_directionEvidence">segmentOrientation</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ejukxatcrmzaf4j5hemzmo5l3fs</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Connection</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">84</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ehrwbpnszznoeyhl7sgqgezydf5" source="https://w3id.org/dexpi-kg/id/nja6q44ioipidjxpgib44jlfm3h" target="https://w3id.org/dexpi-kg/id/nofobxsj2qhcq3wb27nyafqxmk7">
+      <data key="e_type">HAS_NOZZLE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ehrwbpnszznoeyhl7sgqgezydf5</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">V-101-N1</data>
+      <data key="e_sourceElementType">Nozzle</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">21</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ecoxnr5e3abkrqyyv77xj3orm7q" source="https://w3id.org/dexpi-kg/id/nja6q44ioipidjxpgib44jlfm3h" target="https://w3id.org/dexpi-kg/id/npek3r65yamoffpptrcwor5xpba">
+      <data key="e_type">HAS_NOZZLE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ecoxnr5e3abkrqyyv77xj3orm7q</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">V-101-N2</data>
+      <data key="e_sourceElementType">Nozzle</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">30</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/egl3bvvrpn7hw23a2as5drszjr3" source="https://w3id.org/dexpi-kg/id/nmjkciorwxhhd5xihagkgumxfr2" target="https://w3id.org/dexpi-kg/id/neukqwzhicposrb5jb7y4jajqmj">
+      <data key="e_type">HAS_SYSTEM_COMPONENT</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/egl3bvvrpn7hw23a2as5drszjr3</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">ControlledActuator-1</data>
+      <data key="e_sourceElementType">ActuatingSystemComponent</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">89</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/e53hed6hg4a4bnqestozvpo3tzx" source="https://w3id.org/dexpi-kg/id/nmjkciorwxhhd5xihagkgumxfr2" target="https://w3id.org/dexpi-kg/id/ny2jmqvfqq6ucn4tzn6huut2rrg">
+      <data key="e_type">HAS_SYSTEM_COMPONENT</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e53hed6hg4a4bnqestozvpo3tzx</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">OperatedValveReference-1</data>
+      <data key="e_sourceElementType">ActuatingSystemComponent</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">94</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/e3k6dfipj2jqtf37m4iuatjwx57" source="https://w3id.org/dexpi-kg/id/no4fhpipjid3auzerfvaxafztkl" target="https://w3id.org/dexpi-kg/id/ni62fo4qjoxz7txqo7zghng222l">
+      <data key="e_type">FULFILLED_BY</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_declaredBy">both</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e3k6dfipj2jqtf37m4iuatjwx57</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Association</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">119</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ezi7wyhh6zbmj3ufsgasghbqtyy" source="https://w3id.org/dexpi-kg/id/nofobxsj2qhcq3wb27nyafqxmk7" target="https://w3id.org/dexpi-kg/id/n6ybv6g2pus43f7wzd2zqfyfai7">
+      <data key="e_type">HAS_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ezi7wyhh6zbmj3ufsgasghbqtyy</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">V-101-N1-PipingNode</data>
+      <data key="e_sourceElementType">Node</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">24</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eps7ahribsftbqohnwmypo4mf5d" source="https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7" target="https://w3id.org/dexpi-kg/id/n2zoe6wfe5fh4jqhlvdofnxqw4z">
+      <data key="e_type">HAS_SIGNAL_CONNECTOR</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eps7ahribsftbqohnwmypo4mf5d</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">FlowOutSignalOffPageConnector-1</data>
+      <data key="e_sourceElementType">SignalOffPageConnector</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">130</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/SignalOffPageConnector[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/evyel4ykmhew26mnc2bjf6luilp" source="https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7" target="https://w3id.org/dexpi-kg/id/no4fhpipjid3auzerfvaxafztkl">
+      <data key="e_type">HAS_SIGNAL_GENERATING_FUNCTION</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/evyel4ykmhew26mnc2bjf6luilp</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">ProcessSignalGeneratingFunction-1</data>
+      <data key="e_sourceElementType">ProcessSignalGeneratingFunction</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">118</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ezk7seh2m57cgagtckof24d4jhs" source="https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7" target="https://w3id.org/dexpi-kg/id/nrxtxphemf3vg5h3sunxwyr3nap">
+      <data key="e_type">HAS_ACTUATING_FUNCTION</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ezk7seh2m57cgagtckof24d4jhs</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">ActuatingFunction-1</data>
+      <data key="e_sourceElementType">ActuatingFunction</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">122</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eufql4iveoa3d7cauvpvskdw4ai" source="https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7" target="https://w3id.org/dexpi-kg/id/nvop5cy3ducavagvtxdrwgi7fzt">
+      <data key="e_type">HAS_SIGNAL_CONVEYING_FUNCTION</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eufql4iveoa3d7cauvpvskdw4ai</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">SignalLineFunction-1</data>
+      <data key="e_sourceElementType">InformationFlow</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">126</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/esafnphzgndjqu56qsma5kka3vb" source="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i" target="https://w3id.org/dexpi-kg/id/n3t7ygwij2ullqjqyqxylclnrql">
+      <data key="e_type">HAS_TARGET_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/esafnphzgndjqu56qsma5kka3vb</data>
+      <data key="e_origin">declared</data>
+      <data key="e_referenceForm">id</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Connection</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">84</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToID</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/e67maq35tn4ocmzrknucx3ewlyj" source="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i" target="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv">
+      <data key="e_type">HAS_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e67maq35tn4ocmzrknucx3ewlyj</data>
+      <data key="e_order">1</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">GlobeValve-1</data>
+      <data key="e_sourceElementType">PipingComponent</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">73</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ekt3rgjw3b6ltbinlzvzrzkwqfl" source="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i" target="https://w3id.org/dexpi-kg/id/nezj6n55l2m7bor5eyncqvlzvom">
+      <data key="e_type">HAS_TARGET_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ekt3rgjw3b6ltbinlzvzrzkwqfl</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Connection</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">84</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ef6franjoatp2moynwajub2fdkx" source="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i" target="https://w3id.org/dexpi-kg/id/nix57dpgveeqbq22kjq2rcc5crz">
+      <data key="e_type">HAS_SOURCE_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ef6franjoatp2moynwajub2fdkx</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Connection</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">84</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ez7kpez6r2echoxeoxidbauk3jx" source="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i" target="https://w3id.org/dexpi-kg/id/nj7uhruf6fqvj2o4p5mqktapgtl">
+      <data key="e_type">HAS_PIPE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ez7kpez6r2echoxeoxidbauk3jx</data>
+      <data key="e_order">1</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">CenterLine</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">72</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/efzbyytxwrrv2gtit56euugsfbn" source="https://w3id.org/dexpi-kg/id/nouxbyrlnmswiwhoudwq5v3zt6i" target="https://w3id.org/dexpi-kg/id/npek3r65yamoffpptrcwor5xpba">
+      <data key="e_type">HAS_SOURCE_ITEM</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/efzbyytxwrrv2gtit56euugsfbn</data>
+      <data key="e_origin">declared</data>
+      <data key="e_referenceForm">id</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Connection</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">84</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/epee6hdsomjuik7ykncs6k3pqmp" source="https://w3id.org/dexpi-kg/id/npek3r65yamoffpptrcwor5xpba" target="https://w3id.org/dexpi-kg/id/nix57dpgveeqbq22kjq2rcc5crz">
+      <data key="e_type">HAS_NODE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/epee6hdsomjuik7ykncs6k3pqmp</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">V-101-N2-PipingNode</data>
+      <data key="e_sourceElementType">Node</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">33</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[1]/Nozzle[2]/ConnectionPoints[1]/Node[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eba5j5fpdckzimrapjamb3oflao" source="https://w3id.org/dexpi-kg/id/npek3r65yamoffpptrcwor5xpba" target="https://w3id.org/dexpi-kg/id/nj7uhruf6fqvj2o4p5mqktapgtl">
+      <data key="e_type">CONNECTED_TO</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eba5j5fpdckzimrapjamb3oflao</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">PipingNetworkSegment-1</data>
+      <data key="e_sourceElementType">PipingNetworkSegment</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">68</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eadn35b77nmkei5kjjyd2a32gtu" source="https://w3id.org/dexpi-kg/id/npek3r65yamoffpptrcwor5xpba" target="https://w3id.org/dexpi-kg/id/nj7uhruf6fqvj2o4p5mqktapgtl">
+      <data key="e_type">FLOWS_TO</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_directionEvidence">segmentOrientation</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eadn35b77nmkei5kjjyd2a32gtu</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Connection</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">84</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/evuhjibkxk7nfs5tpkadx3tquso" source="https://w3id.org/dexpi-kg/id/nporcisofhqtyjkyu7img4vrdoe" target="https://w3id.org/dexpi-kg/id/noievudllfs5ijgq2nb5k4snzj7">
+      <data key="e_type">INCLUDES_FUNCTION</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_declaredBy">both</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/evuhjibkxk7nfs5tpkadx3tquso</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Association</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">110</data>
+      <data key="e_sourceXpath">/PlantModel[1]/InstrumentationLoopFunction[1]/Association[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eaoudzicvf6pcmm3rcvmuw7odvp" source="https://w3id.org/dexpi-kg/id/nrxtxphemf3vg5h3sunxwyr3nap" target="https://w3id.org/dexpi-kg/id/nmjkciorwxhhd5xihagkgumxfr2">
+      <data key="e_type">FULFILLED_BY</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_declaredBy">both</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eaoudzicvf6pcmm3rcvmuw7odvp</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Association</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">123</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]/Association[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eyxmaplwsqypjot5rf4ffzvcszc" source="https://w3id.org/dexpi-kg/id/nuq5hqxsi3tyche7wizhmyhiuov" target="https://w3id.org/dexpi-kg/id/n3t7ygwij2ullqjqyqxylclnrql">
+      <data key="e_type">HAS_NOZZLE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eyxmaplwsqypjot5rf4ffzvcszc</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">P-101-N1</data>
+      <data key="e_sourceElementType">Nozzle</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">44</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/e3fxdihdnfzbzkw7hm4eyzst5aj" source="https://w3id.org/dexpi-kg/id/nuq5hqxsi3tyche7wizhmyhiuov" target="https://w3id.org/dexpi-kg/id/ng3covkkuzpyjpwdjk3yzpkiowu">
+      <data key="e_type">HAS_NOZZLE</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/e3fxdihdnfzbzkw7hm4eyzst5aj</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementId">P-101-N2</data>
+      <data key="e_sourceElementType">Nozzle</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">53</data>
+      <data key="e_sourceXpath">/PlantModel[1]/Equipment[2]/Nozzle[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/eiite3ymbxhiaiogwxy6cwkdjdz" source="https://w3id.org/dexpi-kg/id/nvop5cy3ducavagvtxdrwgi7fzt" target="https://w3id.org/dexpi-kg/id/no4fhpipjid3auzerfvaxafztkl">
+      <data key="e_type">HAS_LOGICAL_START</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_declaredBy">both</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/eiite3ymbxhiaiogwxy6cwkdjdz</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Association</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">127</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ec2d3r2kvdc6gq3xylys52jt7dm" source="https://w3id.org/dexpi-kg/id/nvop5cy3ducavagvtxdrwgi7fzt" target="https://w3id.org/dexpi-kg/id/nrxtxphemf3vg5h3sunxwyr3nap">
+      <data key="e_type">HAS_LOGICAL_END</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_declaredBy">both</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ec2d3r2kvdc6gq3xylys52jt7dm</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Association</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">128</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[2]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/ey2f2rcx7rxcp2dw7kiwjrijew4" source="https://w3id.org/dexpi-kg/id/ny2jmqvfqq6ucn4tzn6huut2rrg" target="https://w3id.org/dexpi-kg/id/n5n2sdyhwojo3z3qeywul7vculv">
+      <data key="e_type">REFERS_TO</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_declaredBy">both</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/ey2f2rcx7rxcp2dw7kiwjrijew4</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Association</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">95</data>
+      <data key="e_sourceXpath">/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]/Association[1]</data>
+    </edge>
+    <edge id="https://w3id.org/dexpi-kg/id/enxvgdmaugkdtxtnjsuuz6xntvz" source="https://w3id.org/dexpi-kg/id/nyhdocsuoowsgwcy65sqwcl6zgw" target="https://w3id.org/dexpi-kg/id/ngzwqdzej7ygtls2ro25vzi4r74">
+      <data key="e_type">ASSOCIATED_WITH</data>
+      <data key="e_analyserVersion">0.0.0-test</data>
+      <data key="e_associationType">is a collection including</data>
+      <data key="e_dexpiVersion">1.3</data>
+      <data key="e_iri">https://w3id.org/dexpi-kg/id/enxvgdmaugkdtxtnjsuuz6xntvz</data>
+      <data key="e_origin">declared</data>
+      <data key="e_sourceDocumentLink">https://w3id.org/dexpi-kg/id/nfgkfietyhhcj34spulvtt7x6uv</data>
+      <data key="e_sourceElementType">Association</data>
+      <data key="e_sourceFile">synthetic/dexpi-1.3/complete-plant.xml</data>
+      <data key="e_sourceLine">15</data>
+      <data key="e_sourceXpath">/PlantModel[1]/PlantStructureItem[1]/Association[1]</data>
+    </edge>
+  </graph>
+</graphml>

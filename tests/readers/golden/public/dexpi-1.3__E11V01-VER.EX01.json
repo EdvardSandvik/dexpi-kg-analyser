@@ -1,0 +1,260 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2019-07-08",
+    "exportTime": "03:02:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "P&ID Toolbox",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:PlateHeatExchanger-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/E11V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "0636399a6eb1f6fc1062898de4f163ac9714864481f5b44ebf7fc1235e76850d",
+    "sourceFile": "public/dexpi-1.3/E11V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [],
+      "chambers": [
+        "id:Chamber-1",
+        "id:Chamber-2"
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PlateHeatExchanger",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/PlateHeatExchanger",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/DesignHeatFlowRate",
+          "format": "double",
+          "name": "DesignHeatFlowRate",
+          "set": "DexpiAttributes",
+          "units": "Kilowatt",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1330919",
+          "value": "313"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/DesignHeatTransferArea",
+          "format": "double",
+          "name": "DesignHeatTransferArea",
+          "set": "DexpiAttributes",
+          "units": "MetreSquared",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1358009",
+          "value": "46.8"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PlateHeight",
+          "format": "double",
+          "name": "PlateHeight",
+          "set": "DexpiAttributes",
+          "units": "Millimetre",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1357739",
+          "value": "850"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PlateWidth",
+          "format": "double",
+          "name": "PlateWidth",
+          "set": "DexpiAttributes",
+          "units": "Millimetre",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1357739",
+          "value": "1100"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "H1101"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "H"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "1101"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass",
+          "format": "string",
+          "name": "TagNameSuffixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": ""
+        }
+      ],
+      "key": "id:PlateHeatExchanger-1",
+      "kind": "Equipment",
+      "nozzles": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PlateHeatExchanger-1",
+        "elementType": "Equipment",
+        "line": 6,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "H1101",
+      "tagNamePrefix": "H",
+      "tagNameSequenceNumber": "1101",
+      "tagNameSuffix": ""
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Chamber",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS903151421",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360674",
+          "format": "double",
+          "name": "LowerLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "-1"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360494",
+          "format": "double",
+          "name": "LowerLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "-45"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Chamber 1"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS1470835011",
+          "format": "double",
+          "name": "UpperLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "60"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360449",
+          "format": "double",
+          "name": "UpperLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "100"
+        }
+      ],
+      "key": "id:Chamber-1",
+      "kind": "Chamber",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Chamber-1",
+        "elementType": "Equipment",
+        "line": 17,
+        "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Chamber",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS903151421",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360674",
+          "format": "double",
+          "name": "LowerLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "-1"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360494",
+          "format": "double",
+          "name": "LowerLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "-45"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Chamber 2"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS1470835011",
+          "format": "double",
+          "name": "UpperLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "30"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360449",
+          "format": "double",
+          "name": "UpperLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "100"
+        }
+      ],
+      "key": "id:Chamber-2",
+      "kind": "Chamber",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Chamber-2",
+        "elementType": "Equipment",
+        "line": 26,
+        "xpath": "/PlantModel[1]/Equipment[1]/Equipment[2]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

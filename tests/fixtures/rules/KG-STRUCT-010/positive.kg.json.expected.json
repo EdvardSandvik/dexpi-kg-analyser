@@ -1,0 +1,11 @@
+{
+  "ruleId": "KG-STRUCT-010",
+  "findings": [
+    {
+      "iri": "https://example.org/fixture/e2",
+      "xpath": "/PlantModel[1]/Edge[e2]",
+      "messageContains": "https://example.org/fixture/n9",
+      "file": "KG-STRUCT-010/positive.kg.json"
+    }
+  ]
+}

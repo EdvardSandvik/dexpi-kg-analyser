@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice number="2026-001">
+  <Line item="Widget" quantity="3"/>
+</Invoice>

@@ -1,0 +1,9 @@
+{
+  "ruleId": "META-FAIR-012",
+  "findings": [
+    {
+      "file": "META-FAIR-012/positive.ttl",
+      "messageContains": "neither an owl:Ontology"
+    }
+  ]
+}

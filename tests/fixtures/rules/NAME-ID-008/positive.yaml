@@ -1,0 +1,4 @@
+comment: Nozzle has an empty definition
+replace:
+  classes:
+    - {name: Nozzle, definition: ""}

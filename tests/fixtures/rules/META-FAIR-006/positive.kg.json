@@ -1,0 +1,19 @@
+{
+  "comment": "Rule fixture META-FAIR-006, positive: the export date lies after the reference time 2000-01-01 (set in the catalogue fixture configuration).",
+  "sourceFile": "META-FAIR-006/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "line": 2,
+      "properties": {
+        "exportDate": "2030-06-01",
+        "exportTime": "12:00:00"
+      }
+    }
+  ],
+  "edges": []
+}

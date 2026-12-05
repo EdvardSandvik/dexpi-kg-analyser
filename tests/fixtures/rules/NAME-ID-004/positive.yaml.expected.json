@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-004",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The RDF class name 'ABCThing' does not m"
+    }
+  ]
+}

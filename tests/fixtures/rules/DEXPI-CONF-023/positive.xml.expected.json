@@ -1,0 +1,11 @@
+{
+  "ruleId": "DEXPI-CONF-023",
+  "findings": [
+    {
+      "line": 83,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID",
+      "elementId": "PipingNetworkSegment-1",
+      "messageContains": "tag-form reference"
+    }
+  ]
+}

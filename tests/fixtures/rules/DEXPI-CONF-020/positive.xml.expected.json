@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-020",
+  "findings": [
+    {
+      "line": 10,
+      "xpath": "/PlantModel[1]/Equipment[1]/GenericAttributes[1]/GenericAttribute[2]",
+      "messageContains": "The attribute 'DesignPressureHead' (AttributeURI 'http://san"
+    }
+  ]
+}

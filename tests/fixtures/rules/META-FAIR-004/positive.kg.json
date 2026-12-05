@@ -1,0 +1,53 @@
+{
+  "comment": "Rule fixture META-FAIR-004, positive: the first Drawing has no Revision.",
+  "sourceFile": "META-FAIR-004/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "line": 2
+    },
+    {
+      "iri": "https://example.org/fixture/n2",
+      "label": "Drawing",
+      "xpath": "/PlantModel[1]/Drawing[1]",
+      "elementId": "Drawing-1",
+      "line": 5,
+      "properties": {
+        "drawingName": "A"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "label": "Drawing",
+      "xpath": "/PlantModel[1]/Drawing[2]",
+      "elementId": "Drawing-2",
+      "line": 9,
+      "properties": {
+        "drawingName": "B",
+        "drawingRevision": "2"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e1",
+      "type": "HAS_DRAWING",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n2",
+      "xpath": "/PlantModel[1]/Drawing[1]",
+      "line": 5
+    },
+    {
+      "iri": "https://example.org/fixture/e2",
+      "type": "HAS_DRAWING",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n3",
+      "xpath": "/PlantModel[1]/Drawing[2]",
+      "line": 9
+    }
+  ]
+}

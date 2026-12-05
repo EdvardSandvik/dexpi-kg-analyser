@@ -1,0 +1,111 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.4",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2026-10-08",
+    "exportTime": "12:00:00",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [
+      "id:MetaData-1"
+    ],
+    "originatingSystem": "Hand-written synthetic fixture",
+    "originatingSystemVendor": "dexpi-kg-analyser tests",
+    "originatingSystemVersion": "1.0",
+    "plantItems": [
+      "id:PlantSection-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 3,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.2",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.4",
+    "documentKey": "synthetic/dexpi-1.4/kind-metadata-plant-structure.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "1bf3a300fc2802ea25e1379779923ca5f37670be6e991fa1a214a4b2ee11917c",
+    "sourceFile": "synthetic/dexpi-1.4/kind-metadata-plant-structure.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "approvalDateRepresentation": null,
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "creationDateRepresentation": null,
+      "dexpiClass": "MetaData",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/MetaData",
+      "drawingName": "Synthetic plant",
+      "drawingNumber": "SYN-001",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/DrawingNumberAssignmentClass",
+          "format": "string",
+          "name": "DrawingNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "SYN-001"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS2102503531",
+          "format": "string",
+          "name": "DrawingNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Synthetic plant"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/RevisionNumberAssignmentClass",
+          "format": "string",
+          "name": "RevisionNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "A"
+        }
+      ],
+      "key": "id:MetaData-1",
+      "kind": "MetaData",
+      "lastModificationDateRepresentation": null,
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "projectName": null,
+      "projectNumber": null,
+      "provenance": {
+        "elementId": "MetaData-1",
+        "elementType": "MetaData",
+        "line": 7,
+        "xpath": "/PlantModel[1]/MetaData[1]"
+      },
+      "revisionNumber": "A"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PlantSectionIso10209-2012",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/PlantSectionIso10209-2012",
+      "genericAttributes": [],
+      "key": "id:PlantSection-1",
+      "kind": "PlantStructureItem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PlantSection-1",
+        "elementType": "PlantStructureItem",
+        "line": 14,
+        "xpath": "/PlantModel[1]/PlantStructureItem[1]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

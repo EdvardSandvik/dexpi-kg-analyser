@@ -1,0 +1,13 @@
+{
+  "ruleId": "NAME-ID-002",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The class names 'PumpX', 'Pumpx' differ "
+    },
+    {
+      "file": "run:",
+      "messageContains": "The class name 'Bad-Name' does not start"
+    }
+  ]
+}

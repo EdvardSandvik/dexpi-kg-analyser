@@ -1,0 +1,17 @@
+{
+  "ruleId": "DEXPI-CONF-031",
+  "findings": [
+    {
+      "line": 83,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]",
+      "elementId": "PipingNetworkSegment-1",
+      "messageContains": "no ToID"
+    },
+    {
+      "line": 89,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[2]/Connection[1]",
+      "elementId": "PipingNetworkSegment-2",
+      "messageContains": "no FromID"
+    }
+  ]
+}

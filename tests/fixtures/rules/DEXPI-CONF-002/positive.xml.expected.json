@@ -1,0 +1,15 @@
+{
+  "ruleId": "DEXPI-CONF-002",
+  "findings": [
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation has no Date attribute."
+    },
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation has no Discipline attribute."
+    }
+  ]
+}

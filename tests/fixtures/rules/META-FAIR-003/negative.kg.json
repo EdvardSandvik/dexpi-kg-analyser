@@ -1,0 +1,34 @@
+{
+  "comment": "Rule fixture META-FAIR-003, negative: the creation date is an ISO 8601 date-time.",
+  "sourceFile": "META-FAIR-003/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "line": 2
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "label": "MetaData",
+      "xpath": "/PlantModel[1]/MetaData[1]",
+      "elementId": "MetaData-1",
+      "line": 4,
+      "properties": {
+        "creationDateRepresentation": "2021-03-12T10:15:00"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e2",
+      "type": "HAS_METADATA",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n3",
+      "xpath": "/PlantModel[1]/MetaData[1]",
+      "line": 4
+    }
+  ]
+}

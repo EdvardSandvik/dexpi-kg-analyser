@@ -1,0 +1,15 @@
+{
+  "ruleId": "NAME-ID-023",
+  "findings": [
+    {
+      "file": "NAME-ID-023/positive.ttl",
+      "iri": "http://example.org/other",
+      "messageContains": "The IRI http://example.org/other is outs"
+    },
+    {
+      "file": "NAME-ID-023/positive.ttl",
+      "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+      "messageContains": "The term http://www.w3.org/2000/01/rdf-s"
+    }
+  ]
+}

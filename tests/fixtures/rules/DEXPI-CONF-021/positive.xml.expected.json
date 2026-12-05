@@ -1,0 +1,11 @@
+{
+  "ruleId": "DEXPI-CONF-021",
+  "findings": [
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/Equipment[1]/Association[1]/@ItemID",
+      "elementId": "Vessel-1",
+      "messageContains": "matches no element ID"
+    }
+  ]
+}

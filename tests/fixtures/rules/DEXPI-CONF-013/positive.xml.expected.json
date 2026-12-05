@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-013",
+  "findings": [
+    {
+      "line": 8,
+      "xpath": "/PlantModel[1]/Equipment[1]/GenericAttributes[1]",
+      "messageContains": "GenericAttributes@Number is '3' but the element has 1 Generi"
+    }
+  ]
+}

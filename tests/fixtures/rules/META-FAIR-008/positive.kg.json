@@ -1,0 +1,32 @@
+{
+  "comment": "Rule fixture META-FAIR-008, positive: the source document link is empty, so every node and the edge lack sourceDocumentLink (timestamps off).",
+  "sourceFile": "META-FAIR-008/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "documentIri": "",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "line": 2
+    },
+    {
+      "iri": "https://example.org/fixture/n2",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "elementId": "Eq-1",
+      "line": 6
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e1",
+      "type": "HAS_PLANT_ITEM",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n2",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Entity kinds: MetaData and PlantStructureItem (plant section). -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-08" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <MetaData ID="MetaData-1" ComponentClass="MetaData" ComponentClassURI="http://sandbox.dexpi.org/rdl/MetaData">
+    <GenericAttributes Set="DexpiAttributes" Number="3">
+      <GenericAttribute Name="DrawingNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/DrawingNumberAssignmentClass" Format="string" Value="SYN-001"/>
+      <GenericAttribute Name="DrawingNameAssignmentClass" AttributeURI="http://data.posccaesar.org/rdl/RDS2102503531" Format="string" Value="Synthetic plant"/>
+      <GenericAttribute Name="RevisionNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/RevisionNumberAssignmentClass" Format="string" Value="A"/>
+    </GenericAttributes>
+  </MetaData>
+  <PlantStructureItem ID="PlantSection-1" ComponentClass="PlantSectionIso10209-2012" ComponentClassURI="http://sandbox.dexpi.org/rdl/PlantSectionIso10209-2012"></PlantStructureItem>
+</PlantModel>

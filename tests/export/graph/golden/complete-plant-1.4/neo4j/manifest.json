@@ -1,0 +1,340 @@
+{
+  "analyserVersion": "0.0.0-test",
+  "dexpiVersions": [
+    "1.4"
+  ],
+  "files": [
+    {
+      "kind": "nodes",
+      "label": "ActuatingFunction",
+      "path": "nodes_ActuatingFunction.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "ActuatingSystem",
+      "path": "nodes_ActuatingSystem.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "ActuatingSystemComponent",
+      "path": "nodes_ActuatingSystemComponent.csv",
+      "rows": 2
+    },
+    {
+      "kind": "nodes",
+      "label": "DexpiModel",
+      "path": "nodes_DexpiModel.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "Equipment",
+      "path": "nodes_Equipment.csv",
+      "rows": 2
+    },
+    {
+      "kind": "nodes",
+      "label": "InstrumentationLoopFunction",
+      "path": "nodes_InstrumentationLoopFunction.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "MeasuringSystem",
+      "path": "nodes_MeasuringSystem.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "MeasuringSystemComponent",
+      "path": "nodes_MeasuringSystemComponent.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "MetaData",
+      "path": "nodes_MetaData.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "Nozzle",
+      "path": "nodes_Nozzle.csv",
+      "rows": 4
+    },
+    {
+      "kind": "nodes",
+      "label": "Pipe",
+      "path": "nodes_Pipe.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingComponent",
+      "path": "nodes_PipingComponent.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingNetworkSegment",
+      "path": "nodes_PipingNetworkSegment.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingNetworkSystem",
+      "path": "nodes_PipingNetworkSystem.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingNode",
+      "path": "nodes_PipingNode.csv",
+      "rows": 6
+    },
+    {
+      "kind": "nodes",
+      "label": "PlantStructureItem",
+      "path": "nodes_PlantStructureItem.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "ProcessInstrumentationFunction",
+      "path": "nodes_ProcessInstrumentationFunction.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "ProcessSignalGeneratingFunction",
+      "path": "nodes_ProcessSignalGeneratingFunction.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "SignalConveyingFunction",
+      "path": "nodes_SignalConveyingFunction.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "SignalOffPageConnector",
+      "path": "nodes_SignalOffPageConnector.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "SourceDocument",
+      "path": "nodes_SourceDocument.csv",
+      "rows": 1
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_ASSOCIATED_WITH.csv",
+      "rows": 1,
+      "type": "ASSOCIATED_WITH"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_CONNECTED_TO.csv",
+      "rows": 3,
+      "type": "CONNECTED_TO"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_FLOWS_TO.csv",
+      "rows": 3,
+      "type": "FLOWS_TO"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_FULFILLED_BY.csv",
+      "rows": 2,
+      "type": "FULFILLED_BY"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_ACTUATING_FUNCTION.csv",
+      "rows": 1,
+      "type": "HAS_ACTUATING_FUNCTION"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_ITEM.csv",
+      "rows": 1,
+      "type": "HAS_ITEM"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_LOGICAL_END.csv",
+      "rows": 1,
+      "type": "HAS_LOGICAL_END"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_LOGICAL_START.csv",
+      "rows": 1,
+      "type": "HAS_LOGICAL_START"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_METADATA.csv",
+      "rows": 1,
+      "type": "HAS_METADATA"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_MODEL.csv",
+      "rows": 1,
+      "type": "HAS_MODEL"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_NODE.csv",
+      "rows": 6,
+      "type": "HAS_NODE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_NOZZLE.csv",
+      "rows": 4,
+      "type": "HAS_NOZZLE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_PIPE.csv",
+      "rows": 1,
+      "type": "HAS_PIPE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_PLANT_ITEM.csv",
+      "rows": 8,
+      "type": "HAS_PLANT_ITEM"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SEGMENT.csv",
+      "rows": 1,
+      "type": "HAS_SEGMENT"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SIGNAL_CONNECTOR.csv",
+      "rows": 1,
+      "type": "HAS_SIGNAL_CONNECTOR"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SIGNAL_CONVEYING_FUNCTION.csv",
+      "rows": 1,
+      "type": "HAS_SIGNAL_CONVEYING_FUNCTION"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SIGNAL_GENERATING_FUNCTION.csv",
+      "rows": 1,
+      "type": "HAS_SIGNAL_GENERATING_FUNCTION"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SOURCE_ITEM.csv",
+      "rows": 1,
+      "type": "HAS_SOURCE_ITEM"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SOURCE_NODE.csv",
+      "rows": 1,
+      "type": "HAS_SOURCE_NODE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SYSTEM_COMPONENT.csv",
+      "rows": 3,
+      "type": "HAS_SYSTEM_COMPONENT"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_TARGET_ITEM.csv",
+      "rows": 1,
+      "type": "HAS_TARGET_ITEM"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_TARGET_NODE.csv",
+      "rows": 1,
+      "type": "HAS_TARGET_NODE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_INCLUDES_FUNCTION.csv",
+      "rows": 1,
+      "type": "INCLUDES_FUNCTION"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_REFERS_TO.csv",
+      "rows": 1,
+      "type": "REFERS_TO"
+    }
+  ],
+  "idSpace": "dataset",
+  "kgSchemaVersion": "0.2.0",
+  "nodeCount": 31,
+  "nodesPerLabel": {
+    "ActuatingFunction": 1,
+    "ActuatingSystem": 1,
+    "ActuatingSystemComponent": 2,
+    "DexpiModel": 1,
+    "Equipment": 2,
+    "InstrumentationLoopFunction": 1,
+    "MeasuringSystem": 1,
+    "MeasuringSystemComponent": 1,
+    "MetaData": 1,
+    "Nozzle": 4,
+    "Pipe": 1,
+    "PipingComponent": 1,
+    "PipingNetworkSegment": 1,
+    "PipingNetworkSystem": 1,
+    "PipingNode": 6,
+    "PlantStructureItem": 1,
+    "ProcessInstrumentationFunction": 1,
+    "ProcessSignalGeneratingFunction": 1,
+    "SignalConveyingFunction": 1,
+    "SignalOffPageConnector": 1,
+    "SourceDocument": 1
+  },
+  "relationshipCount": 47,
+  "relationshipsPerType": {
+    "ASSOCIATED_WITH": 1,
+    "CONNECTED_TO": 3,
+    "FLOWS_TO": 3,
+    "FULFILLED_BY": 2,
+    "HAS_ACTUATING_FUNCTION": 1,
+    "HAS_ITEM": 1,
+    "HAS_LOGICAL_END": 1,
+    "HAS_LOGICAL_START": 1,
+    "HAS_METADATA": 1,
+    "HAS_MODEL": 1,
+    "HAS_NODE": 6,
+    "HAS_NOZZLE": 4,
+    "HAS_PIPE": 1,
+    "HAS_PLANT_ITEM": 8,
+    "HAS_SEGMENT": 1,
+    "HAS_SIGNAL_CONNECTOR": 1,
+    "HAS_SIGNAL_CONVEYING_FUNCTION": 1,
+    "HAS_SIGNAL_GENERATING_FUNCTION": 1,
+    "HAS_SOURCE_ITEM": 1,
+    "HAS_SOURCE_NODE": 1,
+    "HAS_SYSTEM_COMPONENT": 3,
+    "HAS_TARGET_ITEM": 1,
+    "HAS_TARGET_NODE": 1,
+    "INCLUDES_FUNCTION": 1,
+    "REFERS_TO": 1
+  },
+  "replacedCharacters": 0,
+  "toolLicense": "Apache-2.0"
+}

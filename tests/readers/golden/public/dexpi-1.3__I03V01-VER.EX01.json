@@ -1,0 +1,1151 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2019-07-08",
+    "exportTime": "03:02:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "P&ID Toolbox",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:ActuatingSystem-1",
+      "id:InstrumentationLoopFunction-1",
+      "id:PipingNetworkSystem-1",
+      "id:PipingNetworkSystem-2",
+      "id:ProcessInstrumentationFunction-1",
+      "id:Tank-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/I03V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "850f7d12e880b5768622f26b97238e70bb7df4687f3451a359a76124e5358364",
+    "sourceFile": "public/dexpi-1.3/I03V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "actuatingSystemNumber": null,
+      "associations": [
+        {
+          "associationType": "fulfills",
+          "dexpiAttribute": "ActuatingFunction.Systems",
+          "key": "id:ActuatingSystem-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 7,
+            "xpath": "/PlantModel[1]/ActuatingSystem[1]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 7,
+              "xpath": "/PlantModel[1]/ActuatingSystem[1]/Association[1]/@ItemID"
+            },
+            "target": "id:ActuatingFunction-1",
+            "value": "ActuatingFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "components": [
+        "id:ControlledActuator-1",
+        "id:OperatedValveReference-1"
+      ],
+      "contained": [],
+      "dexpiClass": "ActuatingSystem",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ActuatingSystem",
+      "genericAttributes": [],
+      "key": "id:ActuatingSystem-1",
+      "kind": "ActuatingSystem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "ActuatingSystem-1",
+        "elementType": "ActuatingSystem",
+        "line": 6,
+        "xpath": "/PlantModel[1]/ActuatingSystem[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ControlledActuator",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ControlledActuator",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/DeviceTypeNameAssignmentClass",
+          "format": "string",
+          "name": "DeviceTypeNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Spring-diaphragm"
+        }
+      ],
+      "key": "id:ControlledActuator-1",
+      "kind": "ActuatingSystemComponent",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "ControlledActuator-1",
+        "elementType": "ActuatingSystemComponent",
+        "line": 8,
+        "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[1]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [
+        {
+          "associationType": "refers to",
+          "dexpiAttribute": "OperatedValveReference.Valve",
+          "key": "id:OperatedValveReference-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 14,
+            "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 14,
+              "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]/Association[1]/@ItemID"
+            },
+            "target": "id:GlobeValve-1",
+            "value": "GlobeValve-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "OperatedValveReference",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/OperatedValveReference",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:OperatedValveReference-1",
+      "kind": "ActuatingSystemComponent",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "OperatedValveReference-1",
+        "elementType": "ActuatingSystemComponent",
+        "line": 13,
+        "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is a collection including",
+          "dexpiAttribute": "InstrumentationLoopFunction.ProcessInstrumentationFunctions",
+          "key": "id:InstrumentationLoopFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 21,
+            "xpath": "/PlantModel[1]/InstrumentationLoopFunction[1]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 21,
+              "xpath": "/PlantModel[1]/InstrumentationLoopFunction[1]/Association[1]/@ItemID"
+            },
+            "target": "id:ProcessInstrumentationFunction-1",
+            "value": "ProcessInstrumentationFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "InstrumentationLoopFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumberAssignmentClass",
+          "format": "string",
+          "name": "InstrumentationLoopFunctionNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "03"
+        }
+      ],
+      "instrumentationLoopFunctionNumber": "03",
+      "key": "id:InstrumentationLoopFunction-1",
+      "kind": "InstrumentationLoopFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "InstrumentationLoopFunction-1",
+        "elementType": "InstrumentationLoopFunction",
+        "line": 17,
+        "xpath": "/PlantModel[1]/InstrumentationLoopFunction[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PipingNetworkSystem",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS270359",
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSystem-1",
+      "kind": "PipingNetworkSystem",
+      "lineNumber": null,
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "PipingNetworkSystem-1",
+        "elementType": "PipingNetworkSystem",
+        "line": 23,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]"
+      },
+      "segments": [
+        "id:PipingNetworkSegment-1"
+      ]
+    },
+    {
+      "associations": [],
+      "chain": [
+        "id:PipingNetworkSegment-1/CenterLine[1]",
+        "id:GlobeValve-1",
+        "id:PipingNetworkSegment-1/CenterLine[2]"
+      ],
+      "componentName": null,
+      "connection": null,
+      "contained": [],
+      "dexpiClass": "PipingNetworkSegment",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS267704",
+      "dualFlow": null,
+      "flowDirection": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-1",
+      "kind": "PipingNetworkSegment",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "PipingNetworkSegment-1",
+        "elementType": "PipingNetworkSegment",
+        "line": 24,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+      },
+      "segmentNumber": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-1/CenterLine[1]",
+      "kind": "Pipe",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": null,
+        "elementType": "CenterLine",
+        "line": 25,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is referenced by",
+          "dexpiAttribute": "OperatedValveReference.Valve",
+          "key": "id:GlobeValve-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 35,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 35,
+              "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/Association[1]/@ItemID"
+            },
+            "target": "id:OperatedValveReference-1",
+            "value": "OperatedValveReference-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "GlobeValve",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS416204",
+      "flowIn": {
+        "attribute": "FlowIn",
+        "form": null,
+        "kind": "ResolvedReference",
+        "provenance": {
+          "elementId": null,
+          "elementType": "ConnectionPoints",
+          "line": 27,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/@FlowIn"
+        },
+        "target": "id:PipingNode-1",
+        "value": "1"
+      },
+      "flowOut": {
+        "attribute": "FlowOut",
+        "form": null,
+        "kind": "ResolvedReference",
+        "provenance": {
+          "elementId": null,
+          "elementType": "ConnectionPoints",
+          "line": 27,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/@FlowOut"
+        },
+        "target": "id:PipingNode-2",
+        "value": "2"
+      },
+      "fluidCode": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass",
+          "format": "string",
+          "name": "PipingComponentNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "LV 03"
+        }
+      ],
+      "key": "id:GlobeValve-1",
+      "kind": "PipingComponent",
+      "nodes": [
+        "id:PipingNode-1",
+        "id:PipingNode-2"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingComponentNumber": "LV 03",
+      "provenance": {
+        "elementId": "GlobeValve-1",
+        "elementType": "PipingComponent",
+        "line": 26,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNode-1",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-1",
+        "elementType": "Node",
+        "line": 29,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNode-2",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 2,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-2",
+        "elementType": "Node",
+        "line": 30,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[3]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-1/CenterLine[2]",
+      "kind": "Pipe",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": null,
+        "elementType": "CenterLine",
+        "line": 37,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[2]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PipingNetworkSystem",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS270359",
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSystem-2",
+      "kind": "PipingNetworkSystem",
+      "lineNumber": null,
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "PipingNetworkSystem-2",
+        "elementType": "PipingNetworkSystem",
+        "line": 40,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[2]"
+      },
+      "segments": [
+        "id:PipingNetworkSegment-2"
+      ]
+    },
+    {
+      "associations": [],
+      "chain": [
+        "id:BlindFlange-1"
+      ],
+      "componentName": null,
+      "connection": {
+        "kind": "SegmentConnection",
+        "provenance": {
+          "elementId": null,
+          "elementType": "Connection",
+          "line": 49,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/Connection[1]"
+        },
+        "sourceItem": {
+          "attribute": "FromID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 49,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/Connection[1]/@FromID"
+          },
+          "target": "id:Nozzle-1",
+          "value": "Nozzle-1"
+        },
+        "sourceNode": {
+          "attribute": "FromNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 49,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/Connection[1]/@FromNode"
+          },
+          "target": "id:PipingNode-4",
+          "value": "1"
+        },
+        "targetItem": {
+          "attribute": "ToID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 49,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/Connection[1]/@ToID"
+          },
+          "target": "id:BlindFlange-1",
+          "value": "BlindFlange-1"
+        },
+        "targetNode": {
+          "attribute": "ToNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 49,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/Connection[1]/@ToNode"
+          },
+          "target": "id:PipingNode-3",
+          "value": "1"
+        }
+      },
+      "contained": [],
+      "dexpiClass": "PipingNetworkSegment",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS267704",
+      "dualFlow": null,
+      "flowDirection": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-2",
+      "kind": "PipingNetworkSegment",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "PipingNetworkSegment-2",
+        "elementType": "PipingNetworkSegment",
+        "line": 41,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]"
+      },
+      "segmentNumber": null
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is the location of",
+          "dexpiAttribute": "ProcessSignalGeneratingFunction.SensingLocation",
+          "key": "id:BlindFlange-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 47,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/PipingComponent[1]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 47,
+              "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/PipingComponent[1]/Association[1]/@ItemID"
+            },
+            "target": "id:ProcessSignalGeneratingFunction-1",
+            "value": "ProcessSignalGeneratingFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "BlindFlange",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS414719",
+      "flowIn": {
+        "attribute": "FlowIn",
+        "form": null,
+        "kind": "ResolvedReference",
+        "provenance": {
+          "elementId": null,
+          "elementType": "ConnectionPoints",
+          "line": 43,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/@FlowIn"
+        },
+        "target": "id:PipingNode-3",
+        "value": "1"
+      },
+      "flowOut": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:BlindFlange-1",
+      "kind": "PipingComponent",
+      "nodes": [
+        "id:PipingNode-3"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingComponentNumber": null,
+      "provenance": {
+        "elementId": "BlindFlange-1",
+        "elementType": "PipingComponent",
+        "line": 42,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/PipingComponent[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNode-3",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-3",
+        "elementType": "Node",
+        "line": 45,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[2]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "actuatingFunctions": [
+        "id:ActuatingFunction-1"
+      ],
+      "associations": [
+        {
+          "associationType": "is a part of",
+          "dexpiAttribute": "InstrumentationLoopFunction.ProcessInstrumentationFunctions",
+          "key": "id:ProcessInstrumentationFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 59,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 59,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[1]/@ItemID"
+            },
+            "target": "id:InstrumentationLoopFunction-1",
+            "value": "InstrumentationLoopFunction-1"
+          }
+        },
+        {
+          "associationType": "is logical end of",
+          "dexpiAttribute": "SignalConveyingFunction.Target",
+          "key": "id:ProcessInstrumentationFunction-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 60,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[2]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 60,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[2]/@ItemID"
+            },
+            "target": "id:MeasuringLineFunction-1",
+            "value": "MeasuringLineFunction-1"
+          }
+        },
+        {
+          "associationType": "is logical start of",
+          "dexpiAttribute": "SignalConveyingFunction.Source",
+          "key": "id:ProcessInstrumentationFunction-1/Association[3]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 61,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[3]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 61,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[3]/@ItemID"
+            },
+            "target": "id:SignalLineFunction-1",
+            "value": "SignalLineFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ProcessInstrumentationFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/LocationSpecialization",
+          "format": "anyURI",
+          "name": "LocationSpecialization",
+          "set": "DexpiAttributes",
+          "value": "CentralLocation",
+          "valueUri": "http://sandbox.dexpi.org/rdl/CentralLocation"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass",
+          "format": "string",
+          "name": "ProcessInstrumentationFunctionCategoryAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "L"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass",
+          "format": "string",
+          "name": "ProcessInstrumentationFunctionNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "03"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass",
+          "format": "string",
+          "name": "ProcessInstrumentationFunctionsAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "ICSA"
+        }
+      ],
+      "key": "id:ProcessInstrumentationFunction-1",
+      "kind": "ProcessInstrumentationFunction",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "processInstrumentationFunctionCategory": "L",
+      "processInstrumentationFunctionNumber": "03",
+      "processInstrumentationFunctions": "ICSA",
+      "provenance": {
+        "elementId": "ProcessInstrumentationFunction-1",
+        "elementType": "ProcessInstrumentationFunction",
+        "line": 52,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]"
+      },
+      "signalConnectors": [],
+      "signalConveyingFunctions": [
+        "id:MeasuringLineFunction-1",
+        "id:SignalLineFunction-1"
+      ],
+      "signalGeneratingFunctions": [
+        "id:ProcessSignalGeneratingFunction-1"
+      ]
+    },
+    {
+      "actuatingFunctionNumber": null,
+      "associations": [
+        {
+          "associationType": "is fulfilled by",
+          "dexpiAttribute": "ActuatingFunction.Systems",
+          "key": "id:ActuatingFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 63,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 63,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]/Association[1]/@ItemID"
+            },
+            "target": "id:ActuatingSystem-1",
+            "value": "ActuatingSystem-1"
+          }
+        },
+        {
+          "associationType": "is logical end of",
+          "dexpiAttribute": "SignalConveyingFunction.Target",
+          "key": "id:ActuatingFunction-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 64,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]/Association[2]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 64,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]/Association[2]/@ItemID"
+            },
+            "target": "id:SignalLineFunction-1",
+            "value": "SignalLineFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ActuatingFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ActuatingFunction",
+      "genericAttributes": [],
+      "key": "id:ActuatingFunction-1",
+      "kind": "ActuatingFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "ActuatingFunction-1",
+        "elementType": "ActuatingFunction",
+        "line": 62,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": "ProcessSignalGeneratingFunction.SensingLocation",
+          "key": "id:ProcessSignalGeneratingFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 67,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 67,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]/@ItemID"
+            },
+            "target": "id:BlindFlange-1",
+            "value": "BlindFlange-1"
+          }
+        },
+        {
+          "associationType": "is logical start of",
+          "dexpiAttribute": "SignalConveyingFunction.Source",
+          "key": "id:ProcessSignalGeneratingFunction-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 68,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[2]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 68,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[2]/@ItemID"
+            },
+            "target": "id:MeasuringLineFunction-1",
+            "value": "MeasuringLineFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ProcessSignalGeneratingFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction",
+      "genericAttributes": [],
+      "key": "id:ProcessSignalGeneratingFunction-1",
+      "kind": "ProcessSignalGeneratingFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "processSignalGeneratingFunctionNumber": null,
+      "provenance": {
+        "elementId": "ProcessSignalGeneratingFunction-1",
+        "elementType": "ProcessSignalGeneratingFunction",
+        "line": 66,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "has logical start",
+          "dexpiAttribute": "SignalConveyingFunction.Source",
+          "key": "id:MeasuringLineFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 71,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 71,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[1]/@ItemID"
+            },
+            "target": "id:ProcessSignalGeneratingFunction-1",
+            "value": "ProcessSignalGeneratingFunction-1"
+          }
+        },
+        {
+          "associationType": "has logical end",
+          "dexpiAttribute": "SignalConveyingFunction.Target",
+          "key": "id:MeasuringLineFunction-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 72,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[2]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 72,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[2]/@ItemID"
+            },
+            "target": "id:ProcessInstrumentationFunction-1",
+            "value": "ProcessInstrumentationFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "connection": null,
+      "contained": [],
+      "dexpiClass": "MeasuringLineFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/MeasuringLineFunction",
+      "genericAttributes": [],
+      "key": "id:MeasuringLineFunction-1",
+      "kind": "SignalConveyingFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "MeasuringLineFunction-1",
+        "elementType": "InformationFlow",
+        "line": 70,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "has logical start",
+          "dexpiAttribute": "SignalConveyingFunction.Source",
+          "key": "id:SignalLineFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 75,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 75,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]/Association[1]/@ItemID"
+            },
+            "target": "id:ProcessInstrumentationFunction-1",
+            "value": "ProcessInstrumentationFunction-1"
+          }
+        },
+        {
+          "associationType": "has logical end",
+          "dexpiAttribute": "SignalConveyingFunction.Target",
+          "key": "id:SignalLineFunction-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 76,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]/Association[2]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 76,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]/Association[2]/@ItemID"
+            },
+            "target": "id:ActuatingFunction-1",
+            "value": "ActuatingFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "connection": null,
+      "contained": [],
+      "dexpiClass": "SignalLineFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/SignalLineFunction",
+      "genericAttributes": [],
+      "key": "id:SignalLineFunction-1",
+      "kind": "SignalConveyingFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "SignalLineFunction-1",
+        "elementType": "InformationFlow",
+        "line": 74,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]"
+      }
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Tank",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS445139",
+      "genericAttributes": [],
+      "key": "id:Tank-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Tank-1",
+        "elementType": "Equipment",
+        "line": 79,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": null,
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:Nozzle-1",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-4"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-1",
+        "elementType": "Nozzle",
+        "line": 80,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNode-4",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-4",
+        "elementType": "Node",
+        "line": 83,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

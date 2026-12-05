@@ -1,0 +1,19 @@
+{
+  "ruleId": "META-FAIR-013",
+  "findings": [
+    {
+      "file": "META-FAIR-013/positive.ttl",
+      "messageContains": "has no description (dcterms:description), no creator or publisher (dcterms:creator/publisher), no issued or modified date (dcterms:issued/modified)",
+      "evidence": {
+        "datasets": [
+          "<https://w3id.org/dexpi-kg/id/dataset>"
+        ],
+        "missingItems": [
+          "description",
+          "creator",
+          "issued"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Neo4j import files written by dexpi-kg-analyser.
+
+Run the import in this folder against an empty or non-existent database:
+
+  neo4j-admin database import full neo4j --multiline-fields=true --nodes=nodes_DexpiModel.csv --nodes=nodes_Equipment.csv --nodes=nodes_Nozzle.csv --nodes=nodes_PipingNode.csv --nodes=nodes_SourceDocument.csv --relationships=rels_HAS_MODEL.csv --relationships=rels_HAS_NODE.csv --relationships=rels_HAS_NOZZLE.csv --relationships=rels_HAS_PLANT_ITEM.csv
+
+On a system with a POSIX shell, 'sh import.sh [database name]' runs the same command.
+The files nodes_<Label>.csv hold the nodes and rels_<TYPE>.csv the relationships. The
+first line of each file is its header. manifest.json holds the licence and version
+metadata and the counts of nodes and relationships.

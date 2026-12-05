@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.23"
+          python-version: "3.11"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - name: Restore the Proteus schema cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/proteus-xsd
+          key: proteus-xsd-${{ hashFiles('scripts/proteus_xsd.lock.json') }}
+      # Fetches the schemas that are missing and verifies all of them against the lock file, so
+      # that the schema-dependent tests run here instead of being skipped.
+      - run: make xsd
+      - run: uv run pytest -rs
+      - run: uv run pre-commit run --all-files --show-diff-on-failure

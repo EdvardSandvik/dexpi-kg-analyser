@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 1.4-only class: MeasuringSystem (Proteus 4.2 tag MeasuringSystem, with MeasuringSystemComponent). -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-08" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <MeasuringSystem ID="MeasuringSystem-1" ComponentClass="MeasuringSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringSystem">
+    <Association Type="fulfills" ItemID="ProcessSignalGeneratingFunction-1"/>
+    <MeasuringSystemComponent ID="MeasuringElement-1" ComponentClass="MeasuringElement" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringElement">
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="SubTagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" Format="string" Value="TE-101"/>
+      </GenericAttributes>
+    </MeasuringSystemComponent>
+  </MeasuringSystem>
+  <InstrumentationLoopFunction ID="InstrumentationLoopFunction-1" ComponentClass="InstrumentationLoopFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="InstrumentationLoopFunctionNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumberAssignmentClass" Format="string" Value="01"/>
+    </GenericAttributes>
+    <Association Type="is a collection including" ItemID="ProcessInstrumentationFunction-1"/>
+  </InstrumentationLoopFunction>
+  <ProcessInstrumentationFunction ID="ProcessInstrumentationFunction-1" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction">
+    <GenericAttributes Set="DexpiAttributes" Number="2">
+      <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="01"/>
+      <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F"/>
+    </GenericAttributes>
+    <Association Type="is a part of" ItemID="InstrumentationLoopFunction-1"/>
+    <ProcessSignalGeneratingFunction ID="ProcessSignalGeneratingFunction-1" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+      <Association Type="is fulfilled by" ItemID="MeasuringSystem-1"/>
+    </ProcessSignalGeneratingFunction>
+  </ProcessInstrumentationFunction>
+</PlantModel>

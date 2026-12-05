@@ -1,0 +1,25 @@
+{
+  "ruleId": "DEXPI-CONF-030",
+  "findings": [
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/Equipment[1]/Association[1]/@TagName",
+      "elementId": "Vessel-1",
+      "messageContains": "references by TagName",
+      "evidence": {
+        "reason": "unsupportedForm",
+        "referenceAttribute": "TagName",
+        "referenceValue": "P-101"
+      }
+    },
+    {
+      "line": 12,
+      "xpath": "/PlantModel[1]/Equipment[1]/Association[2]",
+      "elementId": "Vessel-1",
+      "messageContains": "no ItemID and no other",
+      "evidence": {
+        "reason": "noReference"
+      }
+    }
+  ]
+}

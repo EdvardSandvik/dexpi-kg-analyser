@@ -1,0 +1,5 @@
+comment: >-
+  Rule fixture KG-STRUCT-002, negative. A new class below Equipment that names only declared terms.
+add:
+  classes:
+    - {name: Fine, label: fine, definition: "A fine is a thing for a fixture", abstract: false, parents: [Equipment]}

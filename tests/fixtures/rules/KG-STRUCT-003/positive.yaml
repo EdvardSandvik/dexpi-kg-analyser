@@ -1,0 +1,8 @@
+comment: >-
+  Rule fixture KG-STRUCT-003, positive. CycleA and CycleB are each other's parent; CycleSelf is its own
+  parent.
+add:
+  classes:
+    - {name: CycleA, label: cyclea, definition: "A cyclea is a thing for a fixture", abstract: false, parents: [CycleB]}
+    - {name: CycleB, label: cycleb, definition: "A cycleb is a thing for a fixture", abstract: false, parents: [CycleA]}
+    - {name: CycleSelf, label: cycleself, definition: "A cycleself is a thing for a fixture", abstract: false, parents: [CycleSelf]}

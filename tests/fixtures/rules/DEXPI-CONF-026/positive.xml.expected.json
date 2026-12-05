@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-026",
+  "findings": [
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[2]",
+      "messageContains": "This CenterLine follows another CenterLine of the same Pipin"
+    }
+  ]
+}

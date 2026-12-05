@@ -1,0 +1,87 @@
+{
+  "comment": "Rule fixture KG-STRUCT-018, positive (maximum degree 3): n1 has 4 connectivity edges.",
+  "sourceFile": "KG-STRUCT-018/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "Nozzle",
+      "xpath": "/PlantModel[1]/Nozzle[n1]",
+      "elementId": "Nozzle-n1",
+      "line": 10,
+      "properties": {
+        "displayName": "Nozzle n1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n2",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n2]",
+      "elementId": "Pipe-n2",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n3]",
+      "elementId": "Pipe-n3",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n4",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n4]",
+      "elementId": "Pipe-n4",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n5",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n5]",
+      "elementId": "Pipe-n5",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n5"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e2",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n2",
+      "xpath": "/PlantModel[1]/Edge[e2]"
+    },
+    {
+      "iri": "https://example.org/fixture/e3",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n3",
+      "xpath": "/PlantModel[1]/Edge[e3]"
+    },
+    {
+      "iri": "https://example.org/fixture/e4",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n4",
+      "xpath": "/PlantModel[1]/Edge[e4]"
+    },
+    {
+      "iri": "https://example.org/fixture/e5",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n5",
+      "xpath": "/PlantModel[1]/Edge[e5]"
+    }
+  ]
+}

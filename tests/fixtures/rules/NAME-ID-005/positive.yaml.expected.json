@@ -1,0 +1,13 @@
+{
+  "ruleId": "NAME-ID-005",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The class Equipment is declared 2 times "
+    },
+    {
+      "file": "run:",
+      "messageContains": "The class Nozzle has no label."
+    }
+  ]
+}

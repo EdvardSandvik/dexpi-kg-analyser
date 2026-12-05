@@ -1,0 +1,189 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.4",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2026-10-08",
+    "exportTime": "12:00:00",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "Hand-written synthetic fixture",
+    "originatingSystemVendor": "dexpi-kg-analyser tests",
+    "originatingSystemVersion": "1.0",
+    "plantItems": [
+      "id:InstrumentationLoopFunction-1",
+      "id:ProcessInstrumentationFunction-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 3,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.2",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.4",
+    "documentKey": "synthetic/dexpi-1.4/kind-signal-off-page-connector.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "d7c23bc98ee4748d87af1353d22321f8e76da542f90aa2e29c1e39abec409973",
+    "sourceFile": "synthetic/dexpi-1.4/kind-signal-off-page-connector.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [
+        {
+          "associationType": "is a collection including",
+          "dexpiAttribute": "InstrumentationLoopFunction.ProcessInstrumentationFunctions",
+          "key": "id:InstrumentationLoopFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 11,
+            "xpath": "/PlantModel[1]/InstrumentationLoopFunction[1]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 11,
+              "xpath": "/PlantModel[1]/InstrumentationLoopFunction[1]/Association[1]/@ItemID"
+            },
+            "target": "id:ProcessInstrumentationFunction-1",
+            "value": "ProcessInstrumentationFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "InstrumentationLoopFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumberAssignmentClass",
+          "format": "string",
+          "name": "InstrumentationLoopFunctionNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "01"
+        }
+      ],
+      "instrumentationLoopFunctionNumber": "01",
+      "key": "id:InstrumentationLoopFunction-1",
+      "kind": "InstrumentationLoopFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "InstrumentationLoopFunction-1",
+        "elementType": "InstrumentationLoopFunction",
+        "line": 7,
+        "xpath": "/PlantModel[1]/InstrumentationLoopFunction[1]"
+      }
+    },
+    {
+      "actuatingFunctions": [],
+      "associations": [
+        {
+          "associationType": "is a part of",
+          "dexpiAttribute": "InstrumentationLoopFunction.ProcessInstrumentationFunctions",
+          "key": "id:ProcessInstrumentationFunction-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 18,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 18,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/Association[1]/@ItemID"
+            },
+            "target": "id:InstrumentationLoopFunction-1",
+            "value": "InstrumentationLoopFunction-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ProcessInstrumentationFunction",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass",
+          "format": "string",
+          "name": "ProcessInstrumentationFunctionNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "01"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass",
+          "format": "string",
+          "name": "ProcessInstrumentationFunctionCategoryAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "F"
+        }
+      ],
+      "key": "id:ProcessInstrumentationFunction-1",
+      "kind": "ProcessInstrumentationFunction",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "processInstrumentationFunctionCategory": "F",
+      "processInstrumentationFunctionNumber": "01",
+      "processInstrumentationFunctions": null,
+      "provenance": {
+        "elementId": "ProcessInstrumentationFunction-1",
+        "elementType": "ProcessInstrumentationFunction",
+        "line": 13,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]"
+      },
+      "signalConnectors": [
+        "id:FlowOutSignalOffPageConnector-1"
+      ],
+      "signalConveyingFunctions": [],
+      "signalGeneratingFunctions": []
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "connectorReferences": [],
+      "contained": [],
+      "dexpiClass": "FlowOutSignalOffPageConnector",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/FlowOutSignalOffPageConnector",
+      "genericAttributes": [],
+      "key": "id:FlowOutSignalOffPageConnector-1",
+      "kind": "SignalOffPageConnector",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "FlowOutSignalOffPageConnector-1",
+        "elementType": "SignalOffPageConnector",
+        "line": 19,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/SignalOffPageConnector[1]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

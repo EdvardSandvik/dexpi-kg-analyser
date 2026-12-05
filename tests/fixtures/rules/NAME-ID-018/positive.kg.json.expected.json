@@ -1,0 +1,15 @@
+{
+  "ruleId": "NAME-ID-018",
+  "findings": [
+    {
+      "file": "NAME-ID-018/positive.kg.json",
+      "iri": "https://w3id.org/dexpi-kg/id/E-1",
+      "messageContains": "The IRI https://w3id.org/dexpi-kg/id/E-1"
+    },
+    {
+      "file": "NAME-ID-018/positive.kg.json",
+      "iri": "https://w3id.org/dexpi-kg/id/P-101",
+      "messageContains": "The IRI https://w3id.org/dexpi-kg/id/P-1"
+    }
+  ]
+}

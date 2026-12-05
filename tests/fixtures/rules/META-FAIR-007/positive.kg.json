@@ -1,0 +1,39 @@
+{
+  "comment": "Rule fixture META-FAIR-007, positive: two of three plant items have no PersistentID.",
+  "sourceFile": "META-FAIR-007/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "line": 2
+    },
+    {
+      "iri": "https://example.org/fixture/n2",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "elementId": "Eq-1",
+      "line": 6
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "elementId": "Eq-2",
+      "line": 8,
+      "properties": {
+        "persistentIdentifier": "pid-2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n4",
+      "label": "PipingNetworkSystem",
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]",
+      "elementId": "Pns-1",
+      "line": 12
+    }
+  ],
+  "edges": []
+}

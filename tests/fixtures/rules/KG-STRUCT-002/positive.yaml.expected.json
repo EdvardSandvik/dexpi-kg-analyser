@@ -1,0 +1,13 @@
+{
+  "ruleId": "KG-STRUCT-002",
+  "findings": [
+    {
+      "messageContains": "undeclared class Ghost",
+      "file": "run:"
+    },
+    {
+      "messageContains": "undeclared property ghostProperty",
+      "file": "run:"
+    }
+  ]
+}

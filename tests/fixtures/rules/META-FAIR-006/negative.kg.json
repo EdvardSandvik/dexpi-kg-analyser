@@ -1,0 +1,19 @@
+{
+  "comment": "Rule fixture META-FAIR-006, negative: the export moment is before the reference time 2000-01-01.",
+  "sourceFile": "META-FAIR-006/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "line": 2,
+      "properties": {
+        "exportDate": "1999-12-31",
+        "exportTime": "23:59:59"
+      }
+    }
+  ],
+  "edges": []
+}

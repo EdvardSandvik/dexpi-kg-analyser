@@ -1,0 +1,56 @@
+{
+  "comment": "Rule fixture KG-STRUCT-015, negative: distinct XPaths; the document node shares the root element's XPath with DexpiModel, which is allowed.",
+  "sourceFile": "KG-STRUCT-015/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "elementId": "Equipment-n1",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n2",
+      "label": "Nozzle",
+      "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]",
+      "elementId": "Nozzle-n2",
+      "line": 10,
+      "properties": {
+        "displayName": "Nozzle n2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "label": "SourceDocument",
+      "xpath": "/PlantModel[1]",
+      "elementId": "SourceDocument-n3",
+      "line": 10,
+      "properties": {
+        "displayName": "SourceDocument n3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n4",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "DexpiModel-n4",
+      "line": 10,
+      "properties": {
+        "displayName": "DexpiModel n4"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e1",
+      "type": "HAS_NOZZLE",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n2",
+      "xpath": "/PlantModel[1]/Edge[e1]"
+    }
+  ]
+}

@@ -1,0 +1,2226 @@
+# DEXPI knowledge-graph schema: the single machine-readable source of truth for the KG (FR-KG-001).
+#
+# Decisions behind this file: docs/adr/0003 (versions), 0004 (data model), 0005 (identifiers),
+# 0006 (naming), 0007 (provenance). docs/kg-schema.md will be generated from this file in Phase 3
+# (FR-KG-007); every section below is shaped so that a generator can render it without extra input.
+#
+# File conventions (read by the Phase 3 loader and the naming/label tests):
+# - Classes, relationships, properties and enumerations are YAML *lists* of entries with a `name`,
+#   not mappings keyed by name, because PyYAML silently keeps only the last of two duplicate keys;
+#   the loader test asserts that names are unique (case-insensitively, ADR-0006).
+# - Every class and relationship has exactly one `label` (plain lower-case words, OBO FP-012) and one
+#   `definition` of the form "An A is a B that C" (OBO FP-006, FR-KG-005).
+# - `dexpi` links the term to the DEXPI concept it represents. `internal` replaces it for
+#   analyser-internal terms and states why no DEXPI counterpart exists. Exactly one of the two is set.
+# - `dexpi.attributes` (association relationships only) lists, as `OwnerClass.AttributeName` from the
+#   class tables, the DEXPI reference attributes that the relationship implements. The reader resolves
+#   an <Association> to such an attribute (ADR-0003, association-type map); the builder looks the
+#   attribute up here. An attribute listed nowhere gives ASSOCIATED_WITH. Added in brief 034.
+# - `out_of_scope` lists source elements that are deliberately not part of the knowledge graph; the
+#   readers skip them and count the skipped elements in the read result (brief 035).
+# - `changes` is the change list of the schema, newest first; the documentation generator renders it.
+# - Spec locators: `spec13` = DEXPI P&ID Specification 1.3, `spec14` = 1.4, `spec201` = DEXPI 2.0.1
+#   (keys in docs/sources.md). Section and page numbers marked "(tables)" come from the brief 018
+#   class tables in src/dexpi_kg/spec/dexpi_1_3.yaml and dexpi_1_4.yaml, which were not yet reviewed
+#   when this file was written; "(digest)" means docs/research/dexpi-spec-digest.md. `UNVERIFIED`
+#   marks a locator nobody has checked.
+# - `basis` of a relationship: `spec` (the DEXPI spec defines the relation), `interpretation`
+#   (a deterministic mapping of declared constructs under a documented reading that the spec text
+#   does not state), `analyser` (bookkeeping of the analyser). The value `heuristic` is reserved for
+#   inferred relationships (origin `inferred`); none exists in this version, and any future one must
+#   be a separate type whose name starts with `INFERRED_` (ADR-0004, notebook-review section 5 item 10).
+
+schema:
+  id: dexpi-kg
+  title: DEXPI knowledge-graph schema
+  version: 0.2.0
+  status: draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); see the change list at the end of this file
+  base_namespace: https://w3id.org/dexpi-kg/
+  term_namespace: https://w3id.org/dexpi-kg/def/
+  instance_namespace: https://w3id.org/dexpi-kg/id/
+  ontology_iri: https://w3id.org/dexpi-kg/def/
+  rdf_prefix: dkg
+  label_language: en
+  namespace_note: >-
+    The w3id.org base IRI is provisional until v1.0.0 (user decision of 2026-10-08); registration at
+    w3id.org, a publication outside the repository, is decided at Phase 7 (ADR-0005 section 1).
+  adrs: [ADR-0003, ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0009]
+
+# Naming rules enforced by tests/schema/test_schema_naming.py. ADR-0006.
+conventions:
+  # A capital letter may not be followed by another capital letter, so that acronyms are written as
+  # words (DexpiModel, sourceXpath) and DEXPIModel or sourceXPath are rejected (ADR-0006). Fixed in
+  # brief 034: the regexes of schema 0.1.0 accepted both.
+  node_label: '^[A-Z](?![A-Z])(?:[a-z0-9]|[A-Z](?![A-Z]))*$'
+  relationship_type: '^[A-Z][A-Z0-9]*(?:_[A-Z][A-Z0-9]*)*$'
+  property: '^[a-z](?:[a-z0-9]|[A-Z](?![A-Z]))*$'
+  rdf_class: '^[A-Z](?![A-Z])(?:[a-z0-9]|[A-Z](?![A-Z]))*$'
+  rdf_property: '^[a-z](?:[a-z0-9]|[A-Z](?![A-Z]))*$'
+  label_text: '^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$'
+  label_case: lower-case words except proper names and acronyms written in capitals (DEXPI, XML)
+  definition: '^An? .+ is an? .+ that .+'
+  acronyms: written as words in names (Google Java Style 5.3), e.g. sourceXpath, dexpiClassUri, is3d
+  case_insensitive_unique: true
+  reserved_prefix_inferred: INFERRED_
+  relationship_to_rdf: >-
+    rdf_name = lowerCamelCase of the relationship type (split at "_", lower-case all words,
+    capitalise all but the first, join): HAS_NOZZLE -> hasNozzle. The mapping must be injective over
+    all relationship types and must not collide with a property name.
+
+datatypes:
+  - name: string
+    xsd: xsd:string
+    neo4j: string
+  - name: integer
+    xsd: xsd:integer
+    neo4j: long
+  - name: decimal
+    xsd: xsd:decimal
+    neo4j: double
+  - name: boolean
+    xsd: xsd:boolean
+    neo4j: boolean
+  - name: dateTime
+    xsd: xsd:dateTime
+    neo4j: string
+    note: UTC, second precision, form YYYY-MM-DDThh:mm:ssZ (ADR-0007)
+  - name: iri
+    xsd: null
+    neo4j: string
+    note: an absolute IRI; written as an IRI reference in Turtle and as a string in GraphML and Neo4j
+  - name: json
+    xsd: xsd:string
+    neo4j: string
+    note: >-
+      canonical JSON text (UTF-8, object keys sorted, separators "," and ":", no insignificant
+      whitespace, list order as in the source document); used only where a property-graph value
+      cannot be a scalar (lossless generic attributes, FR-ING-009)
+
+enumerations:
+  - name: dexpiVersion
+    values: ['1.3', '1.4']
+    note: >-
+      DEXPI version-family labels, exactly these strings wherever a version is a value (review 025 M2).
+      1.3 covers DEXPI 1.3 and 1.3.1; a future 2.x reader adds its label (minor schema change).
+    source: ADR-0003 (registry and version labels)
+  - name: origin
+    values: [declared, inferred]
+    source: FR-MOD-007, FR-KG-011
+  - name: fileFormat
+    values: [proteusXml, dexpiXml, unknown]
+    source: ADR-0003 (root PlantModel is Proteus XML, root Model is DEXPI XML; digest 1.5)
+  - name: nodeType
+    values: [process, signal, unspecified]
+    source: Proteus-4.1.1rc1 Node@Type, L1222 (digest 2.6)
+  - name: nodeFunction
+    values: [unspecified, primary, secondary, tap]
+    source: Proteus-4.1.1rc1 Node@Function, L1231 (digest 2.6)
+  - name: nodeFlow
+    values: [unspecified, in, out, both]
+    source: Proteus-4.1.1rc1 Node@Flow, L1241 (digest 2.6)
+  - name: flowRole
+    values: [in, out]
+    source: Proteus-4.1.1rc1 ConnectionPoints@FlowIn and @FlowOut, L930 (digest 2.7)
+  - name: referenceForm
+    values: [id, tag]
+    source: Proteus-4.1.1rc1 L913-920 (tag form allowed by Proteus); spec13 8.54.26 (XML ID); digest 2.3
+  - name: declaredBy
+    values: [forward, inverse, both]
+    source: ADR-0004 (association pairs); digest 2.10
+  - name: directionEvidence
+    values: [segmentOrientation, dualFlow]
+    source: FR-MOD-005 evidence ranks 1 and 3; digest 2.7
+  - name: referenceAttribute
+    values: [FromID, ToID, FromNode, ToNode, ItemID, TagName, Name, ItemURI, PersistentIDIdentifier, FlowIn, FlowOut]
+    note: >-
+      Values are the verbatim XML attribute names of the referencing Proteus attribute. FlowIn and
+      FlowOut are the node indices of ConnectionPoints (XSD L930), resolved like FromNode and ToNode
+      (added in schema 0.2.0). TagName, Name,
+      ItemURI and PersistentIDIdentifier are the by-name forms an Association may use instead of ItemID
+      (Proteus ItemReferenceGroup); v1 records them as unresolved with reason unsupportedForm
+      (ADR-0008 stage 4). Their exact spelling is as quoted in review 025 m10 and is re-checked against
+      the XSD in the Phase 3 reader brief.
+    source: digest 2.3, 2.6, 2.7, 2.10; review 025 m10 (Proteus-4.1.1rc1 ItemReferenceGroup, L542-549); ConnectionPoints@FlowIn and @FlowOut, Proteus-4.1.1rc1 L930
+  - name: unresolvedReason
+    values: [notFound, indexOutOfRange, noConnectionPoints, ambiguousTag, unsupportedForm, noReference]
+    note: >-
+      unsupportedForm - an Association that references by a by-name form, which v1 does not resolve;
+      noReference - an Association with no reference attribute at all (ADR-0008 stage 4).
+    source: FR-ING-007, FR-MOD-006; ADR-0008 stage 4
+
+# Properties are declared once. `applies_to` lists classes (inherited by subclasses) and/or
+# relationship types; the keywords `allNodes` and `allEdges` mean every node and every edge.
+# `required: true` means every instance carries a value; `required: when-enabled` applies to the
+# build timestamp only (ADR-0007). All properties are single-valued (Ferranti et al. 2024
+# single-value constraint); multi-valued source data is held in `json` properties.
+properties:
+  # --- identity -----------------------------------------------------------------------------
+  - name: iri
+    label: IRI
+    definition: An IRI property is an identity property that gives the minted, opaque IRI of a node or edge.
+    datatype: iri
+    applies_to: [allNodes, allEdges]
+    required: true
+    group: identity
+    rdf: subject IRI of the node, or of the edge reifier (not written as a separate triple)
+  - name: displayName
+    label: display name
+    definition: >-
+      A display name property is an identity property that gives a human-readable name for a node,
+      taken from its identifier property, else its source element ID, else its label and IRI suffix.
+    datatype: string
+    applies_to: [allNodes]
+    required: true
+    group: identity
+    rdf: rdfs:label
+  # --- provenance (ADR-0007; brief section 7.5; FR-KG-004, FR-ING-008) ------------------------
+  - name: sourceFile
+    label: source file
+    definition: >-
+      A source file property is a provenance property that gives the path of the input file relative
+      to the input root, with forward slashes, from which the element was built.
+    datatype: string
+    applies_to: [allNodes, allEdges]
+    required: true
+    group: provenance
+  - name: sourceElementId
+    label: source element ID
+    definition: >-
+      A source element ID property is a provenance property that gives the verbatim ID attribute of
+      the source element (Proteus @ID or DEXPI XML id), when the element has one.
+    datatype: string
+    applies_to: [allNodes, allEdges]
+    required: false
+    group: provenance
+    dexpi_attribute: Proteus PlantItem@ID and Node@ID (xsd:ID; digest 2.3)
+  - name: sourceXpath
+    label: source XPath
+    definition: >-
+      A source XPath property is a provenance property that gives the canonical absolute XPath of the
+      source element or attribute, with a positional predicate on every step.
+    datatype: string
+    applies_to: [allNodes, allEdges]
+    required: true
+    group: provenance
+  - name: sourceLine
+    label: source line
+    definition: >-
+      A source line property is a provenance property that gives the line number at which the source
+      element starts in the input file.
+    datatype: integer
+    applies_to: [allNodes, allEdges]
+    required: false
+    group: provenance
+  - name: sourceElementType
+    label: source element type
+    definition: >-
+      A source element type property is a provenance property that gives the XML element name
+      (Proteus) or object type (DEXPI XML) of the source element.
+    datatype: string
+    applies_to: [allNodes, allEdges]
+    required: false
+    group: provenance
+  - name: dexpiVersion
+    label: DEXPI version
+    definition: >-
+      A DEXPI version property is a provenance property that gives the DEXPI version family that the
+      reader detected for the source file, as the label 1.3 or 1.4.
+    datatype: string
+    enumeration: dexpiVersion
+    applies_to: [allNodes, allEdges]
+    required: true
+    group: provenance
+  - name: analyserVersion
+    label: analyser version
+    definition: >-
+      An analyser version property is a provenance property that gives the version of the
+      dexpi-kg-analyser release that built the element.
+    datatype: string
+    applies_to: [allNodes, allEdges]
+    required: true
+    group: provenance
+  - name: buildTimestamp
+    label: build timestamp
+    definition: >-
+      A build timestamp property is a provenance property that gives the UTC time at which the KG
+      build started, and that is omitted when timestamps are disabled.
+    datatype: dateTime
+    applies_to: [allNodes, allEdges]
+    required: when-enabled
+    group: provenance
+    rdf: prov:startedAtTime of the build activity, written once (ADR-0007 section 5)
+    note: >-
+      One value per run, from SOURCE_DATE_EPOCH when set, else the clock; absent everywhere under
+      --no-timestamp. The complete list of places where it is written is ADR-0007 section 2.
+  - name: sourceDocumentLink
+    label: source document link
+    definition: >-
+      A source document link property is a provenance property that gives the IRI of the source
+      document node from which a node or edge was built.
+    datatype: iri
+    applies_to: [allNodes, allEdges]
+    required: true
+    group: provenance
+    rdf: dkg:sourceDocumentLink, rdfs:subPropertyOf prov:wasDerivedFrom (ADR-0007)
+    note: >-
+      Serialisation (ADR-0007): GraphML and Neo4j write every provenance property on every node and
+      edge. The Turtle export writes the element-level ones (sourceElementId, sourceXpath, sourceLine,
+      sourceElementType) on each node and edge reifier, links each of them to the source document by
+      this property and to the build activity by prov:wasGeneratedBy, and writes sourceFile and
+      dexpiVersion once on the source document and analyserVersion and the timestamp once on the build.
+  # --- edge bookkeeping (FR-MOD-007, FR-KG-011) ---------------------------------------------------
+  - name: origin
+    label: origin
+    definition: >-
+      An origin property is an edge property that states whether an edge was declared in the source
+      or inferred by the analyser.
+    datatype: string
+    enumeration: origin
+    applies_to: [allEdges]
+    required: true
+    group: edge
+  - name: derivationMethod
+    label: derivation method
+    definition: >-
+      A derivation method property is an edge property that names the analyser method that inferred
+      an edge, and that is present only on inferred edges.
+    datatype: string
+    applies_to: [allEdges]
+    required: false
+    group: edge
+  - name: confidence
+    label: confidence
+    definition: >-
+      A confidence property is an edge property that gives a number between 0 and 1 for how certain an
+      inferred edge is, and that is present only on inferred edges.
+    datatype: decimal
+    format: >-
+      held as an integer per mille (0 to 1000) and written in every format with exactly three
+      fractional digits, e.g. 0.750 (ADR-0009 section 1 rule 2)
+    applies_to: [allEdges]
+    required: false
+    group: edge
+  # --- common DEXPI item properties ------------------------------------------------------------
+  - name: dexpiClass
+    label: DEXPI class
+    definition: >-
+      A DEXPI class property is a classification property that gives the DEXPI class name stated by
+      the source element (ComponentClass in Proteus, object type in DEXPI XML).
+    datatype: string
+    applies_to: [ConceptualObject]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus ComponentClass (optional in the XSD, L1364; spec13 3.2; digest 2.4)
+  - name: dexpiClassUri
+    label: DEXPI class URI
+    definition: >-
+      A DEXPI class URI property is a classification property that gives the reference data library
+      URI of the element's DEXPI class.
+    datatype: iri
+    applies_to: [ConceptualObject]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus ComponentClassURI (optional in the XSD, L1365; spec13 3.2; digest 2.4)
+  - name: componentName
+    label: component name
+    definition: >-
+      A component name property is a descriptive property that gives the Proteus ComponentName of the
+      source element.
+    datatype: string
+    applies_to: [ConceptualObject]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus PlantItem@ComponentName (notebook-review section 3)
+  - name: persistentIdentifier
+    label: persistent identifier
+    definition: >-
+      A persistent identifier property is an identification property that gives the Identifier of the
+      element's Proteus PersistentID child.
+    datatype: string
+    applies_to: [ConceptualObject]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus PersistentID@Identifier (XSD L551-557; digest 2.11)
+  - name: persistentIdentifierContext
+    label: persistent identifier context
+    definition: >-
+      A persistent identifier context property is an identification property that gives the Context
+      of the element's Proteus PersistentID child.
+    datatype: string
+    applies_to: [ConceptualObject]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus PersistentID@Context (XSD L551-557; digest 2.11)
+  - name: genericAttributes
+    label: generic attributes
+    definition: >-
+      A generic attributes property is a data property that holds, losslessly and in source order, all
+      generic attributes of the element with all their XML attributes and their enclosing set name.
+    datatype: json
+    applies_to: [ConceptualObject, Drawing]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus GenericAttributes/GenericAttribute (spec13 3.3, 3.4; digest 2.12; FR-ING-009)
+    note: >-
+      Each list item is an object with the keys set, name, value, valueUri, units, unitsUri, format,
+      attributeUri, language, type, typeUri (absent keys mean the XML attribute was absent; a JSON null
+      value means the DEXPI null, i.e. Value omitted).
+  # --- source document and DEXPI model header ---------------------------------------------------
+  - name: documentKey
+    label: document key
+    definition: >-
+      A document key property is an identity property that gives the key that identifies the source
+      document across runs and from which all IRIs of the document are derived.
+    datatype: string
+    applies_to: [SourceDocument]
+    required: true
+    group: identity
+  - name: sourceSha256
+    label: source SHA256 digest
+    definition: >-
+      A source SHA256 digest property is a provenance property that gives the hexadecimal SHA-256 digest of
+      the bytes of the input file.
+    datatype: string
+    applies_to: [SourceDocument]
+    required: true
+    group: provenance
+  - name: fileFormat
+    label: file format
+    definition: >-
+      A file format property is a provenance property that gives the serialisation family that the
+      reader detected for the input file.
+    datatype: string
+    enumeration: fileFormat
+    applies_to: [SourceDocument]
+    required: true
+    group: provenance
+  - name: application
+    label: application
+    definition: An application property is a header property that gives the PlantInformation Application value.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@Application (spec13 4.3, p. 38; digest 2.2)
+  - name: applicationVersion
+    label: application version
+    definition: >-
+      An application version property is a header property that gives the PlantInformation
+      ApplicationVersion value as declared in the file.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@ApplicationVersion (spec13 4.3, p. 38; digest 2.2)
+  - name: schemaVersion
+    label: schema version
+    definition: >-
+      A schema version property is a header property that gives the PlantInformation SchemaVersion
+      value as declared in the file.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@SchemaVersion (spec13 4.3; XSD L1283; digest 1.3, 2.2)
+  - name: originatingSystem
+    label: originating system
+    definition: >-
+      An originating system property is a header property that gives the name of the CAE system that
+      exported the file.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: DexpiModel.OriginatingSystemName, Proteus PlantInformation@OriginatingSystem (spec13 4.3.5, p. 42)
+  - name: originatingSystemVendor
+    label: originating system vendor
+    definition: >-
+      An originating system vendor property is a header property that gives the vendor of the CAE
+      system that exported the file.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: DexpiModel.OriginatingSystemVendorName (spec13 4.3.6, p. 42)
+  - name: originatingSystemVersion
+    label: originating system version
+    definition: >-
+      An originating system version property is a header property that gives the version of the CAE
+      system that exported the file.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: DexpiModel.OriginatingSystemVersion (spec13 4.3.7, p. 43)
+  - name: exportDate
+    label: export date
+    definition: >-
+      An export date property is a header property that gives the date part of the export time, kept
+      as the verbatim lexical form of the source.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: DexpiModel.ExportDateTime, Proteus PlantInformation@Date (spec13 4.3.4, p. 41)
+    note: Kept verbatim so that the category A rules can report invalid or time-zoned values (digest 2.2).
+  - name: exportTime
+    label: export time
+    definition: >-
+      An export time property is a header property that gives the time part of the export time, kept
+      as the verbatim lexical form of the source.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: DexpiModel.ExportDateTime, Proteus PlantInformation@Time (spec13 4.3.4, p. 41)
+  - name: units
+    label: units
+    definition: A units property is a header property that gives the PlantInformation Units value.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@Units (XSD LengthUnitsType, L108; digest 2.14)
+  - name: discipline
+    label: discipline
+    definition: A discipline property is a header property that gives the PlantInformation Discipline value.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@Discipline (spec13 4.3, p. 38)
+  - name: is3d
+    label: is 3D
+    definition: An is 3D property is a header property that gives the verbatim PlantInformation Is3D value.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@Is3D (spec13 4.3, p. 38)
+  - name: projectName
+    label: project name
+    definition: A project name property is a metadata property that gives the name of the project.
+    datatype: string
+    applies_to: [DexpiModel, MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: PlantInformation@ProjectName (XSD; digest 2.13); MetaData.ProjectName (spec13 5.2, tables)
+  - name: projectCode
+    label: project code
+    definition: A project code property is a header property that gives the PlantInformation ProjectCode value.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@ProjectCode (XSD; digest 2.2)
+  - name: companyName
+    label: company name
+    definition: A company name property is a header property that gives the PlantInformation CompanyName value.
+    datatype: string
+    applies_to: [DexpiModel]
+    required: false
+    group: header
+    dexpi_attribute: PlantInformation@CompanyName (XSD; digest 2.2)
+  # --- drawing metadata ----------------------------------------------------------------------
+  - name: drawingName
+    label: drawing name
+    definition: A drawing name property is a metadata property that gives the name of the drawing.
+    datatype: string
+    applies_to: [Drawing, MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: Proteus Drawing@Name (XSD L1000-1030; digest 2.13); MetaData.DrawingName (spec13 5.2, tables)
+  - name: drawingType
+    label: drawing type
+    definition: A drawing type property is a metadata property that gives the Proteus Drawing Type value.
+    datatype: string
+    applies_to: [Drawing]
+    required: false
+    group: metadata
+    dexpi_attribute: Proteus Drawing@Type (fixed "PID" in the XSD; digest 2.13)
+  - name: drawingRevision
+    label: drawing revision
+    definition: A drawing revision property is a metadata property that gives the Proteus Drawing Revision value.
+    datatype: string
+    applies_to: [Drawing]
+    required: false
+    group: metadata
+    dexpi_attribute: Proteus Drawing@Revision (XSD; digest 2.13)
+  - name: drawingTitle
+    label: drawing title
+    definition: A drawing title property is a metadata property that gives the Proteus Drawing Title value.
+    datatype: string
+    applies_to: [Drawing]
+    required: false
+    group: metadata
+    dexpi_attribute: Proteus Drawing@Title (XSD; digest 2.13)
+  - name: drawingNumber
+    label: drawing number
+    definition: A drawing number property is a metadata property that gives the number of the drawing.
+    datatype: string
+    applies_to: [MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: MetaData.DrawingNumber (spec13 5.2, p. 46, tables; digest 2.13)
+  - name: revisionNumber
+    label: revision number
+    definition: A revision number property is a metadata property that gives the revision number of the drawing.
+    datatype: string
+    applies_to: [MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: MetaData.RevisionNumber (spec13 5.2, tables)
+  - name: creationDateRepresentation
+    label: creation date representation
+    definition: >-
+      A creation date representation property is a metadata property that gives the creation date of
+      the drawing as the free string of the source.
+    datatype: string
+    applies_to: [MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: MetaData.CreationDateRepresentation (spec13 5.2, tables; a free string, digest 2.13)
+  - name: lastModificationDateRepresentation
+    label: last modification date representation
+    definition: >-
+      A last modification date representation property is a metadata property that gives the last
+      modification date of the drawing as the free string of the source.
+    datatype: string
+    applies_to: [MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: MetaData.LastModificationDateRepresentation (spec13 5.2, tables)
+  - name: approvalDateRepresentation
+    label: approval date representation
+    definition: >-
+      An approval date representation property is a metadata property that gives the approval date of
+      the drawing as the free string of the source.
+    datatype: string
+    applies_to: [MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: MetaData.ApprovalDateRepresentation (spec13 5.2, tables)
+  - name: projectNumber
+    label: project number
+    definition: A project number property is a metadata property that gives the number of the project.
+    datatype: string
+    applies_to: [MetaData]
+    required: false
+    group: metadata
+    dexpi_attribute: MetaData.ProjectNumber (spec13 5.2, tables)
+  # --- off-page connector references (schema 0.2.0) ------------------------------------------
+  - name: referencedConnectorNumber
+    label: referenced connector number
+    definition: >-
+      A referenced connector number property is an identification property that gives the number of
+      the off page connector on another drawing that a connector reference points to.
+    datatype: string
+    applies_to: [PipeOffPageConnectorReference, SignalOffPageConnectorReference]
+    required: false
+    group: identification
+    dexpi_attribute: >-
+      ReferencedConnectorNumber of PipeOffPageConnectorReferenceByNumber (spec13 8.49.2, p. 824;
+      spec14 8.49) and SignalOffPageConnectorReferenceByNumber (spec13 9.33.2, p. 1013; spec14 9.34.2,
+      p. 996) (tables)
+  - name: referencedDrawingNumber
+    label: referenced drawing number
+    definition: >-
+      A referenced drawing number property is an identification property that gives the number of the
+      other drawing on which the referenced off page connector is.
+    datatype: string
+    applies_to: [PipeOffPageConnectorReference, SignalOffPageConnectorReference]
+    required: false
+    group: identification
+    dexpi_attribute: >-
+      ReferencedDrawingNumber of PipeOffPageConnectorReferenceByNumber (spec13 8.49.3, p. 824) and
+      SignalOffPageConnectorReferenceByNumber (spec13 9.33.3, p. 1013; spec14 9.34.3, p. 997) (tables)
+  # --- tags and identifying numbers (each class names one as its identifier_property) ------------
+  - name: tagName
+    label: tag name
+    definition: A tag name property is an identification property that gives the tag of a tagged plant item.
+    datatype: string
+    applies_to: [Equipment]
+    required: false
+    group: identification
+    dexpi_attribute: TaggedPlantItem.TagName (spec13 7.147, p. 676, tables; digest 2.11)
+  - name: tagNamePrefix
+    label: tag name prefix
+    definition: A tag name prefix property is an identification property that gives the prefix part of a tag.
+    datatype: string
+    applies_to: [Equipment]
+    required: false
+    group: identification
+    dexpi_attribute: TaggedPlantItem.TagNamePrefix (spec13 7.147, tables)
+  - name: tagNameSequenceNumber
+    label: tag name sequence number
+    definition: >-
+      A tag name sequence number property is an identification property that gives the sequence
+      number part of a tag.
+    datatype: string
+    applies_to: [Equipment]
+    required: false
+    group: identification
+    dexpi_attribute: TaggedPlantItem.TagNameSequenceNumber (spec13 7.147, tables)
+  - name: tagNameSuffix
+    label: tag name suffix
+    definition: A tag name suffix property is an identification property that gives the suffix part of a tag.
+    datatype: string
+    applies_to: [Equipment]
+    required: false
+    group: identification
+    dexpi_attribute: TaggedPlantItem.TagNameSuffix (spec13 7.147, tables)
+  - name: subTagName
+    label: sub tag name
+    definition: >-
+      A sub tag name property is an identification property that gives the sub tag of a nozzle or of
+      a component of an instrumentation system.
+    datatype: string
+    applies_to: [Nozzle, ActuatingSystemComponent, MeasuringSystemComponent]
+    required: false
+    group: identification
+    dexpi_attribute: >-
+      Nozzle.SubTagName (spec13 7.107.7, p. 542; digest 2.11); SubTagName of ControlledActuator,
+      Positioner and OperatedValveReference (spec13 9.6.5, 9.19.3, 9.18.2) and of PrimaryElement and
+      Transmitter (spec13 9.20.2, 9.34.3; spec14 9.16.2, 9.35.3) (tables)
+  - name: lineNumber
+    label: line number
+    definition: A line number property is an identification property that gives the line number of a piping network system.
+    datatype: string
+    applies_to: [PipingNetworkSystem]
+    required: false
+    group: identification
+    dexpi_attribute: PipingNetworkSystem.LineNumber (spec13 8.56, tables)
+  - name: segmentNumber
+    label: segment number
+    definition: A segment number property is an identification property that gives the number of a piping network segment.
+    datatype: string
+    applies_to: [PipingNetworkSegment]
+    required: false
+    group: identification
+    dexpi_attribute: PipingNetworkSegment.SegmentNumber (spec13 8.54, tables)
+  - name: pipingComponentNumber
+    label: piping component number
+    definition: >-
+      A piping component number property is an identification property that gives the number of a
+      piping component.
+    datatype: string
+    applies_to: [PipingComponent]
+    required: false
+    group: identification
+    dexpi_attribute: PipingComponentNumber (defined on 5 PipingComponent subclasses in spec13, tables; which ones is listed there)
+  - name: processInstrumentationFunctionNumber
+    label: process instrumentation function number
+    definition: >-
+      A process instrumentation function number property is an identification property that gives the
+      number of a process instrumentation function.
+    datatype: string
+    applies_to: [ProcessInstrumentationFunction]
+    required: false
+    group: identification
+    dexpi_attribute: ProcessInstrumentationFunction.ProcessInstrumentationFunctionNumber (spec13 9.22.11, p. 979; digest 2.10)
+  - name: processInstrumentationFunctionCategory
+    label: process instrumentation function category
+    definition: >-
+      A process instrumentation function category property is a classification property that gives
+      the category letters of a process instrumentation function.
+    datatype: string
+    applies_to: [ProcessInstrumentationFunction]
+    required: false
+    group: dexpi
+    dexpi_attribute: ProcessInstrumentationFunction.ProcessInstrumentationFunctionCategory (spec13 9.22, tables)
+  - name: processInstrumentationFunctions
+    label: process instrumentation function letters
+    definition: >-
+      A process instrumentation function letters property is a classification property that gives the
+      function letters of a process instrumentation function.
+    datatype: string
+    applies_to: [ProcessInstrumentationFunction]
+    required: false
+    group: dexpi
+    dexpi_attribute: ProcessInstrumentationFunction.ProcessInstrumentationFunctions (spec13 9.22, tables; a data attribute despite its plural name)
+  - name: instrumentationLoopFunctionNumber
+    label: instrumentation loop function number
+    definition: >-
+      An instrumentation loop function number property is an identification property that gives the
+      number of an instrumentation loop function.
+    datatype: string
+    applies_to: [InstrumentationLoopFunction]
+    required: false
+    group: identification
+    dexpi_attribute: InstrumentationLoopFunction.InstrumentationLoopFunctionNumber (spec13 9.15.2, p. 948)
+  - name: processSignalGeneratingFunctionNumber
+    label: process signal generating function number
+    definition: >-
+      A process signal generating function number property is an identification property that gives
+      the number of a process signal generating function.
+    datatype: string
+    applies_to: [ProcessSignalGeneratingFunction]
+    required: false
+    group: identification
+    dexpi_attribute: ProcessSignalGeneratingFunction.ProcessSignalGeneratingFunctionNumber (spec13 9.23, tables)
+  - name: actuatingFunctionNumber
+    label: actuating function number
+    definition: >-
+      An actuating function number property is an identification property that gives the number of an
+      actuating function.
+    datatype: string
+    applies_to: [ActuatingFunction]
+    required: false
+    group: identification
+    dexpi_attribute: ActuatingFunction.ActuatingFunctionNumber (spec13 9.4.2, p. 924, tables)
+  - name: actuatingSystemNumber
+    label: actuating system number
+    definition: >-
+      An actuating system number property is an identification property that gives the number of an
+      actuating system.
+    datatype: string
+    applies_to: [ActuatingSystem]
+    required: false
+    group: identification
+    dexpi_attribute: ActuatingSystem.ActuatingSystemNumber (spec13 9.5, tables)
+  - name: measuringSystemNumber
+    label: measuring system number
+    definition: >-
+      A measuring system number property is an identification property that gives the number of a
+      measuring system.
+    datatype: string
+    applies_to: [MeasuringSystem]
+    required: false
+    group: identification
+    dexpi_attribute: ProcessSignalGeneratingSystem.ProcessSignalGeneratingSystemNumber (spec13 9.24.4, p. 994, tables); 1.4 attribute name UNVERIFIED
+  # --- piping data ---------------------------------------------------------------------------
+  - name: fluidCode
+    label: fluid code
+    definition: A fluid code property is a process property that gives the fluid code of a piping element.
+    datatype: string
+    applies_to: [PipingNetworkSystem, PipingNetworkSegment, PipingComponent]
+    required: false
+    group: dexpi
+    dexpi_attribute: FluidCode on PipingNetworkSystem, PipingNetworkSegment, PipingComponent (spec13 8.56, 8.54, 8.52, tables)
+  - name: pipingClassCode
+    label: piping class code
+    definition: A piping class code property is a process property that gives the piping class code of a piping element.
+    datatype: string
+    applies_to: [PipingNetworkSystem, PipingNetworkSegment]
+    required: false
+    group: dexpi
+    dexpi_attribute: PipingClassCode on PipingNetworkSystem and PipingNetworkSegment (spec13 8.56, 8.54, tables)
+  - name: flowDirection
+    label: flow direction
+    definition: >-
+      A flow direction property is a process property that gives the verbatim
+      PipingNetworkSegmentFlowClassification literal of a segment.
+    datatype: string
+    applies_to: [PipingNetworkSegment]
+    required: false
+    group: dexpi
+    dexpi_attribute: PipingNetworkSegment.FlowDirection, generic attribute FlowDirectionSpecialization (spec13 8.54.4, p. 838; digest 2.6)
+  - name: dualFlow
+    label: dual flow
+    definition: >-
+      A dual flow property is a process property that gives the Proteus DualFlow attribute of a
+      segment.
+    datatype: boolean
+    applies_to: [PipingNetworkSegment]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus PipingNetworkSegment@DualFlow (XSD L1818; digest 2.6)
+  - name: nodeIndex
+    label: node index
+    definition: >-
+      A node index property is a provenance property that gives the zero-based position of a
+      connection node within its owner's ConnectionPoints element.
+    datatype: integer
+    applies_to: [ConnectionNode]
+    required: false
+    group: provenance
+    dexpi_attribute: position of Node in ConnectionPoints (spec13 8.58.2, p. 879; digest 2.8; FR-MOD-006)
+  - name: nodeType
+    label: node type
+    definition: A node type property is a classification property that gives the verbatim Proteus Type of a node.
+    datatype: string
+    enumeration: nodeType
+    applies_to: [ConnectionNode]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus Node@Type (XSD L1222; spec13 8.57.1, p. 875 requires "process" for PipingNodes)
+  - name: nodeFunction
+    label: node function
+    definition: A node function property is a classification property that gives the Proteus Function of a node.
+    datatype: string
+    enumeration: nodeFunction
+    applies_to: [ConnectionNode]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus Node@Function (XSD L1231)
+  - name: nodeFlow
+    label: node flow
+    definition: A node flow property is a classification property that gives the Proteus Flow of a node.
+    datatype: string
+    enumeration: nodeFlow
+    applies_to: [ConnectionNode]
+    required: false
+    group: dexpi
+    dexpi_attribute: Proteus Node@Flow (XSD L1241; not used in the official examples, digest 2.7)
+  # --- unresolved references (FR-ING-007) ----------------------------------------------------
+  - name: referenceAttribute
+    label: reference attribute
+    definition: >-
+      A reference attribute property is a diagnostic property that names the source attribute that
+      holds an unresolved reference.
+    datatype: string
+    enumeration: referenceAttribute
+    applies_to: [UnresolvedReference]
+    required: true
+    group: diagnostic
+  - name: referenceValue
+    label: reference value
+    definition: >-
+      A reference value property is a diagnostic property that gives the verbatim value of an
+      unresolved reference.
+    datatype: string
+    applies_to: [UnresolvedReference]
+    required: true
+    group: diagnostic
+  - name: unresolvedReason
+    label: unresolved reason
+    definition: >-
+      An unresolved reason property is a diagnostic property that states why a reference could not be
+      resolved.
+    datatype: string
+    enumeration: unresolvedReason
+    applies_to: [UnresolvedReference]
+    required: true
+    group: diagnostic
+  # --- relationship properties ---------------------------------------------------------------
+  - name: order
+    label: order
+    definition: >-
+      An order property is an edge property that gives the one-based position of a part within its
+      composition, in document order.
+    datatype: integer
+    applies_to: [HAS_ITEM, HAS_PIPE]
+    required: true
+    group: edge
+  - name: flowRole
+    label: flow role
+    definition: >-
+      A flow role property is an edge property that marks a node as the flow-in or flow-out node of
+      its owner.
+    datatype: string
+    enumeration: flowRole
+    applies_to: [HAS_NODE]
+    required: false
+    group: edge
+    dexpi_attribute: Proteus ConnectionPoints@FlowIn and @FlowOut (XSD L930; digest 2.7)
+    note: >-
+      The canonical model holds FlowIn and FlowOut as references from the node owner to the node
+      (referenceAttribute FlowIn and FlowOut), so a bad index becomes an UnresolvedReference; the
+      builder writes the resolved ones as this property.
+  - name: referenceForm
+    label: reference form
+    definition: >-
+      A reference form property is an edge property that states whether the end of a segment or
+      signal line was referenced by XML ID or by the Proteus tag form.
+    datatype: string
+    enumeration: referenceForm
+    applies_to: [HAS_SOURCE_ITEM, HAS_TARGET_ITEM]
+    required: true
+    group: edge
+  - name: declaredBy
+    label: declared by
+    definition: >-
+      A declared by property is an edge property that states whether the forward association, the
+      inverse association or both were present in the source.
+    datatype: string
+    enumeration: declaredBy
+    applies_to: [INCLUDES_FUNCTION, HAS_LOGICAL_START, HAS_LOGICAL_END, HAS_SENSING_LOCATION, HAS_ACTUATING_LOCATION, FULFILLED_BY,
+      REFERS_TO]
+    required: true
+    group: edge
+  - name: associationType
+    label: association type
+    definition: >-
+      An association type property is an edge property that gives the verbatim Type of a Proteus
+      Association that no more specific relationship type covers.
+    datatype: string
+    applies_to: [ASSOCIATED_WITH]
+    required: true
+    group: edge
+    dexpi_attribute: Proteus Association@Type (XSD enumeration of 53 values in the 4.1, 4.1.1 RC1 and 4.2 XSDs, counted in review 025 section 2; L478; digest 2.10)
+  - name: directionEvidence
+    label: direction evidence
+    definition: >-
+      A direction evidence property is an edge property that names the source construct from which a
+      flow direction was read.
+    datatype: string
+    enumeration: directionEvidence
+    applies_to: [FLOWS_TO]
+    required: true
+    group: edge
+
+classes:
+  # ===================================================================== analyser-internal
+  - name: SourceDocument
+    label: source document
+    definition: >-
+      A source document is an input artefact that the analyser read, that holds the DEXPI data of one
+      file, and from which every element of the file's KG was built.
+    abstract: false
+    parents: []
+    properties: [documentKey, sourceSha256, fileFormat]
+    internal:
+      reason: >-
+        Represents the input file for provenance and version reporting (CQ-21, FR-KG-004); it plays
+        the role of a PROV-O Entity (prov-o). DEXPI has no class for a file.
+  - name: UnresolvedReference
+    label: unresolved reference
+    definition: >-
+      An unresolved reference is a diagnostic record that stands for a reference in the source whose
+      target the reader could not find, and that keeps the reference value for reporting.
+    abstract: false
+    parents: []
+    properties: [referenceAttribute, referenceValue, unresolvedReason]
+    internal:
+      reason: >-
+        Keeps dangling FromID, ToID, ItemID, FromNode and ToNode references, and associations that
+        reference by a form v1 does not resolve, explicit instead of dropping them (FR-ING-007, CQ-15,
+        CQ-26; ADR-0008 stage 4). DEXPI has no class for a broken reference.
+  # ===================================================================== DEXPI model header
+  - name: DexpiModel
+    label: DEXPI model
+    definition: >-
+      A DEXPI model is a data container that corresponds to one DEXPI document, and that carries the
+      export header and the conceptual content of that document.
+    abstract: false
+    parents: []
+    properties: [application, applicationVersion, schemaVersion, originatingSystem, originatingSystemVendor,
+      originatingSystemVersion, exportDate, exportTime, units, discipline, is3d, projectName, projectCode, companyName]
+    dexpi:
+      concept: DexpiModel
+      kind: class
+      spec: ['spec13 4.3, p. 38 (tables)', 'spec14 4.4, p. 45 (tables)']
+      serialisation: 'Proteus <PlantModel> root with <PlantInformation> (spec13 4.3.1, digest 2.1); DEXPI XML Core/EngineeringModel object (digest 4 item 3)'
+      note: >-
+        DEXPI's ConceptualModel (spec13 4.2) has no Proteus element of its own (digest 2.1), so its
+        parts attach directly to the DexpiModel node through HAS_PLANT_ITEM and HAS_METADATA.
+  - name: Drawing
+    label: drawing
+    definition: >-
+      A drawing is a graphical representation that shows the conceptual content of a DEXPI model as a
+      P&ID sheet.
+    abstract: false
+    parents: []
+    properties: [drawingName, drawingType, drawingRevision, drawingTitle, genericAttributes]
+    dexpi:
+      concept: Diagram
+      kind: class
+      spec: ['spec13 4.3.3, p. 40 (DexpiModel.Diagram; digest 2.1, 2.13)']
+      serialisation: Proteus <Drawing> child of <PlantModel> (XSD L1000-1030)
+      note: The Diagram class itself is in the graphics package, which the brief 018 tables list only partly.
+  # ===================================================================== DEXPI conceptual objects
+  - name: ConceptualObject
+    label: conceptual object
+    definition: >-
+      A conceptual object is a DEXPI model element that belongs to the conceptual content of a DEXPI
+      model, as opposed to its graphics.
+    abstract: true
+    parents: []
+    properties: [dexpiClass, dexpiClassUri, componentName, persistentIdentifier, persistentIdentifierContext, genericAttributes]
+    dexpi:
+      concept: ConceptualObject
+      kind: abstract-class
+      spec: ['spec14 (abstract base class of all classes used in a ConceptualModel; tables, dexpi_1_4.yaml)']
+      note: >-
+        Introduced in DEXPI 1.4; DEXPI 1.3 has no common root class (tables). Used here as the one
+        root of the DEXPI-derived classes so that generic relationships have a single domain and range
+        (OOPS! P19).
+  - name: MetaData
+    label: metadata
+    definition: >-
+      A metadata is a conceptual object that holds the administrative data of a DEXPI model, such as
+      drawing number, revision and dates.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [drawingNumber, drawingName, revisionNumber, creationDateRepresentation,
+      lastModificationDateRepresentation, approvalDateRepresentation, projectName, projectNumber]
+    dexpi:
+      concept: MetaData
+      kind: class
+      spec: ['spec13 5.2, p. 46 (tables); 5.2.1, p. 45 (digest 2.13)', 'spec14 5.2, p. 60 (tables)']
+      serialisation: Proteus <MetaData> under <PlantModel> (XSD L1306, maxOccurs 1)
+      rdl_uri: http://sandbox.dexpi.org/rdl/MetaData
+  - name: PlantStructureItem
+    label: plant structure item
+    definition: >-
+      A plant structure item is a conceptual object that names a level of the plant breakdown
+      structure, such as a plant section or a plant area.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: []
+    dexpi:
+      concept: PlantStructureItem
+      kind: abstract-class
+      spec: ['spec13 6.9, p. 101 (tables)', 'spec14 6.9, p. 115 (tables)']
+      serialisation: Proteus <PlantStructureItem> (XSD PlantModel sequence, L1391)
+      note: Abstract in DEXPI; concrete here, the DEXPI subclass (e.g. PlantSection) is in dexpiClass.
+  - name: Equipment
+    label: equipment
+    definition: >-
+      An equipment is a conceptual object that is serialised as a Proteus Equipment element and that
+      is not a chamber, such as a pump, a vessel or an equipment component.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [tagName, tagNamePrefix, tagNameSequenceNumber, tagNameSuffix]
+    identifier_property: tagName
+    dexpi:
+      concept: Equipment
+      kind: abstract-class
+      spec: ['spec13 7.74, p. 390 (tables); TaggedPlantItem 7.147, p. 676', 'spec14 7.76, p. 390 (tables)']
+      serialisation: Proteus <Equipment> (XSD L1666)
+      note: >-
+        DEXPI Equipment is abstract; the concrete DEXPI class (Pump, Vessel, ...) is in dexpiClass and
+        dexpiClassUri (ADR-0004: KG classes follow the serialisation structure, not the full DEXPI
+        class tree). Nested equipment components (e.g. motors as components) are also <Equipment>
+        elements and are mapped here.
+  - name: Chamber
+    label: chamber
+    definition: >-
+      A chamber is a conceptual object that is a separately described space inside an equipment, and
+      that is serialised as a nested Proteus Equipment element.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: []
+    dexpi:
+      concept: Chamber
+      kind: class
+      spec: ['spec13 7.21, p. 206 (tables)', 'spec14 7.22, p. 216 (tables)']
+      serialisation: nested Proteus <Equipment> with ComponentClass Chamber (tables)
+      rdl_uri: http://data.posccaesar.org/rdl/RDS903151421
+  - name: PipingNodeOwner
+    label: piping node owner
+    definition: >-
+      A piping node owner is a conceptual object that owns piping nodes at which piping connections
+      can attach.
+    abstract: true
+    parents: [ConceptualObject]
+    properties: []
+    dexpi:
+      concept: PipingNodeOwner
+      kind: abstract-class
+      spec: ['spec13 8.58, p. 878 (tables)', 'spec14 8.58, p. 851 (tables)']
+  - name: Nozzle
+    label: nozzle
+    definition: >-
+      A nozzle is a piping node owner that belongs to an equipment and through which piping attaches
+      to that equipment.
+    abstract: false
+    parents: [PipingNodeOwner]
+    properties: [subTagName]
+    identifier_property: subTagName
+    dexpi:
+      concept: Nozzle
+      kind: class
+      spec: ['spec13 7.107, p. 537 (tables)', 'spec14 7.112, p. 533 (tables)']
+      serialisation: Proteus <Nozzle> (XSD L1732), identified by tag, never by ComponentClass (FR-ING-013)
+      rdl_uri: http://data.posccaesar.org/rdl/RDS415214
+  - name: PipingNetworkSystem
+    label: piping network system
+    definition: >-
+      A piping network system is a conceptual object that groups the piping network segments of one
+      line or piping system.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [lineNumber, fluidCode, pipingClassCode]
+    identifier_property: lineNumber
+    dexpi:
+      concept: PipingNetworkSystem
+      kind: class
+      spec: ['spec13 8.56, p. 859 (tables)', 'spec14 8.56, p. 832 (tables)']
+      serialisation: Proteus <PipingNetworkSystem> (XSD L1775)
+      rdl_uri: http://data.posccaesar.org/rdl/RDS270359
+  - name: PipingNetworkSegment
+    label: piping network segment
+    definition: >-
+      A piping network segment is a conceptual object that is a stretch of piping limited by nodes,
+      breaks or connectors, and that holds an ordered sequence of items and pipes.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [segmentNumber, fluidCode, pipingClassCode, flowDirection, dualFlow]
+    identifier_property: segmentNumber
+    dexpi:
+      concept: PipingNetworkSegment
+      kind: class
+      spec: ['spec13 8.54, p. 834 (tables); 8.54.1 (digest 2.6)', 'spec14 8.54, p. 807 (tables)']
+      serialisation: Proteus <PipingNetworkSegment> (XSD L1818)
+      rdl_uri: http://data.posccaesar.org/rdl/RDS267704
+  - name: PipingNetworkSegmentItem
+    label: piping network segment item
+    definition: >-
+      A piping network segment item is a conceptual object that occupies a position in the ordered
+      item sequence of a piping network segment.
+    abstract: true
+    parents: [ConceptualObject]
+    properties: []
+    dexpi:
+      concept: PipingNetworkSegmentItem
+      kind: abstract-class
+      spec: ['spec13 8.55, p. 858 (tables)', 'spec14 8.55, p. 831 (tables)']
+  - name: PipingComponent
+    label: piping component
+    definition: >-
+      A piping component is a piping network segment item that is an inline piping part, such as a
+      valve, a reducer or a tee.
+    abstract: false
+    parents: [PipingNetworkSegmentItem, PipingNodeOwner]
+    properties: [pipingComponentNumber, fluidCode]
+    identifier_property: pipingComponentNumber
+    dexpi:
+      concept: PipingComponent
+      kind: abstract-class
+      spec: ['spec13 8.52, p. 827 (tables)', 'spec14 8.52, p. 798 (tables)']
+      serialisation: Proteus <PipingComponent> (XSD L1746)
+      note: Abstract in DEXPI; the concrete class (e.g. a valve class) is in dexpiClass.
+  - name: PipeOffPageConnector
+    label: pipe off page connector
+    definition: >-
+      A pipe off page connector is a piping network segment item that marks where piping continues on
+      another drawing.
+    abstract: false
+    parents: [PipingNetworkSegmentItem, PipingNodeOwner]
+    properties: []
+    dexpi:
+      concept: PipeOffPageConnector
+      kind: abstract-class
+      spec: ['spec13 8.46, p. 817 (tables); subclasses 8.24, 8.27 (digest 2.9)', 'spec14 8.46, p. 786 (tables)']
+      serialisation: Proteus <PipeOffPageConnector>
+  - name: PropertyBreak
+    label: property break
+    definition: >-
+      A property break is a piping network segment item that marks a point where a piping property,
+      such as the piping class, changes.
+    abstract: false
+    parents: [PipingNetworkSegmentItem, PipingNodeOwner]
+    properties: []
+    dexpi:
+      concept: PropertyBreak
+      kind: class
+      spec: ['spec13 8.63, p. 885 (tables)', 'spec14 8.63, p. 857 (tables)']
+      serialisation: Proteus <PropertyBreak>
+      rdl_uri: http://sandbox.dexpi.org/rdl/PropertyBreak
+  - name: Pipe
+    label: pipe
+    definition: >-
+      A pipe is a conceptual object that is a piping connection between two neighbouring elements of a
+      piping network segment.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: []
+    dexpi:
+      concept: Pipe
+      kind: class
+      spec: ['spec13 8.41, p. 804 (tables); PipingConnection 8.53; serialisation 8.54.3, p. 838', 'spec14 8.41, p. 776 (tables)']
+      serialisation: Proteus <CenterLine> child of <PipingNetworkSegment> (ID optional, XSD L866)
+  - name: ConnectionNode
+    label: connection node
+    definition: >-
+      A connection node is a conceptual object that is one Proteus connection point of an element, at
+      which a piping connection or a signal line can attach.
+    abstract: true
+    parents: [ConceptualObject]
+    properties: [nodeIndex, nodeType, nodeFunction, nodeFlow]
+    internal:
+      reason: >-
+        Common parent of the DEXPI PipingNode and the Proteus signal node (schema 0.2.0), so that
+        HAS_NODE, HAS_SOURCE_NODE and HAS_TARGET_NODE have one range class (OOPS! P19). DEXPI has no
+        class that covers both: Proteus serialises both as ConnectionPoints/Node and tells them apart
+        by Node@Type (Proteus-4.1.1rc1 L1199, L1222; digest 2.6, 2.8).
+  - name: PipingNode
+    label: piping node
+    definition: >-
+      A piping node is a connection node that is a connection point of a piping node owner, at which
+      a piping connection or segment end attaches.
+    abstract: false
+    parents: [ConnectionNode]
+    properties: []
+    dexpi:
+      concept: PipingNode
+      kind: class
+      spec: ['spec13 8.57, p. 874 (tables); 8.58.2, p. 879 (digest 2.8)', 'spec14 8.57, p. 847 (tables)']
+      serialisation: Proteus ConnectionPoints/Node except the owner node at index 0 and the nodes with Type "signal" (XSD L1199)
+      note: >-
+        Nodes with Type "process", "unspecified", no Type or an invalid Type are mapped here, with
+        nodeType kept verbatim, so that rules can report connections that point at a non-process node
+        (spec13 8.57.1; CQ-26). Nodes with Type "signal" are SignalNode (schema 0.2.0).
+  - name: SignalNode
+    label: signal node
+    definition: >-
+      A signal node is a connection node that is a connection point at which a signal line attaches,
+      on an instrumentation function, a system component or a piping element.
+    abstract: false
+    parents: [ConnectionNode]
+    properties: []
+    dexpi:
+      concept: Proteus Node with Type signal
+      kind: serialisation
+      spec: ['Proteus-4.1.1rc1 Node@Type, L1222 (digest 2.6)', 'spec13 8.58.2, p. 879 (ConnectionPoints, node index 0 is the owner node)']
+      serialisation: ConnectionPoints/Node with Type "signal" (except index 0), on ProcessInstrumentationFunction, ActuatingSystemComponent, Nozzle and PipingComponent elements
+      note: >-
+        DEXPI 1.3 and 1.4 define no class for it (tables); the Proteus <Connection> of an
+        <InformationFlow> points at such nodes by FromNode and ToNode. Seen on 32 instrumentation
+        function nodes, 26 nozzle nodes, 6 piping component nodes and 4 actuating system component
+        nodes of the public examples C01, C02 and C03 (public-examples inventory; counted in brief 035).
+  - name: ProcessInstrumentationFunction
+    label: process instrumentation function
+    definition: >-
+      A process instrumentation function is a conceptual object that states a requirement for
+      instrumentation or control relating to process engineering.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [processInstrumentationFunctionNumber, processInstrumentationFunctionCategory, processInstrumentationFunctions]
+    identifier_property: processInstrumentationFunctionNumber
+    dexpi:
+      concept: ProcessInstrumentationFunction
+      kind: class
+      spec: ['spec13 9.22, p. 970 (tables; digest 2.10)', 'spec14 9.23, p. 953 (tables)']
+      serialisation: Proteus <ProcessInstrumentationFunction> (XSD L1920)
+      rdl_uri: http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction
+  - name: InstrumentationLoopFunction
+    label: instrumentation loop function
+    definition: >-
+      An instrumentation loop function is a conceptual object that is an identified collection of
+      process instrumentation functions that interact for a known purpose.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [instrumentationLoopFunctionNumber]
+    identifier_property: instrumentationLoopFunctionNumber
+    dexpi:
+      concept: InstrumentationLoopFunction
+      kind: class
+      spec: ['spec13 9.15, p. 946 (tables; digest 2.10)', 'spec14 9.15, p. 923 (tables)']
+      serialisation: Proteus <InstrumentationLoopFunction>
+      rdl_uri: http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction
+  - name: ProcessSignalGeneratingFunction
+    label: process signal generating function
+    definition: >-
+      A process signal generating function is a conceptual object that generates a signal from a
+      process variable at a sensing location.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [processSignalGeneratingFunctionNumber]
+    identifier_property: processSignalGeneratingFunctionNumber
+    dexpi:
+      concept: ProcessSignalGeneratingFunction
+      kind: class
+      spec: ['spec13 9.23, p. 986 (tables; digest 2.10)', 'spec14 9.24, p. 969 (tables)']
+      serialisation: Proteus <ProcessSignalGeneratingFunction> child of <ProcessInstrumentationFunction>
+      rdl_uri: http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction
+  - name: ActuatingFunction
+    label: actuating function
+    definition: >-
+      An actuating function is a conceptual object that acts on the process, for example by operating
+      a valve, as part of a process instrumentation function.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [actuatingFunctionNumber]
+    identifier_property: actuatingFunctionNumber
+    dexpi:
+      concept: ActuatingFunction
+      kind: class
+      spec: ['spec13 9.4, p. 923 (tables)', 'spec14 9.4, p. 898 (tables)']
+      serialisation: Proteus <ActuatingFunction> child of <ProcessInstrumentationFunction>
+      rdl_uri: http://sandbox.dexpi.org/rdl/ActuatingFunction
+  - name: SignalConveyingFunction
+    label: signal conveying function
+    definition: >-
+      A signal conveying function is a conceptual object that carries a signal from a logical start to
+      a logical end, such as a signal line.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: []
+    dexpi:
+      concept: SignalConveyingFunction
+      kind: class
+      spec: ['spec13 9.26, p. 997 (tables); subclass SignalLineFunction 9.29', 'spec14 9.27, p. 978 (tables)']
+      serialisation: Proteus <InformationFlow> (XSD L2077; digest 2.10)
+      rdl_uri: http://sandbox.dexpi.org/rdl/SignalConveyingFunction
+  - name: SignalOffPageConnector
+    label: signal off page connector
+    definition: >-
+      A signal off page connector is a conceptual object that marks where a signal continues on
+      another drawing.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: []
+    dexpi:
+      concept: SignalOffPageConnector
+      kind: abstract-class
+      spec: ['spec13 9.30, p. 1006 (tables); subclasses FlowIn/FlowOutSignalOffPageConnector']
+      serialisation: >-
+        child of <ProcessInstrumentationFunction>; the tables give the tag
+        InformationFlowOffPageConnector while digest 2.9 names <SignalOffPageConnector> (from the
+        Proteus 4.0.1 to 4.1 changelog); the reader must accept the tag the XSD of the file defines
+        (open issue in handoff 020)
+  - name: ActuatingSystem
+    label: actuating system
+    definition: >-
+      An actuating system is a conceptual object that is the physical equipment, such as an actuator
+      and positioner, that fulfils actuating functions.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [actuatingSystemNumber]
+    identifier_property: actuatingSystemNumber
+    dexpi:
+      concept: ActuatingSystem
+      kind: class
+      spec: ['spec13 9.5, p. 926 (tables)', 'spec14 9.5, p. 902 (tables)']
+      serialisation: Proteus <ActuatingSystem> (XSD PlantModel choice, L1391)
+      rdl_uri: http://sandbox.dexpi.org/rdl/ActuatingSystem
+  - name: MeasuringSystem
+    label: measuring system
+    definition: >-
+      A measuring system is a conceptual object that is the physical equipment, such as a primary
+      element and transmitter, that fulfils process signal generating functions.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [measuringSystemNumber]
+    identifier_property: measuringSystemNumber
+    dexpi:
+      concept: MeasuringSystem
+      kind: class
+      spec: ['spec13 9.24, p. 991 as ProcessSignalGeneratingSystem (tables)', 'spec14 9.18, p. 928 as MeasuringSystem (tables)']
+      version_names: {'1.3': ProcessSignalGeneratingSystem, '1.4': MeasuringSystem, '2.0': MeasuringSystem}
+      serialisation: Proteus <ProcessSignalGeneratingSystem> (4.1, 4.1.1) or <MeasuringSystem> (4.2) (digest 4 item 5)
+      rdl_uri: 'http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingSystem (1.3); http://sandbox.dexpi.org/rdl/MeasuringSystem (1.4)'
+      note: The KG uses the current name (1.4 and 2.x); the 1.3 name is mapped by the 1.3 reader profile (ADR-0003).
+
+  # ===================================================================== added in schema 0.2.0
+  - name: ActuatingSystemComponent
+    label: actuating system component
+    definition: >-
+      An actuating system component is a conceptual object that is a part of an actuating system, such
+      as a controlled actuator, a positioner or the reference to the operated valve.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [subTagName]
+    identifier_property: subTagName
+    dexpi:
+      concept: ActuatingSystem components (ControlledActuator, Positioner, OperatedValveReference, CustomActuatingSystemComponent)
+      kind: abstract-class
+      spec: ['spec13 9.6, p. 932; 9.8, p. 937; 9.18, p. 962; 9.19, p. 965 (tables)', 'spec14 9.6, p. 908; 9.8, p. 913; 9.20, p. 946; 9.21, p. 949 (tables)']
+      serialisation: Proteus <ActuatingSystemComponent> child of <ActuatingSystem>; the DEXPI class is in dexpiClass (tables, xml_tag)
+      note: >-
+        DEXPI has no common superclass of the four classes; the KG class follows the serialisation
+        structure (ADR-0004). An OperatedValveReference links to the operated valve by a "refers to"
+        association (REFERS_TO). 20 such elements in the public examples (C01, C03, I02 to I06, I12), plus 3 in
+        shape catalogues.
+  - name: MeasuringSystemComponent
+    label: measuring system component
+    definition: >-
+      A measuring system component is a conceptual object that is a part of a measuring system, such as
+      a primary element, a transmitter or a reference to an inline measuring element.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [subTagName]
+    identifier_property: subTagName
+    dexpi:
+      concept: MeasuringSystem components (1.3 PrimaryElement, Transmitter, InlinePrimaryElementReference, OfflinePrimaryElement, CustomProcessSignalGeneratingSystemComponent; 1.4 MeasuringElement, Transmitter, InlineMeasuringElementReference, OfflineMeasuringElement, SensorwellReference, CustomMeasuringSystemComponent)
+      kind: abstract-class
+      spec: ['spec13 9.9 to 9.20, 9.34 (tables)', 'spec14 9.9 to 9.19, 9.26, 9.35 (tables)']
+      version_names: {'1.3': ProcessSignalGeneratingSystemComponent, '1.4': MeasuringSystemComponent}
+      serialisation: Proteus <ProcessSignalGeneratingSystemComponent> (4.1, 4.1.1) or <MeasuringSystemComponent> (4.2), child of the measuring system element
+      note: Not in the public examples; added with ActuatingSystemComponent because the structure is the same (brief 035).
+  - name: PipeOffPageConnectorReference
+    label: pipe off page connector reference
+    definition: >-
+      A pipe off page connector reference is a conceptual object that identifies the pipe off page
+      connector on another drawing at which the piping continues.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [referencedConnectorNumber, referencedDrawingNumber]
+    dexpi:
+      concept: PipeOffPageConnectorReference
+      kind: abstract-class
+      spec: ['spec13 8.48, p. 821; subclasses 8.47, p. 819 and 8.49, p. 822 (tables)', 'spec14 8.48, p. 792 (tables)']
+      serialisation: Proteus <PipeOffPageConnectorReference> child of <PipeOffPageConnector>; the concrete class (ByNumber or ObjectReference) is in dexpiClass
+      note: 2 elements in the public examples (C02, P02), both PipeOffPageConnectorReferenceByNumber.
+  - name: SignalOffPageConnectorReference
+    label: signal off page connector reference
+    definition: >-
+      A signal off page connector reference is a conceptual object that identifies the signal off page
+      connector on another drawing at which the signal continues.
+    abstract: false
+    parents: [ConceptualObject]
+    properties: [referencedConnectorNumber, referencedDrawingNumber]
+    dexpi:
+      concept: SignalOffPageConnectorReference
+      kind: abstract-class
+      spec: ['spec13 9.32, p. 1010; subclasses 9.31 and 9.33 (tables)', 'spec14 9.33, p. 993 (tables)']
+      serialisation: >-
+        Proteus <SignalOffPageConnectorReference> (4.1.1 and 4.2 XSDs); the 1.3 tables give the tag
+        InformationFlowOffPageConnectorReference, which is not in the 4.1.1 XSD (dexpi-class-tables.md)
+      note: Not in the public examples; added with PipeOffPageConnectorReference because the structure is the same (brief 035).
+
+relationships:
+  # ===================================================================== analyser and header
+  - name: HAS_MODEL
+    rdf_name: hasModel
+    label: has model
+    definition: >-
+      A has model relationship is an analyser relationship that links a source document to the DEXPI
+      model it contains.
+    domain: SourceDocument
+    range: DexpiModel
+    directed: true
+    basis: analyser
+    composition: true
+    cardinality: {max_out: 1, max_in: 1}
+    provenance_element: the root element of the file
+    internal:
+      reason: Links the file artefact (SourceDocument) to its content; DEXPI has no file concept.
+  - name: HAS_METADATA
+    rdf_name: hasMetadata
+    label: has metadata
+    definition: >-
+      A has metadata relationship is a composition relationship that links a DEXPI model to its
+      metadata.
+    domain: DexpiModel
+    range: MetaData
+    directed: true
+    basis: spec
+    composition: true
+    cardinality: {max_out: 1}
+    provenance_element: the <MetaData> element
+    dexpi:
+      concept: ConceptualModel.MetaData
+      kind: composition
+      spec: ['spec13 4.2.4, p. 32 (tables)']
+  - name: HAS_DRAWING
+    rdf_name: hasDrawing
+    label: has drawing
+    definition: >-
+      A has drawing relationship is a composition relationship that links a DEXPI model to the drawing
+      that represents it.
+    domain: DexpiModel
+    range: Drawing
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the <Drawing> element
+    dexpi:
+      concept: DexpiModel.Diagram
+      kind: composition
+      spec: ['spec13 4.3.3, p. 40 (tables)']
+  - name: HAS_PLANT_ITEM
+    rdf_name: hasPlantItem
+    label: has plant item
+    definition: >-
+      A has plant item relationship is a composition relationship that links a DEXPI model to a
+      top-level conceptual object of its conceptual content.
+    domain: DexpiModel
+    range: ConceptualObject
+    range_includes: [Equipment, PipingNetworkSystem, ProcessInstrumentationFunction, InstrumentationLoopFunction,
+      ActuatingSystem, MeasuringSystem, PlantStructureItem, SignalConveyingFunction]
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the top-level child element of <PlantModel>
+    dexpi:
+      concept: ConceptualModel compositions (TaggedPlantItems, PipingNetworkSystems, ProcessInstrumentationFunctions, InstrumentationLoopFunctions, ActuatingSystems, ProcessSignalGeneratingSystems or MeasuringSystems, PlantStructureItems)
+      kind: composition
+      spec: ['spec13 4.2, p. 30; 4.2.9, p. 37 (tables)', 'spec14 4.2, p. 32 (tables)']
+      note: >-
+        A top-level <InformationFlow> is allowed by the Proteus XSD (PlantModel choice, L1391) but
+        DEXPI composes signal conveying functions in process instrumentation functions (spec13 9.22.17);
+        it is kept here so that no element is lost, and rules may report it.
+  - name: CONTAINS
+    rdf_name: contains
+    label: contains
+    definition: >-
+      A contains relationship is a composition relationship that links a conceptual object to a
+      conceptual object nested in it in the source when no more specific relationship type covers the
+      pair.
+    domain: ConceptualObject
+    range: ConceptualObject
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the nested child element
+    dexpi:
+      concept: composition attributes implemented by the XML hierarchy
+      kind: composition
+      spec: ['spec13 3.6 (as cited in notebook-review rows 8 and 12; locator not re-checked)']
+  # ===================================================================== equipment
+  - name: HAS_NOZZLE
+    rdf_name: hasNozzle
+    label: has nozzle
+    definition: >-
+      A has nozzle relationship is a composition relationship that links an equipment to a nozzle that
+      it owns.
+    domain: Equipment
+    range: Nozzle
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the <Nozzle> element
+    projections: [processTopology]
+    dexpi:
+      concept: NozzleOwner.Nozzles
+      kind: composition
+      spec: ['spec13 7.108.2, p. 544 (tables)', 'spec14 7.113 (tables)']
+  - name: HAS_CHAMBER
+    rdf_name: hasChamber
+    label: has chamber
+    definition: >-
+      A has chamber relationship is a composition relationship that links an equipment to a chamber
+      that it owns.
+    domain: Equipment
+    range: Chamber
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the nested <Equipment> element of the chamber
+    projections: [processTopology]
+    dexpi:
+      concept: ChamberOwner.Chambers
+      kind: composition
+      spec: ['spec13 7.22.2, p. 221 (tables)']
+  - name: HAS_SUB_EQUIPMENT
+    rdf_name: hasSubEquipment
+    label: has sub equipment
+    definition: >-
+      A has sub equipment relationship is a composition relationship that links an equipment to an
+      equipment nested in it, such as a motor as a component.
+    domain: Equipment
+    range: Equipment
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the nested <Equipment> element
+    projections: [processTopology]
+    dexpi:
+      concept: equipment compositions such as Equipment.Motors and Equipment.GearBoxes
+      kind: composition
+      spec: ['spec13 7.74, p. 390 (tables); Proteus Equipment content model allows nested Equipment, XSD L1666']
+  # ===================================================================== piping structure
+  - name: HAS_SEGMENT
+    rdf_name: hasSegment
+    label: has segment
+    definition: >-
+      A has segment relationship is a composition relationship that links a piping network system to a
+      piping network segment that belongs to it.
+    domain: PipingNetworkSystem
+    range: PipingNetworkSegment
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the <PipingNetworkSegment> element
+    dexpi:
+      concept: PipingNetworkSystem.Segments
+      kind: composition
+      spec: ['spec13 8.56.19, p. 874 (tables)']
+  - name: HAS_ITEM
+    rdf_name: hasItem
+    label: has item
+    definition: >-
+      A has item relationship is a composition relationship that links a piping network segment to an
+      item at a given position of its ordered item sequence.
+    domain: PipingNetworkSegment
+    range: PipingNetworkSegmentItem
+    directed: true
+    basis: spec
+    composition: true
+    properties: [order]
+    provenance_element: the item element (<PipingComponent>, <PipeOffPageConnector> or <PropertyBreak>)
+    dexpi:
+      concept: PipingNetworkSegment.Items
+      kind: composition
+      spec: ['spec13 8.54.11, p. 844 (tables)']
+  - name: HAS_PIPE
+    rdf_name: hasPipe
+    label: has pipe
+    definition: >-
+      A has pipe relationship is a composition relationship that links a piping network segment to a
+      pipe at a given position of its connection sequence.
+    domain: PipingNetworkSegment
+    range: Pipe
+    directed: true
+    basis: spec
+    composition: true
+    properties: [order]
+    provenance_element: the <CenterLine> element
+    dexpi:
+      concept: PipingNetworkSegment.Connections (a Pipe is a <CenterLine>)
+      kind: composition
+      spec: ['spec13 8.54.3, p. 838 (tables)']
+  - name: HAS_NODE
+    rdf_name: hasNode
+    label: has node
+    definition: >-
+      A has node relationship is a composition relationship that links an element to a connection node
+      that belongs to it.
+    domain: ConceptualObject
+    range: ConnectionNode
+    domain_includes: [Nozzle, PipingComponent, PipeOffPageConnector, PropertyBreak, ProcessInstrumentationFunction,
+      ActuatingSystemComponent, MeasuringSystemComponent]
+    range_includes: [PipingNode, SignalNode]
+    directed: true
+    basis: spec
+    composition: true
+    properties: [flowRole]
+    provenance_element: the <Node> element
+    dexpi:
+      concept: PipingNodeOwner.Nodes; for signal nodes the Proteus ConnectionPoints of instrumentation elements
+      kind: composition
+      spec: ['spec13 8.58.2, p. 879 (tables)', 'Proteus-4.1.1rc1 ConnectionPoints L930, Node L1199']
+      note: >-
+        Domain widened from PipingNodeOwner and range from PipingNode in schema 0.2.0, so that signal
+        nodes of instrumentation functions and system components are kept (brief 035).
+  # ===================================================================== piping connectivity
+  - name: HAS_SOURCE_ITEM
+    rdf_name: hasSourceItem
+    label: has source item
+    definition: >-
+      A has source item relationship is a reference relationship that links a piping network segment
+      or a signal line to the item at which it starts.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [PipingNetworkSegment, SignalConveyingFunction]
+    range_includes: [Nozzle, PipingComponent, PropertyBreak, PipeOffPageConnector, ProcessInstrumentationFunction,
+      ActuatingSystemComponent, MeasuringSystemComponent]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [referenceForm]
+    provenance_element: the FromID attribute of the segment's <Connection>
+    dexpi:
+      concept: PipingNetworkSegment.SourceItem (type PipingSourceItem)
+      kind: reference
+      spec: ['spec13 8.54.26, p. 854 (tables; digest 2.6)']
+      note: >-
+        PipingSourceItem's subclasses are Nozzle, PipingComponent, PropertyBreak and
+        FlowInPipeOffPageConnector (tables), so only the flow-in kind of off-page connector is a legal
+        source item of a segment. Widened in schema 0.2.0 to the Proteus <Connection> of an
+        <InformationFlow> (signal line, Proteus-4.1.1rc1 InformationFlow L2077; digest 2.10), which has
+        the same FromID and ToID attributes; 11 such connections in the public examples C01, C02 and
+        C03. DEXPI defines the logical start and end of a signal line by associations
+        (HAS_LOGICAL_START, HAS_LOGICAL_END); this edge records the Proteus attachment (brief 035).
+  - name: HAS_SOURCE_NODE
+    rdf_name: hasSourceNode
+    label: has source node
+    definition: >-
+      A has source node relationship is a reference relationship that links a piping network segment
+      or a signal line to the connection node of its source item at which it starts.
+    domain: ConceptualObject
+    range: ConnectionNode
+    domain_includes: [PipingNetworkSegment, SignalConveyingFunction]
+    range_includes: [PipingNode, SignalNode]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    provenance_element: the FromNode attribute of the segment's <Connection>
+    dexpi:
+      concept: PipingNetworkSegment.SourceNode
+      kind: reference
+      spec: ['spec13 8.54.27, p. 855 (tables; digest 2.6)']
+      note: >-
+        "The SourceNode must belong to the SourceItem" (spec13 8.53.3, digest 2.7). Widened in schema
+        0.2.0 to signal lines, whose Proteus <Connection> points at signal nodes (brief 035).
+  - name: HAS_TARGET_ITEM
+    rdf_name: hasTargetItem
+    label: has target item
+    definition: >-
+      A has target item relationship is a reference relationship that links a piping network segment
+      or a signal line to the item at which it ends.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [PipingNetworkSegment, SignalConveyingFunction]
+    range_includes: [Nozzle, PipingComponent, PropertyBreak, PipeOffPageConnector, ProcessInstrumentationFunction,
+      ActuatingSystemComponent, MeasuringSystemComponent]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [referenceForm]
+    provenance_element: the ToID attribute of the segment's <Connection>
+    dexpi:
+      concept: PipingNetworkSegment.TargetItem (type PipingTargetItem)
+      kind: reference
+      spec: ['spec13 8.54.28, p. 856 (digest 2.6)']
+      note: >-
+        Only the flow-out kind of off-page connector is a PipingTargetItem (tables). Widened in schema
+        0.2.0 to the Proteus <Connection> of a signal line, as HAS_SOURCE_ITEM (brief 035).
+  - name: HAS_TARGET_NODE
+    rdf_name: hasTargetNode
+    label: has target node
+    definition: >-
+      A has target node relationship is a reference relationship that links a piping network segment
+      or a signal line to the connection node of its target item at which it ends.
+    domain: ConceptualObject
+    range: ConnectionNode
+    domain_includes: [PipingNetworkSegment, SignalConveyingFunction]
+    range_includes: [PipingNode, SignalNode]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    provenance_element: the ToNode attribute of the segment's <Connection>
+    dexpi:
+      concept: PipingNetworkSegment.TargetNode
+      kind: reference
+      spec: ['spec13 8.54.29 (digest 2.6)']
+      note: Widened in schema 0.2.0 to signal lines, as HAS_SOURCE_NODE (brief 035).
+  - name: CONNECTED_TO
+    rdf_name: connectedTo
+    label: connected to
+    definition: >-
+      A connected to relationship is a connectivity relationship that links two piping elements that
+      are neighbours in the start-to-end chain of a piping network segment.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [Nozzle, PipingComponent, PipeOffPageConnector, PropertyBreak, Pipe]
+    range_includes: [Nozzle, PipingComponent, PipeOffPageConnector, PropertyBreak, Pipe]
+    directed: false
+    basis: spec
+    projections: [pipingConnectivity, processTopology]
+    provenance_element: the <PipingNetworkSegment> element whose chain contains the pair
+    derivation: >-
+      For each segment the chain is [source item, if declared and not the segment's own first child] +
+      the segment's <CenterLine> and item children in document order + [target item, if declared and
+      not its own last child]; each pair of consecutive chain elements gives one edge. The stored
+      orientation follows the chain but carries no meaning (directed false). Identity uses the sorted
+      pair, so two segments that yield the same pair give one edge (ADR-0005), which keeps the
+      provenance of the derivation first in document order (ADR-0007 section 1).
+    dexpi:
+      concept: DirectPipingConnection (implicit between successive items) and Pipe (between its neighbours); segment SourceItem and TargetItem
+      kind: reference
+      spec: ['spec13 8.19, p. 763 (DirectPipingConnection); 8.54.3, p. 838 (Pipe); 8.54.26 and 8.54.28 (segment start and end); digest 2.6, 2.7']
+      note: >-
+        That the document order of children runs from the source item towards the target item is an
+        interpretation (notebook-review row 9, digest 2.7); it matters only for FLOWS_TO.
+  - name: FLOWS_TO
+    rdf_name: flowsTo
+    label: flows to
+    definition: >-
+      A flows to relationship is a connectivity relationship that links two connected piping elements
+      in the direction in which the source data say the fluid flows.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [Nozzle, PipingComponent, PipeOffPageConnector, PropertyBreak, Pipe]
+    range_includes: [Nozzle, PipingComponent, PipeOffPageConnector, PropertyBreak, Pipe]
+    directed: true
+    basis: interpretation
+    properties: [directionEvidence]
+    projections: [flowNetwork]
+    provenance_element: the segment's <Connection> (segmentOrientation) or the segment's flow-direction attribute (dualFlow)
+    derivation: >-
+      Emitted for a CONNECTED_TO pair of a segment that declares at least one end (FromID or ToID):
+      one edge in chain order with directionEvidence segmentOrientation (FR-MOD-005 rank 1). For a
+      dual-flow segment (DualFlow true or FlowDirection DualFlowPipingNetworkSegment) two edges, one
+      per direction, with directionEvidence dualFlow (rank 3). No edge where there is no evidence;
+      such CONNECTED_TO pairs are "direction unknown" (FR-MOD-005). FlowIn and FlowOut (rank 2) stay
+      on HAS_NODE.flowRole for consistency rules, because 1.3 does not say which chain neighbour
+      attaches at which node. Edges have origin declared while the type has basis interpretation
+      (review 025 Q10, ADR-0004 section 4). Two derivations of the same directed pair give one edge with
+      the first one's provenance and directionEvidence (ADR-0007 section 1).
+    dexpi:
+      concept: segment start and end read as upstream and downstream
+      kind: interpretation
+      spec: ['spec13 8.54.26, 8.54.28 ("starts", "ends"); 8.54.4, p. 838 (dual flow); digest 2.7 (the reading as flow direction is an interpretation)']
+  # ===================================================================== instrumentation
+  - name: HAS_ACTUATING_FUNCTION
+    rdf_name: hasActuatingFunction
+    label: has actuating function
+    definition: >-
+      A has actuating function relationship is a composition relationship that links a process
+      instrumentation function to an actuating function that is part of it.
+    domain: ProcessInstrumentationFunction
+    range: ActuatingFunction
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the <ActuatingFunction> element
+    projections: [instrumentation]
+    dexpi:
+      concept: ProcessInstrumentationFunction.ActuatingFunctions
+      kind: composition
+      spec: ['spec13 9.22.3, p. 973 (tables)']
+  - name: HAS_SIGNAL_GENERATING_FUNCTION
+    rdf_name: hasSignalGeneratingFunction
+    label: has signal generating function
+    definition: >-
+      A has signal generating function relationship is a composition relationship that links a process
+      instrumentation function to a process signal generating function that is part of it.
+    domain: ProcessInstrumentationFunction
+    range: ProcessSignalGeneratingFunction
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the <ProcessSignalGeneratingFunction> element
+    projections: [instrumentation]
+    dexpi:
+      concept: ProcessInstrumentationFunction.ProcessSignalGeneratingFunctions
+      kind: composition
+      spec: ['spec13 9.22.13, p. 980 (tables)']
+  - name: HAS_SIGNAL_CONVEYING_FUNCTION
+    rdf_name: hasSignalConveyingFunction
+    label: has signal conveying function
+    definition: >-
+      A has signal conveying function relationship is a composition relationship that links a process
+      instrumentation function to a signal conveying function that is part of it.
+    domain: ProcessInstrumentationFunction
+    range: SignalConveyingFunction
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the <InformationFlow> element
+    projections: [instrumentation]
+    dexpi:
+      concept: ProcessInstrumentationFunction.SignalConveyingFunctions
+      kind: composition
+      spec: ['spec13 9.22.17, p. 983 (tables)']
+  - name: HAS_SIGNAL_CONNECTOR
+    rdf_name: hasSignalConnector
+    label: has signal connector
+    definition: >-
+      A has signal connector relationship is a composition relationship that links a process
+      instrumentation function to a signal off page connector that is part of it.
+    domain: ProcessInstrumentationFunction
+    range: SignalOffPageConnector
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the signal off page connector element
+    projections: [instrumentation]
+    dexpi:
+      concept: ProcessInstrumentationFunction.SignalConnectors
+      kind: composition
+      spec: ['spec13 9.22.16, p. 982 (tables)']
+  - name: INCLUDES_FUNCTION
+    rdf_name: includesFunction
+    label: includes function
+    definition: >-
+      An includes function relationship is a reference relationship that links an instrumentation loop
+      function to a process instrumentation function that belongs to the loop.
+    domain: InstrumentationLoopFunction
+    range: ProcessInstrumentationFunction
+    directed: true
+    basis: spec
+    cardinality: {max_in: 1}
+    properties: [declaredBy]
+    provenance_element: the forward <Association> ("is a collection including"), else the inverse one ("is a part of")
+    projections: [instrumentation]
+    dexpi:
+      concept: InstrumentationLoopFunction.ProcessInstrumentationFunctions (association pair "is a collection including" / "is a part of")
+      attributes: [InstrumentationLoopFunction.ProcessInstrumentationFunctions]
+      kind: association
+      spec: ['spec13 9.15.3, p. 949 (tables; digest 2.10)']
+  - name: HAS_LOGICAL_START
+    rdf_name: hasLogicalStart
+    label: has logical start
+    definition: >-
+      A has logical start relationship is a reference relationship that links a signal conveying
+      function to the element at which the signal starts.
+    domain: SignalConveyingFunction
+    range: ConceptualObject
+    range_includes: [ActuatingFunction, ProcessInstrumentationFunction, ProcessSignalGeneratingFunction, SignalOffPageConnector]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [declaredBy]
+    provenance_element: the forward <Association> ("has logical start"), else the inverse one ("is logical start of")
+    projections: [instrumentation]
+    dexpi:
+      concept: SignalConveyingFunction.Source (type SignalConveyingFunctionSource)
+      attributes: [SignalConveyingFunction.Source]
+      kind: association
+      spec: ['spec13 9.26.6, p. 1001 (tables; digest 2.10)']
+      note: Of the signal off page connectors only the flow-in kind is a SignalConveyingFunctionSource (tables).
+  - name: HAS_LOGICAL_END
+    rdf_name: hasLogicalEnd
+    label: has logical end
+    definition: >-
+      A has logical end relationship is a reference relationship that links a signal conveying
+      function to the element at which the signal ends.
+    domain: SignalConveyingFunction
+    range: ConceptualObject
+    range_includes: [ActuatingFunction, ProcessInstrumentationFunction, SignalOffPageConnector]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [declaredBy]
+    provenance_element: the forward <Association> ("has logical end"), else the inverse one ("is logical end of")
+    projections: [instrumentation]
+    dexpi:
+      concept: SignalConveyingFunction.Target (type SignalConveyingFunctionTarget)
+      attributes: [SignalConveyingFunction.Target]
+      kind: association
+      spec: ['spec13 9.26.7, p. 1002 (tables; digest 2.10)']
+      note: >-
+        SignalConveyingFunctionTarget also includes ActuatingElectricalFunction, which this schema
+        version does not map (handoff 020 open issue); only the flow-out kind of signal off page
+        connector is a target.
+  - name: HAS_SENSING_LOCATION
+    rdf_name: hasSensingLocation
+    label: has sensing location
+    definition: >-
+      A has sensing location relationship is a reference relationship that links a process signal
+      generating function to the process element at which it senses.
+    domain: ProcessSignalGeneratingFunction
+    range: ConceptualObject
+    range_includes: [Nozzle, PipingComponent, PipingNetworkSegment]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [declaredBy]
+    provenance_element: the forward <Association> ("is located in"), else the inverse one ("is the location of")
+    projections: [instrumentation]
+    dexpi:
+      concept: ProcessSignalGeneratingFunction.SensingLocation (type SensingLocation)
+      attributes: [ProcessSignalGeneratingFunction.SensingLocation]
+      kind: association
+      spec: ['spec13 9.23.3, p. 988 (tables; digest 2.10); SensingLocation 9.25, p. 996']
+      note: >-
+        range_includes lists the DEXPI 1.3 sensing location classes. In DEXPI 1.4 the type also
+        includes Mount (spec14, tables); the rule DEXPI-CONF-028 accepts Mount through the class tables.
+  - name: HAS_ACTUATING_LOCATION
+    rdf_name: hasActuatingLocation
+    label: has actuating location
+    definition: >-
+      A has actuating location relationship is a reference relationship that links an actuating
+      function to the piping network segment on which it acts.
+    domain: ActuatingFunction
+    range: PipingNetworkSegment
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [declaredBy]
+    provenance_element: the forward <Association> ("is located in"), else the inverse one ("is the location of")
+    projections: [instrumentation]
+    dexpi:
+      concept: ActuatingFunction.ActuatingLocation (association pair "is located in" / "is the location of")
+      attributes: [ActuatingFunction.ActuatingLocation]
+      kind: association
+      spec: ['spec13 9.4.3, p. 925 (tables)', 'spec14 p. 900 (tables)']
+      note: >-
+        association_type "is located in", opposite_association_type "is the location of" (class tables,
+        handoff 027). "is located in" implements 20 attributes, so the reader's association map is keyed
+        by (owner class, attribute name) and disambiguated by the target's class (ADR-0003).
+  - name: FULFILLED_BY
+    rdf_name: fulfilledBy
+    label: fulfilled by
+    definition: >-
+      A fulfilled by relationship is a reference relationship that links an actuating or signal
+      generating function to the system that physically fulfils it.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [ActuatingFunction, ProcessSignalGeneratingFunction]
+    range_includes: [ActuatingSystem, MeasuringSystem]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [declaredBy]
+    provenance_element: the forward <Association> ("is fulfilled by", held by the function), else the inverse one ("fulfills", held by the system)
+    projections: [instrumentation]
+    dexpi:
+      concept: ActuatingFunction.Systems and ProcessSignalGeneratingFunction.Systems (association pair "is fulfilled by" / "fulfills")
+      attributes: [ActuatingFunction.Systems, ProcessSignalGeneratingFunction.Systems]
+      kind: association
+      spec: ['spec13 9.4.4, p. 926 and 9.23.5, p. 990 (tables)', 'spec14 9.4.4, p. 901 (tables)', 'association pair observed in example I02V01 (digest 2.10)']
+      note: >-
+        association_type "is fulfilled by" (held by the function, so function to system is the forward
+        side), opposite_association_type "fulfills" (class tables, handoff 027). Targets: ActuatingSystem
+        for ActuatingFunction.Systems; ProcessSignalGeneratingSystem (1.3) or MeasuringSystem (1.4) for
+        ProcessSignalGeneratingFunction.Systems, both the KG class MeasuringSystem. The same pair also
+        implements ActuatingElectricalFunction.Systems (spec13 9.1.4, p. 916), which schema 0.1.0 does not
+        map (handoff 020), so such associations become ASSOCIATED_WITH.
+  - name: ASSOCIATED_WITH
+    rdf_name: associatedWith
+    label: associated with
+    definition: >-
+      An associated with relationship is a reference relationship that links two conceptual objects
+      through a Proteus association that no more specific relationship type covers.
+    domain: ConceptualObject
+    range: ConceptualObject
+    directed: true
+    basis: spec
+    properties: [associationType]
+    provenance_element: the <Association> element
+    dexpi:
+      concept: reference attributes implemented by <Association>
+      kind: association
+      spec: ['spec13 3.5 ("Most reference attributes are implemented using <Association> elements"; digest 2.10); XSD Association@Type L478, @ItemID L543']
+      note: >-
+        One edge per Association element, from its holder to ItemID; no inverse pairing in schema 0.1.0.
+        The class tables now carry association_type and opposite_association_type for every association
+        attribute of 1.3 and 1.4 (handoff 027); promoting more of them to typed, paired relationships is a minor schema change
+        (CQ-25 partial coverage, docs/architecture.md section 7).
+  - name: HAS_SYSTEM_COMPONENT
+    rdf_name: hasSystemComponent
+    label: has system component
+    definition: >-
+      A has system component relationship is a composition relationship that links an actuating
+      system or a measuring system to one of its components.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [ActuatingSystem, MeasuringSystem]
+    range_includes: [ActuatingSystemComponent, MeasuringSystemComponent]
+    directed: true
+    basis: spec
+    composition: true
+    provenance_element: the component element (<ActuatingSystemComponent>, <ProcessSignalGeneratingSystemComponent> or <MeasuringSystemComponent>)
+    projections: [instrumentation]
+    dexpi:
+      concept: ActuatingSystem.ControlledActuator, .Positioner, .OperatedValveReference, .CustomComponents; ProcessSignalGeneratingSystem (1.3) or MeasuringSystem (1.4) .PrimaryElement or .MeasuringElement, .Transmitter, .SensorwellReference, .CustomComponents
+      kind: composition
+      spec: ['spec13 9.5.3 to 9.5.6, p. 929 to 931; 9.24.2 to 9.24.5, p. 993 to 995 (tables)', 'spec14 9.5.3 to 9.5.6, p. 904 to 907; 9.18.2 to 9.18.6, p. 930 to 933 (tables)']
+      note: Added in schema 0.2.0 (brief 035).
+  - name: HAS_CONNECTOR_REFERENCE
+    rdf_name: hasConnectorReference
+    label: has connector reference
+    definition: >-
+      A has connector reference relationship is a composition relationship that links an off page
+      connector to the reference that identifies its counterpart on another drawing.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [PipeOffPageConnector, SignalOffPageConnector]
+    range_includes: [PipeOffPageConnectorReference, SignalOffPageConnectorReference]
+    directed: true
+    basis: spec
+    composition: true
+    cardinality: {max_out: 1}
+    provenance_element: the connector reference element
+    dexpi:
+      concept: PipeOffPageConnector.ConnectorReference and SignalOffPageConnector.ConnectorReference
+      kind: composition
+      spec: ['spec13 8.46.2, p. 818; 9.30.2, p. 1007 (tables)', 'spec14 8.46.2, p. 788; 9.31.2, p. 989 (tables)']
+      note: Added in schema 0.2.0 (brief 035).
+  - name: REFERS_TO
+    rdf_name: refersTo
+    label: refers to
+    definition: >-
+      A refers to relationship is a reference relationship that links a reference object, such as an
+      operated valve reference, to the element that it stands for.
+    domain: ConceptualObject
+    range: ConceptualObject
+    domain_includes: [ActuatingSystemComponent, MeasuringSystemComponent, PipeOffPageConnectorReference,
+      SignalOffPageConnectorReference]
+    range_includes: [PipingComponent, PipeOffPageConnector, SignalOffPageConnector]
+    directed: true
+    basis: spec
+    cardinality: {max_out: 1}
+    properties: [declaredBy]
+    provenance_element: the forward <Association> ("refers to"), else the inverse one ("is referenced by")
+    projections: [instrumentation]
+    dexpi:
+      concept: reference attributes implemented by the association pair "refers to" / "is referenced by"
+      kind: association
+      attributes: [OperatedValveReference.Valve, PipeOffPageConnectorObjectReference.ReferencedConnector,
+        SignalOffPageConnectorObjectReference.ReferencedConnector, InlinePrimaryElementReference.InlinePrimaryElement,
+        InlineMeasuringElementReference.InlineMeasuringElement, SensorwellReference.Sensorwell]
+      spec: ['spec13 9.18.3, p. 964; 8.47.2, p. 820; 9.31.2, p. 1009; 9.14.2, p. 946 (tables)', 'spec14 9.20.3, p. 949; 8.47.2, p. 791; 9.32.2, p. 992; 9.14.2, p. 922; 9.26.2, p. 976 (tables)']
+      note: >-
+        Added in schema 0.2.0 (brief 035). In the public examples, 10 OperatedValveReference elements
+        refer to the operated valve, and the valves hold the inverse "is referenced by" (C01, C03,
+        I02 to I06, I12), so control loops reach the valve they operate. The targets are KG class
+        PipingComponent for OperatedValve, InlinePrimaryElement, InlineMeasuringElement and Sensorwell
+        (all Proteus <PipingComponent>, tables).
+  - name: HAS_UNRESOLVED_REFERENCE
+    rdf_name: hasUnresolvedReference
+    label: has unresolved reference
+    definition: >-
+      A has unresolved reference relationship is an analyser relationship that links the element that
+      holds a broken reference to the record of that reference.
+    domain: ConceptualObject
+    range: UnresolvedReference
+    directed: true
+    basis: analyser
+    cardinality: {max_in: 1}
+    provenance_element: the referencing attribute
+    internal:
+      reason: Keeps broken references visible in the graph (FR-ING-007); DEXPI has no such relation.
+
+# Hierarchies that must be acyclic (FR-RUL-C2, OOPS! P06). `scope: schema` is checked on this file,
+# `scope: instance` on every built KG.
+hierarchies:
+  - name: classHierarchy
+    label: class hierarchy
+    relation: parents (rdfs:subClassOf)
+    scope: schema
+    acyclic: true
+    note: Multiple parents are allowed (PipingComponent, PipeOffPageConnector, PropertyBreak); reported as information (Seo et al. 2022 metric 6).
+  - name: composition
+    label: composition
+    relation: every relationship with composition true
+    scope: instance
+    acyclic: true
+    max_parents: 1
+    note: >-
+      The composition edges of one KG form a forest rooted at SourceDocument nodes: every other node
+      has at most one incoming composition edge. XML nesting guarantees this for built graphs; the
+      check guards the builder and any future reader.
+
+# Named projections: subgraphs that rules and queries use. Undirected projections ignore orientation.
+projections:
+  - name: pipingConnectivity
+    label: piping connectivity
+    relationships: [CONNECTED_TO]
+    directed: false
+    use: unconnected nozzles (CQ-01), dead ends (CQ-06)
+  - name: processTopology
+    label: process topology
+    relationships: [CONNECTED_TO, HAS_NOZZLE, HAS_CHAMBER, HAS_SUB_EQUIPMENT]
+    directed: false
+    use: disconnected sub-networks and their sizes (CQ-09, FR-KG-009)
+  - name: flowNetwork
+    label: flow network
+    relationships: [FLOWS_TO]
+    directed: true
+    use: downstream queries (CQ-05), flow-direction consistency (CQ-20)
+  - name: instrumentation
+    label: instrumentation
+    relationships: [HAS_ACTUATING_FUNCTION, HAS_SIGNAL_GENERATING_FUNCTION, HAS_SIGNAL_CONVEYING_FUNCTION,
+      HAS_SIGNAL_CONNECTOR, INCLUDES_FUNCTION, HAS_LOGICAL_START, HAS_LOGICAL_END, HAS_SENSING_LOCATION,
+      HAS_ACTUATING_LOCATION, FULFILLED_BY, HAS_SYSTEM_COMPONENT, REFERS_TO]
+    directed: true
+    use: instrumentation without process connection (CQ-02), loop membership and the valves a loop operates (CQ-18)
+
+# Source elements that are deliberately not part of the knowledge graph (schema 0.2.0). Readers do not
+# map them and do not count them as unmapped (FR-ING-011); they count the skipped elements, the
+# element itself and all its descendants, per entry name in the read result.
+out_of_scope:
+  - name: shapeCatalogue
+    label: shape catalogue
+    elements: [ShapeCatalogue]
+    reason: >-
+      A Proteus <ShapeCatalogue> holds symbol definitions for the graphics, not plant items. Its
+      <Equipment>, <Nozzle>, <PipingComponent> and other children look like plant items but are
+      templates; mapping them would add phantom elements to the graph. In the public examples C01, C02
+      and C03 it holds 7 Equipment, 4 Nozzle, 19 PipingComponent, 4 ProcessInstrumentationFunction and
+      other elements (public-examples inventory; counted in brief 035).
+    source: Proteus-4.1.1rc1 PlantModel sequence (ShapeCatalogue); spec13 chapter 13 graphics (tables, uncovered area)
+
+# Change list of the schema, newest first. Every change of a class, relationship type, property or
+# enumeration is listed here and in schema.status (brief 035 constraint).
+changes:
+  - version: 0.2.0
+    date: '2026-10-08'
+    brief: '035'
+    items:
+      - 'New abstract class ConnectionNode, parent of PipingNode and the new class SignalNode; nodeIndex, nodeType, nodeFunction and nodeFlow now apply to ConnectionNode.'
+      - 'New classes ActuatingSystemComponent, MeasuringSystemComponent, PipeOffPageConnectorReference and SignalOffPageConnectorReference.'
+      - 'New relationship types HAS_SYSTEM_COMPONENT, HAS_CONNECTOR_REFERENCE and REFERS_TO (association pair "refers to" / "is referenced by"); the instrumentation projection includes HAS_SYSTEM_COMPONENT and REFERS_TO.'
+      - 'HAS_NODE widened: domain ConceptualObject (piping node owners, instrumentation functions, system components), range ConnectionNode.'
+      - 'HAS_SOURCE_ITEM, HAS_TARGET_ITEM, HAS_SOURCE_NODE and HAS_TARGET_NODE widened to signal lines (the Proteus <Connection> of an <InformationFlow>).'
+      - 'New properties referencedConnectorNumber and referencedDrawingNumber; subTagName also applies to the system components; declaredBy also applies to REFERS_TO.'
+      - 'Enumeration referenceAttribute gains FlowIn and FlowOut.'
+      - 'New sections out_of_scope (ShapeCatalogue) and changes.'
+  - version: 0.1.1
+    date: '2026-10-08'
+    brief: '034'
+    items:
+      - 'Naming regular expressions forbid two capital letters in a row, as ADR-0006 requires.'
+      - 'New field dexpi.attributes on the six association relationships.'
+  - version: 0.1.0
+    date: '2026-10-07'
+    brief: '020'
+    items:
+      - 'First version (27 classes, 30 relationship types, 80 properties); review 025 conditions applied in brief 026.'

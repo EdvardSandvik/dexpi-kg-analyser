@@ -1,0 +1,242 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.4",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2026-10-08",
+    "exportTime": "12:00:00",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "Hand-written synthetic fixture",
+    "originatingSystemVendor": "dexpi-kg-analyser tests",
+    "originatingSystemVersion": "1.0",
+    "plantItems": [
+      "id:Vessel-1",
+      "id:Pump-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 3,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.2",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.4",
+    "documentKey": "synthetic/dexpi-1.4/kind-equipment-chamber.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "77ad3f9b4552614c527d83447d6102a732b7e1ae5a619b830a861e0e2e9ea0a5",
+    "sourceFile": "synthetic/dexpi-1.4/kind-equipment-chamber.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [],
+      "chambers": [
+        "id:Chamber-1"
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Vessel",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS414674",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "V-101"
+        }
+      ],
+      "key": "id:Vessel-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:V-101-N1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Vessel-1",
+        "elementType": "Equipment",
+        "line": 7,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "V-101",
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N1"
+        }
+      ],
+      "key": "id:V-101-N1",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:V-101-N1-PipingNode"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "V-101-N1",
+        "elementType": "Nozzle",
+        "line": 11,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+      },
+      "subTagName": "N1"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:V-101-N1-PipingNode",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "V-101-N1-PipingNode",
+        "elementType": "Node",
+        "line": 14,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Chamber",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS903151421",
+      "genericAttributes": [],
+      "key": "id:Chamber-1",
+      "kind": "Chamber",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Chamber-1",
+        "elementType": "Equipment",
+        "line": 20,
+        "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]"
+      }
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Pump",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS327239",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "P-101"
+        }
+      ],
+      "key": "id:Pump-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:P-101-N1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Pump-1",
+        "elementType": "Equipment",
+        "line": 21,
+        "xpath": "/PlantModel[1]/Equipment[2]"
+      },
+      "subEquipment": [],
+      "tagName": "P-101",
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N1"
+        }
+      ],
+      "key": "id:P-101-N1",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:P-101-N1-PipingNode"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "P-101-N1",
+        "elementType": "Nozzle",
+        "line": 25,
+        "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]"
+      },
+      "subTagName": "N1"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:P-101-N1-PipingNode",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "P-101-N1-PipingNode",
+        "elementType": "Node",
+        "line": 28,
+        "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

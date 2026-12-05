@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-027",
+  "findings": [
+    {
+      "line": 21,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]",
+      "messageContains": "Connection@FromNode is omitted although the item 'GlobeValve"
+    }
+  ]
+}

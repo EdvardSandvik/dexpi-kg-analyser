@@ -1,0 +1,13 @@
+# Rule fixture META-FAIR-009, positive: the build activity has no agent and one element does not point to it.
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dkg: <https://w3id.org/dexpi-kg/def/> .
+@prefix id: <https://w3id.org/dexpi-kg/id/> .
+
+id:build a prov:Activity .
+id:n1 dkg:sourceXpath "/PlantModel[1]" ;
+    prov:wasGeneratedBy id:build .
+id:n2 dkg:sourceXpath "/PlantModel[1]/Equipment[1]" .

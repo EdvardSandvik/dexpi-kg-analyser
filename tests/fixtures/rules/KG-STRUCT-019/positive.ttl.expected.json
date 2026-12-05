@@ -1,0 +1,15 @@
+{
+  "ruleId": "KG-STRUCT-019",
+  "findings": [
+    {
+      "file": "KG-STRUCT-019/positive.ttl",
+      "iri": "https://example.org/s",
+      "messageContains": "not a minted edge IRI"
+    },
+    {
+      "file": "KG-STRUCT-019/positive.ttl",
+      "iri": "https://example.org/a",
+      "messageContains": "blank node that <https://example.org/a> points to through <https://example.org/p>"
+    }
+  ]
+}

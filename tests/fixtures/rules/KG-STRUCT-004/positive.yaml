@@ -1,0 +1,7 @@
+comment: >-
+  Rule fixture KG-STRUCT-004, positive. NO_DOMAIN has an empty domain and UNKNOWN_RANGE a range that
+  is not a class.
+add:
+  relationships:
+    - {name: NO_DOMAIN, rdf_name: noDomain, label: "no_domain", definition: "A no_domain links things", domain: "", range: "Nozzle", directed: true, basis: analyser}
+    - {name: UNKNOWN_RANGE, rdf_name: unknownRange, label: "unknown_range", definition: "A unknown_range links things", domain: "Equipment", range: "Ghost", directed: true, basis: analyser}

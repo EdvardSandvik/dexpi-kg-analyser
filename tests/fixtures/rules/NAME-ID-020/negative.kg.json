@@ -1,0 +1,30 @@
+{
+  "comment": "the tag name contains every given part; an item without parts passes",
+  "sourceFile": "NAME-ID-020/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1",
+      "properties": {
+        "tagName": "P-101A",
+        "tagNamePrefix": "P",
+        "tagNameSequenceNumber": "101",
+        "tagNameSuffix": "A"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n2",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2",
+      "properties": {
+        "tagName": "whatever"
+      }
+    }
+  ]
+}

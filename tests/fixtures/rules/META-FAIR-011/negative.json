@@ -1,0 +1,8 @@
+{
+  "comment": "Rule fixture META-FAIR-011, negative: all three versions present.",
+  "analyserVersion": "0.4.0",
+  "schemaVersion": "0.2.0",
+  "dexpiVersions": [
+    "1.4"
+  ]
+}

@@ -1,0 +1,6 @@
+comment: >-
+  Rule fixture KG-STRUCT-005, negative. Domain and range are single names (the unchanged schema, with
+  a new definition text).
+replace:
+  relationships:
+    - {name: HAS_NOZZLE, definition: "A has nozzle relationship links an equipment to its nozzle"}

@@ -1,0 +1,815 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2019-07-08",
+    "exportTime": "03:02:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "P&ID Toolbox",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:PlateHeatExchanger-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/E12V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "edbe65f609085d7d94b30c83e83a746515a85d813c325cf5508ad6e2c4bed3f6",
+    "sourceFile": "public/dexpi-1.3/E12V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [],
+      "chambers": [
+        "id:Chamber-1",
+        "id:Chamber-2"
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PlateHeatExchanger",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/PlateHeatExchanger",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/DesignHeatFlowRate",
+          "format": "double",
+          "name": "DesignHeatFlowRate",
+          "set": "DexpiAttributes",
+          "units": "Kilowatt",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1330919",
+          "value": "313"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/DesignHeatTransferArea",
+          "format": "double",
+          "name": "DesignHeatTransferArea",
+          "set": "DexpiAttributes",
+          "units": "MetreSquared",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1358009",
+          "value": "46.8"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PlateHeight",
+          "format": "double",
+          "name": "PlateHeight",
+          "set": "DexpiAttributes",
+          "units": "Millimetre",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1357739",
+          "value": "850"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PlateWidth",
+          "format": "double",
+          "name": "PlateWidth",
+          "set": "DexpiAttributes",
+          "units": "Millimetre",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1357739",
+          "value": "1100"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "H1201"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "H"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "1201"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSuffixAssignmentClass",
+          "format": "string",
+          "name": "TagNameSuffixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": ""
+        }
+      ],
+      "key": "id:PlateHeatExchanger-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-1",
+        "id:Nozzle-2",
+        "id:Nozzle-3",
+        "id:Nozzle-4"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PlateHeatExchanger-1",
+        "elementType": "Equipment",
+        "line": 6,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "H1201",
+      "tagNamePrefix": "H",
+      "tagNameSequenceNumber": "1201",
+      "tagNameSuffix": ""
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is the location of",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Chamber-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 25,
+            "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 25,
+              "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]/Association[1]/@ItemID"
+            },
+            "target": "id:Nozzle-3",
+            "value": "Nozzle-3"
+          }
+        },
+        {
+          "associationType": "is the location of",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Chamber-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 26,
+            "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]/Association[2]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 26,
+              "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]/Association[2]/@ItemID"
+            },
+            "target": "id:Nozzle-4",
+            "value": "Nozzle-4"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Chamber",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS903151421",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360674",
+          "format": "double",
+          "name": "LowerLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "-1"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360494",
+          "format": "double",
+          "name": "LowerLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "-45"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Chamber 1"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS1470835011",
+          "format": "double",
+          "name": "UpperLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "60"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360449",
+          "format": "double",
+          "name": "UpperLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "100"
+        }
+      ],
+      "key": "id:Chamber-1",
+      "kind": "Chamber",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Chamber-1",
+        "elementType": "Equipment",
+        "line": 17,
+        "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is the location of",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Chamber-2/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 36,
+            "xpath": "/PlantModel[1]/Equipment[1]/Equipment[2]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 36,
+              "xpath": "/PlantModel[1]/Equipment[1]/Equipment[2]/Association[1]/@ItemID"
+            },
+            "target": "id:Nozzle-1",
+            "value": "Nozzle-1"
+          }
+        },
+        {
+          "associationType": "is the location of",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Chamber-2/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 37,
+            "xpath": "/PlantModel[1]/Equipment[1]/Equipment[2]/Association[2]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 37,
+              "xpath": "/PlantModel[1]/Equipment[1]/Equipment[2]/Association[2]/@ItemID"
+            },
+            "target": "id:Nozzle-2",
+            "value": "Nozzle-2"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Chamber",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS903151421",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360674",
+          "format": "double",
+          "name": "LowerLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "-1"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360494",
+          "format": "double",
+          "name": "LowerLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "-45"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Chamber 2"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS1470835011",
+          "format": "double",
+          "name": "UpperLimitDesignPressure",
+          "set": "DexpiAttributes",
+          "units": "Bar",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1314539",
+          "value": "30"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS360449",
+          "format": "double",
+          "name": "UpperLimitDesignTemperature",
+          "set": "DexpiAttributes",
+          "units": "DegreeCelsius",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1322684",
+          "value": "100"
+        }
+      ],
+      "key": "id:Chamber-2",
+      "kind": "Chamber",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Chamber-2",
+        "elementType": "Equipment",
+        "line": 28,
+        "xpath": "/PlantModel[1]/Equipment[1]/Equipment[2]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Nozzle-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 54,
+            "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 54,
+              "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/Association[1]/@ItemID"
+            },
+            "target": "id:Chamber-2",
+            "value": "Chamber-2"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N1"
+        }
+      ],
+      "key": "id:Nozzle-1",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-1",
+        "elementType": "Nozzle",
+        "line": 39,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+      },
+      "subTagName": "N1"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN 80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization",
+          "format": "anyURI",
+          "name": "NominalDiameterStandardSpecialization",
+          "set": "DexpiAttributes",
+          "value": "Din2448ObjectDn80",
+          "valueUri": "http://sandbox.dexpi.org/rdl/Din2448ObjectDn80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterTypeRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN"
+        }
+      ],
+      "key": "id:PipingNode-1",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-1",
+        "elementType": "Node",
+        "line": 42,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Nozzle-2/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 71,
+            "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 71,
+              "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]/Association[1]/@ItemID"
+            },
+            "target": "id:Chamber-2",
+            "value": "Chamber-2"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N2"
+        }
+      ],
+      "key": "id:Nozzle-2",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-2"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-2",
+        "elementType": "Nozzle",
+        "line": 56,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]"
+      },
+      "subTagName": "N2"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN 80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization",
+          "format": "anyURI",
+          "name": "NominalDiameterStandardSpecialization",
+          "set": "DexpiAttributes",
+          "value": "Din2448ObjectDn80",
+          "valueUri": "http://sandbox.dexpi.org/rdl/Din2448ObjectDn80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterTypeRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN"
+        }
+      ],
+      "key": "id:PipingNode-2",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-2",
+        "elementType": "Node",
+        "line": 59,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Nozzle-3/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 88,
+            "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[3]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 88,
+              "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[3]/Association[1]/@ItemID"
+            },
+            "target": "id:Chamber-1",
+            "value": "Chamber-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N3"
+        }
+      ],
+      "key": "id:Nozzle-3",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-3"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-3",
+        "elementType": "Nozzle",
+        "line": 73,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[3]"
+      },
+      "subTagName": "N3"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "50"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN 50"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization",
+          "format": "anyURI",
+          "name": "NominalDiameterStandardSpecialization",
+          "set": "DexpiAttributes",
+          "value": "Din2448ObjectDn50",
+          "valueUri": "http://sandbox.dexpi.org/rdl/Din2448ObjectDn50"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterTypeRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN"
+        }
+      ],
+      "key": "id:PipingNode-3",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-3",
+        "elementType": "Node",
+        "line": 76,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[3]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": "Nozzle.Chamber",
+          "key": "id:Nozzle-4/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 105,
+            "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[4]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 105,
+              "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[4]/Association[1]/@ItemID"
+            },
+            "target": "id:Chamber-1",
+            "value": "Chamber-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N4"
+        }
+      ],
+      "key": "id:Nozzle-4",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-4"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-4",
+        "elementType": "Nozzle",
+        "line": 90,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[4]"
+      },
+      "subTagName": "N4"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "50"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN 50"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterStandardSpecialization",
+          "format": "anyURI",
+          "name": "NominalDiameterStandardSpecialization",
+          "set": "DexpiAttributes",
+          "value": "Din2448ObjectDn50",
+          "valueUri": "http://sandbox.dexpi.org/rdl/Din2448ObjectDn50"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterTypeRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterTypeRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DN"
+        }
+      ],
+      "key": "id:PipingNode-4",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-4",
+        "elementType": "Node",
+        "line": 93,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[4]/ConnectionPoints[1]/Node[2]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

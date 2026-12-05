@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-027 positive: the Connection leaves FromNode out although the valve has two process nodes; ToNode is given. Hand-written. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="V-101"/>
+    </GenericAttributes>
+  </Equipment>
+  <PipingNetworkSystem ID="PNS-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <PipingNetworkSegment ID="PNSeg-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <PipingComponent ID="GlobeValve-1" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204">
+        <ConnectionPoints FlowIn="1" FlowOut="2" NumPoints="3">
+          <Node ID="GV-Default"/>
+          <Node Type="process" ID="GV-In"/>
+          <Node Type="process" ID="GV-Out"/>
+        </ConnectionPoints>
+      </PipingComponent>
+      <Connection FromID="GlobeValve-1" ToID="Vessel-1" ToNode="1"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+</PlantModel>

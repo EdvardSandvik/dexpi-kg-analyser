@@ -1,0 +1,12 @@
+{
+  "ruleId": "META-FAIR-010",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "no licence identifier for the tool",
+      "evidence": {
+        "missingItem": "toolLicense"
+      }
+    }
+  ]
+}

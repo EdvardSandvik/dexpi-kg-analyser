@@ -1,0 +1,13 @@
+{
+  "ruleId": "KG-STRUCT-017",
+  "findings": [
+    {
+      "iri": "https://example.org/fixture/n8",
+      "evidence": {
+        "size": 2,
+        "componentCount": 2
+      },
+      "file": "KG-STRUCT-017/positive.kg.json"
+    }
+  ]
+}

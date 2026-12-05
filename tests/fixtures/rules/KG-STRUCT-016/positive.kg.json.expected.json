@@ -1,0 +1,15 @@
+{
+  "ruleId": "KG-STRUCT-016",
+  "findings": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "messageContains": "cycle",
+      "file": "KG-STRUCT-016/positive.kg.json"
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "messageContains": "2 composition parents",
+      "file": "KG-STRUCT-016/positive.kg.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-008",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The class Nozzle has no definition."
+    }
+  ]
+}

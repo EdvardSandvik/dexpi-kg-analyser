@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-015 negative: Units and UnitsURI are given; a numeric attribute without Value is a null value; a unitless numeric value in a tool-specific attribute set is out of scope (rule version 1.1.0, brief 074). Hand-written. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+    <GenericAttributes Set="DexpiAttributes" Number="2">
+      <GenericAttribute Name="NominalCapacity(Volume)" AttributeURI="http://sandbox.dexpi.org/rdl/NominalCapacity(Volume)" Format="double" Value="5" Units="CentimetreCubed" UnitsURI="http://data.posccaesar.org/rdl/RDS1357874"/>
+      <GenericAttribute Name="NominalCapacity(Volume)" AttributeURI="http://sandbox.dexpi.org/rdl/NominalCapacity(Volume)" Format="double"/>
+    </GenericAttributes>
+    <GenericAttributes Set="VendorAttributes" Number="1">
+      <GenericAttribute Name="WeightFactor" Format="double" Value="0.75"/>
+    </GenericAttributes>
+  </Equipment>
+</PlantModel>

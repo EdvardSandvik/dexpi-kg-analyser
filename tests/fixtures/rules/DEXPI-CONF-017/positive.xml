@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-017 positive: an Equipment names the Pump class with the URI of Vessel (a pair in neither the 1.3 nor the 1.4 table) and a Nozzle names the class Pump (tag mismatch). Hand-written. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Equipment ID="Vessel-1" ComponentClass="Pump" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674"/>
+  <Nozzle ID="N1" ComponentClass="Pump" ComponentClassURI="http://data.posccaesar.org/rdl/RDS327239"/>
+</PlantModel>

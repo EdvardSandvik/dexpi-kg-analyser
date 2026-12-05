@@ -1,0 +1,21 @@
+{
+  "comment": "no segment has a file extension; an extension in the middle of a segment passes",
+  "sourceFile": "NAME-ID-012/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/nabc",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1"
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n.xml.x",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2"
+    }
+  ]
+}

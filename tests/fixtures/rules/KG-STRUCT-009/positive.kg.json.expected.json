@@ -1,0 +1,19 @@
+{
+  "ruleId": "KG-STRUCT-009",
+  "findings": [
+    {
+      "file": "KG-STRUCT-009/positive.kg.json",
+      "line": 14,
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "elementId": "Pump-1",
+      "iri": "https://example.org/fixture/n3"
+    },
+    {
+      "file": "KG-STRUCT-009/positive.kg.json",
+      "line": 20,
+      "xpath": "/PlantModel[1]/Equipment[3]",
+      "elementId": "Pump-2",
+      "iri": "https://example.org/fixture/n4"
+    }
+  ]
+}

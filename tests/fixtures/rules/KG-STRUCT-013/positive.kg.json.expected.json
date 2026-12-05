@@ -1,0 +1,10 @@
+{
+  "ruleId": "KG-STRUCT-013",
+  "findings": [
+    {
+      "iri": "https://example.org/fixture/e2",
+      "messageContains": "links a Nozzle to a Equipment",
+      "file": "KG-STRUCT-013/positive.kg.json"
+    }
+  ]
+}

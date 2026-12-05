@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rule fixture DEXPI-CONF-010, negative: the Drawing has a Name and the Type PID. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-08" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Drawing Name="Synthetic sheet 1" Type="PID" Title="Synthetic plant">
+    <Presentation B="1.0" G="1.0" R="1.0"/>
+  </Drawing>
+</PlantModel>

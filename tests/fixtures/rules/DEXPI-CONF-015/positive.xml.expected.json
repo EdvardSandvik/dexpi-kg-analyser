@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-015",
+  "findings": [
+    {
+      "line": 9,
+      "xpath": "/PlantModel[1]/Equipment[1]/GenericAttributes[1]/GenericAttribute[1]",
+      "messageContains": "The numeric GenericAttribute 'NominalCapacity(Volume)' has a"
+    }
+  ]
+}

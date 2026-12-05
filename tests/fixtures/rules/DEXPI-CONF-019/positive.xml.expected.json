@@ -1,0 +1,15 @@
+{
+  "ruleId": "DEXPI-CONF-019",
+  "findings": [
+    {
+      "line": 9,
+      "xpath": "/PlantModel[1]/Equipment[1]/GenericAttributes[1]/GenericAttribute[1]",
+      "messageContains": "The physical quantity 'NominalCapacity(Volume)': Units 'Metr"
+    },
+    {
+      "line": 10,
+      "xpath": "/PlantModel[1]/Equipment[1]/GenericAttributes[1]/GenericAttribute[2]",
+      "messageContains": "The physical quantity 'NominalCapacity(Volume)': UnitsURI 'h"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+comment: two legal names that differ by more than case
+add:
+  classes:
+    - {name: GoodThing, label: "good thing", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}
+    - {name: OtherThing, label: "other thing", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}

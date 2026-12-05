@@ -1,0 +1,15 @@
+{
+  "ruleId": "DEXPI-CONF-008",
+  "findings": [
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation@Date '2026-02-30' is not a valid calendar d"
+    },
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation@Time '12:00:00Z' carries a time-zone design"
+    }
+  ]
+}

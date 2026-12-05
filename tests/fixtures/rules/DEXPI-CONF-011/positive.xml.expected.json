@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-011",
+  "findings": [
+    {
+      "line": 7,
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "messageContains": "The ID 'Vessel-1' is used by 2 elements (line 7, line 12)."
+    }
+  ]
+}

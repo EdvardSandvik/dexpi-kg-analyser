@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-026 positive: two adjacent CenterLines in one segment (a Connection between them is ignored). Hand-written. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <PipingNetworkSystem ID="PNS-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <PipingNetworkSegment ID="PNSeg-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="0"/>
+      <Connection FromID="Vessel-1" ToID="Vessel-1"/>
+      <CenterLine NumPoints="0"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+  <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="V-101"/>
+    </GenericAttributes>
+  </Equipment>
+</PlantModel>

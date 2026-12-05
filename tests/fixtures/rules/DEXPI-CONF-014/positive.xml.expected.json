@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-014",
+  "findings": [
+    {
+      "line": 7,
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "messageContains": "The element <Equipment> has 2 GenericAttributes groups with"
+    }
+  ]
+}

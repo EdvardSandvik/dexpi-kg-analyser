@@ -1,0 +1,12 @@
+{
+  "ruleId": "KG-STRUCT-008",
+  "findings": [
+    {
+      "messageContains": "schema relationship types are instantiated",
+      "evidence": {
+        "minRatio": "0.8"
+      },
+      "file": "KG-STRUCT-008/positive.kg.json"
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": null,
+    "drawings": [],
+    "exportDate": null,
+    "exportTime": null,
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [
+      "/PlantModel[1]/MetaData[1]"
+    ],
+    "originatingSystem": null,
+    "originatingSystemVendor": null,
+    "originatingSystemVersion": null,
+    "plantItems": [
+      "id:Pump-1",
+      "id:HX-1",
+      "id:PNS-1",
+      "id:PIF-1",
+      "id:AS-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": null
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "plant/E06.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sourceFile": "plant/E06.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "approvalDateRepresentation": null,
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "creationDateRepresentation": null,
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "drawingName": null,
+      "drawingNumber": "D-001",
+      "genericAttributes": [],
+      "key": "/PlantModel[1]/MetaData[1]",
+      "kind": "MetaData",
+      "lastModificationDateRepresentation": null,
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "projectName": null,
+      "projectNumber": null,
+      "provenance": {
+        "elementId": null,
+        "elementType": "MetaData",
+        "line": 5,
+        "xpath": "/PlantModel[1]/MetaData[1]"
+      },
+      "revisionNumber": null
+    },
+    {
+      "associations": [],
+      "chambers": [
+        "id:Chamber-1"
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "CentrifugalPump",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS416834",
+      "genericAttributes": [
+        {
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "P-101"
+        },
+        {
+          "name": "NominalPower",
+          "set": "DexpiAttributes",
+          "value": null
+        }
+      ],
+      "key": "id:Pump-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Pump-1",
+        "elementType": "Equipment",
+        "line": 10,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "P-101",
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:Chamber-1",
+      "kind": "Chamber",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Chamber-1",
+        "elementType": "Equipment",
+        "line": null,
+        "xpath": "/PlantModel[1]/Equipment[1]/Equipment[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "flowIn": null,
+      "flowOut": {
+        "attribute": "FlowOut",
+        "form": null,
+        "kind": "ResolvedReference",
+        "provenance": {
+          "elementId": null,
+          "elementType": "@FlowOut",
+          "line": null,
+          "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/@FlowOut"
+        },
+        "target": "id:Nozzle-1-node1",
+        "value": "1"
+      },
+      "genericAttributes": [],
+      "key": "id:Nozzle-1",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:Nozzle-1-node1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-1",
+        "elementType": "Nozzle",
+        "line": null,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+      },
+      "subTagName": "N1"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:Nozzle-1-node1",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-1-node1",
+        "elementType": "Node",
+        "line": null,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PlateHeatExchanger",
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:HX-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-2"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "HX-1",
+        "elementType": "Equipment",
+        "line": null,
+        "xpath": "/PlantModel[1]/Equipment[2]"
+      },
+      "subEquipment": [],
+      "tagName": null,
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "flowIn": {
+        "attribute": "FlowIn",
+        "key": "id:Nozzle-2/ConnectionPoints[1]@FlowIn",
+        "kind": "UnresolvedReference",
+        "provenance": {
+          "elementId": null,
+          "elementType": "@FlowIn",
+          "line": null,
+          "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/@FlowIn"
+        },
+        "reason": "indexOutOfRange",
+        "value": "7"
+      },
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:Nozzle-2",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:Nozzle-2-node1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-2",
+        "elementType": "Nozzle",
+        "line": null,
+        "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:Nozzle-2-node1",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-2-node1",
+        "elementType": "Node",
+        "line": null,
+        "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:PNS-1",
+      "kind": "PipingNetworkSystem",
+      "lineNumber": "L-1",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "PNS-1",
+        "elementType": "PipingNetworkSystem",
+        "line": null,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]"
+      },
+      "segments": [
+        "id:Seg-1"
+      ]
+    },
+    {
+      "associations": [],
+      "chain": [
+        "id:Seg-1/CenterLine[1]",
+        "id:Valve-1",
+        "id:Seg-1/CenterLine[2]"
+      ],
+      "componentName": null,
+      "connection": {
+        "kind": "SegmentConnection",
+        "provenance": {
+          "elementId": null,
+          "elementType": "Connection",
+          "line": null,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]"
+        },
+        "sourceItem": {
+          "attribute": "FromID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@FromID",
+            "line": null,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID"
+          },
+          "target": "id:Nozzle-1",
+          "value": "Nozzle-1"
+        },
+        "sourceNode": {
+          "attribute": "FromNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@FromNode",
+            "line": null,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode"
+          },
+          "target": "id:Nozzle-1-node1",
+          "value": "1"
+        },
+        "targetItem": {
+          "attribute": "ToID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@ToID",
+            "line": null,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToID"
+          },
+          "target": "id:Nozzle-2",
+          "value": "Nozzle-2"
+        },
+        "targetNode": {
+          "attribute": "ToNode",
+          "key": "id:Seg-1/Connection[1]@ToNode",
+          "kind": "UnresolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@ToNode",
+            "line": null,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode"
+          },
+          "reason": "indexOutOfRange",
+          "value": "99"
+        }
+      },
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "dualFlow": false,
+      "flowDirection": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:Seg-1",
+      "kind": "PipingNetworkSegment",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "Seg-1",
+        "elementType": "PipingNetworkSegment",
+        "line": null,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+      },
+      "segmentNumber": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:Seg-1/CenterLine[1]",
+      "kind": "Pipe",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": null,
+        "elementType": "CenterLine",
+        "line": null,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "GlobeValve",
+      "dexpiClassUri": null,
+      "flowIn": null,
+      "flowOut": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:Valve-1",
+      "kind": "PipingComponent",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingComponentNumber": "V-1",
+      "provenance": {
+        "elementId": "Valve-1",
+        "elementType": "PipingComponent",
+        "line": null,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:Seg-1/CenterLine[2]",
+      "kind": "Pipe",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": null,
+        "elementType": "CenterLine",
+        "line": null,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[2]"
+      }
+    },
+    {
+      "actuatingFunctions": [],
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:PIF-1",
+      "kind": "ProcessInstrumentationFunction",
+      "nodes": [
+        "id:PIF-1-signal1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "processInstrumentationFunctionCategory": null,
+      "processInstrumentationFunctionNumber": "101",
+      "processInstrumentationFunctions": null,
+      "provenance": {
+        "elementId": "PIF-1",
+        "elementType": "ProcessInstrumentationFunction",
+        "line": null,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]"
+      },
+      "signalConnectors": [],
+      "signalConveyingFunctions": [
+        "id:SCF-1"
+      ],
+      "signalGeneratingFunctions": [
+        "id:PSGF-1"
+      ]
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PIF-1-signal1",
+      "kind": "SignalNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "signal",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PIF-1-signal1",
+        "elementType": "Node",
+        "line": null,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": "ProcessSignalGeneratingFunction.SensingLocation",
+          "key": "id:PSGF-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": null,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "@ItemID",
+              "line": null,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]/@ItemID"
+            },
+            "target": "id:Valve-1",
+            "value": "Valve-1"
+          }
+        },
+        {
+          "associationType": "is fulfilled by",
+          "dexpiAttribute": null,
+          "key": "id:PSGF-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": null,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[2]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "key": "id:PSGF-1/Association[2]@ItemID",
+            "kind": "UnresolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "@ItemID",
+              "line": null,
+              "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[2]/@ItemID"
+            },
+            "reason": "notFound",
+            "value": "MS-9"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PSGF-1",
+      "kind": "ProcessSignalGeneratingFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "processSignalGeneratingFunctionNumber": null,
+      "provenance": {
+        "elementId": "PSGF-1",
+        "elementType": "ProcessSignalGeneratingFunction",
+        "line": null,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "connection": {
+        "kind": "SegmentConnection",
+        "provenance": {
+          "elementId": null,
+          "elementType": "Connection",
+          "line": null,
+          "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Connection[1]"
+        },
+        "sourceItem": {
+          "attribute": "FromID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@FromID",
+            "line": null,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Connection[1]/@FromID"
+          },
+          "target": "id:PIF-1",
+          "value": "PIF-1"
+        },
+        "sourceNode": {
+          "attribute": "FromNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@FromNode",
+            "line": null,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Connection[1]/@FromNode"
+          },
+          "target": "id:PIF-1-signal1",
+          "value": "1"
+        },
+        "targetItem": {
+          "attribute": "ToID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@ToID",
+            "line": null,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Connection[1]/@ToID"
+          },
+          "target": "id:Actuator-1",
+          "value": "Actuator-1"
+        },
+        "targetNode": {
+          "attribute": "ToNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "@ToNode",
+            "line": null,
+            "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Connection[1]/@ToNode"
+          },
+          "target": "id:Actuator-1-signal1",
+          "value": "1"
+        }
+      },
+      "contained": [],
+      "dexpiClass": "SignalLineFunction",
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:SCF-1",
+      "kind": "SignalConveyingFunction",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "SCF-1",
+        "elementType": "InformationFlow",
+        "line": null,
+        "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]"
+      }
+    },
+    {
+      "actuatingSystemNumber": null,
+      "associations": [],
+      "componentName": null,
+      "components": [
+        "id:Actuator-1",
+        "id:ValveRef-1"
+      ],
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:AS-1",
+      "kind": "ActuatingSystem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "AS-1",
+        "elementType": "ActuatingSystem",
+        "line": null,
+        "xpath": "/PlantModel[1]/ActuatingSystem[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ControlledActuator",
+      "dexpiClassUri": null,
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:Actuator-1",
+      "kind": "ActuatingSystemComponent",
+      "nodes": [
+        "id:Actuator-1-signal1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Actuator-1",
+        "elementType": "ActuatingSystemComponent",
+        "line": null,
+        "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[1]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:Actuator-1-signal1",
+      "kind": "SignalNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "signal",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Actuator-1-signal1",
+        "elementType": "Node",
+        "line": null,
+        "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "refers to",
+          "dexpiAttribute": "OperatedValveReference.Valve",
+          "key": "id:ValveRef-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": null,
+            "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "@ItemID",
+              "line": null,
+              "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]/Association[1]/@ItemID"
+            },
+            "target": "id:Valve-1",
+            "value": "Valve-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "OperatedValveReference",
+      "dexpiClassUri": null,
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:ValveRef-1",
+      "kind": "ActuatingSystemComponent",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "ValveRef-1",
+        "elementType": "ActuatingSystemComponent",
+        "line": null,
+        "xpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]"
+      },
+      "subTagName": null
+    }
+  ],
+  "inferredRelationships": []
+}

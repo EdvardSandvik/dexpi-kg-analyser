@@ -1,0 +1,1670 @@
+{
+ "edges": [
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/e234h7a67mhgkhrq6sl54ldv4nk",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N2-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 33,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]/ConnectionPoints[1]/Node[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nwmk7q3tija6y4p7jlxthsydeds",
+   "target": "https://w3id.org/dexpi-kg/id/nxnuytdfjbsteiva2o3b7ggtofa",
+   "type": "HAS_NODE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/e2bnh5qr5juehfpaszmtqglw4xl",
+   "origin": "declared",
+   "properties": {
+    "declaredBy": "both"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Association",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 95,
+    "sourceXpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]/Association[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nvrvg7r7qcqadzlajf2xympqf2e",
+   "target": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "type": "REFERS_TO"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/e3jwg6eiwbljmylytc7ofynftho",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "MeasuringSystem-1",
+    "sourceElementType": "MeasuringSystem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 98,
+    "sourceXpath": "/PlantModel[1]/MeasuringSystem[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/nksrne7cwmf6vlczmjt3ddgkigf",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/e6ry7p62hudzkn4eutslyfbmp7c",
+   "origin": "declared",
+   "properties": {
+    "referenceForm": "id"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Connection",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 84,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToID"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "target": "https://w3id.org/dexpi-kg/id/ncgvn6anmudzwpsaolsecwvvd43",
+   "type": "HAS_TARGET_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/e74orunqfnuhfjzutfgsmka43ht",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "MetaData-1",
+    "sourceElementType": "MetaData",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 7,
+    "sourceXpath": "/PlantModel[1]/MetaData[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/n53utsaq32hmyd42iqg3vgarqry",
+   "type": "HAS_METADATA"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/e7t53x573s5hppnokywrto6jdm7",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "MeasuringElement-1",
+    "sourceElementType": "MeasuringSystemComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 100,
+    "sourceXpath": "/PlantModel[1]/MeasuringSystem[1]/MeasuringSystemComponent[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nksrne7cwmf6vlczmjt3ddgkigf",
+   "target": "https://w3id.org/dexpi-kg/id/npil4ljzpjqda3pzivjicgvxnn4",
+   "type": "HAS_SYSTEM_COMPONENT"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ea4n2e4od7tuaaoqryzulc3hd5v",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "InstrumentationLoopFunction-1",
+    "sourceElementType": "InstrumentationLoopFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 106,
+    "sourceXpath": "/PlantModel[1]/InstrumentationLoopFunction[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/nfvpmotcl7heokmzm7tl6x372zc",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eat4p5mksrafl6emfvfejn4vs3p",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ActuatingFunction-1",
+    "sourceElementType": "ActuatingFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 122,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nzjfvuu2j2qgfbebpzztiehdfdh",
+   "target": "https://w3id.org/dexpi-kg/id/nzik6s6dqhvpzjymcccdqe5piqm",
+   "type": "HAS_ACTUATING_FUNCTION"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eavvzbsulrvyi2p5ntyidiar4c5",
+   "origin": "declared",
+   "properties": {
+    "associationType": "is a collection including"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Association",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 15,
+    "sourceXpath": "/PlantModel[1]/PlantStructureItem[1]/Association[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nvtt3pemrqptnxg4pvebafzw3ia",
+   "target": "https://w3id.org/dexpi-kg/id/nol4cv6ltf3j3yinonu73zcohig",
+   "type": "ASSOCIATED_WITH"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ebbvpcql7ftiubx34kve5eabngb",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "OperatedValveReference-1",
+    "sourceElementType": "ActuatingSystemComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 94,
+    "sourceXpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/najj2pd52bpywkqsv6oxpama7bg",
+   "target": "https://w3id.org/dexpi-kg/id/nvrvg7r7qcqadzlajf2xympqf2e",
+   "type": "HAS_SYSTEM_COMPONENT"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/echetqqbrxr5goquktmcbgv2gip",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "SignalLineFunction-1",
+    "sourceElementType": "InformationFlow",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 126,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nzjfvuu2j2qgfbebpzztiehdfdh",
+   "target": "https://w3id.org/dexpi-kg/id/niute6qutd2ic6zghooplrjb52r",
+   "type": "HAS_SIGNAL_CONVEYING_FUNCTION"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/echxppsfcdmyiq7hoowr4tpa3id",
+   "origin": "declared",
+   "properties": {
+    "order": 1
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "CenterLine",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 72,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "target": "https://w3id.org/dexpi-kg/id/n4z3gacqh4azrmsvgsbixl2b5qd",
+   "type": "HAS_PIPE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/edksysq4hqgfvsd7asvu2frhdvr",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ProcessSignalGeneratingFunction-1",
+    "sourceElementType": "ProcessSignalGeneratingFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 118,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nzjfvuu2j2qgfbebpzztiehdfdh",
+   "target": "https://w3id.org/dexpi-kg/id/nezpoqx6rt63eiqrs3ugxzm4lub",
+   "type": "HAS_SIGNAL_GENERATING_FUNCTION"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eeerbkbtuwbzl5vrzhdw6zejj3z",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N1-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 47,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/ncgvn6anmudzwpsaolsecwvvd43",
+   "target": "https://w3id.org/dexpi-kg/id/nazaxsqjy5cwwhoagzhlv2fewj5",
+   "type": "HAS_NODE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eeetprn5kcvm2g4tsifrmyqfcvk",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PlantSection-1",
+    "sourceElementType": "PlantStructureItem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 14,
+    "sourceXpath": "/PlantModel[1]/PlantStructureItem[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/nvtt3pemrqptnxg4pvebafzw3ia",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/egtbdjvdxoezkit36liumu3hfvm",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ActuatingSystem-1",
+    "sourceElementType": "ActuatingSystem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 87,
+    "sourceXpath": "/PlantModel[1]/ActuatingSystem[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/najj2pd52bpywkqsv6oxpama7bg",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eh5mjt5e45zkt4z3n7d76klsstv",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N1-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 24,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nviia6zvttyxu6om4iqect27vzw",
+   "target": "https://w3id.org/dexpi-kg/id/nrrytzp23ujn7mhpiyva2nrxtu2",
+   "type": "HAS_NODE"
+  },
+  {
+   "directed": false,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ehez2fx7y3et4suo4pgwnovmmpa",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PipingNetworkSegment-1",
+    "sourceElementType": "PipingNetworkSegment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 68,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n4z3gacqh4azrmsvgsbixl2b5qd",
+   "target": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "type": "CONNECTED_TO"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ehhbpqu6m4u2xgt4yugynvaxifh",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N2",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 30,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nrsrykehtfhpefch2qcywjnos4v",
+   "target": "https://w3id.org/dexpi-kg/id/nwmk7q3tija6y4p7jlxthsydeds",
+   "type": "HAS_NOZZLE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ehrap7ytdbq2ceb65iqva46shzv",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N1",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 21,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nrsrykehtfhpefch2qcywjnos4v",
+   "target": "https://w3id.org/dexpi-kg/id/nviia6zvttyxu6om4iqect27vzw",
+   "type": "HAS_NOZZLE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ehrymcny4z6caoijkdzfb3zfn2r",
+   "origin": "declared",
+   "properties": {
+    "declaredBy": "both"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Association",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 123,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]/Association[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nzik6s6dqhvpzjymcccdqe5piqm",
+   "target": "https://w3id.org/dexpi-kg/id/najj2pd52bpywkqsv6oxpama7bg",
+   "type": "FULFILLED_BY"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ejuugnnab4sxtfakob5unhwgxxm",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ProcessInstrumentationFunction-1",
+    "sourceElementType": "ProcessInstrumentationFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 112,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/nzjfvuu2j2qgfbebpzztiehdfdh",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ejxgvozxrroujb7h6qcbhixdf5w",
+   "origin": "declared",
+   "properties": {
+    "declaredBy": "both"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Association",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 110,
+    "sourceXpath": "/PlantModel[1]/InstrumentationLoopFunction[1]/Association[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nfvpmotcl7heokmzm7tl6x372zc",
+   "target": "https://w3id.org/dexpi-kg/id/nzjfvuu2j2qgfbebpzztiehdfdh",
+   "type": "INCLUDES_FUNCTION"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ek657np2akfibpgkn2uc44jg4bk",
+   "origin": "declared",
+   "properties": {
+    "flowRole": "in"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "GlobeValve-1-PipingNode-1",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 76,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "target": "https://w3id.org/dexpi-kg/id/nguv4k2hl7rglklc36n76fabeti",
+   "type": "HAS_NODE"
+  },
+  {
+   "directed": false,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eklohpmtr5iyobikheubzizqfzd",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PipingNetworkSegment-1",
+    "sourceElementType": "PipingNetworkSegment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 68,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "target": "https://w3id.org/dexpi-kg/id/ncgvn6anmudzwpsaolsecwvvd43",
+   "type": "CONNECTED_TO"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/elfi6ma4rivcc7t6tn4aj4tz7jt",
+   "origin": "declared",
+   "properties": {
+    "referenceForm": "id"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Connection",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 84,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "target": "https://w3id.org/dexpi-kg/id/nwmk7q3tija6y4p7jlxthsydeds",
+   "type": "HAS_SOURCE_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/elnc77quiuzwkyueilj3ihaagcu",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "Vessel-1",
+    "sourceElementType": "Equipment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 17,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/nrsrykehtfhpefch2qcywjnos4v",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/em4a5zn77stzmmoqoyaxpdxb3dt",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Connection",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 84,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "target": "https://w3id.org/dexpi-kg/id/nazaxsqjy5cwwhoagzhlv2fewj5",
+   "type": "HAS_TARGET_NODE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/en5vf5fpsqwweyjz4243znnl3au",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N1",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 44,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/ngzxhvdvcefwcaqnjpzi7zcj3di",
+   "target": "https://w3id.org/dexpi-kg/id/ncgvn6anmudzwpsaolsecwvvd43",
+   "type": "HAS_NOZZLE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/en7jyondr3ulpy2wcqeyo2nx43k",
+   "origin": "declared",
+   "properties": {
+    "directionEvidence": "segmentOrientation"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Connection",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 84,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n4z3gacqh4azrmsvgsbixl2b5qd",
+   "target": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "type": "FLOWS_TO"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eoui7si3ij6qfuxkyzsqt434cg2",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "PlantModel",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 3,
+    "sourceXpath": "/PlantModel[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+   "target": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "type": "HAS_MODEL"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eoyk3phs6yx7xffgqzjlps43di2",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Connection",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 84,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "target": "https://w3id.org/dexpi-kg/id/nxnuytdfjbsteiva2o3b7ggtofa",
+   "type": "HAS_SOURCE_NODE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ep2wgp7grwlzcmvyosiffh4rgox",
+   "origin": "declared",
+   "properties": {
+    "declaredBy": "both"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Association",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 127,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/niute6qutd2ic6zghooplrjb52r",
+   "target": "https://w3id.org/dexpi-kg/id/nezpoqx6rt63eiqrs3ugxzm4lub",
+   "type": "HAS_LOGICAL_START"
+  },
+  {
+   "directed": false,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eppiuwcw2lwpvnjvj6g627kx5mv",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PipingNetworkSegment-1",
+    "sourceElementType": "PipingNetworkSegment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 68,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nwmk7q3tija6y4p7jlxthsydeds",
+   "target": "https://w3id.org/dexpi-kg/id/n4z3gacqh4azrmsvgsbixl2b5qd",
+   "type": "CONNECTED_TO"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eq7za74dukdhkcdytimznerioux",
+   "origin": "declared",
+   "properties": {
+    "order": 1
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "GlobeValve-1",
+    "sourceElementType": "PipingComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 73,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "target": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "type": "HAS_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eqrafskbc4xkxsk7tilpsrnzlll",
+   "origin": "declared",
+   "properties": {
+    "directionEvidence": "segmentOrientation"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Connection",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 84,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nwmk7q3tija6y4p7jlxthsydeds",
+   "target": "https://w3id.org/dexpi-kg/id/n4z3gacqh4azrmsvgsbixl2b5qd",
+   "type": "FLOWS_TO"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/equtdpnlno7aox3aeqtacydo6f4",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ControlledActuator-1",
+    "sourceElementType": "ActuatingSystemComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 89,
+    "sourceXpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/najj2pd52bpywkqsv6oxpama7bg",
+   "target": "https://w3id.org/dexpi-kg/id/nwje5pekxucfh5zd7likwvnonex",
+   "type": "HAS_SYSTEM_COMPONENT"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/erbk7e42zd6o7jiku43ldhweosd",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N2",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 53,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/ngzxhvdvcefwcaqnjpzi7zcj3di",
+   "target": "https://w3id.org/dexpi-kg/id/ngqbfwfvxh2rg4vvnh5lhm42w63",
+   "type": "HAS_NOZZLE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/erlchedhkprtecrfjyae7ocsqp3",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "FlowOutSignalOffPageConnector-1",
+    "sourceElementType": "SignalOffPageConnector",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 130,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/SignalOffPageConnector[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nzjfvuu2j2qgfbebpzztiehdfdh",
+   "target": "https://w3id.org/dexpi-kg/id/nvniy56i42upj6nssjhabbtsnsb",
+   "type": "HAS_SIGNAL_CONNECTOR"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/eubvssvebbo6x5t5yoltkctzz43",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "Pump-1",
+    "sourceElementType": "Equipment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 40,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/ngzxhvdvcefwcaqnjpzi7zcj3di",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/euj67h73qazexewxyb2knf4edyl",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N2-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 56,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[2]/ConnectionPoints[1]/Node[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/ngqbfwfvxh2rg4vvnh5lhm42w63",
+   "target": "https://w3id.org/dexpi-kg/id/ngkiuiap24bawpyyb5mphokoegn",
+   "type": "HAS_NODE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ev2pdcx7lsjsuz6a3hz3ebusza6",
+   "origin": "declared",
+   "properties": {
+    "declaredBy": "both"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Association",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 128,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[2]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/niute6qutd2ic6zghooplrjb52r",
+   "target": "https://w3id.org/dexpi-kg/id/nzik6s6dqhvpzjymcccdqe5piqm",
+   "type": "HAS_LOGICAL_END"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ewey5jz4d5qs5o3knrr5aj2zp4q",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PipingNetworkSegment-1",
+    "sourceElementType": "PipingNetworkSegment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 68,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nol4cv6ltf3j3yinonu73zcohig",
+   "target": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "type": "HAS_SEGMENT"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ewwikikzrfv4fk35tzcsuvukbi5",
+   "origin": "declared",
+   "properties": {
+    "flowRole": "out"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "GlobeValve-1-PipingNode-2",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 77,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[3]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "target": "https://w3id.org/dexpi-kg/id/nu37xhti4m3mqctqucg3h5ugnms",
+   "type": "HAS_NODE"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ex6hwzldrjjgmtk2un7qqhww5oj",
+   "origin": "declared",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PipingNetworkSystem-1",
+    "sourceElementType": "PipingNetworkSystem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 63,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "target": "https://w3id.org/dexpi-kg/id/nol4cv6ltf3j3yinonu73zcohig",
+   "type": "HAS_PLANT_ITEM"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/exkvo4buc6khkibdbf2a2qh4aic",
+   "origin": "declared",
+   "properties": {
+    "directionEvidence": "segmentOrientation"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Connection",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 84,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "target": "https://w3id.org/dexpi-kg/id/ncgvn6anmudzwpsaolsecwvvd43",
+   "type": "FLOWS_TO"
+  },
+  {
+   "directed": true,
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/exorz3257tv4xo6piynr35h6ahp",
+   "origin": "declared",
+   "properties": {
+    "declaredBy": "both"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "Association",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 119,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]"
+   },
+   "source": "https://w3id.org/dexpi-kg/id/nezpoqx6rt63eiqrs3ugxzm4lub",
+   "target": "https://w3id.org/dexpi-kg/id/nksrne7cwmf6vlczmjt3ddgkigf",
+   "type": "FULFILLED_BY"
+  }
+ ],
+ "findings": [
+  {
+   "category": "A",
+   "findingId": "F-1",
+   "kind": "standard",
+   "location": {
+    "file": "plant.xml",
+    "iri": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2"
+   },
+   "message": "message F-1",
+   "ruleId": "RULE-001",
+   "severity": "critical",
+   "title": "title F-1"
+  },
+  {
+   "category": "A",
+   "findingId": "F-2",
+   "kind": "heuristic",
+   "location": {
+    "file": "plant.xml",
+    "iri": "https://w3id.org/dexpi-kg/id/n4z3gacqh4azrmsvgsbixl2b5qd"
+   },
+   "message": "message F-2",
+   "ruleId": "RULE-001",
+   "severity": "minor",
+   "title": "title F-2"
+  },
+  {
+   "category": "A",
+   "findingId": "F-3",
+   "kind": "standard",
+   "location": {
+    "file": "plant.xml"
+   },
+   "message": "message F-3",
+   "ruleId": "RULE-001",
+   "severity": "minor",
+   "title": "title F-3"
+  }
+ ],
+ "meta": {
+  "analyserVersion": "0.0.0-test",
+  "dexpiVersions": [
+   "1.4"
+  ],
+  "filterReason": "none",
+  "filtered": false,
+  "findingCount": 3,
+  "kgSchemaVersion": "0.2.0",
+  "nodeLimit": 5000,
+  "shownEdgeCount": 47,
+  "shownNodeCount": 31,
+  "title": "Knowledge graph",
+  "totalEdgeCount": 47,
+  "totalNodeCount": 31,
+  "undrawnFindingCount": 1
+ },
+ "nodes": [
+  {
+   "displayName": "DEXPI model isqtp2",
+   "findingIds": [
+    "F-1"
+   ],
+   "iri": "https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2",
+   "label": "DexpiModel",
+   "properties": {
+    "application": "Dexpi",
+    "applicationVersion": "1.4",
+    "discipline": "PID",
+    "exportDate": "2026-10-08",
+    "exportTime": "12:00:00",
+    "is3d": "no",
+    "originatingSystem": "Hand-written synthetic fixture",
+    "originatingSystemVendor": "dexpi-kg-analyser tests",
+    "originatingSystemVersion": "1.0",
+    "schemaVersion": "4.2",
+    "units": "mm"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "PlantModel",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 3,
+    "sourceXpath": "/PlantModel[1]"
+   }
+  },
+  {
+   "displayName": "pipe l2b5qd",
+   "findingIds": [
+    "F-2"
+   ],
+   "iri": "https://w3id.org/dexpi-kg/id/n4z3gacqh4azrmsvgsbixl2b5qd",
+   "label": "Pipe",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "CenterLine",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 72,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]"
+   }
+  },
+  {
+   "dexpiClass": "MetaData",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/MetaData",
+   "displayName": "MetaData-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/n53utsaq32hmyd42iqg3vgarqry",
+   "label": "MetaData",
+   "properties": {
+    "drawingName": "Synthetic plant",
+    "drawingNumber": "SYN-001",
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/DrawingNumberAssignmentClass\",\"format\":\"string\",\"name\":\"DrawingNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"SYN-001\"},{\"attributeUri\":\"http://data.posccaesar.org/rdl/RDS2102503531\",\"format\":\"string\",\"name\":\"DrawingNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"Synthetic plant\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/RevisionNumberAssignmentClass\",\"format\":\"string\",\"name\":\"RevisionNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"A\"}]",
+    "revisionNumber": "A"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "MetaData-1",
+    "sourceElementType": "MetaData",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 7,
+    "sourceXpath": "/PlantModel[1]/MetaData[1]"
+   }
+  },
+  {
+   "dexpiClass": "ActuatingSystem",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ActuatingSystem",
+   "displayName": "ActuatingSystem-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/najj2pd52bpywkqsv6oxpama7bg",
+   "label": "ActuatingSystem",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ActuatingSystem-1",
+    "sourceElementType": "ActuatingSystem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 87,
+    "sourceXpath": "/PlantModel[1]/ActuatingSystem[1]"
+   }
+  },
+  {
+   "displayName": "P-101-N1-PipingNode",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nazaxsqjy5cwwhoagzhlv2fewj5",
+   "label": "PipingNode",
+   "properties": {
+    "nodeIndex": 1,
+    "nodeType": "process"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N1-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 47,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+   }
+  },
+  {
+   "dexpiClass": "PipingNetworkSegment",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS267704",
+   "displayName": "1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nbgkuapudpzfoeitztrbvb4oheh",
+   "label": "PipingNetworkSegment",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass\",\"format\":\"string\",\"name\":\"SegmentNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"1\"}]",
+    "segmentNumber": "1"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PipingNetworkSegment-1",
+    "sourceElementType": "PipingNetworkSegment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 68,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+   }
+  },
+  {
+   "dexpiClass": "Nozzle",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+   "displayName": "N1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ncgvn6anmudzwpsaolsecwvvd43",
+   "label": "Nozzle",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass\",\"format\":\"string\",\"name\":\"SubTagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"N1\"}]",
+    "subTagName": "N1"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N1",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 44,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]"
+   }
+  },
+  {
+   "dexpiClass": "ProcessSignalGeneratingFunction",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction",
+   "displayName": "ProcessSignalGeneratingFunction-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nezpoqx6rt63eiqrs3ugxzm4lub",
+   "label": "ProcessSignalGeneratingFunction",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ProcessSignalGeneratingFunction-1",
+    "sourceElementType": "ProcessSignalGeneratingFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 118,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]"
+   }
+  },
+  {
+   "displayName": "synthetic/dexpi-1.4/complete-plant.xml",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+   "label": "SourceDocument",
+   "properties": {
+    "documentKey": "synthetic/dexpi-1.4/complete-plant.xml",
+    "fileFormat": "proteusXml",
+    "sourceSha256": "1d1692c736e2e1167f071394d759e98a8f8f5c0b827628939123f2b78dedab38"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementType": "PlantModel",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 3,
+    "sourceXpath": "/PlantModel[1]"
+   }
+  },
+  {
+   "dexpiClass": "InstrumentationLoopFunction",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction",
+   "displayName": "01",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nfvpmotcl7heokmzm7tl6x372zc",
+   "label": "InstrumentationLoopFunction",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumberAssignmentClass\",\"format\":\"string\",\"name\":\"InstrumentationLoopFunctionNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"01\"}]",
+    "instrumentationLoopFunctionNumber": "01"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "InstrumentationLoopFunction-1",
+    "sourceElementType": "InstrumentationLoopFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 106,
+    "sourceXpath": "/PlantModel[1]/InstrumentationLoopFunction[1]"
+   }
+  },
+  {
+   "displayName": "P-101-N2-PipingNode",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ngkiuiap24bawpyyb5mphokoegn",
+   "label": "PipingNode",
+   "properties": {
+    "nodeIndex": 1,
+    "nodeType": "process"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N2-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 56,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[2]/ConnectionPoints[1]/Node[2]"
+   }
+  },
+  {
+   "dexpiClass": "Nozzle",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+   "displayName": "N2",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ngqbfwfvxh2rg4vvnh5lhm42w63",
+   "label": "Nozzle",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass\",\"format\":\"string\",\"name\":\"SubTagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"N2\"}]",
+    "subTagName": "N2"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "P-101-N2",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 53,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]/Nozzle[2]"
+   }
+  },
+  {
+   "displayName": "GlobeValve-1-PipingNode-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nguv4k2hl7rglklc36n76fabeti",
+   "label": "PipingNode",
+   "properties": {
+    "nodeIndex": 1,
+    "nodeType": "process"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "GlobeValve-1-PipingNode-1",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 76,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[2]"
+   }
+  },
+  {
+   "dexpiClass": "Pump",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS327239",
+   "displayName": "P-101",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/ngzxhvdvcefwcaqnjpzi7zcj3di",
+   "label": "Equipment",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/TagNameAssignmentClass\",\"format\":\"string\",\"name\":\"TagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"P-101\"}]",
+    "tagName": "P-101"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "Pump-1",
+    "sourceElementType": "Equipment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 40,
+    "sourceXpath": "/PlantModel[1]/Equipment[2]"
+   }
+  },
+  {
+   "dexpiClass": "SignalLineFunction",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/SignalLineFunction",
+   "displayName": "SignalLineFunction-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/niute6qutd2ic6zghooplrjb52r",
+   "label": "SignalConveyingFunction",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "SignalLineFunction-1",
+    "sourceElementType": "InformationFlow",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 126,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]"
+   }
+  },
+  {
+   "dexpiClass": "MeasuringSystem",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/MeasuringSystem",
+   "displayName": "MeasuringSystem-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nksrne7cwmf6vlczmjt3ddgkigf",
+   "label": "MeasuringSystem",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "MeasuringSystem-1",
+    "sourceElementType": "MeasuringSystem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 98,
+    "sourceXpath": "/PlantModel[1]/MeasuringSystem[1]"
+   }
+  },
+  {
+   "dexpiClass": "PipingNetworkSystem",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS270359",
+   "displayName": "L-0101",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nol4cv6ltf3j3yinonu73zcohig",
+   "label": "PipingNetworkSystem",
+   "properties": {
+    "fluidCode": "PW",
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass\",\"format\":\"string\",\"name\":\"LineNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"L-0101\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass\",\"format\":\"string\",\"name\":\"FluidCodeAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"PW\"}]",
+    "lineNumber": "L-0101"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PipingNetworkSystem-1",
+    "sourceElementType": "PipingNetworkSystem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 63,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]"
+   }
+  },
+  {
+   "dexpiClass": "MeasuringElement",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/MeasuringElement",
+   "displayName": "TE-101",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/npil4ljzpjqda3pzivjicgvxnn4",
+   "label": "MeasuringSystemComponent",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass\",\"format\":\"string\",\"name\":\"SubTagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"TE-101\"}]",
+    "subTagName": "TE-101"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "MeasuringElement-1",
+    "sourceElementType": "MeasuringSystemComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 100,
+    "sourceXpath": "/PlantModel[1]/MeasuringSystem[1]/MeasuringSystemComponent[1]"
+   }
+  },
+  {
+   "displayName": "V-101-N1-PipingNode",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nrrytzp23ujn7mhpiyva2nrxtu2",
+   "label": "PipingNode",
+   "properties": {
+    "nodeIndex": 1,
+    "nodeType": "process"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N1-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 24,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+   }
+  },
+  {
+   "dexpiClass": "Vessel",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS414674",
+   "displayName": "V-101",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nrsrykehtfhpefch2qcywjnos4v",
+   "label": "Equipment",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/TagNameAssignmentClass\",\"format\":\"string\",\"name\":\"TagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"V-101\"}]",
+    "tagName": "V-101"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "Vessel-1",
+    "sourceElementType": "Equipment",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 17,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]"
+   }
+  },
+  {
+   "dexpiClass": "GlobeValve",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS416204",
+   "displayName": "HV 01",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nrug5jxdzb2sf6y2fzeurfwxwdm",
+   "label": "PipingComponent",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass\",\"format\":\"string\",\"name\":\"PipingComponentNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"HV 01\"}]",
+    "pipingComponentNumber": "HV 01"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "GlobeValve-1",
+    "sourceElementType": "PipingComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 73,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]"
+   }
+  },
+  {
+   "displayName": "GlobeValve-1-PipingNode-2",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nu37xhti4m3mqctqucg3h5ugnms",
+   "label": "PipingNode",
+   "properties": {
+    "nodeIndex": 2,
+    "nodeType": "process"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "GlobeValve-1-PipingNode-2",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 77,
+    "sourceXpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]/ConnectionPoints[1]/Node[3]"
+   }
+  },
+  {
+   "dexpiClass": "Nozzle",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+   "displayName": "N1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nviia6zvttyxu6om4iqect27vzw",
+   "label": "Nozzle",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass\",\"format\":\"string\",\"name\":\"SubTagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"N1\"}]",
+    "subTagName": "N1"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N1",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 21,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+   }
+  },
+  {
+   "dexpiClass": "FlowOutSignalOffPageConnector",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/FlowOutSignalOffPageConnector",
+   "displayName": "FlowOutSignalOffPageConnector-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nvniy56i42upj6nssjhabbtsnsb",
+   "label": "SignalOffPageConnector",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "FlowOutSignalOffPageConnector-1",
+    "sourceElementType": "SignalOffPageConnector",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 130,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/SignalOffPageConnector[1]"
+   }
+  },
+  {
+   "dexpiClass": "OperatedValveReference",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/OperatedValveReference",
+   "displayName": "OperatedValveReference-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nvrvg7r7qcqadzlajf2xympqf2e",
+   "label": "ActuatingSystemComponent",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "OperatedValveReference-1",
+    "sourceElementType": "ActuatingSystemComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 94,
+    "sourceXpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[2]"
+   }
+  },
+  {
+   "dexpiClass": "PlantSectionIso10209-2012",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/PlantSectionIso10209-2012",
+   "displayName": "PlantSection-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nvtt3pemrqptnxg4pvebafzw3ia",
+   "label": "PlantStructureItem",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "PlantSection-1",
+    "sourceElementType": "PlantStructureItem",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 14,
+    "sourceXpath": "/PlantModel[1]/PlantStructureItem[1]"
+   }
+  },
+  {
+   "dexpiClass": "ControlledActuator",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ControlledActuator",
+   "displayName": "ControlledActuator-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nwje5pekxucfh5zd7likwvnonex",
+   "label": "ActuatingSystemComponent",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/DeviceTypeNameAssignmentClass\",\"format\":\"string\",\"name\":\"DeviceTypeNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"Spring-diaphragm\"}]"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ControlledActuator-1",
+    "sourceElementType": "ActuatingSystemComponent",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 89,
+    "sourceXpath": "/PlantModel[1]/ActuatingSystem[1]/ActuatingSystemComponent[1]"
+   }
+  },
+  {
+   "dexpiClass": "Nozzle",
+   "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+   "displayName": "N2",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nwmk7q3tija6y4p7jlxthsydeds",
+   "label": "Nozzle",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass\",\"format\":\"string\",\"name\":\"SubTagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"N2\"}]",
+    "subTagName": "N2"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N2",
+    "sourceElementType": "Nozzle",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 30,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]"
+   }
+  },
+  {
+   "displayName": "V-101-N2-PipingNode",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nxnuytdfjbsteiva2o3b7ggtofa",
+   "label": "PipingNode",
+   "properties": {
+    "nodeIndex": 1,
+    "nodeType": "process"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "V-101-N2-PipingNode",
+    "sourceElementType": "Node",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 33,
+    "sourceXpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]/ConnectionPoints[1]/Node[2]"
+   }
+  },
+  {
+   "dexpiClass": "ActuatingFunction",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ActuatingFunction",
+   "displayName": "ActuatingFunction-1",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nzik6s6dqhvpzjymcccdqe5piqm",
+   "label": "ActuatingFunction",
+   "properties": {},
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ActuatingFunction-1",
+    "sourceElementType": "ActuatingFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 122,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingFunction[1]"
+   }
+  },
+  {
+   "dexpiClass": "ProcessInstrumentationFunction",
+   "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction",
+   "displayName": "01",
+   "findingIds": [],
+   "iri": "https://w3id.org/dexpi-kg/id/nzjfvuu2j2qgfbebpzztiehdfdh",
+   "label": "ProcessInstrumentationFunction",
+   "properties": {
+    "genericAttributes": "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass\",\"format\":\"string\",\"name\":\"ProcessInstrumentationFunctionNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"01\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass\",\"format\":\"string\",\"name\":\"ProcessInstrumentationFunctionCategoryAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"F\"}]",
+    "processInstrumentationFunctionCategory": "F",
+    "processInstrumentationFunctionNumber": "01"
+   },
+   "provenance": {
+    "analyserVersion": "0.0.0-test",
+    "dexpiVersion": "1.4",
+    "sourceDocumentLink": "https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi",
+    "sourceElementId": "ProcessInstrumentationFunction-1",
+    "sourceElementType": "ProcessInstrumentationFunction",
+    "sourceFile": "synthetic/dexpi-1.4/complete-plant.xml",
+    "sourceLine": 112,
+    "sourceXpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]"
+   }
+  }
+ ]
+}

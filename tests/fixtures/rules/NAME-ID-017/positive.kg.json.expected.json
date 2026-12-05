@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-017",
+  "findings": [
+    {
+      "file": "NAME-ID-017/positive.kg.json",
+      "messageContains": "1 of 2 node IRIs cannot be re-derived fr"
+    }
+  ]
+}

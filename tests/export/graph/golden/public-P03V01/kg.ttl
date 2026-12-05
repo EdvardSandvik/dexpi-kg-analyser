@@ -1,0 +1,1202 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dkg: <https://w3id.org/dexpi-kg/def/> .
+@prefix id: <https://w3id.org/dexpi-kg/id/> .
+
+<https://w3id.org/dexpi-kg/def/>
+    a owl:Ontology ;
+    dcterms:license <https://spdx.org/licenses/Apache-2.0> ;
+    dcterms:title "DEXPI knowledge-graph schema" ;
+    owl:versionInfo "0.2.0" .
+
+dkg:ActuatingFunction
+    a owl:Class ;
+    rdfs:label "actuating function"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "An actuating function is a conceptual object that acts on the process, for example by operating a valve, as part of a process instrumentation function."@en .
+
+dkg:ActuatingSystem
+    a owl:Class ;
+    rdfs:label "actuating system"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "An actuating system is a conceptual object that is the physical equipment, such as an actuator and positioner, that fulfils actuating functions."@en .
+
+dkg:ActuatingSystemComponent
+    a owl:Class ;
+    rdfs:label "actuating system component"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "An actuating system component is a conceptual object that is a part of an actuating system, such as a controlled actuator, a positioner or the reference to the operated valve."@en .
+
+dkg:Chamber
+    a owl:Class ;
+    rdfs:label "chamber"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A chamber is a conceptual object that is a separately described space inside an equipment, and that is serialised as a nested Proteus Equipment element."@en .
+
+dkg:ConceptualObject
+    a owl:Class ;
+    rdfs:label "conceptual object"@en ;
+    skos:definition "A conceptual object is a DEXPI model element that belongs to the conceptual content of a DEXPI model, as opposed to its graphics."@en .
+
+dkg:ConnectionNode
+    a owl:Class ;
+    rdfs:label "connection node"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A connection node is a conceptual object that is one Proteus connection point of an element, at which a piping connection or a signal line can attach."@en .
+
+dkg:DexpiModel
+    a owl:Class ;
+    rdfs:label "DEXPI model"@en ;
+    skos:definition "A DEXPI model is a data container that corresponds to one DEXPI document, and that carries the export header and the conceptual content of that document."@en .
+
+dkg:Drawing
+    a owl:Class ;
+    rdfs:label "drawing"@en ;
+    skos:definition "A drawing is a graphical representation that shows the conceptual content of a DEXPI model as a P&ID sheet."@en .
+
+dkg:Equipment
+    a owl:Class ;
+    rdfs:label "equipment"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "An equipment is a conceptual object that is serialised as a Proteus Equipment element and that is not a chamber, such as a pump, a vessel or an equipment component."@en .
+
+dkg:InstrumentationLoopFunction
+    a owl:Class ;
+    rdfs:label "instrumentation loop function"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "An instrumentation loop function is a conceptual object that is an identified collection of process instrumentation functions that interact for a known purpose."@en .
+
+dkg:MeasuringSystem
+    a owl:Class ;
+    rdfs:label "measuring system"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A measuring system is a conceptual object that is the physical equipment, such as a primary element and transmitter, that fulfils process signal generating functions."@en .
+
+dkg:MeasuringSystemComponent
+    a owl:Class ;
+    rdfs:label "measuring system component"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A measuring system component is a conceptual object that is a part of a measuring system, such as a primary element, a transmitter or a reference to an inline measuring element."@en .
+
+dkg:MetaData
+    a owl:Class ;
+    rdfs:label "metadata"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A metadata is a conceptual object that holds the administrative data of a DEXPI model, such as drawing number, revision and dates."@en .
+
+dkg:Nozzle
+    a owl:Class ;
+    rdfs:label "nozzle"@en ;
+    rdfs:subClassOf dkg:PipingNodeOwner ;
+    skos:definition "A nozzle is a piping node owner that belongs to an equipment and through which piping attaches to that equipment."@en .
+
+dkg:Pipe
+    a owl:Class ;
+    rdfs:label "pipe"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A pipe is a conceptual object that is a piping connection between two neighbouring elements of a piping network segment."@en .
+
+dkg:PipeOffPageConnector
+    a owl:Class ;
+    rdfs:label "pipe off page connector"@en ;
+    rdfs:subClassOf dkg:PipingNetworkSegmentItem ,
+        dkg:PipingNodeOwner ;
+    skos:definition "A pipe off page connector is a piping network segment item that marks where piping continues on another drawing."@en .
+
+dkg:PipeOffPageConnectorReference
+    a owl:Class ;
+    rdfs:label "pipe off page connector reference"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A pipe off page connector reference is a conceptual object that identifies the pipe off page connector on another drawing at which the piping continues."@en .
+
+dkg:PipingComponent
+    a owl:Class ;
+    rdfs:label "piping component"@en ;
+    rdfs:subClassOf dkg:PipingNetworkSegmentItem ,
+        dkg:PipingNodeOwner ;
+    skos:definition "A piping component is a piping network segment item that is an inline piping part, such as a valve, a reducer or a tee."@en .
+
+dkg:PipingNetworkSegment
+    a owl:Class ;
+    rdfs:label "piping network segment"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A piping network segment is a conceptual object that is a stretch of piping limited by nodes, breaks or connectors, and that holds an ordered sequence of items and pipes."@en .
+
+dkg:PipingNetworkSegmentItem
+    a owl:Class ;
+    rdfs:label "piping network segment item"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A piping network segment item is a conceptual object that occupies a position in the ordered item sequence of a piping network segment."@en .
+
+dkg:PipingNetworkSystem
+    a owl:Class ;
+    rdfs:label "piping network system"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A piping network system is a conceptual object that groups the piping network segments of one line or piping system."@en .
+
+dkg:PipingNode
+    a owl:Class ;
+    rdfs:label "piping node"@en ;
+    rdfs:subClassOf dkg:ConnectionNode ;
+    skos:definition "A piping node is a connection node that is a connection point of a piping node owner, at which a piping connection or segment end attaches."@en .
+
+dkg:PipingNodeOwner
+    a owl:Class ;
+    rdfs:label "piping node owner"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A piping node owner is a conceptual object that owns piping nodes at which piping connections can attach."@en .
+
+dkg:PlantStructureItem
+    a owl:Class ;
+    rdfs:label "plant structure item"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A plant structure item is a conceptual object that names a level of the plant breakdown structure, such as a plant section or a plant area."@en .
+
+dkg:ProcessInstrumentationFunction
+    a owl:Class ;
+    rdfs:label "process instrumentation function"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A process instrumentation function is a conceptual object that states a requirement for instrumentation or control relating to process engineering."@en .
+
+dkg:ProcessSignalGeneratingFunction
+    a owl:Class ;
+    rdfs:label "process signal generating function"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A process signal generating function is a conceptual object that generates a signal from a process variable at a sensing location."@en .
+
+dkg:PropertyBreak
+    a owl:Class ;
+    rdfs:label "property break"@en ;
+    rdfs:subClassOf dkg:PipingNetworkSegmentItem ,
+        dkg:PipingNodeOwner ;
+    skos:definition "A property break is a piping network segment item that marks a point where a piping property, such as the piping class, changes."@en .
+
+dkg:SignalConveyingFunction
+    a owl:Class ;
+    rdfs:label "signal conveying function"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A signal conveying function is a conceptual object that carries a signal from a logical start to a logical end, such as a signal line."@en .
+
+dkg:SignalNode
+    a owl:Class ;
+    rdfs:label "signal node"@en ;
+    rdfs:subClassOf dkg:ConnectionNode ;
+    skos:definition "A signal node is a connection node that is a connection point at which a signal line attaches, on an instrumentation function, a system component or a piping element."@en .
+
+dkg:SignalOffPageConnector
+    a owl:Class ;
+    rdfs:label "signal off page connector"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A signal off page connector is a conceptual object that marks where a signal continues on another drawing."@en .
+
+dkg:SignalOffPageConnectorReference
+    a owl:Class ;
+    rdfs:label "signal off page connector reference"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "A signal off page connector reference is a conceptual object that identifies the signal off page connector on another drawing at which the signal continues."@en .
+
+dkg:SourceDocument
+    a owl:Class ;
+    rdfs:label "source document"@en ;
+    skos:definition "A source document is an input artefact that the analyser read, that holds the DEXPI data of one file, and from which every element of the file's KG was built."@en .
+
+dkg:UnresolvedReference
+    a owl:Class ;
+    rdfs:label "unresolved reference"@en ;
+    skos:definition "An unresolved reference is a diagnostic record that stands for a reference in the source whose target the reader could not find, and that keeps the reference value for reporting."@en .
+
+dkg:actuatingFunctionNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "actuating function number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An actuating function number property is an identification property that gives the number of an actuating function."@en .
+
+dkg:actuatingSystemNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "actuating system number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An actuating system number property is an identification property that gives the number of an actuating system."@en .
+
+dkg:analyserVersion
+    a owl:DatatypeProperty ;
+    rdfs:label "analyser version"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An analyser version property is a provenance property that gives the version of the dexpi-kg-analyser release that built the element."@en .
+
+dkg:application
+    a owl:DatatypeProperty ;
+    rdfs:label "application"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An application property is a header property that gives the PlantInformation Application value."@en .
+
+dkg:applicationVersion
+    a owl:DatatypeProperty ;
+    rdfs:label "application version"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An application version property is a header property that gives the PlantInformation ApplicationVersion value as declared in the file."@en .
+
+dkg:approvalDateRepresentation
+    a owl:DatatypeProperty ;
+    rdfs:label "approval date representation"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An approval date representation property is a metadata property that gives the approval date of the drawing as the free string of the source."@en .
+
+dkg:associatedWith
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "associated with"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "An associated with relationship is a reference relationship that links two conceptual objects through a Proteus association that no more specific relationship type covers."@en .
+
+dkg:associationType
+    a owl:DatatypeProperty ;
+    rdfs:label "association type"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An association type property is an edge property that gives the verbatim Type of a Proteus Association that no more specific relationship type covers."@en .
+
+dkg:companyName
+    a owl:DatatypeProperty ;
+    rdfs:label "company name"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A company name property is a header property that gives the PlantInformation CompanyName value."@en .
+
+dkg:componentName
+    a owl:DatatypeProperty ;
+    rdfs:label "component name"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A component name property is a descriptive property that gives the Proteus ComponentName of the source element."@en .
+
+dkg:confidence
+    a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:range xsd:decimal ;
+    skos:definition "A confidence property is an edge property that gives a number between 0 and 1 for how certain an inferred edge is, and that is present only on inferred edges."@en .
+
+dkg:connectedTo
+    a owl:ObjectProperty ,
+        owl:SymmetricProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "connected to"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A connected to relationship is a connectivity relationship that links two piping elements that are neighbours in the start-to-end chain of a piping network segment."@en .
+
+dkg:contains
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "contains"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A contains relationship is a composition relationship that links a conceptual object to a conceptual object nested in it in the source when no more specific relationship type covers the pair."@en .
+
+dkg:creationDateRepresentation
+    a owl:DatatypeProperty ;
+    rdfs:label "creation date representation"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A creation date representation property is a metadata property that gives the creation date of the drawing as the free string of the source."@en .
+
+dkg:declaredBy
+    a owl:DatatypeProperty ;
+    rdfs:label "declared by"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A declared by property is an edge property that states whether the forward association, the inverse association or both were present in the source."@en .
+
+dkg:derivationMethod
+    a owl:DatatypeProperty ;
+    rdfs:label "derivation method"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A derivation method property is an edge property that names the analyser method that inferred an edge, and that is present only on inferred edges."@en .
+
+dkg:dexpiClass
+    a owl:DatatypeProperty ;
+    rdfs:label "DEXPI class"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A DEXPI class property is a classification property that gives the DEXPI class name stated by the source element (ComponentClass in Proteus, object type in DEXPI XML)."@en .
+
+dkg:dexpiClassUri
+    a owl:ObjectProperty ;
+    rdfs:label "DEXPI class URI"@en ;
+    skos:definition "A DEXPI class URI property is a classification property that gives the reference data library URI of the element's DEXPI class."@en .
+
+dkg:dexpiVersion
+    a owl:DatatypeProperty ;
+    rdfs:label "DEXPI version"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A DEXPI version property is a provenance property that gives the DEXPI version family that the reader detected for the source file, as the label 1.3 or 1.4."@en .
+
+dkg:directionEvidence
+    a owl:DatatypeProperty ;
+    rdfs:label "direction evidence"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A direction evidence property is an edge property that names the source construct from which a flow direction was read."@en .
+
+dkg:discipline
+    a owl:DatatypeProperty ;
+    rdfs:label "discipline"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A discipline property is a header property that gives the PlantInformation Discipline value."@en .
+
+dkg:documentKey
+    a owl:DatatypeProperty ;
+    rdfs:label "document key"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A document key property is an identity property that gives the key that identifies the source document across runs and from which all IRIs of the document are derived."@en .
+
+dkg:drawingName
+    a owl:DatatypeProperty ;
+    rdfs:label "drawing name"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A drawing name property is a metadata property that gives the name of the drawing."@en .
+
+dkg:drawingNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "drawing number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A drawing number property is a metadata property that gives the number of the drawing."@en .
+
+dkg:drawingRevision
+    a owl:DatatypeProperty ;
+    rdfs:label "drawing revision"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A drawing revision property is a metadata property that gives the Proteus Drawing Revision value."@en .
+
+dkg:drawingTitle
+    a owl:DatatypeProperty ;
+    rdfs:label "drawing title"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A drawing title property is a metadata property that gives the Proteus Drawing Title value."@en .
+
+dkg:drawingType
+    a owl:DatatypeProperty ;
+    rdfs:label "drawing type"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A drawing type property is a metadata property that gives the Proteus Drawing Type value."@en .
+
+dkg:dualFlow
+    a owl:DatatypeProperty ;
+    rdfs:label "dual flow"@en ;
+    rdfs:range xsd:boolean ;
+    skos:definition "A dual flow property is a process property that gives the Proteus DualFlow attribute of a segment."@en .
+
+dkg:exportDate
+    a owl:DatatypeProperty ;
+    rdfs:label "export date"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An export date property is a header property that gives the date part of the export time, kept as the verbatim lexical form of the source."@en .
+
+dkg:exportTime
+    a owl:DatatypeProperty ;
+    rdfs:label "export time"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An export time property is a header property that gives the time part of the export time, kept as the verbatim lexical form of the source."@en .
+
+dkg:fileFormat
+    a owl:DatatypeProperty ;
+    rdfs:label "file format"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A file format property is a provenance property that gives the serialisation family that the reader detected for the input file."@en .
+
+dkg:flowDirection
+    a owl:DatatypeProperty ;
+    rdfs:label "flow direction"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A flow direction property is a process property that gives the verbatim PipingNetworkSegmentFlowClassification literal of a segment."@en .
+
+dkg:flowRole
+    a owl:DatatypeProperty ;
+    rdfs:label "flow role"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A flow role property is an edge property that marks a node as the flow-in or flow-out node of its owner."@en .
+
+dkg:flowsTo
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "flows to"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A flows to relationship is a connectivity relationship that links two connected piping elements in the direction in which the source data say the fluid flows."@en .
+
+dkg:fluidCode
+    a owl:DatatypeProperty ;
+    rdfs:label "fluid code"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A fluid code property is a process property that gives the fluid code of a piping element."@en .
+
+dkg:fulfilledBy
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "fulfilled by"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A fulfilled by relationship is a reference relationship that links an actuating or signal generating function to the system that physically fulfils it."@en .
+
+dkg:genericAttributes
+    a owl:DatatypeProperty ;
+    rdfs:label "generic attributes"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A generic attributes property is a data property that holds, losslessly and in source order, all generic attributes of the element with all their XML attributes and their enclosing set name."@en .
+
+dkg:hasActuatingFunction
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ProcessInstrumentationFunction ;
+    rdfs:label "has actuating function"@en ;
+    rdfs:range dkg:ActuatingFunction ;
+    skos:definition "A has actuating function relationship is a composition relationship that links a process instrumentation function to an actuating function that is part of it."@en .
+
+dkg:hasActuatingLocation
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ActuatingFunction ;
+    rdfs:label "has actuating location"@en ;
+    rdfs:range dkg:PipingNetworkSegment ;
+    skos:definition "A has actuating location relationship is a reference relationship that links an actuating function to the piping network segment on which it acts."@en .
+
+dkg:hasChamber
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:Equipment ;
+    rdfs:label "has chamber"@en ;
+    rdfs:range dkg:Chamber ;
+    skos:definition "A has chamber relationship is a composition relationship that links an equipment to a chamber that it owns."@en .
+
+dkg:hasConnectorReference
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has connector reference"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has connector reference relationship is a composition relationship that links an off page connector to the reference that identifies its counterpart on another drawing."@en .
+
+dkg:hasDrawing
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:DexpiModel ;
+    rdfs:label "has drawing"@en ;
+    rdfs:range dkg:Drawing ;
+    skos:definition "A has drawing relationship is a composition relationship that links a DEXPI model to the drawing that represents it."@en .
+
+dkg:hasItem
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:PipingNetworkSegment ;
+    rdfs:label "has item"@en ;
+    rdfs:range dkg:PipingNetworkSegmentItem ;
+    skos:definition "A has item relationship is a composition relationship that links a piping network segment to an item at a given position of its ordered item sequence."@en .
+
+dkg:hasLogicalEnd
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:SignalConveyingFunction ;
+    rdfs:label "has logical end"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has logical end relationship is a reference relationship that links a signal conveying function to the element at which the signal ends."@en .
+
+dkg:hasLogicalStart
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:SignalConveyingFunction ;
+    rdfs:label "has logical start"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has logical start relationship is a reference relationship that links a signal conveying function to the element at which the signal starts."@en .
+
+dkg:hasMetadata
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:DexpiModel ;
+    rdfs:label "has metadata"@en ;
+    rdfs:range dkg:MetaData ;
+    skos:definition "A has metadata relationship is a composition relationship that links a DEXPI model to its metadata."@en .
+
+dkg:hasModel
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:SourceDocument ;
+    rdfs:label "has model"@en ;
+    rdfs:range dkg:DexpiModel ;
+    skos:definition "A has model relationship is an analyser relationship that links a source document to the DEXPI model it contains."@en .
+
+dkg:hasNode
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has node"@en ;
+    rdfs:range dkg:ConnectionNode ;
+    skos:definition "A has node relationship is a composition relationship that links an element to a connection node that belongs to it."@en .
+
+dkg:hasNozzle
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:Equipment ;
+    rdfs:label "has nozzle"@en ;
+    rdfs:range dkg:Nozzle ;
+    skos:definition "A has nozzle relationship is a composition relationship that links an equipment to a nozzle that it owns."@en .
+
+dkg:hasPipe
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:PipingNetworkSegment ;
+    rdfs:label "has pipe"@en ;
+    rdfs:range dkg:Pipe ;
+    skos:definition "A has pipe relationship is a composition relationship that links a piping network segment to a pipe at a given position of its connection sequence."@en .
+
+dkg:hasPlantItem
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:DexpiModel ;
+    rdfs:label "has plant item"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has plant item relationship is a composition relationship that links a DEXPI model to a top-level conceptual object of its conceptual content."@en .
+
+dkg:hasSegment
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:PipingNetworkSystem ;
+    rdfs:label "has segment"@en ;
+    rdfs:range dkg:PipingNetworkSegment ;
+    skos:definition "A has segment relationship is a composition relationship that links a piping network system to a piping network segment that belongs to it."@en .
+
+dkg:hasSensingLocation
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ProcessSignalGeneratingFunction ;
+    rdfs:label "has sensing location"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has sensing location relationship is a reference relationship that links a process signal generating function to the process element at which it senses."@en .
+
+dkg:hasSignalConnector
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ProcessInstrumentationFunction ;
+    rdfs:label "has signal connector"@en ;
+    rdfs:range dkg:SignalOffPageConnector ;
+    skos:definition "A has signal connector relationship is a composition relationship that links a process instrumentation function to a signal off page connector that is part of it."@en .
+
+dkg:hasSignalConveyingFunction
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ProcessInstrumentationFunction ;
+    rdfs:label "has signal conveying function"@en ;
+    rdfs:range dkg:SignalConveyingFunction ;
+    skos:definition "A has signal conveying function relationship is a composition relationship that links a process instrumentation function to a signal conveying function that is part of it."@en .
+
+dkg:hasSignalGeneratingFunction
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ProcessInstrumentationFunction ;
+    rdfs:label "has signal generating function"@en ;
+    rdfs:range dkg:ProcessSignalGeneratingFunction ;
+    skos:definition "A has signal generating function relationship is a composition relationship that links a process instrumentation function to a process signal generating function that is part of it."@en .
+
+dkg:hasSourceItem
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has source item"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has source item relationship is a reference relationship that links a piping network segment or a signal line to the item at which it starts."@en .
+
+dkg:hasSourceNode
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has source node"@en ;
+    rdfs:range dkg:ConnectionNode ;
+    skos:definition "A has source node relationship is a reference relationship that links a piping network segment or a signal line to the connection node of its source item at which it starts."@en .
+
+dkg:hasSubEquipment
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:Equipment ;
+    rdfs:label "has sub equipment"@en ;
+    rdfs:range dkg:Equipment ;
+    skos:definition "A has sub equipment relationship is a composition relationship that links an equipment to an equipment nested in it, such as a motor as a component."@en .
+
+dkg:hasSystemComponent
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has system component"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has system component relationship is a composition relationship that links an actuating system or a measuring system to one of its components."@en .
+
+dkg:hasTargetItem
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has target item"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has target item relationship is a reference relationship that links a piping network segment or a signal line to the item at which it ends."@en .
+
+dkg:hasTargetNode
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has target node"@en ;
+    rdfs:range dkg:ConnectionNode ;
+    skos:definition "A has target node relationship is a reference relationship that links a piping network segment or a signal line to the connection node of its target item at which it ends."@en .
+
+dkg:hasUnresolvedReference
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "has unresolved reference"@en ;
+    rdfs:range dkg:UnresolvedReference ;
+    skos:definition "A has unresolved reference relationship is an analyser relationship that links the element that holds a broken reference to the record of that reference."@en .
+
+dkg:includesFunction
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:InstrumentationLoopFunction ;
+    rdfs:label "includes function"@en ;
+    rdfs:range dkg:ProcessInstrumentationFunction ;
+    skos:definition "An includes function relationship is a reference relationship that links an instrumentation loop function to a process instrumentation function that belongs to the loop."@en .
+
+dkg:instrumentationLoopFunctionNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "instrumentation loop function number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An instrumentation loop function number property is an identification property that gives the number of an instrumentation loop function."@en .
+
+dkg:is3d
+    a owl:DatatypeProperty ;
+    rdfs:label "is 3D"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An is 3D property is a header property that gives the verbatim PlantInformation Is3D value."@en .
+
+dkg:lastModificationDateRepresentation
+    a owl:DatatypeProperty ;
+    rdfs:label "last modification date representation"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A last modification date representation property is a metadata property that gives the last modification date of the drawing as the free string of the source."@en .
+
+dkg:lineNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "line number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A line number property is an identification property that gives the line number of a piping network system."@en .
+
+dkg:measuringSystemNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "measuring system number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A measuring system number property is an identification property that gives the number of a measuring system."@en .
+
+dkg:nodeFlow
+    a owl:DatatypeProperty ;
+    rdfs:label "node flow"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A node flow property is a classification property that gives the Proteus Flow of a node."@en .
+
+dkg:nodeFunction
+    a owl:DatatypeProperty ;
+    rdfs:label "node function"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A node function property is a classification property that gives the Proteus Function of a node."@en .
+
+dkg:nodeIndex
+    a owl:DatatypeProperty ;
+    rdfs:label "node index"@en ;
+    rdfs:range xsd:integer ;
+    skos:definition "A node index property is a provenance property that gives the zero-based position of a connection node within its owner's ConnectionPoints element."@en .
+
+dkg:nodeType
+    a owl:DatatypeProperty ;
+    rdfs:label "node type"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A node type property is a classification property that gives the verbatim Proteus Type of a node."@en .
+
+dkg:order
+    a owl:DatatypeProperty ;
+    rdfs:label "order"@en ;
+    rdfs:range xsd:integer ;
+    skos:definition "An order property is an edge property that gives the one-based position of a part within its composition, in document order."@en .
+
+dkg:origin
+    a owl:DatatypeProperty ;
+    rdfs:label "origin"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An origin property is an edge property that states whether an edge was declared in the source or inferred by the analyser."@en .
+
+dkg:originatingSystem
+    a owl:DatatypeProperty ;
+    rdfs:label "originating system"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An originating system property is a header property that gives the name of the CAE system that exported the file."@en .
+
+dkg:originatingSystemVendor
+    a owl:DatatypeProperty ;
+    rdfs:label "originating system vendor"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An originating system vendor property is a header property that gives the vendor of the CAE system that exported the file."@en .
+
+dkg:originatingSystemVersion
+    a owl:DatatypeProperty ;
+    rdfs:label "originating system version"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An originating system version property is a header property that gives the version of the CAE system that exported the file."@en .
+
+dkg:persistentIdentifier
+    a owl:DatatypeProperty ;
+    rdfs:label "persistent identifier"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A persistent identifier property is an identification property that gives the Identifier of the element's Proteus PersistentID child."@en .
+
+dkg:persistentIdentifierContext
+    a owl:DatatypeProperty ;
+    rdfs:label "persistent identifier context"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A persistent identifier context property is an identification property that gives the Context of the element's Proteus PersistentID child."@en .
+
+dkg:pipingClassCode
+    a owl:DatatypeProperty ;
+    rdfs:label "piping class code"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A piping class code property is a process property that gives the piping class code of a piping element."@en .
+
+dkg:pipingComponentNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "piping component number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A piping component number property is an identification property that gives the number of a piping component."@en .
+
+dkg:processInstrumentationFunctionCategory
+    a owl:DatatypeProperty ;
+    rdfs:label "process instrumentation function category"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A process instrumentation function category property is a classification property that gives the category letters of a process instrumentation function."@en .
+
+dkg:processInstrumentationFunctionNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "process instrumentation function number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A process instrumentation function number property is an identification property that gives the number of a process instrumentation function."@en .
+
+dkg:processInstrumentationFunctions
+    a owl:DatatypeProperty ;
+    rdfs:label "process instrumentation function letters"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A process instrumentation function letters property is a classification property that gives the function letters of a process instrumentation function."@en .
+
+dkg:processSignalGeneratingFunctionNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "process signal generating function number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A process signal generating function number property is an identification property that gives the number of a process signal generating function."@en .
+
+dkg:projectCode
+    a owl:DatatypeProperty ;
+    rdfs:label "project code"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A project code property is a header property that gives the PlantInformation ProjectCode value."@en .
+
+dkg:projectName
+    a owl:DatatypeProperty ;
+    rdfs:label "project name"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A project name property is a metadata property that gives the name of the project."@en .
+
+dkg:projectNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "project number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A project number property is a metadata property that gives the number of the project."@en .
+
+dkg:referenceAttribute
+    a owl:DatatypeProperty ;
+    rdfs:label "reference attribute"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A reference attribute property is a diagnostic property that names the source attribute that holds an unresolved reference."@en .
+
+dkg:referenceForm
+    a owl:DatatypeProperty ;
+    rdfs:label "reference form"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A reference form property is an edge property that states whether the end of a segment or signal line was referenced by XML ID or by the Proteus tag form."@en .
+
+dkg:referenceValue
+    a owl:DatatypeProperty ;
+    rdfs:label "reference value"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A reference value property is a diagnostic property that gives the verbatim value of an unresolved reference."@en .
+
+dkg:referencedConnectorNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "referenced connector number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A referenced connector number property is an identification property that gives the number of the off page connector on another drawing that a connector reference points to."@en .
+
+dkg:referencedDrawingNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "referenced drawing number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A referenced drawing number property is an identification property that gives the number of the other drawing on which the referenced off page connector is."@en .
+
+dkg:refersTo
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ConceptualObject ;
+    rdfs:label "refers to"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A refers to relationship is a reference relationship that links a reference object, such as an operated valve reference, to the element that it stands for."@en .
+
+dkg:revisionNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "revision number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A revision number property is a metadata property that gives the revision number of the drawing."@en .
+
+dkg:schemaVersion
+    a owl:DatatypeProperty ;
+    rdfs:label "schema version"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A schema version property is a header property that gives the PlantInformation SchemaVersion value as declared in the file."@en .
+
+dkg:segmentNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "segment number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A segment number property is an identification property that gives the number of a piping network segment."@en .
+
+dkg:sourceDocumentLink
+    a owl:ObjectProperty ;
+    rdfs:label "source document link"@en ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    skos:definition "A source document link property is a provenance property that gives the IRI of the source document node from which a node or edge was built."@en .
+
+dkg:sourceElementId
+    a owl:DatatypeProperty ;
+    rdfs:label "source element ID"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A source element ID property is a provenance property that gives the verbatim ID attribute of the source element (Proteus @ID or DEXPI XML id), when the element has one."@en .
+
+dkg:sourceElementType
+    a owl:DatatypeProperty ;
+    rdfs:label "source element type"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A source element type property is a provenance property that gives the XML element name (Proteus) or object type (DEXPI XML) of the source element."@en .
+
+dkg:sourceFile
+    a owl:DatatypeProperty ;
+    rdfs:label "source file"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A source file property is a provenance property that gives the path of the input file relative to the input root, with forward slashes, from which the element was built."@en .
+
+dkg:sourceLine
+    a owl:DatatypeProperty ;
+    rdfs:label "source line"@en ;
+    rdfs:range xsd:integer ;
+    skos:definition "A source line property is a provenance property that gives the line number at which the source element starts in the input file."@en .
+
+dkg:sourceSha256
+    a owl:DatatypeProperty ;
+    rdfs:label "source SHA256 digest"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A source SHA256 digest property is a provenance property that gives the hexadecimal SHA-256 digest of the bytes of the input file."@en .
+
+dkg:sourceXpath
+    a owl:DatatypeProperty ;
+    rdfs:label "source XPath"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A source XPath property is a provenance property that gives the canonical absolute XPath of the source element or attribute, with a positional predicate on every step."@en .
+
+dkg:subTagName
+    a owl:DatatypeProperty ;
+    rdfs:label "sub tag name"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A sub tag name property is an identification property that gives the sub tag of a nozzle or of a component of an instrumentation system."@en .
+
+dkg:tagName
+    a owl:DatatypeProperty ;
+    rdfs:label "tag name"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A tag name property is an identification property that gives the tag of a tagged plant item."@en .
+
+dkg:tagNamePrefix
+    a owl:DatatypeProperty ;
+    rdfs:label "tag name prefix"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A tag name prefix property is an identification property that gives the prefix part of a tag."@en .
+
+dkg:tagNameSequenceNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "tag name sequence number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A tag name sequence number property is an identification property that gives the sequence number part of a tag."@en .
+
+dkg:tagNameSuffix
+    a owl:DatatypeProperty ;
+    rdfs:label "tag name suffix"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A tag name suffix property is an identification property that gives the suffix part of a tag."@en .
+
+dkg:units
+    a owl:DatatypeProperty ;
+    rdfs:label "units"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A units property is a header property that gives the PlantInformation Units value."@en .
+
+dkg:unresolvedReason
+    a owl:DatatypeProperty ;
+    rdfs:label "unresolved reason"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An unresolved reason property is a diagnostic property that states why a reference could not be resolved."@en .
+
+id:e23lbtrzps4nhe3s2oesrbgjhm7
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "Nozzle-1" ;
+    dkg:sourceElementType "Nozzle" ;
+    dkg:sourceLine "24"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/Equipment[1]/Nozzle[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:n2vy2v7w5gh5dxdwztwmbzrpngo ;
+    rdf:predicate dkg:hasNozzle ;
+    rdf:subject id:nepy2zblouj7d6ux4p5yowrvp6w .
+
+id:e2sjmh7g77mhtmiq6iosyg4wxhk
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PipingNetworkSystem-1" ;
+    dkg:sourceElementType "PipingNetworkSystem" ;
+    dkg:sourceLine "6"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:n5mqqhh2kmewiezeo7gqnw7hv57 ;
+    rdf:predicate dkg:hasPlantItem ;
+    rdf:subject id:nrmy76vnti3dtidp76d5oig2kln .
+
+id:eedhryuyednklvf7p5jpwj6dcjo
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PlateHeatExchanger-1" ;
+    dkg:sourceElementType "Equipment" ;
+    dkg:sourceLine "18"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/Equipment[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:nepy2zblouj7d6ux4p5yowrvp6w ;
+    rdf:predicate dkg:hasPlantItem ;
+    rdf:subject id:nrmy76vnti3dtidp76d5oig2kln .
+
+id:eemmjwbyxlncxtdklh64o7qgddg
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "PlantModel" ;
+    dkg:sourceLine "2"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:nrmy76vnti3dtidp76d5oig2kln ;
+    rdf:predicate dkg:hasModel ;
+    rdf:subject id:ndskhekp2maco4zgwq2foeievur .
+
+id:efco44i2aq3a67nfe3zwefqcu4q
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PipingNetworkSegment-1" ;
+    dkg:sourceElementType "PipingNetworkSegment" ;
+    dkg:sourceLine "13"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:ng24ndmyyhlbuyowpmnjusasmi2 ;
+    rdf:predicate dkg:connectedTo ;
+    rdf:subject id:n2vy2v7w5gh5dxdwztwmbzrpngo .
+
+id:ehysi246ys2qm6mka2n577ny6mk
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:referenceForm "id" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "Connection" ;
+    dkg:sourceLine "15"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:n2vy2v7w5gh5dxdwztwmbzrpngo ;
+    rdf:predicate dkg:hasSourceItem ;
+    rdf:subject id:ncf4lxct5wsfqpg5fiqiztnvyyi .
+
+id:eie4nyrpm6ks3oxqpflrbbk7ndc
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PipingNode-1" ;
+    dkg:sourceElementType "Node" ;
+    dkg:sourceLine "27"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:nqbnbhpnaa6p64l7koxp2o5vjdx ;
+    rdf:predicate dkg:hasNode ;
+    rdf:subject id:n2vy2v7w5gh5dxdwztwmbzrpngo .
+
+id:eitqandtutsz4dvbb22qrmhfw62
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "Connection" ;
+    dkg:sourceLine "15"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:nqbnbhpnaa6p64l7koxp2o5vjdx ;
+    rdf:predicate dkg:hasSourceNode ;
+    rdf:subject id:ncf4lxct5wsfqpg5fiqiztnvyyi .
+
+id:erxwpoigdvpvtvyh7u6d3dmwkmb
+    a rdf:Statement ;
+    dkg:directionEvidence "segmentOrientation" ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "Connection" ;
+    dkg:sourceLine "15"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:ng24ndmyyhlbuyowpmnjusasmi2 ;
+    rdf:predicate dkg:flowsTo ;
+    rdf:subject id:n2vy2v7w5gh5dxdwztwmbzrpngo .
+
+id:ew56ndoomqbcrck5bpfj7g6kekw
+    a rdf:Statement ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PipingNetworkSegment-1" ;
+    dkg:sourceElementType "PipingNetworkSegment" ;
+    dkg:sourceLine "13"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:ncf4lxct5wsfqpg5fiqiztnvyyi ;
+    rdf:predicate dkg:hasSegment ;
+    rdf:subject id:n5mqqhh2kmewiezeo7gqnw7hv57 .
+
+id:ew62ntzb7wis3xet5xrdh7aolej
+    a rdf:Statement ;
+    dkg:order "1"^^xsd:integer ;
+    dkg:origin "declared" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "CenterLine" ;
+    dkg:sourceLine "14"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdf:object id:ng24ndmyyhlbuyowpmnjusasmi2 ;
+    rdf:predicate dkg:hasPipe ;
+    rdf:subject id:ncf4lxct5wsfqpg5fiqiztnvyyi .
+
+id:n2vy2v7w5gh5dxdwztwmbzrpngo
+    a dkg:Nozzle ;
+    dkg:connectedTo id:ng24ndmyyhlbuyowpmnjusasmi2 ;
+    dkg:dexpiClass "Nozzle" ;
+    dkg:dexpiClassUri <http://data.posccaesar.org/rdl/RDS415214> ;
+    dkg:flowsTo id:ng24ndmyyhlbuyowpmnjusasmi2 ;
+    dkg:genericAttributes "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass\",\"format\":\"string\",\"name\":\"SubTagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"N-4\"}]" ;
+    dkg:hasNode id:nqbnbhpnaa6p64l7koxp2o5vjdx ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "Nozzle-1" ;
+    dkg:sourceElementType "Nozzle" ;
+    dkg:sourceLine "24"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/Equipment[1]/Nozzle[1]" ;
+    dkg:subTagName "N-4" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "N-4" .
+
+id:n5mqqhh2kmewiezeo7gqnw7hv57
+    a dkg:PipingNetworkSystem ;
+    dkg:dexpiClass "PipingNetworkSystem" ;
+    dkg:dexpiClassUri <http://data.posccaesar.org/rdl/RDS270359> ;
+    dkg:fluidCode "WKb" ;
+    dkg:genericAttributes "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass\",\"format\":\"string\",\"name\":\"FluidCodeAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"WKb\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass\",\"format\":\"string\",\"name\":\"LineNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"10081\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass\",\"format\":\"string\",\"name\":\"NominalDiameterNumericalValueRepresentationAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"50\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass\",\"format\":\"string\",\"name\":\"PipingClassCodeAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"75HB13\"}]" ;
+    dkg:hasSegment id:ncf4lxct5wsfqpg5fiqiztnvyyi ;
+    dkg:lineNumber "10081" ;
+    dkg:pipingClassCode "75HB13" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PipingNetworkSystem-1" ;
+    dkg:sourceElementType "PipingNetworkSystem" ;
+    dkg:sourceLine "6"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "10081" .
+
+id:n6vxqbqcuyfereni7gm253gani4
+    a dcat:Dataset ,
+        prov:Entity ;
+    dcterms:conformsTo <https://w3id.org/dexpi-kg/def/> ;
+    dcterms:source id:ndskhekp2maco4zgwq2foeievur ;
+    dcterms:title "DEXPI knowledge graph" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh .
+
+id:ncf4lxct5wsfqpg5fiqiztnvyyi
+    a dkg:PipingNetworkSegment ;
+    dkg:dexpiClass "PipingNetworkSegment" ;
+    dkg:dexpiClassUri <http://data.posccaesar.org/rdl/RDS267704> ;
+    dkg:hasPipe id:ng24ndmyyhlbuyowpmnjusasmi2 ;
+    dkg:hasSourceItem id:n2vy2v7w5gh5dxdwztwmbzrpngo ;
+    dkg:hasSourceNode id:nqbnbhpnaa6p64l7koxp2o5vjdx ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PipingNetworkSegment-1" ;
+    dkg:sourceElementType "PipingNetworkSegment" ;
+    dkg:sourceLine "13"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "PipingNetworkSegment-1" .
+
+id:ndskhekp2maco4zgwq2foeievur
+    a prov:Entity ,
+        dkg:SourceDocument ;
+    dkg:dexpiVersion "1.3" ;
+    dkg:documentKey "public/dexpi-1.3/P03V01-VER.EX01.xml" ;
+    dkg:fileFormat "proteusXml" ;
+    dkg:hasModel id:nrmy76vnti3dtidp76d5oig2kln ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "PlantModel" ;
+    dkg:sourceFile "public/dexpi-1.3/P03V01-VER.EX01.xml" ;
+    dkg:sourceLine "2"^^xsd:integer ;
+    dkg:sourceSha256 "7c5b3ef54e709e5aada7c59599181e56bd64a36f32b9965ef823afa88f0ca52f" ;
+    dkg:sourceXpath "/PlantModel[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "public/dexpi-1.3/P03V01-VER.EX01.xml" .
+
+id:nepy2zblouj7d6ux4p5yowrvp6w
+    a dkg:Equipment ;
+    dkg:dexpiClass "PlateHeatExchanger" ;
+    dkg:dexpiClassUri <http://sandbox.dexpi.org/rdl/PlateHeatExchanger> ;
+    dkg:genericAttributes "[{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/TagNameAssignmentClass\",\"format\":\"string\",\"name\":\"TagNameAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"H-1008\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass\",\"format\":\"string\",\"name\":\"TagNamePrefixAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"H\"},{\"attributeUri\":\"http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass\",\"format\":\"string\",\"name\":\"TagNameSequenceNumberAssignmentClass\",\"set\":\"DexpiAttributes\",\"value\":\"1008\"}]" ;
+    dkg:hasNozzle id:n2vy2v7w5gh5dxdwztwmbzrpngo ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PlateHeatExchanger-1" ;
+    dkg:sourceElementType "Equipment" ;
+    dkg:sourceLine "18"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/Equipment[1]" ;
+    dkg:tagName "H-1008" ;
+    dkg:tagNamePrefix "H" ;
+    dkg:tagNameSequenceNumber "1008" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "H-1008" .
+
+id:ng24ndmyyhlbuyowpmnjusasmi2
+    a dkg:Pipe ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "CenterLine" ;
+    dkg:sourceLine "14"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "pipe sasmi2" .
+
+id:nhxapeoc4imnh6npspnxw6vxeg2
+    a prov:SoftwareAgent ;
+    dcterms:license <https://spdx.org/licenses/Apache-2.0> ;
+    dcterms:title "dexpi-kg-analyser" ;
+    dkg:analyserVersion "0.0.0-test" .
+
+id:nqbnbhpnaa6p64l7koxp2o5vjdx
+    a dkg:PipingNode ;
+    dkg:nodeIndex "1"^^xsd:integer ;
+    dkg:nodeType "process" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementId "PipingNode-1" ;
+    dkg:sourceElementType "Node" ;
+    dkg:sourceLine "27"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "PipingNode-1" .
+
+id:nqcpamdbr6343islfe7bpzabssh
+    a prov:Activity ;
+    prov:used id:ndskhekp2maco4zgwq2foeievur ;
+    prov:wasAssociatedWith id:nhxapeoc4imnh6npspnxw6vxeg2 .
+
+id:nrmy76vnti3dtidp76d5oig2kln
+    a dkg:DexpiModel ;
+    dkg:application "Dexpi" ;
+    dkg:applicationVersion "1.3.1" ;
+    dkg:discipline "PID" ;
+    dkg:exportDate "2019-07-08" ;
+    dkg:exportTime "03:02:01" ;
+    dkg:hasPlantItem id:n5mqqhh2kmewiezeo7gqnw7hv57 ,
+        id:nepy2zblouj7d6ux4p5yowrvp6w ;
+    dkg:is3d "no" ;
+    dkg:originatingSystem "P&ID Toolbox" ;
+    dkg:originatingSystemVendor "pnb plants & bytes GmbH, Aachen, Germany" ;
+    dkg:originatingSystemVersion "0.9" ;
+    dkg:schemaVersion "4.1.1" ;
+    dkg:sourceDocumentLink id:ndskhekp2maco4zgwq2foeievur ;
+    dkg:sourceElementType "PlantModel" ;
+    dkg:sourceLine "2"^^xsd:integer ;
+    dkg:sourceXpath "/PlantModel[1]" ;
+    dkg:units "mm" ;
+    prov:wasGeneratedBy id:nqcpamdbr6343islfe7bpzabssh ;
+    rdfs:label "DEXPI model ig2kln" .

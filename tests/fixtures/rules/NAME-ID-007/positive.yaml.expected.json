@@ -1,0 +1,13 @@
+{
+  "ruleId": "NAME-ID-007",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The label 'nozzle_type' of the class Noz"
+    },
+    {
+      "file": "run:",
+      "messageContains": "The label ' good thing' of the class Goo"
+    }
+  ]
+}

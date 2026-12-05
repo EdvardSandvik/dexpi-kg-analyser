@@ -1,0 +1,14 @@
+{
+  "ruleId": "DEXPI-CONF-005",
+  "findings": [
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation@ApplicationVersion is '1.4' (the specific",
+      "evidence": {
+        "observedValue": "1.4",
+        "specValue": "1.3"
+      }
+    }
+  ]
+}

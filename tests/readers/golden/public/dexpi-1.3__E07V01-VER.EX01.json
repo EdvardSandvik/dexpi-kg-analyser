@@ -1,0 +1,488 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2019-07-08",
+    "exportTime": "03:02:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "P&ID Toolbox",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:PressureVessel-1",
+      "id:TaggedColumnSection-1",
+      "id:TaggedColumnSection-2"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/E07V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "04ba63b74b4d90866e8de32e4b63d1fdba64699e699ef4a0fa018a14ffed77ac",
+    "sourceFile": "public/dexpi-1.3/E07V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [
+        {
+          "associationType": "is the location of",
+          "dexpiAttribute": null,
+          "key": "id:PressureVessel-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 12,
+            "xpath": "/PlantModel[1]/Equipment[1]/Association[1]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 12,
+              "xpath": "/PlantModel[1]/Equipment[1]/Association[1]/@ItemID"
+            },
+            "target": "id:TaggedColumnSection-1",
+            "value": "TaggedColumnSection-1"
+          }
+        },
+        {
+          "associationType": "is the location of",
+          "dexpiAttribute": null,
+          "key": "id:PressureVessel-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 13,
+            "xpath": "/PlantModel[1]/Equipment[1]/Association[2]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 13,
+              "xpath": "/PlantModel[1]/Equipment[1]/Association[2]/@ItemID"
+            },
+            "target": "id:TaggedColumnSection-2",
+            "value": "TaggedColumnSection-2"
+          }
+        }
+      ],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PressureVessel",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS427229",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "PV321"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "PV"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "321"
+        }
+      ],
+      "key": "id:PressureVessel-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-1",
+        "id:Nozzle-2",
+        "id:Nozzle-3",
+        "id:Nozzle-4"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PressureVessel-1",
+        "elementType": "Equipment",
+        "line": 6,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "PV321",
+      "tagNamePrefix": "PV",
+      "tagNameSequenceNumber": "321",
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N1"
+        }
+      ],
+      "key": "id:Nozzle-1",
+      "kind": "Nozzle",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-1",
+        "elementType": "Nozzle",
+        "line": 14,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+      },
+      "subTagName": "N1"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N2"
+        }
+      ],
+      "key": "id:Nozzle-2",
+      "kind": "Nozzle",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-2",
+        "elementType": "Nozzle",
+        "line": 19,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[2]"
+      },
+      "subTagName": "N2"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N3"
+        }
+      ],
+      "key": "id:Nozzle-3",
+      "kind": "Nozzle",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-3",
+        "elementType": "Nozzle",
+        "line": 24,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[3]"
+      },
+      "subTagName": "N3"
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass",
+          "format": "string",
+          "name": "SubTagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "N4"
+        }
+      ],
+      "key": "id:Nozzle-4",
+      "kind": "Nozzle",
+      "nodes": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-4",
+        "elementType": "Nozzle",
+        "line": 29,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[4]"
+      },
+      "subTagName": "N4"
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": null,
+          "key": "id:TaggedColumnSection-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 41,
+            "xpath": "/PlantModel[1]/Equipment[2]/Association[1]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 41,
+              "xpath": "/PlantModel[1]/Equipment[2]/Association[1]/@ItemID"
+            },
+            "target": "id:PressureVessel-1",
+            "value": "PressureVessel-1"
+          }
+        }
+      ],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ColumnSection",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ColumnSection",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "S3211"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "S"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "3211"
+        }
+      ],
+      "key": "id:TaggedColumnSection-1",
+      "kind": "Equipment",
+      "nozzles": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "TaggedColumnSection-1",
+        "elementType": "Equipment",
+        "line": 35,
+        "xpath": "/PlantModel[1]/Equipment[2]"
+      },
+      "subEquipment": [
+        "id:ColumnPackingsArrangement-1"
+      ],
+      "tagName": "S3211",
+      "tagNamePrefix": "S",
+      "tagNameSequenceNumber": "3211",
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ColumnPackingsArrangement",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ColumnPackingsArrangement",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PackingTypeAssignmentClass",
+          "format": "string",
+          "name": "PackingTypeAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "rings"
+        }
+      ],
+      "key": "id:ColumnPackingsArrangement-1",
+      "kind": "Equipment",
+      "nozzles": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "ColumnPackingsArrangement-1",
+        "elementType": "Equipment",
+        "line": 42,
+        "xpath": "/PlantModel[1]/Equipment[2]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": null,
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is located in",
+          "dexpiAttribute": null,
+          "key": "id:TaggedColumnSection-2/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 54,
+            "xpath": "/PlantModel[1]/Equipment[3]/Association[1]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 54,
+              "xpath": "/PlantModel[1]/Equipment[3]/Association[1]/@ItemID"
+            },
+            "target": "id:PressureVessel-1",
+            "value": "PressureVessel-1"
+          }
+        }
+      ],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ColumnSection",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ColumnSection",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "S3212"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "S"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "3212"
+        }
+      ],
+      "key": "id:TaggedColumnSection-2",
+      "kind": "Equipment",
+      "nozzles": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "TaggedColumnSection-2",
+        "elementType": "Equipment",
+        "line": 48,
+        "xpath": "/PlantModel[1]/Equipment[3]"
+      },
+      "subEquipment": [
+        "id:ColumnTraysArrangement-1"
+      ],
+      "tagName": "S3212",
+      "tagNamePrefix": "S",
+      "tagNameSequenceNumber": "3212",
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ColumnTraysArrangement",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/ColumnTraysArrangement",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NumberOfTrays",
+          "format": "integer",
+          "name": "NumberOfTrays",
+          "set": "DexpiAttributes",
+          "value": "8"
+        }
+      ],
+      "key": "id:ColumnTraysArrangement-1",
+      "kind": "Equipment",
+      "nozzles": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "ColumnTraysArrangement-1",
+        "elementType": "Equipment",
+        "line": 55,
+        "xpath": "/PlantModel[1]/Equipment[3]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": null,
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    }
+  ],
+  "inferredRelationships": []
+}

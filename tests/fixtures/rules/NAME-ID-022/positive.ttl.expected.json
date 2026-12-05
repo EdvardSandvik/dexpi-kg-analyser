@@ -1,0 +1,20 @@
+{
+  "ruleId": "NAME-ID-022",
+  "findings": [
+    {
+      "file": "NAME-ID-022/positive.ttl",
+      "iri": "http://www.w3.org/2002/07/owl#Clas",
+      "messageContains": "The term http://www.w3.org/2002/07/owl#C"
+    },
+    {
+      "file": "NAME-ID-022/positive.ttl",
+      "iri": "http://www.w3.org/2001/XMLSchema#strng",
+      "messageContains": "The term http://www.w3.org/2001/XMLSchem"
+    },
+    {
+      "file": "NAME-ID-022/positive.ttl",
+      "iri": "http://www.w3.org/2000/01/rdf-schema#lable",
+      "messageContains": "The term http://www.w3.org/2000/01/rdf-s"
+    }
+  ]
+}

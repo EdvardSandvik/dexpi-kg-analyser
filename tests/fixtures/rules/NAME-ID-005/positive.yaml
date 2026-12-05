@@ -1,0 +1,7 @@
+comment: Nozzle has a blank label and Equipment is declared twice (two labels)
+replace:
+  classes:
+    - {name: Nozzle, label: "   "}
+add:
+  classes:
+    - {name: Equipment, label: "equipment two", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}

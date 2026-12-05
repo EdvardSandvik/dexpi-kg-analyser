@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-006",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The classes Nozzle, NozzleCopy share the"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2019-07-08",
+    "exportTime": "03:02:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "P&ID Toolbox",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:PipingNetworkSystem-1",
+      "id:CentrifugalPump-1",
+      "id:PlateHeatExchanger-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/P01V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "1c88ab8aec8ac9d721b454aa9dc1fe669e6efbea871a36e39beeb9a5fdac4076",
+    "sourceFile": "public/dexpi-1.3/P01V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PipingNetworkSystem",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS270359",
+      "fluidCode": "M",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass",
+          "format": "string",
+          "name": "FluidCodeAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "M"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass",
+          "format": "string",
+          "name": "LineNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "48122"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass",
+          "format": "string",
+          "name": "PipingClassCodeAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "75HB"
+        }
+      ],
+      "key": "id:PipingNetworkSystem-1",
+      "kind": "PipingNetworkSystem",
+      "lineNumber": "48122",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": "75HB",
+      "provenance": {
+        "elementId": "PipingNetworkSystem-1",
+        "elementType": "PipingNetworkSystem",
+        "line": 6,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]"
+      },
+      "segments": [
+        "id:PipingNetworkSegment-1"
+      ]
+    },
+    {
+      "associations": [],
+      "chain": [
+        "id:PipingNetworkSegment-1/CenterLine[1]"
+      ],
+      "componentName": null,
+      "connection": {
+        "kind": "SegmentConnection",
+        "provenance": {
+          "elementId": null,
+          "elementType": "Connection",
+          "line": 15,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]"
+        },
+        "sourceItem": {
+          "attribute": "FromID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 15,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID"
+          },
+          "target": "id:Nozzle-1",
+          "value": "Nozzle-1"
+        },
+        "sourceNode": {
+          "attribute": "FromNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 15,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode"
+          },
+          "target": "id:PipingNode-1",
+          "value": "1"
+        },
+        "targetItem": {
+          "attribute": "ToID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 15,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToID"
+          },
+          "target": "id:Nozzle-2",
+          "value": "Nozzle-2"
+        },
+        "targetNode": {
+          "attribute": "ToNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 15,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode"
+          },
+          "target": "id:PipingNode-2",
+          "value": "1"
+        }
+      },
+      "contained": [],
+      "dexpiClass": "PipingNetworkSegment",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS267704",
+      "dualFlow": null,
+      "flowDirection": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-1",
+      "kind": "PipingNetworkSegment",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "PipingNetworkSegment-1",
+        "elementType": "PipingNetworkSegment",
+        "line": 13,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+      },
+      "segmentNumber": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-1/CenterLine[1]",
+      "kind": "Pipe",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": null,
+        "elementType": "CenterLine",
+        "line": 14,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]"
+      }
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "CentrifugalPump",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS416834",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "P4712"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "P"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "4712"
+        }
+      ],
+      "key": "id:CentrifugalPump-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "CentrifugalPump-1",
+        "elementType": "Equipment",
+        "line": 18,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "P4712",
+      "tagNamePrefix": "P",
+      "tagNameSequenceNumber": "4712",
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:Nozzle-1",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-1",
+        "elementType": "Nozzle",
+        "line": 24,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNode-1",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-1",
+        "elementType": "Node",
+        "line": 27,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PlateHeatExchanger",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/PlateHeatExchanger",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "H1008"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "H"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "1008"
+        }
+      ],
+      "key": "id:PlateHeatExchanger-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-2"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PlateHeatExchanger-1",
+        "elementType": "Equipment",
+        "line": 31,
+        "xpath": "/PlantModel[1]/Equipment[2]"
+      },
+      "subEquipment": [],
+      "tagName": "H1008",
+      "tagNamePrefix": "H",
+      "tagNameSequenceNumber": "1008",
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:Nozzle-2",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-2"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-2",
+        "elementType": "Nozzle",
+        "line": 37,
+        "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNode-2",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-2",
+        "elementType": "Node",
+        "line": 40,
+        "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

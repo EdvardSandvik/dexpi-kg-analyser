@@ -1,0 +1,12 @@
+{
+  "ruleId": "KG-STRUCT-007",
+  "findings": [
+    {
+      "messageContains": "schema classes are instantiated",
+      "evidence": {
+        "minRatio": "0.8"
+      },
+      "file": "KG-STRUCT-007/positive.kg.json"
+    }
+  ]
+}

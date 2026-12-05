@@ -1,0 +1,11 @@
+# Rule fixture META-FAIR-013, positive: the dataset has only a title: description, creator and issued date are missing (timestamps are on by default), reported as one finding that lists all three.
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dkg: <https://w3id.org/dexpi-kg/def/> .
+@prefix id: <https://w3id.org/dexpi-kg/id/> .
+
+id:dataset a dcat:Dataset ;
+    dcterms:title "DEXPI knowledge graph" .

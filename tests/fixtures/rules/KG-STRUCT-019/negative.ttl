@@ -1,0 +1,11 @@
+# Rule fixture KG-STRUCT-019, negative: the provenance reifier of an asserted edge, and no blank node.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <https://example.org/> .
+@prefix dkg: <https://w3id.org/dexpi-kg/def/> .
+@prefix id: <https://w3id.org/dexpi-kg/id/> .
+
+id:nnozzle1aaaaaaaaaaaaaaaaaa dkg:hasNozzle id:nnozzle2aaaaaaaaaaaaaaaaaa .
+id:eedge1aaaaaaaaaaaaaaaaaaaa a rdf:Statement ;
+    rdf:subject id:nnozzle1aaaaaaaaaaaaaaaaaa ;
+    rdf:predicate dkg:hasNozzle ;
+    rdf:object id:nnozzle2aaaaaaaaaaaaaaaaaa .

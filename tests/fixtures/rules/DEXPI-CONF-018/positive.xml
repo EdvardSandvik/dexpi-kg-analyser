@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-018 positive: the Confidentiality value 'Secret' is no literal; 'ConfidentialInformation' has a wrong ValueURI. Hand-written. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <MetaData ID="MetaData-1" ComponentClass="MetaData" ComponentClassURI="http://sandbox.dexpi.org/rdl/MetaData">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="ConfidentialitySpecialization" AttributeURI="http://sandbox.dexpi.org/rdl/ConfidentialitySpecialization" Format="anyURI" Value="Secret" ValueURI="http://example.org/secret"/>
+    </GenericAttributes>
+  </MetaData>
+  <MetaData ID="MetaData-2" ComponentClass="MetaData" ComponentClassURI="http://sandbox.dexpi.org/rdl/MetaData">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="ConfidentialitySpecialization" AttributeURI="http://sandbox.dexpi.org/rdl/ConfidentialitySpecialization" Format="anyURI" Value="ConfidentialInformation" ValueURI="http://example.org/wrong"/>
+    </GenericAttributes>
+  </MetaData>
+</PlantModel>

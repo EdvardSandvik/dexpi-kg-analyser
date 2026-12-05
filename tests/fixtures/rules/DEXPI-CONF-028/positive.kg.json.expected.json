@@ -1,0 +1,20 @@
+{
+  "ruleId": "DEXPI-CONF-028",
+  "findings": [
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID",
+      "messageContains": "of class Pump"
+    },
+    {
+      "line": 31,
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]/@ItemID",
+      "messageContains": "of class Vessel"
+    },
+    {
+      "line": 41,
+      "xpath": "/PlantModel[1]/Equipment[1]/Connection[1]/@FromID",
+      "messageContains": "of class Vessel"
+    }
+  ]
+}

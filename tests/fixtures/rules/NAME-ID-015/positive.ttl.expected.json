@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-015",
+  "findings": [
+    {
+      "file": "NAME-ID-015/positive.ttl",
+      "messageContains": "The Turtle export declares no owl:Ontolo"
+    }
+  ]
+}

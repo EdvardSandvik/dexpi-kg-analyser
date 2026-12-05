@@ -1,0 +1,36 @@
+{
+  "ruleId": "META-FAIR-008",
+  "findings": [
+    {
+      "file": "META-FAIR-008/positive.kg.json",
+      "line": 2,
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "iri": "https://example.org/fixture/n1",
+      "messageContains": "sourceDocumentLink",
+      "evidence": {
+        "missingProperties": [
+          "sourceDocumentLink"
+        ],
+        "elementKind": "node"
+      }
+    },
+    {
+      "file": "META-FAIR-008/positive.kg.json",
+      "line": 6,
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "iri": "https://example.org/fixture/e1",
+      "evidence": {
+        "elementKind": "edge"
+      }
+    },
+    {
+      "file": "META-FAIR-008/positive.kg.json",
+      "line": 6,
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "elementId": "Eq-1",
+      "iri": "https://example.org/fixture/n2",
+      "messageContains": "sourceDocumentLink"
+    }
+  ]
+}

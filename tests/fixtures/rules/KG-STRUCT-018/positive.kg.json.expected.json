@@ -1,0 +1,13 @@
+{
+  "ruleId": "KG-STRUCT-018",
+  "findings": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "evidence": {
+        "degree": 4,
+        "maxDegree": 3
+      },
+      "file": "KG-STRUCT-018/positive.kg.json"
+    }
+  ]
+}

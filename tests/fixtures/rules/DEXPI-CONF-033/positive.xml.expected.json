@@ -1,0 +1,11 @@
+{
+  "ruleId": "DEXPI-CONF-033",
+  "findings": [
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/InstrumentationLoopFunction[1]/Association[1]",
+      "elementId": "InstrumentationLoopFunction-1",
+      "messageContains": "no inverse association 'is a part of'"
+    }
+  ]
+}

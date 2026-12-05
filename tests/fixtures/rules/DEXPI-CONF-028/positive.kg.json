@@ -1,0 +1,94 @@
+{
+  "comment": "A segment starts at a pump (not a legal source item), a signal generating function senses at a vessel (not a legal sensing location), and a source item edge starts at an Equipment instead of a segment.",
+  "sourceFile": "DEXPI-CONF-028/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/seg1",
+      "label": "PipingNetworkSegment",
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]",
+      "line": 10,
+      "properties": {
+        "dexpiClass": "PipingNetworkSegment"
+      },
+      "elementId": "Seg-1"
+    },
+    {
+      "iri": "https://example.org/fixture/pump",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 20,
+      "properties": {
+        "dexpiClass": "Pump"
+      },
+      "elementId": "Pump-1"
+    },
+    {
+      "iri": "https://example.org/fixture/psgf",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]",
+      "line": 30,
+      "properties": {
+        "dexpiClass": "ProcessSignalGeneratingFunction"
+      },
+      "elementId": "PSGF-1"
+    },
+    {
+      "iri": "https://example.org/fixture/vessel",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 40,
+      "properties": {
+        "dexpiClass": "Vessel"
+      },
+      "elementId": "Vessel-1"
+    },
+    {
+      "iri": "https://example.org/fixture/valve",
+      "label": "PipingComponent",
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipingComponent[1]",
+      "line": 12,
+      "properties": {
+        "dexpiClass": "GlobeValve"
+      },
+      "elementId": "Valve-1"
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e1",
+      "type": "HAS_SOURCE_ITEM",
+      "source": "https://example.org/fixture/seg1",
+      "target": "https://example.org/fixture/pump",
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID",
+      "line": 11,
+      "properties": {
+        "origin": "declared",
+        "referenceForm": "id"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e2",
+      "type": "HAS_SENSING_LOCATION",
+      "source": "https://example.org/fixture/psgf",
+      "target": "https://example.org/fixture/vessel",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[1]/@ItemID",
+      "line": 31,
+      "properties": {
+        "origin": "declared"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e3",
+      "type": "HAS_SOURCE_ITEM",
+      "source": "https://example.org/fixture/vessel",
+      "target": "https://example.org/fixture/valve",
+      "xpath": "/PlantModel[1]/Equipment[1]/Connection[1]/@FromID",
+      "line": 41,
+      "properties": {
+        "origin": "declared",
+        "referenceForm": "id"
+      }
+    }
+  ]
+}

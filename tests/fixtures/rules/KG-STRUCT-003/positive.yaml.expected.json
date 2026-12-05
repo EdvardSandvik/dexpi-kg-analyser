@@ -1,0 +1,13 @@
+{
+  "ruleId": "KG-STRUCT-003",
+  "findings": [
+    {
+      "messageContains": "CycleA, CycleB",
+      "file": "run:"
+    },
+    {
+      "messageContains": "CycleSelf is its own parent",
+      "file": "run:"
+    }
+  ]
+}

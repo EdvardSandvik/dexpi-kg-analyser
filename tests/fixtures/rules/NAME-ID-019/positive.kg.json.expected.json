@@ -1,0 +1,15 @@
+{
+  "ruleId": "NAME-ID-019",
+  "findings": [
+    {
+      "file": "NAME-ID-019/positive.kg.json",
+      "iri": "https://w3id.org/dexpi-kg/id/n1",
+      "messageContains": "The value '4712.01' of processInstrument"
+    },
+    {
+      "file": "NAME-ID-019/positive.kg.json",
+      "iri": "https://w3id.org/dexpi-kg/id/n2",
+      "messageContains": "The value 'tic-103' of processInstrument"
+    }
+  ]
+}

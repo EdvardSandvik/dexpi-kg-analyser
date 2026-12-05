@@ -1,0 +1,21 @@
+{
+  "comment": "an opaque segment that contains v followed by a digit passes",
+  "sourceFile": "NAME-ID-013/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/nv2abc",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1"
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/nabc",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+comment: labels are plain words
+replace:
+  classes:
+    - {name: Nozzle, label: nozzle part}

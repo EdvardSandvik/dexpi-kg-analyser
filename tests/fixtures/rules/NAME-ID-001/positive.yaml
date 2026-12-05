@@ -1,0 +1,4 @@
+comment: the class name bad_class is not PascalCase
+add:
+  classes:
+    - {name: bad_class, label: "bad class", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}

@@ -1,0 +1,148 @@
+{
+  "comment": "Rule fixture KG-STRUCT-017, positive (maximum size 5): a component of 7 nodes and a detached one of 2.",
+  "sourceFile": "KG-STRUCT-017/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n1]",
+      "elementId": "Equipment-n1",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n2",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n2]",
+      "elementId": "Equipment-n2",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n3]",
+      "elementId": "Equipment-n3",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n4",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n4]",
+      "elementId": "Equipment-n4",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n5",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n5]",
+      "elementId": "Equipment-n5",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n5"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n6",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n6]",
+      "elementId": "Equipment-n6",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n6"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n7",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n7]",
+      "elementId": "Equipment-n7",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n7"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n8",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[n8]",
+      "elementId": "Equipment-n8",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment n8"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n9",
+      "label": "Nozzle",
+      "xpath": "/PlantModel[1]/Nozzle[n9]",
+      "elementId": "Nozzle-n9",
+      "line": 10,
+      "properties": {
+        "displayName": "Nozzle n9"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e2",
+      "type": "HAS_SUB_EQUIPMENT",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n2",
+      "xpath": "/PlantModel[1]/Edge[e2]"
+    },
+    {
+      "iri": "https://example.org/fixture/e3",
+      "type": "HAS_SUB_EQUIPMENT",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n3",
+      "xpath": "/PlantModel[1]/Edge[e3]"
+    },
+    {
+      "iri": "https://example.org/fixture/e4",
+      "type": "HAS_SUB_EQUIPMENT",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n4",
+      "xpath": "/PlantModel[1]/Edge[e4]"
+    },
+    {
+      "iri": "https://example.org/fixture/e5",
+      "type": "HAS_SUB_EQUIPMENT",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n5",
+      "xpath": "/PlantModel[1]/Edge[e5]"
+    },
+    {
+      "iri": "https://example.org/fixture/e6",
+      "type": "HAS_SUB_EQUIPMENT",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n6",
+      "xpath": "/PlantModel[1]/Edge[e6]"
+    },
+    {
+      "iri": "https://example.org/fixture/e7",
+      "type": "HAS_SUB_EQUIPMENT",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n7",
+      "xpath": "/PlantModel[1]/Edge[e7]"
+    },
+    {
+      "iri": "https://example.org/fixture/e8",
+      "type": "HAS_NOZZLE",
+      "source": "https://example.org/fixture/n8",
+      "target": "https://example.org/fixture/n9",
+      "xpath": "/PlantModel[1]/Edge[e8]"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "entities": 252,
+    "file": "public/dexpi-1.3/C01V04-VER.EX01.xml",
+    "graphics": 3357,
+    "mapped": 1400,
+    "outOfScope": 459,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 113,
+    "file": "public/dexpi-1.3/C02V03-VER.EX02.xml",
+    "graphics": 1064,
+    "mapped": 520,
+    "outOfScope": 211,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 58,
+    "file": "public/dexpi-1.3/C03V04-VER.EX02.xml",
+    "graphics": 391,
+    "mapped": 240,
+    "outOfScope": 163,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 4,
+    "file": "public/dexpi-1.3/E01V02-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 27,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 14,
+    "file": "public/dexpi-1.3/E02V02-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 82,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 5,
+    "file": "public/dexpi-1.3/E03V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 22,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 8,
+    "file": "public/dexpi-1.3/E04V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 26,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 11,
+    "file": "public/dexpi-1.3/E05V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 37,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 18,
+    "file": "public/dexpi-1.3/E06V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 58,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 10,
+    "file": "public/dexpi-1.3/E07V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 40,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 10,
+    "file": "public/dexpi-1.3/E08V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 32,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 2,
+    "file": "public/dexpi-1.3/E09V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 9,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 4,
+    "file": "public/dexpi-1.3/E11V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 27,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 12,
+    "file": "public/dexpi-1.3/E12V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 79,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 6,
+    "file": "public/dexpi-1.3/E13V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 26,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 7,
+    "file": "public/dexpi-1.3/E14V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 31,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 12,
+    "file": "public/dexpi-1.3/I01V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 38,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 15,
+    "file": "public/dexpi-1.3/I02V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 40,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 24,
+    "file": "public/dexpi-1.3/I03V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 60,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 24,
+    "file": "public/dexpi-1.3/I04V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 61,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 28,
+    "file": "public/dexpi-1.3/I05V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 94,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 25,
+    "file": "public/dexpi-1.3/I06V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 91,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 16,
+    "file": "public/dexpi-1.3/I07V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 69,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 20,
+    "file": "public/dexpi-1.3/I08V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 98,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 8,
+    "file": "public/dexpi-1.3/I09V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 31,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 8,
+    "file": "public/dexpi-1.3/I10V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 25,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 12,
+    "file": "public/dexpi-1.3/I11V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 33,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 15,
+    "file": "public/dexpi-1.3/I12V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 40,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 24,
+    "file": "public/dexpi-1.3/I13V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 61,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 14,
+    "file": "public/dexpi-1.3/I14V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 44,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 12,
+    "file": "public/dexpi-1.3/I15V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 51,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 10,
+    "file": "public/dexpi-1.3/P01V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 30,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 10,
+    "file": "public/dexpi-1.3/P02V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 32,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 7,
+    "file": "public/dexpi-1.3/P03V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 23,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  },
+  {
+    "entities": 12,
+    "file": "public/dexpi-1.3/P04V01-VER.EX01.xml",
+    "graphics": 0,
+    "mapped": 38,
+    "outOfScope": 0,
+    "status": "ok",
+    "unmapped": {},
+    "unresolvedReferences": 0
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "ruleId": "KG-STRUCT-014",
+  "findings": [
+    {
+      "iri": "https://example.org/fixture/n3",
+      "evidence": {
+        "property": "nodeIndex",
+        "datatype": "integer"
+      },
+      "file": "KG-STRUCT-014/positive.kg.json"
+    },
+    {
+      "iri": "https://example.org/fixture/n5",
+      "evidence": {
+        "property": "dexpiClassUri",
+        "datatype": "iri"
+      },
+      "file": "KG-STRUCT-014/positive.kg.json"
+    },
+    {
+      "iri": "https://example.org/fixture/n4",
+      "evidence": {
+        "property": "dualFlow",
+        "datatype": "boolean"
+      },
+      "file": "KG-STRUCT-014/positive.kg.json"
+    }
+  ]
+}

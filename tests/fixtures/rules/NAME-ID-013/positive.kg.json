@@ -1,0 +1,21 @@
+{
+  "comment": "the IRI of n1 has the whole segment v2",
+  "sourceFile": "NAME-ID-013/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/v2/n1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1"
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/nabc",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2"
+    }
+  ]
+}

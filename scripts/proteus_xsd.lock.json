@@ -1,0 +1,18 @@
+{
+  "repository": "ProteusXML/proteusxml",
+  "commit": "d00e5b55f6720aa7b47501c61fd62675c4538a8d",
+  "files": {
+    "4.1": {
+      "file": "ProteusPIDSchema 4.1.xsd",
+      "sha256": "f14652c0f3ff79eea6bb1c92f276c79f41ebad2945324f70b348c377c00385ff"
+    },
+    "4.1.1": {
+      "file": "ProteusPIDSchema 4.1.1 release candidate 1.xsd",
+      "sha256": "09864b15ef81dca3334bcdda78088602bf22d9d5c0bb1d2d54b058241b39eecb"
+    },
+    "4.2": {
+      "file": "ProteusPIDSchema 4.2.xsd",
+      "sha256": "5aa98d078d1768a9f89756c5ac5673d6a85224bb45d0ec74a49060f0098ade33"
+    }
+  }
+}

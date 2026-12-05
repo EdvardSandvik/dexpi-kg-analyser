@@ -1,0 +1,6 @@
+comment: >-
+  Rule fixture KG-STRUCT-005, positive. The domain of HAS_NOZZLE lists two classes in one text, which
+  RDFS would read as a domain that is both.
+replace:
+  relationships:
+    - {name: HAS_NOZZLE, domain: "Equipment, Chamber"}

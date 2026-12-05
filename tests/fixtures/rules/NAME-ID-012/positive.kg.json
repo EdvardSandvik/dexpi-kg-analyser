@@ -1,0 +1,21 @@
+{
+  "comment": "n1 has a path segment ending in .xml",
+  "sourceFile": "NAME-ID-012/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n1.xml",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1"
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/nabc",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2"
+    }
+  ]
+}

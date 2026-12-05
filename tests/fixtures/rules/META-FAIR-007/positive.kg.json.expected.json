@@ -1,0 +1,17 @@
+{
+  "ruleId": "META-FAIR-007",
+  "findings": [
+    {
+      "file": "META-FAIR-007/positive.kg.json",
+      "line": 2,
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "iri": "https://example.org/fixture/n1",
+      "messageContains": "2 of 3 plant items",
+      "evidence": {
+        "count": 2,
+        "total": 3
+      }
+    }
+  ]
+}

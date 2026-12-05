@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Entity kinds: PipingNetworkSystem, PipingNetworkSegment, PipingComponent (globe valve), PropertyBreak, PipeOffPageConnector (flow out and flow in), Pipe (CenterLine), PipingNode and the Connection element. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-08" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="V-101"/>
+    </GenericAttributes>
+    <Nozzle ID="V-101-N1" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214">
+      <ConnectionPoints NumPoints="2">
+        <Node ID="V-101-N1-DefaultNode"/>
+        <Node Type="process" ID="V-101-N1-PipingNode"/>
+      </ConnectionPoints>
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="SubTagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" Format="string" Value="N1"/>
+      </GenericAttributes>
+    </Nozzle>
+    <Nozzle ID="V-101-N2" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214">
+      <ConnectionPoints NumPoints="2">
+        <Node ID="V-101-N2-DefaultNode"/>
+        <Node Type="process" ID="V-101-N2-PipingNode"/>
+      </ConnectionPoints>
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="SubTagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" Format="string" Value="N2"/>
+      </GenericAttributes>
+    </Nozzle>
+  </Equipment>
+  <Equipment ID="Pump-1" ComponentClass="Pump" ComponentClassURI="http://data.posccaesar.org/rdl/RDS327239">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="P-101"/>
+    </GenericAttributes>
+    <Nozzle ID="P-101-N1" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214">
+      <ConnectionPoints NumPoints="2">
+        <Node ID="P-101-N1-DefaultNode"/>
+        <Node Type="process" ID="P-101-N1-PipingNode"/>
+      </ConnectionPoints>
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="SubTagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" Format="string" Value="N1"/>
+      </GenericAttributes>
+    </Nozzle>
+  </Equipment>
+  <PipingNetworkSystem ID="PipingNetworkSystem-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <GenericAttributes Set="DexpiAttributes" Number="2">
+      <GenericAttribute Name="LineNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" Format="string" Value="L-0101"/>
+      <GenericAttribute Name="FluidCodeAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" Format="string" Value="PW"/>
+    </GenericAttributes>
+    <PipingNetworkSegment ID="PipingNetworkSegment-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="SegmentNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass" Format="string" Value="1"/>
+      </GenericAttributes>
+      <CenterLine NumPoints="0"/>
+      <PipingComponent ID="GlobeValve-1" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204">
+        <ConnectionPoints FlowIn="1" FlowOut="2" NumPoints="3">
+          <Node ID="GlobeValve-1-DefaultNode"/>
+          <Node Type="process" ID="GlobeValve-1-PipingNode-1"/>
+          <Node Type="process" ID="GlobeValve-1-PipingNode-2"/>
+        </ConnectionPoints>
+        <GenericAttributes Set="DexpiAttributes" Number="1">
+          <GenericAttribute Name="PipingComponentNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/PipingComponentNumberAssignmentClass" Format="string" Value="HV 01"/>
+        </GenericAttributes>
+      </PipingComponent>
+      <PropertyBreak ID="PropertyBreak-1" ComponentClass="PropertyBreak" ComponentClassURI="http://sandbox.dexpi.org/rdl/PropertyBreak">
+        <ConnectionPoints FlowIn="1" FlowOut="2" NumPoints="3">
+          <Node ID="PropertyBreak-1-DefaultNode"/>
+          <Node Type="process" ID="PropertyBreak-1-PipingNode-1"/>
+          <Node Type="process" ID="PropertyBreak-1-PipingNode-2"/>
+        </ConnectionPoints>
+      </PropertyBreak>
+      <PipeOffPageConnector ID="FlowOutPipeOffPageConnector-1" ComponentClass="FlowOutPipeOffPageConnector" ComponentClassURI="http://sandbox.dexpi.org/rdl/FlowOutPipeOffPageConnector">
+        <ConnectionPoints FlowIn="1" NumPoints="2">
+          <Node ID="FlowOutPipeOffPageConnector-1-DefaultNode"/>
+          <Node Type="process" ID="FlowOutPipeOffPageConnector-1-PipingNode"/>
+        </ConnectionPoints>
+      </PipeOffPageConnector>
+      <PipeOffPageConnector ID="FlowInPipeOffPageConnector-1" ComponentClass="FlowInPipeOffPageConnector" ComponentClassURI="http://sandbox.dexpi.org/rdl/FlowInPipeOffPageConnector">
+        <ConnectionPoints FlowOut="1" NumPoints="2">
+          <Node ID="FlowInPipeOffPageConnector-1-DefaultNode"/>
+          <Node Type="process" ID="FlowInPipeOffPageConnector-1-PipingNode"/>
+        </ConnectionPoints>
+      </PipeOffPageConnector>
+      <Connection FromID="V-101-N2" FromNode="1" ToID="P-101-N1" ToNode="1"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+</PlantModel>

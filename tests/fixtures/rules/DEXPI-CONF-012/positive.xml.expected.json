@@ -1,0 +1,20 @@
+{
+  "ruleId": "DEXPI-CONF-012",
+  "findings": [
+    {
+      "line": 7,
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "messageContains": "The ID '1-Vessel' is not a valid XML NCName."
+    },
+    {
+      "line": 12,
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "messageContains": "The ID 'Vessel 2' is not a valid XML NCName."
+    },
+    {
+      "line": 17,
+      "xpath": "/PlantModel[1]/Equipment[3]",
+      "messageContains": "The ID 'Vessel:3' is not a valid XML NCName."
+    }
+  ]
+}

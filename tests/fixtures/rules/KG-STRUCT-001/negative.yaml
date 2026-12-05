@@ -1,0 +1,8 @@
+comment: >-
+  Rule fixture KG-STRUCT-001, negative. A new class below Equipment and a new relationship type from it
+  to Nozzle: both are connected to the rest of the schema.
+add:
+  classes:
+    - {name: Extra, label: extra, definition: "A extra is a thing for a fixture", abstract: false, parents: [Equipment]}
+  relationships:
+    - {name: EXTRA_LINK, rdf_name: extraLink, label: "extra_link", definition: "A extra_link links things", domain: "Extra", range: "Nozzle", directed: true, basis: analyser}

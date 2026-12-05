@@ -1,0 +1,11 @@
+# Rule fixture META-FAIR-012, negative: the schema ontology is declared with its IRI.
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dkg: <https://w3id.org/dexpi-kg/def/> .
+@prefix id: <https://w3id.org/dexpi-kg/id/> .
+
+dkg: a owl:Ontology ;
+    owl:versionInfo "0.2.0" .

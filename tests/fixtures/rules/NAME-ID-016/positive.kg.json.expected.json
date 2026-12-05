@@ -1,0 +1,15 @@
+{
+  "ruleId": "NAME-ID-016",
+  "findings": [
+    {
+      "file": "NAME-ID-016/positive.kg.json",
+      "iri": "https://ex.org/id/n1abcdefgh",
+      "messageContains": "The IRI https://ex.org/id/n1abcdefgh is "
+    },
+    {
+      "file": "NAME-ID-016/positive.kg.json",
+      "iri": "https://ex.org/?q=1",
+      "messageContains": "The IRI https://ex.org/?q=1 is not short"
+    }
+  ]
+}

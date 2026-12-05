@@ -1,0 +1,13 @@
+{
+  "ruleId": "META-FAIR-006",
+  "findings": [
+    {
+      "file": "META-FAIR-006/positive.kg.json",
+      "line": 2,
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "iri": "https://example.org/fixture/n1",
+      "messageContains": "2030-06-01T12:00:00"
+    }
+  ]
+}

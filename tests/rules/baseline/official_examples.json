@@ -1,0 +1,1366 @@
+{
+  "description": "Findings of every rule (pack full, default parameters, timestamps on) on the 35 official DEXPI 1.3.1 examples. Regenerate with `make baseline`; review any change (FR-RUL-011).",
+  "files": 35,
+  "rules": {
+    "DEXPI-CONF-001": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-002": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-003": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-004": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-005": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-007": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-008": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-009": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-010": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-011": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-012": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-013": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-014": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-015": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-016": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-017": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-018": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-019": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-020": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-021": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-022": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-023": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-024": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-025": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-026": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-027": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-028": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-029": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-030": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-031": {
+      "byFile": {
+        "C01V04-VER.EX01.xml": 4,
+        "C02V03-VER.EX02.xml": 1,
+        "I13V01-VER.EX01.xml": 2,
+        "P03V01-VER.EX01.xml": 1,
+        "P04V01-VER.EX01.xml": 2
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 10
+      },
+      "enabledByDefault": true,
+      "files": 5,
+      "findings": 10,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 10
+    },
+    "DEXPI-CONF-032": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-033": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-001": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-002": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-003": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-004": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-005": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-006": {
+      "byFile": {
+        "run:": 3
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 3
+      },
+      "enabledByDefault": false,
+      "files": 1,
+      "findings": 3,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 3
+    },
+    "KG-STRUCT-007": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-008": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-009": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-010": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-011": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-012": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-013": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-014": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-015": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-016": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-017": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-018": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "KG-STRUCT-019": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-001": {
+      "byFile": {
+        "C02V03-VER.EX02.xml": 1,
+        "C03V04-VER.EX02.xml": 1,
+        "E01V02-VER.EX01.xml": 1,
+        "E02V02-VER.EX01.xml": 1,
+        "E03V01-VER.EX01.xml": 1,
+        "E04V01-VER.EX01.xml": 1,
+        "E05V01-VER.EX01.xml": 1,
+        "E06V01-VER.EX01.xml": 1,
+        "E07V01-VER.EX01.xml": 1,
+        "E08V01-VER.EX01.xml": 1,
+        "E09V01-VER.EX01.xml": 1,
+        "E11V01-VER.EX01.xml": 1,
+        "E12V01-VER.EX01.xml": 1,
+        "E13V01-VER.EX01.xml": 1,
+        "E14V01-VER.EX01.xml": 1,
+        "I01V01-VER.EX01.xml": 1,
+        "I02V01-VER.EX01.xml": 1,
+        "I03V01-VER.EX01.xml": 1,
+        "I04V01-VER.EX01.xml": 1,
+        "I05V01-VER.EX01.xml": 1,
+        "I06V01-VER.EX01.xml": 1,
+        "I07V01-VER.EX01.xml": 1,
+        "I08V01-VER.EX01.xml": 1,
+        "I09V01-VER.EX01.xml": 1,
+        "I10V01-VER.EX01.xml": 1,
+        "I11V01-VER.EX01.xml": 1,
+        "I12V01-VER.EX01.xml": 1,
+        "I13V01-VER.EX01.xml": 1,
+        "I14V01-VER.EX01.xml": 1,
+        "I15V01-VER.EX01.xml": 1,
+        "P01V01-VER.EX01.xml": 1,
+        "P02V01-VER.EX01.xml": 1,
+        "P03V01-VER.EX01.xml": 1,
+        "P04V01-VER.EX01.xml": 1
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 34
+      },
+      "enabledByDefault": true,
+      "files": 34,
+      "findings": 34,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 34
+    },
+    "META-FAIR-002": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-003": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-004": {
+      "byFile": {
+        "C01V04-VER.EX01.xml": 1,
+        "C02V03-VER.EX02.xml": 1,
+        "C03V04-VER.EX02.xml": 1
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 3
+      },
+      "enabledByDefault": true,
+      "files": 3,
+      "findings": 3,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 3
+    },
+    "META-FAIR-005": {
+      "byFile": {
+        "C02V03-VER.EX02.xml": 2,
+        "C03V04-VER.EX02.xml": 2
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 4
+      },
+      "enabledByDefault": true,
+      "files": 2,
+      "findings": 4,
+      "kind": "heuristic",
+      "withKnownDeviation": 4,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-006": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-007": {
+      "byFile": {
+        "C01V04-VER.EX01.xml": 1,
+        "C02V03-VER.EX02.xml": 1,
+        "C03V04-VER.EX02.xml": 1,
+        "E01V02-VER.EX01.xml": 1,
+        "E02V02-VER.EX01.xml": 1,
+        "E03V01-VER.EX01.xml": 1,
+        "E04V01-VER.EX01.xml": 1,
+        "E05V01-VER.EX01.xml": 1,
+        "E06V01-VER.EX01.xml": 1,
+        "E07V01-VER.EX01.xml": 1,
+        "E08V01-VER.EX01.xml": 1,
+        "E09V01-VER.EX01.xml": 1,
+        "E11V01-VER.EX01.xml": 1,
+        "E12V01-VER.EX01.xml": 1,
+        "E13V01-VER.EX01.xml": 1,
+        "E14V01-VER.EX01.xml": 1,
+        "I01V01-VER.EX01.xml": 1,
+        "I02V01-VER.EX01.xml": 1,
+        "I03V01-VER.EX01.xml": 1,
+        "I04V01-VER.EX01.xml": 1,
+        "I05V01-VER.EX01.xml": 1,
+        "I06V01-VER.EX01.xml": 1,
+        "I07V01-VER.EX01.xml": 1,
+        "I08V01-VER.EX01.xml": 1,
+        "I09V01-VER.EX01.xml": 1,
+        "I10V01-VER.EX01.xml": 1,
+        "I11V01-VER.EX01.xml": 1,
+        "I12V01-VER.EX01.xml": 1,
+        "I13V01-VER.EX01.xml": 1,
+        "I14V01-VER.EX01.xml": 1,
+        "I15V01-VER.EX01.xml": 1,
+        "P01V01-VER.EX01.xml": 1,
+        "P02V01-VER.EX01.xml": 1,
+        "P03V01-VER.EX01.xml": 1,
+        "P04V01-VER.EX01.xml": 1
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 35
+      },
+      "enabledByDefault": false,
+      "files": 35,
+      "findings": 35,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 35
+    },
+    "META-FAIR-008": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-009": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-010": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-011": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-012": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "META-FAIR-013": {
+      "byFile": {
+        "C01V04-VER.EX01.xml": 1,
+        "C02V03-VER.EX02.xml": 1,
+        "C03V04-VER.EX02.xml": 1,
+        "E01V02-VER.EX01.xml": 1,
+        "E02V02-VER.EX01.xml": 1,
+        "E03V01-VER.EX01.xml": 1,
+        "E04V01-VER.EX01.xml": 1,
+        "E05V01-VER.EX01.xml": 1,
+        "E06V01-VER.EX01.xml": 1,
+        "E07V01-VER.EX01.xml": 1,
+        "E08V01-VER.EX01.xml": 1,
+        "E09V01-VER.EX01.xml": 1,
+        "E11V01-VER.EX01.xml": 1,
+        "E12V01-VER.EX01.xml": 1,
+        "E13V01-VER.EX01.xml": 1,
+        "E14V01-VER.EX01.xml": 1,
+        "I01V01-VER.EX01.xml": 1,
+        "I02V01-VER.EX01.xml": 1,
+        "I03V01-VER.EX01.xml": 1,
+        "I04V01-VER.EX01.xml": 1,
+        "I05V01-VER.EX01.xml": 1,
+        "I06V01-VER.EX01.xml": 1,
+        "I07V01-VER.EX01.xml": 1,
+        "I08V01-VER.EX01.xml": 1,
+        "I09V01-VER.EX01.xml": 1,
+        "I10V01-VER.EX01.xml": 1,
+        "I11V01-VER.EX01.xml": 1,
+        "I12V01-VER.EX01.xml": 1,
+        "I13V01-VER.EX01.xml": 1,
+        "I14V01-VER.EX01.xml": 1,
+        "I15V01-VER.EX01.xml": 1,
+        "P01V01-VER.EX01.xml": 1,
+        "P02V01-VER.EX01.xml": 1,
+        "P03V01-VER.EX01.xml": 1,
+        "P04V01-VER.EX01.xml": 1
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 35
+      },
+      "enabledByDefault": true,
+      "files": 35,
+      "findings": 35,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 35
+    },
+    "NAME-ID-001": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-002": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-003": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-004": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-005": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-006": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-007": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-008": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-009": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-010": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-011": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-012": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-013": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-014": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-015": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-016": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-017": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-018": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-019": {
+      "byFile": {
+        "C01V04-VER.EX01.xml": 8,
+        "C02V03-VER.EX02.xml": 3,
+        "C03V04-VER.EX02.xml": 1,
+        "I01V01-VER.EX01.xml": 2,
+        "I02V01-VER.EX01.xml": 2,
+        "I03V01-VER.EX01.xml": 2,
+        "I04V01-VER.EX01.xml": 2,
+        "I05V01-VER.EX01.xml": 5,
+        "I06V01-VER.EX01.xml": 6,
+        "I07V01-VER.EX01.xml": 6,
+        "I08V01-VER.EX01.xml": 8,
+        "I09V01-VER.EX01.xml": 2,
+        "I10V01-VER.EX01.xml": 2,
+        "I11V01-VER.EX01.xml": 2,
+        "I12V01-VER.EX01.xml": 2,
+        "I13V01-VER.EX01.xml": 3,
+        "I14V01-VER.EX01.xml": 3,
+        "I15V01-VER.EX01.xml": 2
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 61
+      },
+      "enabledByDefault": false,
+      "files": 18,
+      "findings": 61,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 61
+    },
+    "NAME-ID-020": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": false,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-021": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-022": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "best-practice",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "NAME-ID-023": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    }
+  },
+  "standardFindingsWithoutKnownDeviation": []
+}

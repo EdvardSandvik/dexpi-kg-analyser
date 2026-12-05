@@ -1,0 +1,18 @@
+{
+  "ruleId": "DEXPI-CONF-010",
+  "findings": [
+    {
+      "line": 10,
+      "xpath": "/PlantModel[1]/Drawing[2]",
+      "messageContains": "no Name attribute"
+    },
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/Drawing[3]",
+      "messageContains": "Type 'PFD'",
+      "evidence": {
+        "type": "PFD"
+      }
+    }
+  ]
+}

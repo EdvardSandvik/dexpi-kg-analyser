@@ -1,0 +1,19 @@
+{
+  "ruleId": "META-FAIR-011",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "analyser version",
+      "evidence": {
+        "missingItem": "analyserVersion"
+      }
+    },
+    {
+      "file": "run:",
+      "messageContains": "DEXPI source version",
+      "evidence": {
+        "missingItem": "dexpiVersions"
+      }
+    }
+  ]
+}

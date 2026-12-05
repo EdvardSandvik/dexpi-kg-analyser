@@ -1,0 +1,23 @@
+{
+  "ruleId": "DEXPI-CONF-024",
+  "findings": [
+    {
+      "line": 83,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode",
+      "elementId": "PipingNetworkSegment-1",
+      "messageContains": "has 1 node",
+      "evidence": {
+        "reason": "indexOutOfRange"
+      }
+    },
+    {
+      "line": 83,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode",
+      "elementId": "PipingNetworkSegment-1",
+      "messageContains": "has no ConnectionPoints",
+      "evidence": {
+        "reason": "noConnectionPoints"
+      }
+    }
+  ]
+}

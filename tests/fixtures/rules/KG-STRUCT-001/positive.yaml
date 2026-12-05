@@ -1,0 +1,11 @@
+comment: >-
+  Rule fixture KG-STRUCT-001, positive. The class Orphan is in no relationship and has no parent or
+  child; the relationship type LINKS_ISLANDS connects only the classes IslandA and IslandB, which have no
+  other relationship, parent or child.
+add:
+  classes:
+    - {name: Orphan, label: orphan, definition: "A orphan is a thing for a fixture", abstract: false}
+    - {name: IslandA, label: islanda, definition: "A islanda is a thing for a fixture", abstract: false}
+    - {name: IslandB, label: islandb, definition: "A islandb is a thing for a fixture", abstract: false}
+  relationships:
+    - {name: LINKS_ISLANDS, rdf_name: linksIslands, label: "links_islands", definition: "A links_islands links things", domain: "IslandA", range: "IslandB", directed: true, basis: analyser}

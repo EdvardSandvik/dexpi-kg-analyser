@@ -1,0 +1,81 @@
+{
+  "analyserVersion": "0.0.0-test",
+  "dexpiVersions": [
+    "1.3"
+  ],
+  "files": [
+    {
+      "kind": "nodes",
+      "label": "DexpiModel",
+      "path": "nodes_DexpiModel.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "Equipment",
+      "path": "nodes_Equipment.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "Nozzle",
+      "path": "nodes_Nozzle.csv",
+      "rows": 3
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingNode",
+      "path": "nodes_PipingNode.csv",
+      "rows": 3
+    },
+    {
+      "kind": "nodes",
+      "label": "SourceDocument",
+      "path": "nodes_SourceDocument.csv",
+      "rows": 1
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_MODEL.csv",
+      "rows": 1,
+      "type": "HAS_MODEL"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_NODE.csv",
+      "rows": 3,
+      "type": "HAS_NODE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_NOZZLE.csv",
+      "rows": 3,
+      "type": "HAS_NOZZLE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_PLANT_ITEM.csv",
+      "rows": 1,
+      "type": "HAS_PLANT_ITEM"
+    }
+  ],
+  "idSpace": "dataset",
+  "kgSchemaVersion": "0.2.0",
+  "nodeCount": 9,
+  "nodesPerLabel": {
+    "DexpiModel": 1,
+    "Equipment": 1,
+    "Nozzle": 3,
+    "PipingNode": 3,
+    "SourceDocument": 1
+  },
+  "relationshipCount": 8,
+  "relationshipsPerType": {
+    "HAS_MODEL": 1,
+    "HAS_NODE": 3,
+    "HAS_NOZZLE": 3,
+    "HAS_PLANT_ITEM": 1
+  },
+  "replacedCharacters": 0,
+  "toolLicense": "Apache-2.0"
+}

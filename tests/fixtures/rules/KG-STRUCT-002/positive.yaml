@@ -1,0 +1,6 @@
+comment: >-
+  Rule fixture KG-STRUCT-002, positive. The class Broken names the undeclared parent Ghost and the
+  undeclared property ghostProperty.
+add:
+  classes:
+    - {name: Broken, label: broken, definition: "A broken is a thing for a fixture", abstract: false, parents: [Ghost], properties: [ghostProperty]}

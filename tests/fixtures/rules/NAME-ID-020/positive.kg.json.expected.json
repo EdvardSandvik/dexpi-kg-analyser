@@ -1,0 +1,10 @@
+{
+  "ruleId": "NAME-ID-020",
+  "findings": [
+    {
+      "file": "NAME-ID-020/positive.kg.json",
+      "iri": "https://w3id.org/dexpi-kg/id/n1",
+      "messageContains": "The tag name 'P-101' does not contain ta"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+comment: the definition of Nozzle does not follow the pattern
+replace:
+  classes:
+    - {name: Nozzle, definition: "nozzles are openings"}

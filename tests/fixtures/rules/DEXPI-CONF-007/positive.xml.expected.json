@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-007",
+  "findings": [
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "SchemaVersion '4.2' (DEXPI 1.4) does not go with Application"
+    }
+  ]
+}

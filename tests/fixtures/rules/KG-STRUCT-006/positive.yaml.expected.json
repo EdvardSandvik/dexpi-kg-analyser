@@ -1,0 +1,9 @@
+{
+  "ruleId": "KG-STRUCT-006",
+  "findings": [
+    {
+      "messageContains": "TwoParents has 2 parents",
+      "file": "run:"
+    }
+  ]
+}

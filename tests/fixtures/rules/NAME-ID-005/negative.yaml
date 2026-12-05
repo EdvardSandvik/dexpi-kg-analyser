@@ -1,0 +1,4 @@
+comment: Nozzle keeps exactly one label
+replace:
+  classes:
+    - {name: Nozzle, label: nozzle}

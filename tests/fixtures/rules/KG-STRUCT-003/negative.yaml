@@ -1,0 +1,6 @@
+comment: >-
+  Rule fixture KG-STRUCT-003, negative. A chain of classes without a cycle.
+add:
+  classes:
+    - {name: ChainA, label: chaina, definition: "A chaina is a thing for a fixture", abstract: false, parents: [Equipment]}
+    - {name: ChainB, label: chainb, definition: "A chainb is a thing for a fixture", abstract: false, parents: [ChainA]}

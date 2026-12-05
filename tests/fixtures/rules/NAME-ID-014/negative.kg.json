@@ -1,0 +1,28 @@
+{
+  "comment": "absolute IRIs, one with percent-encoding and Unicode",
+  "sourceFile": "NAME-ID-014/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1"
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n%C3%A52",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2"
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n\u00e53",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[3]",
+      "line": 8,
+      "elementId": "E-3"
+    }
+  ]
+}

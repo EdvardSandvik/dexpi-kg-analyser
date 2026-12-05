@@ -1,0 +1,4 @@
+comment: HAS_NOZZLE gets the rdf_name hasNozzles instead of hasNozzle
+replace:
+  relationships:
+    - {name: HAS_NOZZLE, rdf_name: hasNozzles}

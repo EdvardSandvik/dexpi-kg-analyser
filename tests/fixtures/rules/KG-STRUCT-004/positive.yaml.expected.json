@@ -1,0 +1,13 @@
+{
+  "ruleId": "KG-STRUCT-004",
+  "findings": [
+    {
+      "messageContains": "UNKNOWN_RANGE has the undeclared range Ghost",
+      "file": "run:"
+    },
+    {
+      "messageContains": "NO_DOMAIN has no domain",
+      "file": "run:"
+    }
+  ]
+}

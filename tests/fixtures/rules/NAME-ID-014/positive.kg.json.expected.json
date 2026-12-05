@@ -1,0 +1,15 @@
+{
+  "ruleId": "NAME-ID-014",
+  "findings": [
+    {
+      "file": "NAME-ID-014/positive.kg.json",
+      "iri": "id/n1",
+      "messageContains": "The IRI 'id/n1' is not an absolute, vali"
+    },
+    {
+      "file": "NAME-ID-014/positive.kg.json",
+      "iri": "https://w3id.org/dexpi-kg/id/n 2",
+      "messageContains": "The IRI 'https://w3id.org/dexpi-kg/id/n "
+    }
+  ]
+}

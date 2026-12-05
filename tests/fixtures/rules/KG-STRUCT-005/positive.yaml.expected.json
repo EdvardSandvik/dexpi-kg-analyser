@@ -1,0 +1,9 @@
+{
+  "ruleId": "KG-STRUCT-005",
+  "findings": [
+    {
+      "messageContains": "HAS_NOZZLE",
+      "file": "run:"
+    }
+  ]
+}

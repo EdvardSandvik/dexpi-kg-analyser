@@ -1,0 +1,25 @@
+{
+  "ruleId": "DEXPI-CONF-029",
+  "findings": [
+    {
+      "line": 10,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]",
+      "elementId": "Seg-1",
+      "messageContains": "2 outgoing HAS_SOURCE_ITEM",
+      "evidence": {
+        "relationship": "HAS_SOURCE_ITEM",
+        "count": 2
+      }
+    },
+    {
+      "line": 28,
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]",
+      "elementId": "PIF-1",
+      "messageContains": "2 incoming INCLUDES_FUNCTION",
+      "evidence": {
+        "relationship": "INCLUDES_FUNCTION",
+        "count": 2
+      }
+    }
+  ]
+}

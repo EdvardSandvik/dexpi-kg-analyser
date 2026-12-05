@@ -1,0 +1,4 @@
+comment: the new class has a different label
+add:
+  classes:
+    - {name: NozzleCopy, label: "nozzle copy", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}

@@ -1,0 +1,5 @@
+comment: >-
+  Rule fixture KG-STRUCT-004, negative. A new relationship type with a declared domain and range.
+add:
+  relationships:
+    - {name: FULL_LINK, rdf_name: fullLink, label: "full_link", definition: "A full_link links things", domain: "Equipment", range: "Nozzle", directed: true, basis: analyser}

@@ -1,0 +1,21 @@
+{
+  "comment": "the IRI of E-2 is not the derivation of its document key and identifier",
+  "sourceFile": "NAME-ID-017/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/ndam2kkees34hokc2jeyqsud55l",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1"
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/nzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2"
+    }
+  ]
+}

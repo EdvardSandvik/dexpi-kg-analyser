@@ -1,0 +1,220 @@
+{
+  "configHash": "edadac2f1c87b6ffefad8d348b17276f0a061c6cac353a95145b7886b469c210",
+  "configuration": {
+    "export": {},
+    "limits": {
+      "maxFileBytes": 500000000,
+      "maxXsdViolations": 1000
+    },
+    "output": {
+      "combined": false,
+      "timestamp": false
+    },
+    "rules": {
+      "disableCategories": [],
+      "disableKinds": [],
+      "overrides": {},
+      "pack": "default",
+      "parameters": {
+        "KG-STRUCT-007": {
+          "exclude_terms": [
+            "UnresolvedReference"
+          ],
+          "min_ratio": 0.0
+        },
+        "KG-STRUCT-008": {
+          "exclude_terms": [
+            "HAS_UNRESOLVED_REFERENCE"
+          ],
+          "min_ratio": 0.0
+        },
+        "KG-STRUCT-017": {
+          "max_size": 5
+        },
+        "KG-STRUCT-018": {
+          "excluded_classes": [
+            "DexpiModel",
+            "SourceDocument"
+          ],
+          "max_degree": 25
+        },
+        "META-FAIR-002": {
+          "required_items": [
+            "drawingNumber",
+            "revisionNumber",
+            "drawingName"
+          ]
+        },
+        "META-FAIR-006": {},
+        "NAME-ID-001": {
+          "conventions_source": "kg_schema.yaml#conventions"
+        },
+        "NAME-ID-012": {
+          "file_extension_pattern": "(?i)\\.(xml|ttl|rdf|json|graphml|csv)$"
+        },
+        "NAME-ID-013": {
+          "version_segment_pattern": "(?i)^v\\d+(\\.\\d+)*$"
+        },
+        "NAME-ID-016": {
+          "max_length": 100
+        },
+        "NAME-ID-017": {
+          "rebuild": true
+        },
+        "NAME-ID-022": {
+          "external_namespaces": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+            "http://www.w3.org/2000/01/rdf-schema#",
+            "http://www.w3.org/2002/07/owl#",
+            "http://www.w3.org/2001/XMLSchema#",
+            "http://www.w3.org/ns/prov#",
+            "http://www.w3.org/ns/dcat#",
+            "http://purl.org/dc/terms/",
+            "http://www.w3.org/2004/02/skos/core#"
+          ]
+        }
+      }
+    },
+    "xsd": {
+      "paths": {}
+    }
+  },
+  "dexpiVersions": [
+    "1.4"
+  ],
+  "files": [
+    {
+      "dexpiVersion": "1.4",
+      "fileFormat": "proteusXml",
+      "mappingCoverage": {
+        "graphics": 0,
+        "mapped": 88,
+        "outOfScope": 0,
+        "outOfScopeElements": {},
+        "unmapped": 0,
+        "unmappedElements": {}
+      },
+      "path": "complete-plant.xml",
+      "readerStatus": "ok",
+      "schemaVersion": "4.2",
+      "sha256": "1d1692c736e2e1167f071394d759e98a8f8f5c0b827628939123f2b78dedab38",
+      "sizeBytes": 10630,
+      "xsd": "validated",
+      "xsdSha256": "5aa98d078d1768a9f89756c5ac5673d6a85224bb45d0ec74a49060f0098ade33",
+      "xsdViolationCount": 0
+    }
+  ],
+  "findings": [
+    {
+      "category": "A",
+      "evidence": {
+        "associationType": "is a collection including",
+        "attribute": "TechnicalItem.ParentStructure",
+        "expectedInverseType": "is a part of",
+        "targetItemId": "PipingNetworkSystem-1"
+      },
+      "findingId": "F-ef27d8f8b033bda3",
+      "fixHint": "Write the association on both elements, or ignore the observation if the exporting tool writes one direction only.",
+      "kind": "heuristic",
+      "location": {
+        "elementId": "PlantSection-1",
+        "file": "complete-plant.xml",
+        "iri": "https://w3id.org/dexpi-kg/id/nay4pkplzstivo4pxzgqcbvvvwb",
+        "line": 15,
+        "xpath": "/PlantModel[1]/PlantStructureItem[1]/Association[1]"
+      },
+      "message": "The association 'is a collection including' from 'PlantSection-1' to 'PipingNetworkSystem-1' has no inverse association 'is a part of' on the target.",
+      "rationale": "The spec examples and the official examples write an association on both sides, but no normative sentence requires the inverse (spec13 3.5; digest 2.10, 6). The finding is an observation on the file, not a violation. The tables carry the type pairs for all association attributes (handoff 027), so the check is not limited to six types.",
+      "ruleId": "DEXPI-CONF-033",
+      "ruleVersion": "1.1.0",
+      "severity": "minor",
+      "sources": [
+        "spec13",
+        "dexpi-class-tables"
+      ],
+      "title": "Association has no inverse association on its target"
+    },
+    {
+      "category": "E",
+      "evidence": {
+        "reason": "absent"
+      },
+      "findingId": "F-b5d962782fcc15a2",
+      "fixHint": "Write the date as YYYY-MM-DD or a full ISO 8601 date-time.",
+      "kind": "heuristic",
+      "location": {
+        "elementId": "MetaData-1",
+        "file": "complete-plant.xml",
+        "iri": "https://w3id.org/dexpi-kg/id/nx44wotl2rt674oxxhvxxrxepnq",
+        "line": 7,
+        "xpath": "/PlantModel[1]/MetaData[1]"
+      },
+      "message": "MetaData has no CreationDateRepresentation.",
+      "rationale": "Dates in a recognised form can be compared and queried; the spec leaves the format open.",
+      "ruleId": "META-FAIR-003",
+      "ruleVersion": "1.0.0",
+      "severity": "minor",
+      "sources": [
+        "spec13"
+      ],
+      "title": "MetaData creation date is missing or not an ISO 8601 date"
+    },
+    {
+      "category": "E",
+      "evidence": {
+        "datasets": [
+          "<https://w3id.org/dexpi-kg/id/nfdqx574yhpm2cwri6clzj4itnw>"
+        ],
+        "missingItems": [
+          "description",
+          "creator"
+        ]
+      },
+      "findingId": "F-92bd92468563b9cc",
+      "fixHint": "Nothing to fix in your own file: this finding concerns the dataset declaration that the analyser writes into its own export, which carries a title only. It is expected on every run until the exporter writes a description, a creator or a publisher (user decision of 2026-10-10, review 057 M3). It is minor and does not point at a fault of the input.",
+      "kind": "best-practice",
+      "location": {
+        "file": "complete-plant.xml"
+      },
+      "message": "The dataset declaration is incomplete: the dataset <https://w3id.org/dexpi-kg/id/nfdqx574yhpm2cwri6clzj4itnw> has no description (dcterms:description), no creator or publisher (dcterms:creator/publisher).",
+      "rationale": "Descriptive metadata makes the export findable and understandable (FAIR F2, R1; DCAT).",
+      "ruleId": "META-FAIR-013",
+      "ruleVersion": "2.0.0",
+      "severity": "minor",
+      "sources": [
+        "dcat3",
+        "wilkinson2016"
+      ],
+      "title": "Export has no descriptive dataset metadata"
+    }
+  ],
+  "schemaVersion": "1.2.0",
+  "summary": {
+    "byCategory": {
+      "A": 1,
+      "C": 0,
+      "D": 0,
+      "E": 2,
+      "internal": 0,
+      "parse": 0
+    },
+    "byKind": {
+      "best-practice": 1,
+      "heuristic": 2,
+      "standard": 0
+    },
+    "bySeverity": {
+      "critical": 0,
+      "important": 0,
+      "minor": 3
+    },
+    "suppressed": 0,
+    "total": 3
+  },
+  "suppressed": [],
+  "tool": {
+    "catalogueVersion": "1.4.0",
+    "name": "dexpi-kg-analyser",
+    "version": "0.9.0"
+  }
+}

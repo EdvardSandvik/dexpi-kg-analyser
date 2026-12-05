@@ -1,0 +1,13 @@
+{
+  "ruleId": "DEXPI-CONF-001",
+  "findings": [
+    {
+      "line": 9,
+      "xpath": "/PlantModel[1]/Drawing[1]/NotInTheSchema[1]",
+      "messageContains": "NotInTheSchema",
+      "evidence": {
+        "schemaVersion": "4.2"
+      }
+    }
+  ]
+}

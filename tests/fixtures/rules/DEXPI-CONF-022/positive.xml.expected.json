@@ -1,0 +1,24 @@
+{
+  "ruleId": "DEXPI-CONF-022",
+  "findings": [
+    {
+      "line": 88,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID",
+      "evidence": {
+        "attribute": "FromID",
+        "value": "Missing-A",
+        "reason": "notFound"
+      }
+    },
+    {
+      "line": 88,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToID",
+      "evidence": {
+        "attribute": "ToID",
+        "value": "P-101",
+        "reason": "ambiguousTag"
+      },
+      "messageContains": "tag of more than one element"
+    }
+  ]
+}

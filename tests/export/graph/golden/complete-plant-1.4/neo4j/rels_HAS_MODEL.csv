@@ -1,0 +1,2 @@
+:START_ID(dataset),:END_ID(dataset),:TYPE,analyserVersion:string,dexpiVersion:string,iri:string,origin:string,sourceDocumentLink:string,sourceElementType:string,sourceFile:string,sourceLine:long,sourceXpath:string
+"https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi","https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2","HAS_MODEL","0.0.0-test","1.4","https://w3id.org/dexpi-kg/id/eoui7si3ij6qfuxkyzsqt434cg2","declared","https://w3id.org/dexpi-kg/id/nformvfjymwj4dlglgjquszlubi","PlantModel","synthetic/dexpi-1.4/complete-plant.xml",3,"/PlantModel[1]"

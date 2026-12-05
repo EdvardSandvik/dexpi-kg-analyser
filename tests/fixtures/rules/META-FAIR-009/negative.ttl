@@ -1,0 +1,16 @@
+# Rule fixture META-FAIR-009, negative: the build activity, its agent with analyserVersion and the links are present.
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dkg: <https://w3id.org/dexpi-kg/def/> .
+@prefix id: <https://w3id.org/dexpi-kg/id/> .
+
+id:build a prov:Activity ;
+    prov:wasAssociatedWith id:agent ;
+    prov:startedAtTime "2026-10-09T08:00:00Z"^^xsd:dateTime .
+id:agent a prov:SoftwareAgent ;
+    dkg:analyserVersion "0.4.0" .
+id:n1 dkg:sourceXpath "/PlantModel[1]" ;
+    prov:wasGeneratedBy id:build .

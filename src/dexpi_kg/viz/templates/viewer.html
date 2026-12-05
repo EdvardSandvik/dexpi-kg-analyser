@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<style>
+%%STYLE%%
+</style>
+</head>
+<body>
+%%NOTICES%%
+<header id="top">
+  <h1>DEXPI knowledge graph: <span id="graph-title"></span></h1>
+  <span id="summary"></span>
+  <a id="report-link" hidden>Findings report</a>
+</header>
+<div id="notice" role="status"%%NOTICE_HIDDEN%%>%%NOTICE%%</div>
+<div id="hint" role="note"%%HINT_HIDDEN%%>
+  <span id="hint-text">%%HINT%%</span>
+  <button id="hint-findings" type="button"%%HINT_BUTTON_HIDDEN%%>Show only nodes with findings</button>
+  <button id="hint-close" type="button" aria-label="Close this hint">Close</button>
+</div>
+<noscript><p class="noscript">This page needs JavaScript to draw the graph. The data is in the
+<code>graph-data</code> block of the page source.</p></noscript>
+<main>
+  <aside id="controls" aria-label="Controls">
+    <details open>
+      <summary>Search</summary>
+      <label for="search">Name, tag, class or identifier</label>
+      <input id="search" type="search" autocomplete="off" placeholder="for example P-101">
+      <div id="search-count" class="muted" aria-live="polite"></div>
+      <ul id="search-results" class="results"></ul>
+    </details>
+    <details open>
+      <summary>Layout</summary>
+      <label for="layout">Arrangement</label>
+      <select id="layout">
+        <option value="force">Clustered (force directed)</option>
+        <option value="dagre">Layered (dagre, left to right)</option>
+      </select>
+      <button id="relayout" type="button">Arrange again</button>
+      <button id="fit" type="button">Fit to window</button>
+    </details>
+    <details open>
+      <summary>Findings overlay</summary>
+      <div id="severity-filters"></div>
+      <label class="check"><input id="show-heuristic" type="checkbox" checked>
+        <span>Show heuristic findings <span class="muted">(observations, not violations)</span></span></label>
+      <label class="check"><input id="findings-only" type="checkbox">
+        <span>Only nodes with findings and their neighbours</span></label>
+      <div class="subhead">Rules</div>
+      <div class="inline-buttons">
+        <button id="rules-all" type="button">All</button>
+        <button id="rules-none" type="button">None</button>
+      </div>
+      <div id="rule-filters"></div>
+    </details>
+    <details open>
+      <summary>Classes (colour key)</summary>
+      <div id="class-filters"></div>
+    </details>
+    <details open>
+      <summary>Relationship types</summary>
+      <div id="type-filters"></div>
+      <div class="muted">Dashed line: inferred relationship. Arrow: directed relationship type.</div>
+    </details>
+    <details>
+      <summary>Focus</summary>
+      <label class="check"><input id="connected-only" type="checkbox">
+        Connected nodes only (hide nodes without a visible edge)</label>
+      <label for="depth">Neighbourhood depth</label>
+      <input id="depth" type="number" min="1" max="8" value="2">
+      <div class="inline-buttons">
+        <button id="neighbourhood" type="button" disabled>Show neighbourhood of selected node</button>
+        <button id="neighbourhood-reset" type="button" disabled>Show everything</button>
+      </div>
+      <div id="neighbourhood-status" class="muted"></div>
+    </details>
+    <details>
+      <summary>Path finder</summary>
+      <div>From: <span id="path-from" class="muted">not set</span></div>
+      <div>To: <span id="path-to" class="muted">not set</span></div>
+      <label class="check"><input id="path-directed" type="checkbox">
+        <span>Follow the direction of directed edges</span></label>
+      <div class="inline-buttons">
+        <button id="path-find" type="button" disabled>Find shortest path</button>
+        <button id="path-clear" type="button">Clear</button>
+      </div>
+      <div id="path-result" class="muted" aria-live="polite"></div>
+      <ol id="path-steps" class="results"></ol>
+    </details>
+    <details>
+      <summary>Component statistics</summary>
+      <div id="stats"></div>
+    </details>
+  </aside>
+  <section id="stage" aria-label="Graph">
+    <div id="cy" tabindex="0"></div>
+    <div id="mark-labels" aria-hidden="true"></div>
+    <div id="status" role="status" aria-live="polite">Starting</div>
+  </section>
+  <aside id="details" aria-label="Details">
+    <div class="tabs" role="tablist">
+      <button id="tab-selection" type="button" role="tab" aria-selected="true">Selection</button>
+      <button id="tab-findings" type="button" role="tab" aria-selected="false">Findings</button>
+    </div>
+    <div id="panel-selection" role="tabpanel">
+      <p class="muted">Select a node or an edge to see its class, name, tag, provenance and the
+      findings attached to it.</p>
+    </div>
+    <div id="panel-findings" role="tabpanel" hidden></div>
+  </aside>
+</main>
+<script type="application/json" id="graph-data">%%DATA%%</script>
+<script type="application/json" id="viewer-style">%%STYLEDATA%%</script>
+<script>%%CYTOSCAPE%%</script>
+<script>%%CYTOSCAPE_DAGRE%%</script>
+<script>%%LAYOUT_BASE%%</script>
+<script>%%COSE_BASE%%</script>
+<script>%%CYTOSCAPE_FCOSE%%</script>
+<script>
+%%VIEWER%%
+</script>
+</body>
+</html>

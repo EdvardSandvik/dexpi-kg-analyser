@@ -1,0 +1,5 @@
+comment: Nozzle and Chamber have different definitions
+replace:
+  classes:
+    - {name: Nozzle, definition: "A nozzle is a thing that is a part"}
+    - {name: Chamber, definition: "A chamber is a thing that is a part"}

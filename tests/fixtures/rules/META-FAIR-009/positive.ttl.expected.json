@@ -1,0 +1,9 @@
+{
+  "ruleId": "META-FAIR-009",
+  "findings": [
+    {
+      "file": "META-FAIR-009/positive.ttl",
+      "messageContains": "wasAssociatedWith an agent"
+    }
+  ]
+}

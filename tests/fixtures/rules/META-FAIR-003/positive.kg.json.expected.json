@@ -1,0 +1,16 @@
+{
+  "ruleId": "META-FAIR-003",
+  "findings": [
+    {
+      "file": "META-FAIR-003/positive.kg.json",
+      "line": 4,
+      "xpath": "/PlantModel[1]/MetaData[1]",
+      "elementId": "MetaData-1",
+      "iri": "https://example.org/fixture/n3",
+      "messageContains": "not an ISO 8601",
+      "evidence": {
+        "reason": "not-iso-8601"
+      }
+    }
+  ]
+}

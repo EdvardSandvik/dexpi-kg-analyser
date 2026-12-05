@@ -1,0 +1,15 @@
+{
+  "ruleId": "NAME-ID-021",
+  "findings": [
+    {
+      "file": "NAME-ID-021/positive.ttl",
+      "iri": "https://w3id.org/dexpi-kg/def/Nozzle",
+      "messageContains": "The http://www.w3.org/2000/01/rdf-schema"
+    },
+    {
+      "file": "NAME-ID-021/positive.ttl",
+      "iri": "https://w3id.org/dexpi-kg/def/Nozzle",
+      "messageContains": "The http://www.w3.org/2004/02/skos/core#"
+    }
+  ]
+}

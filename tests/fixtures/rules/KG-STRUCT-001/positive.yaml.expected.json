@@ -1,0 +1,13 @@
+{
+  "ruleId": "KG-STRUCT-001",
+  "findings": [
+    {
+      "messageContains": "Orphan",
+      "file": "run:"
+    },
+    {
+      "messageContains": "LINKS_ISLANDS",
+      "file": "run:"
+    }
+  ]
+}

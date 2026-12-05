@@ -1,0 +1,20 @@
+{
+  "ruleId": "DEXPI-CONF-003",
+  "findings": [
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation@Application is 'Other' (the specification f"
+    },
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation@Discipline is 'PFD' (the specification fixe"
+    },
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation@Is3D is 'yes' (the specification fixes 'no'"
+    }
+  ]
+}

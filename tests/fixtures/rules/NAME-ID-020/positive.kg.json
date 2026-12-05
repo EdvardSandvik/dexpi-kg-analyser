@@ -1,0 +1,19 @@
+{
+  "comment": "the tag name P-101 lacks the given prefix V",
+  "sourceFile": "NAME-ID-020/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1",
+      "properties": {
+        "tagName": "P-101",
+        "tagNamePrefix": "V",
+        "tagNameSequenceNumber": "101"
+      }
+    }
+  ]
+}

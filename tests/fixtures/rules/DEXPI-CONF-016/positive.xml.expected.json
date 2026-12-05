@@ -1,0 +1,15 @@
+{
+  "ruleId": "DEXPI-CONF-016",
+  "findings": [
+    {
+      "line": 7,
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "messageContains": "The element <Equipment> has no ComponentClassURI."
+    },
+    {
+      "line": 8,
+      "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]",
+      "messageContains": "The element <Nozzle> has no ComponentClass and no ComponentC"
+    }
+  ]
+}

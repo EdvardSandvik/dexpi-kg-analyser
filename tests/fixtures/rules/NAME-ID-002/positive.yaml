@@ -1,0 +1,6 @@
+comment: Bad-Name has an illegal character; PumpX and Pumpx differ only by case
+add:
+  classes:
+    - {name: Bad-Name, label: "bad name", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}
+    - {name: PumpX, label: "pump x", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}
+    - {name: Pumpx, label: "pump y", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}

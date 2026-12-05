@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-009",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The definition of the class Nozzle does "
+    }
+  ]
+}

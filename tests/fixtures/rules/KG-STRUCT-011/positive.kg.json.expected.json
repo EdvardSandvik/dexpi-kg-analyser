@@ -1,0 +1,15 @@
+{
+  "ruleId": "KG-STRUCT-011",
+  "findings": [
+    {
+      "iri": "https://example.org/fixture/e2",
+      "messageContains": "MAKES_NOISE",
+      "file": "KG-STRUCT-011/positive.kg.json"
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "messageContains": "Widget",
+      "file": "KG-STRUCT-011/positive.kg.json"
+    }
+  ]
+}

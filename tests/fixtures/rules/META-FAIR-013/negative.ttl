@@ -1,0 +1,14 @@
+# Rule fixture META-FAIR-013, negative: the dataset has title, description, creator and issued date.
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dkg: <https://w3id.org/dexpi-kg/def/> .
+@prefix id: <https://w3id.org/dexpi-kg/id/> .
+
+id:dataset a dcat:Dataset ;
+    dcterms:title "DEXPI knowledge graph" ;
+    dcterms:description "Knowledge graph of a DEXPI P&ID" ;
+    dcterms:creator id:agent ;
+    dcterms:issued "2026-10-09T08:00:00Z"^^xsd:dateTime .

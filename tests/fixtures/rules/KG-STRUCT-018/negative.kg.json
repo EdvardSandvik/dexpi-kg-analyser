@@ -1,0 +1,607 @@
+{
+  "comment": "Rule fixture KG-STRUCT-018, negative (default maximum degree 25): a SourceDocument with 30 non-composition edges is excluded, and the hub has 4 edges.",
+  "sourceFile": "KG-STRUCT-018/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "Nozzle",
+      "xpath": "/PlantModel[1]/Nozzle[n1]",
+      "elementId": "Nozzle-n1",
+      "line": 10,
+      "properties": {
+        "displayName": "Nozzle n1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n2",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n2]",
+      "elementId": "Pipe-n2",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n3",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n3]",
+      "elementId": "Pipe-n3",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n4",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n4]",
+      "elementId": "Pipe-n4",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/n5",
+      "label": "Pipe",
+      "xpath": "/PlantModel[1]/Pipe[n5]",
+      "elementId": "Pipe-n5",
+      "line": 10,
+      "properties": {
+        "displayName": "Pipe n5"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/d1",
+      "label": "SourceDocument",
+      "xpath": "/PlantModel[1]",
+      "elementId": "SourceDocument-d1",
+      "line": 10,
+      "properties": {
+        "displayName": "SourceDocument d1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m0",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m0]",
+      "elementId": "Equipment-m0",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m0"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m1]",
+      "elementId": "Equipment-m1",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m2",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m2]",
+      "elementId": "Equipment-m2",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m3",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m3]",
+      "elementId": "Equipment-m3",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m4",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m4]",
+      "elementId": "Equipment-m4",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m5",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m5]",
+      "elementId": "Equipment-m5",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m5"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m6",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m6]",
+      "elementId": "Equipment-m6",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m6"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m7",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m7]",
+      "elementId": "Equipment-m7",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m7"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m8",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m8]",
+      "elementId": "Equipment-m8",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m8"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m9",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m9]",
+      "elementId": "Equipment-m9",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m9"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m10",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m10]",
+      "elementId": "Equipment-m10",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m10"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m11",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m11]",
+      "elementId": "Equipment-m11",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m11"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m12",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m12]",
+      "elementId": "Equipment-m12",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m12"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m13",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m13]",
+      "elementId": "Equipment-m13",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m13"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m14",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m14]",
+      "elementId": "Equipment-m14",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m14"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m15",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m15]",
+      "elementId": "Equipment-m15",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m15"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m16",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m16]",
+      "elementId": "Equipment-m16",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m16"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m17",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m17]",
+      "elementId": "Equipment-m17",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m17"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m18",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m18]",
+      "elementId": "Equipment-m18",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m18"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m19",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m19]",
+      "elementId": "Equipment-m19",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m19"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m20",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m20]",
+      "elementId": "Equipment-m20",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m20"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m21",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m21]",
+      "elementId": "Equipment-m21",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m21"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m22",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m22]",
+      "elementId": "Equipment-m22",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m22"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m23",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m23]",
+      "elementId": "Equipment-m23",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m23"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m24",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m24]",
+      "elementId": "Equipment-m24",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m24"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m25",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m25]",
+      "elementId": "Equipment-m25",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m25"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m26",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m26]",
+      "elementId": "Equipment-m26",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m26"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m27",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m27]",
+      "elementId": "Equipment-m27",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m27"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m28",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m28]",
+      "elementId": "Equipment-m28",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m28"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/m29",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[m29]",
+      "elementId": "Equipment-m29",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment m29"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "iri": "https://example.org/fixture/e2",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n2",
+      "xpath": "/PlantModel[1]/Edge[e2]"
+    },
+    {
+      "iri": "https://example.org/fixture/e3",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n3",
+      "xpath": "/PlantModel[1]/Edge[e3]"
+    },
+    {
+      "iri": "https://example.org/fixture/e4",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n4",
+      "xpath": "/PlantModel[1]/Edge[e4]"
+    },
+    {
+      "iri": "https://example.org/fixture/e5",
+      "type": "CONNECTED_TO",
+      "source": "https://example.org/fixture/n1",
+      "target": "https://example.org/fixture/n5",
+      "xpath": "/PlantModel[1]/Edge[e5]"
+    },
+    {
+      "iri": "https://example.org/fixture/x0",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m0",
+      "xpath": "/PlantModel[1]/Edge[x0]"
+    },
+    {
+      "iri": "https://example.org/fixture/x1",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m1",
+      "xpath": "/PlantModel[1]/Edge[x1]"
+    },
+    {
+      "iri": "https://example.org/fixture/x2",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m2",
+      "xpath": "/PlantModel[1]/Edge[x2]"
+    },
+    {
+      "iri": "https://example.org/fixture/x3",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m3",
+      "xpath": "/PlantModel[1]/Edge[x3]"
+    },
+    {
+      "iri": "https://example.org/fixture/x4",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m4",
+      "xpath": "/PlantModel[1]/Edge[x4]"
+    },
+    {
+      "iri": "https://example.org/fixture/x5",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m5",
+      "xpath": "/PlantModel[1]/Edge[x5]"
+    },
+    {
+      "iri": "https://example.org/fixture/x6",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m6",
+      "xpath": "/PlantModel[1]/Edge[x6]"
+    },
+    {
+      "iri": "https://example.org/fixture/x7",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m7",
+      "xpath": "/PlantModel[1]/Edge[x7]"
+    },
+    {
+      "iri": "https://example.org/fixture/x8",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m8",
+      "xpath": "/PlantModel[1]/Edge[x8]"
+    },
+    {
+      "iri": "https://example.org/fixture/x9",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m9",
+      "xpath": "/PlantModel[1]/Edge[x9]"
+    },
+    {
+      "iri": "https://example.org/fixture/x10",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m10",
+      "xpath": "/PlantModel[1]/Edge[x10]"
+    },
+    {
+      "iri": "https://example.org/fixture/x11",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m11",
+      "xpath": "/PlantModel[1]/Edge[x11]"
+    },
+    {
+      "iri": "https://example.org/fixture/x12",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m12",
+      "xpath": "/PlantModel[1]/Edge[x12]"
+    },
+    {
+      "iri": "https://example.org/fixture/x13",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m13",
+      "xpath": "/PlantModel[1]/Edge[x13]"
+    },
+    {
+      "iri": "https://example.org/fixture/x14",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m14",
+      "xpath": "/PlantModel[1]/Edge[x14]"
+    },
+    {
+      "iri": "https://example.org/fixture/x15",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m15",
+      "xpath": "/PlantModel[1]/Edge[x15]"
+    },
+    {
+      "iri": "https://example.org/fixture/x16",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m16",
+      "xpath": "/PlantModel[1]/Edge[x16]"
+    },
+    {
+      "iri": "https://example.org/fixture/x17",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m17",
+      "xpath": "/PlantModel[1]/Edge[x17]"
+    },
+    {
+      "iri": "https://example.org/fixture/x18",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m18",
+      "xpath": "/PlantModel[1]/Edge[x18]"
+    },
+    {
+      "iri": "https://example.org/fixture/x19",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m19",
+      "xpath": "/PlantModel[1]/Edge[x19]"
+    },
+    {
+      "iri": "https://example.org/fixture/x20",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m20",
+      "xpath": "/PlantModel[1]/Edge[x20]"
+    },
+    {
+      "iri": "https://example.org/fixture/x21",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m21",
+      "xpath": "/PlantModel[1]/Edge[x21]"
+    },
+    {
+      "iri": "https://example.org/fixture/x22",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m22",
+      "xpath": "/PlantModel[1]/Edge[x22]"
+    },
+    {
+      "iri": "https://example.org/fixture/x23",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m23",
+      "xpath": "/PlantModel[1]/Edge[x23]"
+    },
+    {
+      "iri": "https://example.org/fixture/x24",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m24",
+      "xpath": "/PlantModel[1]/Edge[x24]"
+    },
+    {
+      "iri": "https://example.org/fixture/x25",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m25",
+      "xpath": "/PlantModel[1]/Edge[x25]"
+    },
+    {
+      "iri": "https://example.org/fixture/x26",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m26",
+      "xpath": "/PlantModel[1]/Edge[x26]"
+    },
+    {
+      "iri": "https://example.org/fixture/x27",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m27",
+      "xpath": "/PlantModel[1]/Edge[x27]"
+    },
+    {
+      "iri": "https://example.org/fixture/x28",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m28",
+      "xpath": "/PlantModel[1]/Edge[x28]"
+    },
+    {
+      "iri": "https://example.org/fixture/x29",
+      "type": "REFERS_TO",
+      "source": "https://example.org/fixture/d1",
+      "target": "https://example.org/fixture/m29",
+      "xpath": "/PlantModel[1]/Edge[x29]"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "ruleId": "DEXPI-CONF-009",
+  "findings": [
+    {
+      "line": 4,
+      "xpath": "/PlantModel[1]/PlantInformation[1]",
+      "messageContains": "PlantInformation has no UnitsOfMeasure child."
+    }
+  ]
+}

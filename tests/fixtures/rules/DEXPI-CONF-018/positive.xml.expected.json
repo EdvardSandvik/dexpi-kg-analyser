@@ -1,0 +1,15 @@
+{
+  "ruleId": "DEXPI-CONF-018",
+  "findings": [
+    {
+      "line": 9,
+      "xpath": "/PlantModel[1]/MetaData[1]/GenericAttributes[1]/GenericAttribute[1]",
+      "messageContains": "The enumeration attribute 'ConfidentialitySpecialization': V"
+    },
+    {
+      "line": 14,
+      "xpath": "/PlantModel[1]/MetaData[2]/GenericAttributes[1]/GenericAttribute[1]",
+      "messageContains": "The enumeration attribute 'ConfidentialitySpecialization' ha"
+    }
+  ]
+}

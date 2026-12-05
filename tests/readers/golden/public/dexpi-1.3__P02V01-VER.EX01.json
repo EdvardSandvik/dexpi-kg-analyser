@@ -1,0 +1,402 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2019-07-08",
+    "exportTime": "03:02:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "P&ID Toolbox",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:PipingNetworkSystem-1",
+      "id:CentrifugalPump-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/P02V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "6084e2bbaba4f018551f2db6744fba2976b95a15de172e6cf5f342df009f6611",
+    "sourceFile": "public/dexpi-1.3/P02V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PipingNetworkSystem",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS270359",
+      "fluidCode": "MNb",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass",
+          "format": "string",
+          "name": "FluidCodeAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "MNb"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass",
+          "format": "string",
+          "name": "LineNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "48121"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "80"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PipingClassCodeAssignmentClass",
+          "format": "string",
+          "name": "PipingClassCodeAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "75HB"
+        }
+      ],
+      "key": "id:PipingNetworkSystem-1",
+      "kind": "PipingNetworkSystem",
+      "lineNumber": "48121",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": "75HB",
+      "provenance": {
+        "elementId": "PipingNetworkSystem-1",
+        "elementType": "PipingNetworkSystem",
+        "line": 6,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]"
+      },
+      "segments": [
+        "id:PipingNetworkSegment-1"
+      ]
+    },
+    {
+      "associations": [],
+      "chain": [
+        "id:FlowInPipeOffPageConnector-1",
+        "id:PipingNetworkSegment-1/CenterLine[1]"
+      ],
+      "componentName": null,
+      "connection": {
+        "kind": "SegmentConnection",
+        "provenance": {
+          "elementId": null,
+          "elementType": "Connection",
+          "line": 29,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]"
+        },
+        "sourceItem": {
+          "attribute": "FromID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 29,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromID"
+          },
+          "target": "id:FlowInPipeOffPageConnector-1",
+          "value": "FlowInPipeOffPageConnector-1"
+        },
+        "sourceNode": {
+          "attribute": "FromNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 29,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode"
+          },
+          "target": "id:PipingNode-1",
+          "value": "1"
+        },
+        "targetItem": {
+          "attribute": "ToID",
+          "form": "id",
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 29,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToID"
+          },
+          "target": "id:Nozzle-1",
+          "value": "Nozzle-1"
+        },
+        "targetNode": {
+          "attribute": "ToNode",
+          "form": null,
+          "kind": "ResolvedReference",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Connection",
+            "line": 29,
+            "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode"
+          },
+          "target": "id:PipingNode-2",
+          "value": "1"
+        }
+      },
+      "contained": [],
+      "dexpiClass": "PipingNetworkSegment",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS267704",
+      "dualFlow": null,
+      "flowDirection": null,
+      "fluidCode": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-1",
+      "kind": "PipingNetworkSegment",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "pipingClassCode": null,
+      "provenance": {
+        "elementId": "PipingNetworkSegment-1",
+        "elementType": "PipingNetworkSegment",
+        "line": 13,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]"
+      },
+      "segmentNumber": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "connectorReferences": [
+        "id:PipeOffPageConnectorReferenceByNumber-1"
+      ],
+      "contained": [],
+      "dexpiClass": "FlowInPipeOffPageConnector",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/FlowInPipeOffPageConnector",
+      "flowIn": null,
+      "flowOut": {
+        "attribute": "FlowOut",
+        "form": null,
+        "kind": "ResolvedReference",
+        "provenance": {
+          "elementId": null,
+          "elementType": "ConnectionPoints",
+          "line": 15,
+          "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipeOffPageConnector[1]/ConnectionPoints[1]/@FlowOut"
+        },
+        "target": "id:PipingNode-1",
+        "value": "1"
+      },
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PipeConnectorNumberAssignmentClass",
+          "format": "string",
+          "name": "PipeConnectorNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "123"
+        }
+      ],
+      "key": "id:FlowInPipeOffPageConnector-1",
+      "kind": "PipeOffPageConnector",
+      "nodes": [
+        "id:PipingNode-1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "FlowInPipeOffPageConnector-1",
+        "elementType": "PipeOffPageConnector",
+        "line": 14,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipeOffPageConnector[1]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNode-1",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-1",
+        "elementType": "Node",
+        "line": 17,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipeOffPageConnector[1]/ConnectionPoints[1]/Node[2]"
+      }
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PipeOffPageConnectorReferenceByNumber",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/PipeOffPageConnectorReferenceByNumber",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/ReferencedConnectorNumberAssignmentClass",
+          "format": "string",
+          "name": "ReferencedConnectorNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "123"
+        }
+      ],
+      "key": "id:PipeOffPageConnectorReferenceByNumber-1",
+      "kind": "PipeOffPageConnectorReference",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipeOffPageConnectorReferenceByNumber-1",
+        "elementType": "PipeOffPageConnectorReference",
+        "line": 22,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/PipeOffPageConnector[1]/PipeOffPageConnectorReference[1]"
+      },
+      "referencedConnectorNumber": "123",
+      "referencedDrawingNumber": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [],
+      "key": "id:PipingNetworkSegment-1/CenterLine[1]",
+      "kind": "Pipe",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": null,
+        "elementType": "CenterLine",
+        "line": 28,
+        "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/CenterLine[1]"
+      }
+    },
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "CentrifugalPump",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS416834",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "P4712"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNamePrefixAssignmentClass",
+          "format": "string",
+          "name": "TagNamePrefixAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "P"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameSequenceNumberAssignmentClass",
+          "format": "string",
+          "name": "TagNameSequenceNumberAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "4712"
+        }
+      ],
+      "key": "id:CentrifugalPump-1",
+      "kind": "Equipment",
+      "nozzles": [
+        "id:Nozzle-1"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "CentrifugalPump-1",
+        "elementType": "Equipment",
+        "line": 32,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "P4712",
+      "tagNamePrefix": "P",
+      "tagNameSequenceNumber": "4712",
+      "tagNameSuffix": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Nozzle",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS415214",
+      "flowIn": null,
+      "flowOut": null,
+      "genericAttributes": [],
+      "key": "id:Nozzle-1",
+      "kind": "Nozzle",
+      "nodes": [
+        "id:PipingNode-2"
+      ],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Nozzle-1",
+        "elementType": "Nozzle",
+        "line": 38,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]"
+      },
+      "subTagName": null
+    },
+    {
+      "associations": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": null,
+      "dexpiClassUri": null,
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "format": "string",
+          "name": "NominalDiameterNumericalValueRepresentationAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "80"
+        }
+      ],
+      "key": "id:PipingNode-2",
+      "kind": "PipingNode",
+      "nodeFlow": null,
+      "nodeFunction": null,
+      "nodeIndex": 1,
+      "nodeType": "process",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PipingNode-2",
+        "elementType": "Node",
+        "line": 41,
+        "xpath": "/PlantModel[1]/Equipment[1]/Nozzle[1]/ConnectionPoints[1]/Node[2]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}

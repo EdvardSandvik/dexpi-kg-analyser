@@ -1,0 +1,477 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2022-06-12",
+    "exportTime": "12:34:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "DEXPI Example",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:Enterprise-1",
+      "id:Site-1",
+      "id:IndustrialComplex-1",
+      "id:ProcessPlant-1",
+      "id:PlantSection-1",
+      "id:Tank-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/E14V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "8452c16b9f61cddbba5e94da7e2ee3469a0513957efb6cdda1536873cdb52628",
+    "sourceFile": "public/dexpi-1.3/E14V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [
+        {
+          "associationType": "is a collection including",
+          "dexpiAttribute": "Site.ParentStructure",
+          "key": "id:Enterprise-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 10,
+            "xpath": "/PlantModel[1]/PlantStructureItem[1]/Association[1]"
+          },
+          "side": "inverse",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 10,
+              "xpath": "/PlantModel[1]/PlantStructureItem[1]/Association[1]/@ItemID"
+            },
+            "target": "id:Site-1",
+            "value": "Site-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Isa95Enterprise",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS10418236543",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/EnterpriseNameAssignmentClass",
+          "format": "string",
+          "name": "EnterpriseNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "DEXPI Beer Inc."
+        }
+      ],
+      "key": "id:Enterprise-1",
+      "kind": "PlantStructureItem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Enterprise-1",
+        "elementType": "PlantStructureItem",
+        "line": 6,
+        "xpath": "/PlantModel[1]/PlantStructureItem[1]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is a part of",
+          "dexpiAttribute": "Site.ParentStructure",
+          "key": "id:Site-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 16,
+            "xpath": "/PlantModel[1]/PlantStructureItem[2]/Association[1]"
+          },
+          "side": "forward",
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 16,
+              "xpath": "/PlantModel[1]/PlantStructureItem[2]/Association[1]/@ItemID"
+            },
+            "target": "id:Enterprise-1",
+            "value": "Enterprise-1"
+          }
+        },
+        {
+          "associationType": "is a collection including",
+          "dexpiAttribute": null,
+          "key": "id:Site-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 17,
+            "xpath": "/PlantModel[1]/PlantStructureItem[2]/Association[2]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 17,
+              "xpath": "/PlantModel[1]/PlantStructureItem[2]/Association[2]/@ItemID"
+            },
+            "target": "id:IndustrialComplex-1",
+            "value": "IndustrialComplex-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "SiteIsa95",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS10418236632",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/SiteNameAssignmentClass",
+          "format": "string",
+          "name": "SiteNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Cologne"
+        }
+      ],
+      "key": "id:Site-1",
+      "kind": "PlantStructureItem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Site-1",
+        "elementType": "PlantStructureItem",
+        "line": 12,
+        "xpath": "/PlantModel[1]/PlantStructureItem[2]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is a part of",
+          "dexpiAttribute": null,
+          "key": "id:IndustrialComplex-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 23,
+            "xpath": "/PlantModel[1]/PlantStructureItem[3]/Association[1]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 23,
+              "xpath": "/PlantModel[1]/PlantStructureItem[3]/Association[1]/@ItemID"
+            },
+            "target": "id:Site-1",
+            "value": "Site-1"
+          }
+        },
+        {
+          "associationType": "is a collection including",
+          "dexpiAttribute": null,
+          "key": "id:IndustrialComplex-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 24,
+            "xpath": "/PlantModel[1]/PlantStructureItem[3]/Association[2]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 24,
+              "xpath": "/PlantModel[1]/PlantStructureItem[3]/Association[2]/@ItemID"
+            },
+            "target": "id:ProcessPlant-1",
+            "value": "ProcessPlant-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "IndustrialComplexIso10209-2012",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/IndustrialComplexIso10209-2012",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/IndustrialComplexNameAssignmentClass",
+          "format": "string",
+          "name": "IndustrialComplexNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "C1"
+        }
+      ],
+      "key": "id:IndustrialComplex-1",
+      "kind": "PlantStructureItem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "IndustrialComplex-1",
+        "elementType": "PlantStructureItem",
+        "line": 19,
+        "xpath": "/PlantModel[1]/PlantStructureItem[3]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is a part of",
+          "dexpiAttribute": null,
+          "key": "id:ProcessPlant-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 30,
+            "xpath": "/PlantModel[1]/PlantStructureItem[4]/Association[1]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 30,
+              "xpath": "/PlantModel[1]/PlantStructureItem[4]/Association[1]/@ItemID"
+            },
+            "target": "id:IndustrialComplex-1",
+            "value": "IndustrialComplex-1"
+          }
+        },
+        {
+          "associationType": "is a collection including",
+          "dexpiAttribute": null,
+          "key": "id:ProcessPlant-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 31,
+            "xpath": "/PlantModel[1]/PlantStructureItem[4]/Association[2]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 31,
+              "xpath": "/PlantModel[1]/PlantStructureItem[4]/Association[2]/@ItemID"
+            },
+            "target": "id:PlantSection-1",
+            "value": "PlantSection-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "ProcessPlant",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS7151859",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/ProcessPlantNameAssignmentClass",
+          "format": "string",
+          "name": "ProcessPlantNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Kölsch Plant"
+        }
+      ],
+      "key": "id:ProcessPlant-1",
+      "kind": "PlantStructureItem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "ProcessPlant-1",
+        "elementType": "PlantStructureItem",
+        "line": 26,
+        "xpath": "/PlantModel[1]/PlantStructureItem[4]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is a part of",
+          "dexpiAttribute": null,
+          "key": "id:PlantSection-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 37,
+            "xpath": "/PlantModel[1]/PlantStructureItem[5]/Association[1]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 37,
+              "xpath": "/PlantModel[1]/PlantStructureItem[5]/Association[1]/@ItemID"
+            },
+            "target": "id:ProcessPlant-1",
+            "value": "ProcessPlant-1"
+          }
+        },
+        {
+          "associationType": "is a collection including",
+          "dexpiAttribute": null,
+          "key": "id:PlantSection-1/Association[2]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 38,
+            "xpath": "/PlantModel[1]/PlantStructureItem[5]/Association[2]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 38,
+              "xpath": "/PlantModel[1]/PlantStructureItem[5]/Association[2]/@ItemID"
+            },
+            "target": "id:Tank-1",
+            "value": "Tank-1"
+          }
+        }
+      ],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "PlantSectionIso10209-2012",
+      "dexpiClassUri": "http://sandbox.dexpi.org/rdl/PlantSectionIso10209-2012",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/PlantSectionNameAssignmentClass",
+          "format": "string",
+          "name": "PlantSectionNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Brewing Section"
+        }
+      ],
+      "key": "id:PlantSection-1",
+      "kind": "PlantStructureItem",
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "PlantSection-1",
+        "elementType": "PlantStructureItem",
+        "line": 33,
+        "xpath": "/PlantModel[1]/PlantStructureItem[5]"
+      }
+    },
+    {
+      "associations": [
+        {
+          "associationType": "is a part of",
+          "dexpiAttribute": null,
+          "key": "id:Tank-1/Association[1]",
+          "kind": "Association",
+          "provenance": {
+            "elementId": null,
+            "elementType": "Association",
+            "line": 44,
+            "xpath": "/PlantModel[1]/Equipment[1]/Association[1]"
+          },
+          "side": null,
+          "target": {
+            "attribute": "ItemID",
+            "form": null,
+            "kind": "ResolvedReference",
+            "provenance": {
+              "elementId": null,
+              "elementType": "Association",
+              "line": 44,
+              "xpath": "/PlantModel[1]/Equipment[1]/Association[1]/@ItemID"
+            },
+            "target": "id:PlantSection-1",
+            "value": "PlantSection-1"
+          }
+        }
+      ],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Tank",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS445139",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "T1301"
+        }
+      ],
+      "key": "id:Tank-1",
+      "kind": "Equipment",
+      "nozzles": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Tank-1",
+        "elementType": "Equipment",
+        "line": 40,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "T1301",
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    }
+  ],
+  "inferredRelationships": []
+}

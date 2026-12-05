@@ -1,0 +1,4 @@
+comment: ABCThing is not an UpperCamelCase RDF class name
+add:
+  classes:
+    - {name: ABCThing, label: "abc thing", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}

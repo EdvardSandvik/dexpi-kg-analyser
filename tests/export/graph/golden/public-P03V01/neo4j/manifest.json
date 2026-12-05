@@ -1,0 +1,144 @@
+{
+  "analyserVersion": "0.0.0-test",
+  "dexpiVersions": [
+    "1.3"
+  ],
+  "files": [
+    {
+      "kind": "nodes",
+      "label": "DexpiModel",
+      "path": "nodes_DexpiModel.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "Equipment",
+      "path": "nodes_Equipment.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "Nozzle",
+      "path": "nodes_Nozzle.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "Pipe",
+      "path": "nodes_Pipe.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingNetworkSegment",
+      "path": "nodes_PipingNetworkSegment.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingNetworkSystem",
+      "path": "nodes_PipingNetworkSystem.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "PipingNode",
+      "path": "nodes_PipingNode.csv",
+      "rows": 1
+    },
+    {
+      "kind": "nodes",
+      "label": "SourceDocument",
+      "path": "nodes_SourceDocument.csv",
+      "rows": 1
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_CONNECTED_TO.csv",
+      "rows": 1,
+      "type": "CONNECTED_TO"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_FLOWS_TO.csv",
+      "rows": 1,
+      "type": "FLOWS_TO"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_MODEL.csv",
+      "rows": 1,
+      "type": "HAS_MODEL"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_NODE.csv",
+      "rows": 1,
+      "type": "HAS_NODE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_NOZZLE.csv",
+      "rows": 1,
+      "type": "HAS_NOZZLE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_PIPE.csv",
+      "rows": 1,
+      "type": "HAS_PIPE"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_PLANT_ITEM.csv",
+      "rows": 2,
+      "type": "HAS_PLANT_ITEM"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SEGMENT.csv",
+      "rows": 1,
+      "type": "HAS_SEGMENT"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SOURCE_ITEM.csv",
+      "rows": 1,
+      "type": "HAS_SOURCE_ITEM"
+    },
+    {
+      "kind": "relationships",
+      "path": "rels_HAS_SOURCE_NODE.csv",
+      "rows": 1,
+      "type": "HAS_SOURCE_NODE"
+    }
+  ],
+  "idSpace": "dataset",
+  "kgSchemaVersion": "0.2.0",
+  "nodeCount": 8,
+  "nodesPerLabel": {
+    "DexpiModel": 1,
+    "Equipment": 1,
+    "Nozzle": 1,
+    "Pipe": 1,
+    "PipingNetworkSegment": 1,
+    "PipingNetworkSystem": 1,
+    "PipingNode": 1,
+    "SourceDocument": 1
+  },
+  "relationshipCount": 11,
+  "relationshipsPerType": {
+    "CONNECTED_TO": 1,
+    "FLOWS_TO": 1,
+    "HAS_MODEL": 1,
+    "HAS_NODE": 1,
+    "HAS_NOZZLE": 1,
+    "HAS_PIPE": 1,
+    "HAS_PLANT_ITEM": 2,
+    "HAS_SEGMENT": 1,
+    "HAS_SOURCE_ITEM": 1,
+    "HAS_SOURCE_NODE": 1
+  },
+  "replacedCharacters": 0,
+  "toolLicense": "Apache-2.0"
+}

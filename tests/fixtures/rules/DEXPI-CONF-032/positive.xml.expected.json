@@ -1,0 +1,11 @@
+{
+  "ruleId": "DEXPI-CONF-032",
+  "findings": [
+    {
+      "line": 7,
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "elementId": "Vessel-1",
+      "messageContains": "tag name 'V-101' occurs on 2"
+    }
+  ]
+}

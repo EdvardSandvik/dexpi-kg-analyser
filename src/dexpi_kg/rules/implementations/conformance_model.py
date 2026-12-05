@@ -1,0 +1,607 @@
+"""Category A rules on the model and knowledge graph layers.
+
+Model layer rules read the canonical model of one file: the reader's unresolved-reference records
+(DEXPI-CONF-021 to -024 and -030), the resolved reference forms, and the connections, tags and
+associations of the entities (DEXPI-CONF-031 to -033). Knowledge graph layer rules read the graph
+(DEXPI-CONF-025, -028 and -029). No module here reads the XML tree or imports a reader.
+
+DEXPI-CONF-030 to -033 are heuristics: the catalogue labels them, and the engine sets their kind
+and severity; a rule here never does.
+"""
+
+from __future__ import annotations
+
+import weakref
+from collections import defaultdict
+from collections.abc import Iterator, Mapping
+
+from dexpi_kg.kg.graph import Edge, KnowledgeGraph
+from dexpi_kg.model.entities import (
+    Association,
+    Entity,
+    Equipment,
+    PipingNetworkSegment,
+    SegmentConnection,
+)
+from dexpi_kg.model.references import Reference, ResolvedReference, UnresolvedReference
+from dexpi_kg.rules.base import EvidenceInput, Location, Violation
+from dexpi_kg.rules.context import RuleContext
+from dexpi_kg.rules.registry import register
+from dexpi_kg.schema.types import RelationshipDef
+from dexpi_kg.spec.tables import class_tables
+
+# ------------------------------------------------------------------------------ shared helpers
+
+
+def _unresolved(
+    ctx: RuleContext, attributes: tuple[str, ...], reasons: tuple[str, ...]
+) -> Iterator[tuple[Entity, UnresolvedReference]]:
+    """The unresolved-reference records with one of the attributes and reasons, with the holder."""
+    for holder, reference in ctx.model.references():
+        if (
+            isinstance(reference, UnresolvedReference)
+            and reference.attribute in attributes
+            and reference.reason in reasons
+        ):
+            yield holder, reference
+
+
+def _describe(entity: Entity) -> str:
+    """A short name of an element for a message: its XML identifier, else its XPath."""
+    provenance = entity.provenance
+    if provenance.element_id:
+        return f"'{provenance.element_id}'"
+    return provenance.xpath
+
+
+def _location(holder: Entity, reference: Reference) -> Location:
+    return Location(
+        line=reference.provenance.line,
+        xpath=reference.provenance.xpath,
+        element_id=holder.provenance.element_id,
+    )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-021
+
+
+@register("DEXPI-CONF-021")
+def association_item_id_resolves(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: Association@ItemID that matches no element in the file."""
+    for holder, record in _unresolved(ctx, ("ItemID",), ("notFound",)):
+        yield Violation(
+            message=(
+                f"Association@ItemID '{record.value}' on {_describe(holder)} matches no element "
+                "ID in the file."
+            ),
+            location=_location(holder, record),
+            evidence={"attribute": record.attribute, "value": record.value},
+        )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-022
+
+
+@register("DEXPI-CONF-022")
+def connection_ends_resolve(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: Connection@FromID and @ToID that name no element, or name several by tag.
+
+    Two reasons are reported, each with its own message: ``notFound`` (no XML ID and no tag-form
+    reference matches) and ``ambiguousTag`` (the tag form matches more than one element, so the
+    connection end cannot be resolved).
+    """
+    for _, record in _unresolved(ctx, ("FromID", "ToID"), ("notFound", "ambiguousTag")):
+        if record.reason == "ambiguousTag":
+            message = (
+                f"Connection@{record.attribute} '{record.value}' matches no XML ID and is the tag "
+                "of more than one element, so it cannot be resolved."
+            )
+        else:
+            message = (
+                f"Connection@{record.attribute} '{record.value}' matches no XML ID and no "
+                "tag-form reference in the file."
+            )
+        yield Violation(
+            message=message,
+            location=Location(
+                line=record.provenance.line,
+                xpath=record.provenance.xpath,
+                element_id=record.provenance.element_id,
+            ),
+            evidence={
+                "attribute": record.attribute,
+                "value": record.value,
+                "reason": record.reason,
+            },
+        )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-023
+
+
+@register("DEXPI-CONF-023")
+def connection_ends_are_xml_ids(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: a FromID or ToID that resolved only in the tag form."""
+    for holder, reference in ctx.model.references():
+        if (
+            isinstance(reference, ResolvedReference)
+            and reference.attribute in ("FromID", "ToID")
+            and reference.form == "tag"
+        ):
+            target = ctx.model.get(reference.target)
+            target_id = target.provenance.element_id if target is not None else None
+            evidence: dict[str, EvidenceInput] = {
+                "attribute": reference.attribute,
+                "value": reference.value,
+            }
+            if target_id:
+                evidence["targetElementId"] = target_id
+            hint = f" (the element with ID '{target_id}')" if target_id else ""
+            yield Violation(
+                message=(
+                    f"Connection@{reference.attribute} '{reference.value}' is a tag-form "
+                    f"reference{hint}, not the XML ID of the item."
+                ),
+                location=_location(holder, reference),
+                evidence=evidence,
+            )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-024
+
+
+@register("DEXPI-CONF-024")
+def node_index_valid(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: a FromNode or ToNode index outside the nodes of the referenced item."""
+    for holder, record in _unresolved(
+        ctx, ("FromNode", "ToNode"), ("indexOutOfRange", "noConnectionPoints")
+    ):
+        item_attribute = "FromID" if record.attribute == "FromNode" else "ToID"
+        item = _connection_item(holder, item_attribute)
+        item_name = f"'{item.value}'" if item is not None else "the referenced item"
+        evidence: dict[str, EvidenceInput] = {
+            "attribute": record.attribute,
+            "value": record.value,
+            "reason": record.reason,
+        }
+        if item is not None:
+            evidence["item"] = item.value
+        if record.reason == "noConnectionPoints":
+            detail = f"{item_name} has no ConnectionPoints"
+        else:
+            count = _node_count(ctx, item)
+            detail = f"{item_name} has no node with that index"
+            if count is not None:
+                detail = f"{item_name} has {count} node(s), numbered 1 to {count}"
+                evidence["nodeCount"] = count
+        yield Violation(
+            message=f"Connection@{record.attribute} index {record.value}: {detail}.",
+            location=_location(holder, record),
+            evidence=evidence,
+        )
+
+
+def _connection_item(holder: Entity, attribute: str) -> Reference | None:
+    connection = getattr(holder, "connection", None)
+    if not isinstance(connection, SegmentConnection):
+        return None
+    return connection.source_item if attribute == "FromID" else connection.target_item
+
+
+def _node_count(ctx: RuleContext, item: Reference | None) -> int | None:
+    if not isinstance(item, ResolvedReference):
+        return None
+    target = ctx.model.get(item.target)
+    nodes = getattr(target, "nodes", None)
+    return len(nodes) if nodes is not None else None
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-030
+
+
+@register("DEXPI-CONF-030")
+def association_not_resolved(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: an Association that the analyser could not resolve (not a dangling ID)."""
+    for holder, record in _unresolved(
+        ctx, tuple(_ALL_REFERENCE_ATTRIBUTES), ("unsupportedForm", "noReference")
+    ):
+        evidence: dict[str, EvidenceInput] = {"reason": record.reason}
+        if record.reason == "unsupportedForm":
+            evidence["referenceAttribute"] = record.attribute
+            evidence["referenceValue"] = record.value
+            message = (
+                f"The Association on {_describe(holder)} references by {record.attribute} "
+                f"'{record.value}', a form this analyser does not resolve."
+            )
+        else:
+            message = (
+                f"The Association on {_describe(holder)} has no ItemID and no other reference "
+                "attribute."
+            )
+        yield Violation(message=message, location=_location(holder, record), evidence=evidence)
+
+
+_ALL_REFERENCE_ATTRIBUTES = ("ItemID", "TagName", "Name", "ItemURI", "PersistentIDIdentifier")
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-031
+
+
+@register("DEXPI-CONF-031")
+def connection_with_one_end(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: a segment Connection with a FromID but no ToID, or the reverse.
+
+    Heuristic observation (the specification allows the case).
+    """
+    for segment in ctx.model.of_type(PipingNetworkSegment):
+        connection = segment.connection
+        if connection is None:
+            continue
+        has_source = connection.source_item is not None
+        has_target = connection.target_item is not None
+        if has_source == has_target:
+            continue
+        present, missing = ("FromID", "ToID") if has_source else ("ToID", "FromID")
+        present_ref = connection.source_item if has_source else connection.target_item
+        assert present_ref is not None
+        yield Violation(
+            message=(
+                f"The Connection of segment {_describe(segment)} has {present} "
+                f"'{present_ref.value}' but no {missing}."
+            ),
+            location=Location(
+                line=connection.provenance.line,
+                xpath=connection.provenance.xpath,
+                element_id=segment.provenance.element_id,
+            ),
+            evidence={"missingEnd": missing, "presentEnd": present, "value": present_ref.value},
+        )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-032
+
+
+@register("DEXPI-CONF-032")
+def duplicate_tag_name(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: the same non-empty TagName on two or more tagged plant items.
+
+    Heuristic observation. The tagged plant items of the model are the ``Equipment`` entities
+    (the only entity type with a ``tag_name``).
+    """
+    groups: dict[str, list[Equipment]] = defaultdict(list)
+    for equipment in ctx.model.of_type(Equipment):
+        if equipment.tag_name:
+            groups[equipment.tag_name].append(equipment)
+    for tag_name, items in groups.items():  # first occurrence order, i.e. document order
+        if len(items) < 2:
+            continue
+        names = [item.provenance.element_id or item.provenance.xpath for item in items]
+        first = items[0]
+        yield Violation(
+            message=(
+                f"The tag name '{tag_name}' occurs on {len(items)} plant items: "
+                + ", ".join(names)
+                + "."
+            ),
+            location=Location(
+                line=first.provenance.line,
+                xpath=first.provenance.xpath,
+                element_id=first.provenance.element_id,
+            ),
+            evidence={"tagName": tag_name, "count": len(items), "items": names},
+        )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-033
+
+
+def _opposite_type(version: str, qualified_attribute: str, side: str) -> str | None:
+    """The Association type that the other element writes, from the class tables, or ``None``."""
+    declaring, _, name = qualified_attribute.partition(".")
+    entry = class_tables(version).classes.get(declaring, {}).get("attributes", {}).get(name)
+    if entry is None:
+        return None
+    forward = entry.get("association_type")
+    inverse = entry.get("opposite_association_type")
+    if not forward or not inverse:
+        return None
+    return str(inverse) if side == "forward" else str(forward)
+
+
+@register("DEXPI-CONF-033")
+def association_has_inverse(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: a resolved Association whose target lacks the opposite Association.
+
+    Heuristic observation. The pair of types comes from the class tables, keyed by the attribute
+    that the reader resolved the association to (owner class and attribute name, disambiguated by
+    the target's class). An association whose attribute the reader could not resolve, or whose
+    attribute has no opposite type, is not checked.
+    """
+    version = ctx.dexpi_version
+    if version is None:
+        return
+    for holder in ctx.model.all_entities():
+        for association in getattr(holder, "associations", ()):
+            violation = _missing_inverse(ctx, version, holder, association)
+            if violation is not None:
+                yield violation
+
+
+def _missing_inverse(
+    ctx: RuleContext, version: str, holder: Entity, association: Association
+) -> Violation | None:
+    target = association.target
+    if (
+        not isinstance(target, ResolvedReference)
+        or association.dexpi_attribute is None
+        or association.side is None
+    ):
+        return None
+    expected = _opposite_type(version, association.dexpi_attribute, association.side)
+    if expected is None:
+        return None
+    other = ctx.model.get(target.target)
+    if other is None:
+        return None
+    for candidate in getattr(other, "associations", ()):
+        back = candidate.target
+        if (
+            candidate.association_type == expected
+            and isinstance(back, ResolvedReference)
+            and back.target == holder.key
+        ):
+            return None
+    return Violation(
+        message=(
+            f"The association '{association.association_type}' from {_describe(holder)} to "
+            f"{_describe(other)} has no inverse association '{expected}' on the target."
+        ),
+        location=Location(
+            line=association.provenance.line,
+            xpath=association.provenance.xpath,
+            element_id=holder.provenance.element_id,
+        ),
+        evidence={
+            "associationType": association.association_type,
+            "expectedInverseType": expected,
+            "attribute": association.dexpi_attribute,
+            "targetItemId": target.value,
+        },
+    )
+
+
+# ------------------------------------------------------------------------------ knowledge graph
+
+_EDGES_BY_TYPE: weakref.WeakKeyDictionary[KnowledgeGraph, Mapping[str, tuple[Edge, ...]]] = (
+    weakref.WeakKeyDictionary()
+)
+
+
+def _edges_by_type(graph: KnowledgeGraph) -> Mapping[str, tuple[Edge, ...]]:
+    """The edges of the graph grouped by relationship type, each group in IRI order; cached.
+
+    ``KnowledgeGraph.edges(type)`` builds and sorts every edge of the graph on each call, so a rule
+    that asks for one type after another is quadratic in the number of edges. This groups once per
+    graph (and the three rules that read edges share it).
+    """
+    grouped = _EDGES_BY_TYPE.get(graph)
+    if grouped is None:
+        lists: dict[str, list[Edge]] = defaultdict(list)
+        for edge in graph.edges():
+            lists[edge.type].append(edge)
+        grouped = {name: tuple(edges) for name, edges in lists.items()}
+        _EDGES_BY_TYPE[graph] = grouped
+    return grouped
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-025
+
+
+@register("DEXPI-CONF-025")
+def connection_node_is_process(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``kg``: the node of a piping connection end is a process node of the end's item.
+
+    Applies to the ``HAS_SOURCE_NODE`` and ``HAS_TARGET_NODE`` edges of a ``PipingNetworkSegment``
+    (the signal lines that the schema also allows end on signal nodes by design). Also reports a
+    node that the segment's source or target item does not own (``HAS_NODE``).
+    """
+    graph = ctx.kg.graph
+    if graph is None:
+        return
+    for node_type, item_type in (
+        ("HAS_SOURCE_NODE", "HAS_SOURCE_ITEM"),
+        ("HAS_TARGET_NODE", "HAS_TARGET_ITEM"),
+    ):
+        for edge in _edges_by_type(graph).get(node_type, ()):
+            segment = edge.source
+            if graph.label(segment) != "PipingNetworkSegment":
+                continue
+            properties = graph.properties(edge.target)
+            node_kind = properties.get("nodeType")
+            if node_kind != "process":
+                shown = f"'{node_kind}'" if node_kind is not None else "no Type"
+                yield Violation(
+                    message=(
+                        f"The node addressed by {node_type} has {shown}; a piping connection "
+                        "attaches to a node of Type 'process'."
+                    ),
+                    location=Location(iri=edge.iri),
+                    evidence={
+                        "relationship": node_type,
+                        "nodeIri": edge.target,
+                        **({"nodeType": str(node_kind)} if node_kind is not None else {}),
+                    },
+                )
+            for item_edge in graph.out_edges(segment, item_type):
+                owned = any(
+                    e.target == edge.target for e in graph.out_edges(item_edge.target, "HAS_NODE")
+                )
+                if not owned:
+                    yield Violation(
+                        message=(
+                            f"The node addressed by {node_type} is not a node (HAS_NODE) of the "
+                            f"item addressed by {item_type}."
+                        ),
+                        location=Location(iri=edge.iri),
+                        evidence={
+                            "relationship": node_type,
+                            "nodeIri": edge.target,
+                            "itemIri": item_edge.target,
+                        },
+                    )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-028
+
+
+def _endpoint_classes(
+    ctx: RuleContext, cache: dict[tuple[str, object], frozenset[str]], iri: str
+) -> frozenset[str]:
+    """The classes an endpoint counts as.
+
+    The endpoint's DEXPI class together with its ancestors in the class tables, and its schema label
+    together with the label's ancestors. The table of the file's version is tried first and the
+    table of the other DEXPI version second, so that a class of the neighbouring version (for
+    example ``Mount``, which exists from 1.4) is still understood in a file of the other version, as
+    DEXPI-CONF-017 and -020 accept (user decision of 2026-10-10). The label is needed because the
+    schema lists name schema classes that the class tables lack (``ActuatingSystemComponent``,
+    ``PipingNode``). The answer depends only on the pair (label, DEXPI class), so it is remembered
+    in ``cache`` for the run of the rule.
+    """
+    graph = ctx.kg.graph
+    assert graph is not None
+    label = graph.label(iri)
+    dexpi_class = graph.properties(iri).get("dexpiClass")
+    key = (label, dexpi_class)
+    classes = cache.get(key)
+    if classes is None:
+        found = {label, *ctx.kg.schema.ancestors(label)}
+        if isinstance(dexpi_class, str):
+            for version in _versions_to_try(ctx.dexpi_version):
+                table = class_tables(version).classes.get(dexpi_class)
+                if table is not None:
+                    found.update((dexpi_class, *table.get("ancestors", ())))
+                    break
+        classes = frozenset(found)
+        cache[key] = classes
+    return classes
+
+
+def _versions_to_try(dexpi_version: str | None) -> tuple[str, ...]:
+    """The declared version first, then the other one; both when the version is unknown."""
+    if dexpi_version == "1.4":
+        return ("1.4", "1.3")
+    return ("1.3", "1.4")
+
+
+def _table_classes_of(relationship: RelationshipDef) -> tuple[frozenset[str], frozenset[str]]:
+    """The classes the DEXPI class tables allow at the two ends of a reference relationship.
+
+    For every reference attribute that the relationship implements (``dexpi.attributes``, written
+    ``OwnerClass.AttributeName``): the owner class for the domain and the attribute's type for the
+    range, from the tables of both versions. An endpoint that is a subclass of the type (for
+    example ``Mount`` of ``SensingLocation``, 1.4 only; ``ActuatingElectricalFunction`` of
+    ``SignalConveyingFunctionTarget``) then counts as allowed even if the schema list names a
+    schema class only. The schema list stays the stricter statement for
+    labels the tables do not know.
+    """
+    owners: set[str] = set()
+    types: set[str] = set()
+    attributes = relationship.dexpi.attributes if relationship.dexpi is not None else ()
+    for attribute in attributes:
+        owner, _, name = attribute.partition(".")
+        owners.add(owner)
+        for version in ("1.3", "1.4"):
+            entry = class_tables(version).classes.get(owner, {}).get("attributes", {}).get(name)
+            if entry is not None and isinstance(entry.get("type"), str):
+                types.add(entry["type"])
+    return frozenset(owners), frozenset(types)
+
+
+@register("DEXPI-CONF-028")
+def reference_class_allowed(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``kg``: the endpoints of an edge are of a class that the schema lists for its type.
+
+    Reads ``domain_includes`` and ``range_includes`` of the relationship type; a type without
+    either list is skipped. The classes of an endpoint are its ``dexpiClass`` with the ancestors of
+    the class tables, and its schema label with that label's ancestors. A class is also allowed if
+    the class tables allow it for a reference attribute that the relationship implements (the
+    attribute's type or owner class, including subclasses), in either version.
+    """
+    graph = ctx.kg.graph
+    if graph is None:
+        return
+    schema = ctx.kg.schema
+    cache: dict[tuple[str, object], frozenset[str]] = {}
+    edges_of = _edges_by_type(graph)
+    for relationship in schema.relationships:
+        if not (relationship.domain_includes or relationship.range_includes):
+            continue
+        table_owners, table_types = _table_classes_of(relationship)
+        for edge in edges_of.get(relationship.name, ()):
+            for end, iri, allowed, from_tables in (
+                ("source", edge.source, relationship.domain_includes, table_owners),
+                ("target", edge.target, relationship.range_includes, table_types),
+            ):
+                if not allowed:
+                    continue
+                classes = _endpoint_classes(ctx, cache, iri)
+                if classes.isdisjoint(allowed) and classes.isdisjoint(from_tables):
+                    shown = graph.properties(iri).get("dexpiClass", graph.label(iri))
+                    yield Violation(
+                        message=(
+                            f"The {end} of a {relationship.name} edge is of class {shown}, "
+                            f"which is not one of: {', '.join(allowed)}."
+                        ),
+                        location=Location(iri=edge.iri),
+                        evidence={
+                            "relationship": relationship.name,
+                            "endpoint": end,
+                            "endpointIri": iri,
+                            "class": str(shown),
+                            "allowed": list(allowed),
+                        },
+                    )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-029
+
+
+@register("DEXPI-CONF-029")
+def single_valued_reference(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``kg``: no node has more edges of a type than its ``max_out`` or ``max_in``."""
+    graph = ctx.kg.graph
+    if graph is None:
+        return
+    for relationship in ctx.kg.schema.relationships:
+        bounds = relationship.cardinality
+        if bounds.max_out is None and bounds.max_in is None:
+            continue
+        outgoing: dict[str, list[str]] = defaultdict(list)
+        incoming: dict[str, list[str]] = defaultdict(list)
+        for edge in _edges_by_type(graph).get(relationship.name, ()):
+            outgoing[edge.source].append(edge.iri)
+            incoming[edge.target].append(edge.iri)
+        for direction, bound, found in (
+            ("outgoing", bounds.max_out, outgoing),
+            ("incoming", bounds.max_in, incoming),
+        ):
+            if bound is None:
+                continue
+            for iri in sorted(found):
+                edges = found[iri]
+                if len(edges) > bound:
+                    yield Violation(
+                        message=(
+                            f"The node has {len(edges)} {direction} {relationship.name} edges; "
+                            f"at most {bound} is allowed."
+                        ),
+                        location=Location(iri=iri),
+                        evidence={
+                            "relationship": relationship.name,
+                            "direction": direction,
+                            "count": len(edges),
+                            "maximum": bound,
+                            "edges": edges,
+                        },
+                    )

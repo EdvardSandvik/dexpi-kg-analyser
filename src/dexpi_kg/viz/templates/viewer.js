@@ -1,0 +1,1171 @@
+/*
+ * Viewer of the DEXPI knowledge graph analyser (decision record 0010).
+ *
+ * The interaction design (layout switcher, edge-type toggles, search, node information panel, path
+ * finder, neighbourhood filter, connected-only view, component statistics, colour by class) follows
+ * an earlier, unpublished prototype notebook, as reviewed in
+ * docs/research/notebook-review.md section 6. The code is written anew from that feature list and
+ * from the public documentation of Cytoscape.js; nothing is copied from the notebook.
+ *
+ * Every text from the data goes into the page through textContent, never through innerHTML.
+ */
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var statusBox = document.getElementById('status');
+
+  function fail(message) {
+    statusBox.textContent = 'Error: ' + message;
+    statusBox.className = 'error';
+    document.body.setAttribute('data-ready', 'error');
+  }
+  window.addEventListener('error', function (event) { fail(event.message); });
+
+  var data, style;
+  try {
+    data = JSON.parse(document.getElementById('graph-data').textContent);
+    style = JSON.parse(document.getElementById('viewer-style').textContent);
+  } catch (error) {
+    fail('the embedded data cannot be read (' + error.message + ')');
+    return;
+  }
+  if (typeof cytoscape !== 'function') { fail('the graph library did not load'); return; }
+
+  var meta = data.meta;
+  var SEVERITIES = style.severities;
+  var SHAPES = style.shapes;
+  var SEVERITY_COLOURS = style.severityColours;
+  // Findings must be seen at any zoom. A node with an active finding is drawn larger
+  // than a plain one (MARK_BASE against 26 graph units), and never smaller on the screen than a size
+  // that depends on how crowded the marks are: up to MARK_MAX_SCREEN pixels when there are few of them,
+  // down to MARK_MIN_SCREEN when many nodes have findings, so that the marks do not cover each other.
+  // Labels of marked nodes are always shown, at a constant size on the screen, when the marks are spaced at
+  // least LABEL_SPACING_SCREEN pixels apart (they are HTML elements laid over the graph, because the labels
+  // that Cytoscape.js draws are cut off when their font size changes with the zoom); when the marks are
+  // closer, the ordinary rule applies (labels are drawn from a font size of 7 pixels).
+  // The mark sizes are three quarters of the first version's (42, 7, 22 and 260; user decision of
+  // 2026-10-12), so that marked nodes cover less of their neighbours.
+  var MARK_BASE = 31.5;
+  var MARK_MIN_SCREEN = 5.25;
+  var MARK_MAX_SCREEN = 16.5;
+  var MARK_MAX = 195;
+  var MARK_SHARE_OF_SPACING = 0.45;
+  var HALO_SHARE = 0.75;
+  var LABEL_SPACING_SCREEN = 70;
+
+  // ------------------------------------------------------------------------------ small helpers
+
+  function el(tag, attributes, children) {
+    var node = document.createElement(tag);
+    Object.keys(attributes || {}).forEach(function (key) {
+      if (key === 'text') { node.textContent = attributes[key]; } else { node.setAttribute(key, attributes[key]); }
+    });
+    (children || []).forEach(function (child) { if (child) { node.appendChild(child); } });
+    return node;
+  }
+
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+  function glyph(severity, fill) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'glyph');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('aria-hidden', 'true');
+    var shape = SHAPES[severity || 'none'];
+    var mark;
+    if (shape === 'octagon') {
+      mark = document.createElementNS(SVG_NS, 'polygon');
+      mark.setAttribute('points', '6,2 14,2 18,6 18,14 14,18 6,18 2,14 2,6');
+    } else if (shape === 'diamond') {
+      mark = document.createElementNS(SVG_NS, 'polygon');
+      mark.setAttribute('points', '10,1 19,10 10,19 1,10');
+    } else if (shape === 'rectangle') {
+      mark = document.createElementNS(SVG_NS, 'rect');
+      mark.setAttribute('x', '3'); mark.setAttribute('y', '3');
+      mark.setAttribute('width', '14'); mark.setAttribute('height', '14');
+    } else {
+      mark = document.createElementNS(SVG_NS, 'circle');
+      mark.setAttribute('cx', '10'); mark.setAttribute('cy', '10'); mark.setAttribute('r', '7');
+    }
+    mark.setAttribute('fill', fill || '#d9d9d9');
+    mark.setAttribute('stroke', severity ? SEVERITY_COLOURS[severity] : '#333333');
+    mark.setAttribute('stroke-width', severity ? '3' : '1.5');
+    svg.appendChild(mark);
+    return svg;
+  }
+
+  function labelled(text, count, extra) {
+    var row = el('span', { 'class': 'name', text: text });
+    var box = el('span', {}, [row]);
+    if (count !== undefined) { box.appendChild(el('span', { 'class': 'count', text: ' (' + count + ')' })); }
+    if (extra) { box.appendChild(extra); }
+    return box;
+  }
+
+  function checkRow(id, lead, text, count, checked, onChange) {
+    var input = el('input', { type: 'checkbox', id: id });
+    input.checked = checked;
+    input.addEventListener('change', function () { onChange(input.checked); });
+    var label = el('label', { 'for': id }, [input, lead, labelled(text, count)]);
+    return el('div', { 'class': 'row' }, [label]);
+  }
+
+  function countBy(items, key) {
+    var counts = {};
+    items.forEach(function (item) { var k = key(item); counts[k] = (counts[k] || 0) + 1; });
+    return counts;
+  }
+
+  function sortedKeys(object) { return Object.keys(object).sort(); }
+
+  function tableOf(pairs) {
+    var table = el('table', { 'class': 'kv' });
+    pairs.forEach(function (pair) {
+      table.appendChild(el('tr', {}, [el('th', { text: pair[0] }), el('td', { text: String(pair[1]) })]));
+    });
+    return table;
+  }
+
+  // The generic attributes are stored as JSON text (schema datatype json): a list of objects with
+  // name, value and, when the file gives them, units. Shown as a small table (name, value, unit).
+  function attributeTable(text) {
+    var list;
+    try { list = JSON.parse(text); } catch (error) { return null; }
+    if (!Array.isArray(list) || !list.length) { return null; }
+    var table = el('table', { 'class': 'kv attributes' });
+    table.appendChild(el('tr', {}, [el('th', { text: 'Name' }), el('th', { text: 'Value' }),
+      el('th', { text: 'Unit' })]));
+    list.forEach(function (attribute) {
+      var item = attribute && typeof attribute === 'object' ? attribute : {};
+      var value = item.value === null || item.value === undefined ? 'none' : String(item.value);
+      table.appendChild(el('tr', {}, [el('td', { text: String(item.name === undefined ? '' : item.name) }),
+        el('td', { text: value }), el('td', { text: item.units ? String(item.units) : '' })]));
+    });
+    return table;
+  }
+
+  function objectPairs(object) {
+    return sortedKeys(object || {}).map(function (key) { return [key, object[key]]; });
+  }
+
+  // ----------------------------------------------------------------------------------- the data
+
+  var findingsById = {};
+  data.findings.forEach(function (finding) { findingsById[finding.findingId] = finding; });
+  var nodeById = {};
+  data.nodes.forEach(function (node) { nodeById[node.iri] = node; });
+  var edgeById = {};
+  data.edges.forEach(function (edge) { edgeById[edge.iri] = edge; });
+
+  var classNames = sortedKeys(countBy(data.nodes, function (n) { return n.label; }));
+  var typeNames = sortedKeys(countBy(data.edges, function (e) { return e.type; }));
+  var ruleCounts = countBy(data.findings, function (f) { return f.ruleId; });
+  var ruleNames = sortedKeys(ruleCounts);
+
+  var state = {
+    hiddenClasses: {},
+    hiddenTypes: {},
+    severities: {},
+    rules: {},
+    showHeuristic: true,
+    findingsOnly: false,
+    connectedOnly: false,
+    neighbourhood: null,
+    pathFrom: null,
+    pathTo: null,
+    selected: null
+  };
+  SEVERITIES.forEach(function (s) { state.severities[s] = true; });
+  ruleNames.forEach(function (r) { state.rules[r] = true; });
+
+  var elements = [];
+  data.nodes.forEach(function (node) {
+    elements.push({ group: 'nodes', data: {
+      id: node.iri, name: node.displayName, cls: node.label,
+      colour: style.classColours[node.label] || '#bbbbbb',
+      findingIds: node.findingIds, sev: '', heur: false,
+      mark: MARK_BASE, halo: 15
+    } });
+  });
+  data.edges.forEach(function (edge) {
+    if (!nodeById[edge.source] || !nodeById[edge.target]) { return; }
+    elements.push({ group: 'edges', data: {
+      id: edge.iri, source: edge.source, target: edge.target, type: edge.type,
+      directed: edge.directed, origin: edge.origin, findingIds: edge.findingIds, sev: ''
+    } });
+  });
+
+  var cy = cytoscape({
+    container: document.getElementById('cy'),
+    elements: elements,
+    boxSelectionEnabled: false,
+    selectionType: 'single',
+    minZoom: 0.02,
+    maxZoom: 4,
+    wheelSensitivity: 0.3,
+    pixelRatio: 1,
+    style: [
+      { selector: 'node', style: {
+        'background-color': 'data(colour)', 'label': 'data(name)', 'font-size': 10,
+        'text-valign': 'bottom', 'text-margin-y': 4, 'text-wrap': 'ellipsis', 'text-max-width': 90,
+        'min-zoomed-font-size': 7, 'width': 26, 'height': 26, 'shape': 'ellipse',
+        'border-width': 1.5, 'border-color': '#333333', 'color': '#1b1b1b' } },
+      { selector: 'edge', style: {
+        'width': 1.4, 'line-color': '#8c8c8c', 'curve-style': 'bezier',
+        'target-arrow-shape': 'none', 'target-arrow-color': '#8c8c8c', 'arrow-scale': 1.1 } },
+      { selector: 'edge[?directed]', style: { 'target-arrow-shape': 'triangle' } },
+      { selector: 'edge[origin = "inferred"]', style: { 'line-style': 'dashed' } },
+      { selector: 'node[?heur]', style: { 'border-style': 'dashed' } },
+      { selector: 'node.sevlabel', style: { 'text-opacity': 0 } },
+      { selector: 'edge.faint', style: { 'opacity': 0.25 } },
+      { selector: '.hidden', style: { 'display': 'none' } },
+      { selector: '.dim', style: { 'opacity': 0.14 } },
+      { selector: 'node.match', style: { 'overlay-color': '#f0e442', 'overlay-opacity': 0.55, 'overlay-padding': 7 } },
+      { selector: '.onpath', style: { 'opacity': 1, 'z-index': 99 } },
+      { selector: 'edge.onpath', style: { 'line-color': '#000000', 'target-arrow-color': '#000000', 'width': 4 } },
+      { selector: 'node.onpath', style: { 'overlay-color': '#000000', 'overlay-opacity': 0.18, 'overlay-padding': 6 } },
+      { selector: ':selected', style: { 'overlay-color': '#0072b2', 'overlay-opacity': 0.3, 'overlay-padding': 9 } }
+    ].concat(SEVERITIES.map(function (severity) {
+      return { selector: 'node[sev = "' + severity + '"]', style: {
+        'shape': SHAPES[severity], 'border-width': 5, 'border-color': SEVERITY_COLOURS[severity],
+        'width': 'data(mark)', 'height': 'data(mark)', 'z-index': 50,
+        'underlay-color': SEVERITY_COLOURS[severity], 'underlay-opacity': 0.22,
+        'underlay-padding': 'data(halo)', 'underlay-shape': 'ellipse' } };
+    })).concat(SEVERITIES.map(function (severity) {
+      return { selector: 'edge[sev = "' + severity + '"]', style: {
+        'line-color': SEVERITY_COLOURS[severity], 'target-arrow-color': SEVERITY_COLOURS[severity],
+        'width': 3.5 } };
+    }))
+  });
+
+  // ------------------------------------------------------------------------- findings highlight
+
+  function activeFindings(ids) {
+    return (ids || []).map(function (id) { return findingsById[id]; }).filter(function (finding) {
+      return finding && state.severities[finding.severity] && state.rules[finding.ruleId] &&
+        (finding.kind !== 'heuristic' || state.showHeuristic);
+    });
+  }
+
+  function refreshHighlights() {
+    cy.batch(function () {
+      cy.elements().forEach(function (item) {
+        var active = activeFindings(item.data('findingIds'));
+        var worst = '';
+        SEVERITIES.forEach(function (s) {
+          if (!worst && active.some(function (f) { return f.severity === s; })) { worst = s; }
+        });
+        item.data('sev', worst);
+        item.data('heur', active.length > 0 && active.every(function (f) { return f.kind === 'heuristic'; }));
+      });
+    });
+  }
+
+  // The size of the marks follows the zoom and the crowding of the marks, so that a finding is visible when
+  // the whole graph is in view, and the marks stay apart when very many nodes have findings.
+  var marksQueued = false;
+  function refreshMarks() {
+    var zoom = cy.zoom();
+    var marked = cy.nodes().filter(function (node) { return node.data('sev') !== ''; });
+    var shown = cy.nodes().not('.hidden');
+    cy.batch(function () {
+      marked.removeClass('sevlabel');
+      if (!marked.length) { return; }
+      var box = shown.boundingBox({ includeLabels: false, includeOverlays: false });
+      var spacing = Math.sqrt(Math.max(box.w, 1) * Math.max(box.h, 1) / marked.length) * zoom;
+      var screen = Math.max(MARK_MIN_SCREEN, Math.min(MARK_MAX_SCREEN, MARK_SHARE_OF_SPACING * spacing));
+      var mark = Math.min(MARK_MAX, Math.max(MARK_BASE, screen / zoom));
+      var halo = Math.min(MARK_MAX, HALO_SHARE * screen / zoom);
+      var labelled = spacing >= LABEL_SPACING_SCREEN;
+      marked.forEach(function (node) {
+        node.data('mark', mark);
+        node.data('halo', halo);
+        if (labelled) { node.addClass('sevlabel'); }
+      });
+    });
+    updateMarkLabels();
+  }
+
+  // The labels of the marked nodes: HTML elements over the canvas, one per node, kept at the node.
+  var markLabelBox = document.getElementById('mark-labels');
+  var markLabels = {};
+  var labelsQueued = false;
+
+  function updateMarkLabels() {
+    var wanted = cy.nodes('.sevlabel').not('.hidden');
+    var keep = {};
+    wanted.forEach(function (node) {
+      var id = node.id();
+      keep[id] = true;
+      var label = markLabels[id];
+      if (!label) {
+        label = el('span', { 'class': 'mark-label', text: node.data('name') });
+        markLabelBox.appendChild(label);
+        markLabels[id] = label;
+      }
+      var position = node.renderedPosition();
+      var below = node.renderedOuterHeight() / 2 + 4;
+      label.style.left = Math.round(position.x) + 'px';
+      label.style.top = Math.round(position.y + below) + 'px';
+    });
+    Object.keys(markLabels).forEach(function (id) {
+      if (!keep[id]) { markLabelBox.removeChild(markLabels[id]); delete markLabels[id]; }
+    });
+  }
+
+  function queueMarkLabels() {
+    if (labelsQueued) { return; }
+    labelsQueued = true;
+    window.requestAnimationFrame(function () { labelsQueued = false; updateMarkLabels(); });
+  }
+
+  function queueMarks() {
+    if (marksQueued) { return; }
+    marksQueued = true;
+    window.setTimeout(function () { marksQueued = false; refreshMarks(); }, 30);
+  }
+
+  // ------------------------------------------------------------------------------- visibility
+
+  function undirectedNeighbours(node, allowed) {
+    var found = [];
+    node.connectedEdges().forEach(function (edge) {
+      if (allowed && !allowed(edge)) { return; }
+      found.push(edge.source().id() === node.id() ? edge.target() : edge.source());
+    });
+    return found;
+  }
+
+  function neighbourhoodOf(rootId, depth) {
+    var seen = {};
+    seen[rootId] = true;
+    var frontier = [cy.getElementById(rootId)];
+    for (var level = 0; level < depth; level += 1) {
+      var next = [];
+      frontier.forEach(function (node) {
+        undirectedNeighbours(node, function (edge) { return !state.hiddenTypes[edge.data('type')]; })
+          .forEach(function (other) {
+            if (!seen[other.id()]) { seen[other.id()] = true; next.push(other); }
+          });
+      });
+      frontier = next;
+    }
+    return seen;
+  }
+
+  function applyVisibility() {
+    var visibleNode = {};
+    var findingNeighbour = {};
+    if (state.findingsOnly) {
+      cy.nodes().forEach(function (node) {
+        if (node.data('sev') !== '') {
+          findingNeighbour[node.id()] = true;
+          node.neighborhood('node').forEach(function (other) { findingNeighbour[other.id()] = true; });
+        }
+      });
+      cy.edges().forEach(function (edge) {
+        if (edge.data('sev') !== '') {
+          findingNeighbour[edge.source().id()] = true;
+          findingNeighbour[edge.target().id()] = true;
+        }
+      });
+    }
+    cy.nodes().forEach(function (node) {
+      visibleNode[node.id()] = !state.hiddenClasses[node.data('cls')] &&
+        (!state.neighbourhood || state.neighbourhood[node.id()]) &&
+        (!state.findingsOnly || findingNeighbour[node.id()]);
+    });
+    var visibleEdge = {};
+    var degree = {};
+    cy.edges().forEach(function (edge) {
+      var show = !state.hiddenTypes[edge.data('type')] &&
+        visibleNode[edge.source().id()] && visibleNode[edge.target().id()];
+      visibleEdge[edge.id()] = show;
+      if (show) {
+        degree[edge.source().id()] = (degree[edge.source().id()] || 0) + 1;
+        degree[edge.target().id()] = (degree[edge.target().id()] || 0) + 1;
+      }
+    });
+    if (state.connectedOnly) {
+      Object.keys(visibleNode).forEach(function (id) {
+        if (visibleNode[id] && !degree[id]) { visibleNode[id] = false; }
+      });
+    }
+    cy.batch(function () {
+      cy.nodes().forEach(function (node) { node.toggleClass('hidden', !visibleNode[node.id()]); });
+      cy.edges().forEach(function (edge) { edge.toggleClass('hidden', !visibleEdge[edge.id()]); });
+    });
+    updateStatistics();
+    updateSummary();
+  }
+
+  function visibleElements() { return cy.elements().not('.hidden'); }
+
+  function applyAll() {
+    refreshHighlights();
+    refreshMarks();
+    applyVisibility();
+    renderFindingsPanel();
+  }
+
+  // ----------------------------------------------------------------------------------- layout
+
+  function layoutOptions(name, count) {
+    var common = { name: name, animate: false, fit: true, padding: 30 };
+    if (name === 'dagre') {
+      return Object.assign(common, { rankDir: 'LR', nodeSep: 16, rankSep: 70, edgeSep: 8, fit: false,
+        nodeDimensionsIncludeLabels: false,
+        ranker: count > style.rankerSwitchNodes ? 'longest-path' : 'network-simplex' });
+    }
+    return common;
+  }
+
+  // ------------------------------------------------------------- the clustered (force directed) view
+  //
+  // The design follows the default view of the prototype notebook: a force-directed layout on a graph in
+  // which the composition relationships (owner to part) are ordinary edges, so that every part settles
+  // near its owner and the graph falls into clusters. The code is new (decision record 0010, decision 7).
+  // The notebook used the built-in "cose" layout; this viewer uses "fcose" (cytoscape.js-fcose, with
+  // layout-base and cose-base), which gives similar clusters five to seven times faster and does not grow
+  // with the square of the component size (amendment 3 of decision record 0010).
+  //
+  // Which edges pull. The composition relationships from a plant object to its part
+  // (style.forceTypes.partOf, from the schema: contains, has nozzle, has chamber, has sub equipment, has
+  // segment, has item, has pipe, has node, the instrumentation compositions and the others) are short,
+  // stiff springs; every other relationship is a longer, softer one, so that parts gather around their
+  // owner and the clusters keep some distance. The header-level compositions (style.forceTypes.header:
+  // source document to model, model to metadata, drawing and every plant item) would tie every cluster to
+  // the model node, which would then sit in the middle of one big star: they are drawn, but they do not
+  // take part in the layout.
+  //
+  // Determinism (requirement NFR-DET-001). The notebook starts from random positions; this viewer starts
+  // from seeded pseudo-random positions (FORCE_SEED, a small generator, node identifiers in sorted order)
+  // and runs the layout with randomize false. The layout libraries call Math.random in a few places (for
+  // example to push apart two nodes on exactly the same point); during the run Math.random is replaced by
+  // a seeded generator of the same kind and restored afterwards. The same page therefore always gives the
+  // same picture in a window of the same size.
+  //
+  // Each connected part of the graph (component) is arranged on its own, largest first; each is turned by
+  // a quarter turn when that fits the window better, and the components are then packed in rows that fill
+  // the window.
+  var FORCE_SEED = 20261012;
+  var FORCE_PART_LENGTH = 75;
+  var FORCE_OTHER_LENGTH = 160;
+  var FORCE_PART_ELASTICITY = 0.9;
+  var FORCE_OTHER_ELASTICITY = 0.2;
+  var FORCE_REPULSION = 70000;
+  var FORCE_COMPONENT_GAP = 80;
+  var FORCE_MAX_STRETCH = 1.6;
+  var partOfType = {};
+  style.forceTypes.partOf.forEach(function (type) { partOfType[type] = true; });
+  var headerType = {};
+  style.forceTypes.header.forEach(function (type) { headerType[type] = true; });
+
+  function forceOptions() {
+    return {
+      name: 'fcose', animate: false, fit: false, randomize: false, quality: 'default',
+      nodeDimensionsIncludeLabels: false, uniformNodeDimensions: true, packComponents: false, tile: true,
+      nodeRepulsion: function () { return FORCE_REPULSION; },
+      idealEdgeLength: function (edge) { return partOfType[edge.data('type')] ? FORCE_PART_LENGTH : FORCE_OTHER_LENGTH; },
+      edgeElasticity: function (edge) { return partOfType[edge.data('type')] ? FORCE_PART_ELASTICITY : FORCE_OTHER_ELASTICITY; },
+      nestingFactor: 0.1, gravity: 0.25, gravityRange: 3.8, numIter: 2500
+    };
+  }
+
+  // A small seeded generator (mulberry32): the same seed gives the same sequence in every browser.
+  function seededGenerator(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Start positions. Every node draws a point in a square whose side grows with the square root of the
+  // node count (identifiers in sorted order, one generator, so the input order does not matter). A part
+  // then starts close to the top owner of its cluster instead: the owner of a part is the source of its
+  // part-of edge (the smallest edge identifier if there are several), and the chain of owners is followed
+  // to its top (a cycle stops the walk). Clusters therefore begin as small groups.
+  function seededStart(ids, partOfEdges, seed) {
+    var random = seededGenerator(seed);
+    var sorted = ids.slice().sort();
+    var ownerOf = {};
+    partOfEdges.slice().sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; })
+      .forEach(function (edge) {
+        if (edge.source !== edge.target && !(edge.target in ownerOf)) { ownerOf[edge.target] = edge.source; }
+      });
+    var topOf = {};
+    var clusterSize = {};
+    sorted.forEach(function (id) {
+      var top = id;
+      var seen = {};
+      seen[id] = true;
+      while (top in ownerOf && !seen[ownerOf[top]]) { top = ownerOf[top]; seen[top] = true; }
+      topOf[id] = top;
+      clusterSize[top] = (clusterSize[top] || 0) + 1;
+    });
+    var side = 60 * Math.sqrt(Math.max(ids.length, 1));
+    var drawn = {};
+    sorted.forEach(function (id) { drawn[id] = { x: random() * side, y: random() * side, a: random(), r: random() }; });
+    var positions = {};
+    sorted.forEach(function (id) {
+      var top = topOf[id];
+      var base = drawn[top];
+      if (top === id) {
+        positions[id] = { x: Math.round(base.x), y: Math.round(base.y) };
+      } else {
+        var radius = 12 * Math.sqrt(clusterSize[top]) * Math.sqrt(drawn[id].r);
+        var angle = 2 * Math.PI * drawn[id].a;
+        positions[id] = { x: Math.round(base.x + radius * Math.cos(angle)), y: Math.round(base.y + radius * Math.sin(angle)) };
+      }
+    });
+    return positions;
+  }
+
+  function windowShape() { return Math.max(cy.width(), 1) / Math.max(cy.height(), 1); }
+
+  // One component: turned by a quarter turn when it is tall and the window wide (or the other way round),
+  // which keeps every distance, then its short side stretched by at most stretchLimit (1 when several
+  // components are packed afterwards, FORCE_MAX_STRETCH when it is the only one).
+  function turnToWindow(nodes, stretchLimit) {
+    var box = nodes.boundingBox({ includeLabels: false, includeOverlays: false });
+    var width = Math.max(box.w, 1);
+    var height = Math.max(box.h, 1);
+    var target = windowShape();
+    var turn = (width / height - 1) * (target - 1) < 0;
+    var shape = turn ? height / width : width / height;
+    var stretchX = shape < target ? Math.min(stretchLimit, target / shape) : 1;
+    var stretchY = shape > target ? Math.min(stretchLimit, shape / target) : 1;
+    var middleX = (box.x1 + box.x2) / 2;
+    var middleY = (box.y1 + box.y2) / 2;
+    nodes.forEach(function (node) {
+      var position = node.position();
+      var x = position.x - middleX;
+      var y = position.y - middleY;
+      if (turn) { var swap = x; x = -y; y = swap; }
+      node.position({ x: x * stretchX, y: y * stretchY });
+    });
+  }
+
+  // Several components: packed in rows, tallest first (ties in the given order), each keeping its own
+  // arrangement. Several row widths are tried and the one whose result has the shape nearest to the
+  // window's is kept.
+  function shelfPack(items, rowWidth) {
+    var x = 0;
+    var y = 0;
+    var rowHeight = 0;
+    var width = 0;
+    var places = items.map(function (item) {
+      if (x > 0 && x + item.w > rowWidth) { x = 0; y += rowHeight; rowHeight = 0; }
+      var place = { x: x, y: y };
+      x += item.w;
+      width = Math.max(width, x);
+      rowHeight = Math.max(rowHeight, item.h);
+      return place;
+    });
+    return { places: places, w: width, h: y + rowHeight };
+  }
+
+  function packComponents(parts) {
+    var items = parts.map(function (part, index) {
+      var box = part.nodes().boundingBox({ includeLabels: false, includeOverlays: false });
+      return { part: part, index: index, box: box,
+        w: Math.max(box.w, 1) + FORCE_COMPONENT_GAP, h: Math.max(box.h, 1) + FORCE_COMPONENT_GAP };
+    });
+    items.sort(function (a, b) { return b.h - a.h || a.index - b.index; });
+    var area = 0;
+    var widest = 0;
+    items.forEach(function (item) { area += item.w * item.h; widest = Math.max(widest, item.w); });
+    var target = windowShape();
+    var best = null;
+    var bestCost = Infinity;
+    for (var step = 0; step <= 30; step += 1) {
+      var packed = shelfPack(items, Math.max(widest, Math.sqrt(area * target) * (0.7 + step * 0.05)));
+      var cost = Math.abs(Math.log((packed.w / packed.h) / target)) + 0.1 * Math.log(packed.w * packed.h / area);
+      if (cost < bestCost - 1e-9) { bestCost = cost; best = packed; }
+    }
+    items.forEach(function (item, position) {
+      var dx = best.places[position].x - item.box.x1;
+      var dy = best.places[position].y - item.box.y1;
+      item.part.nodes().forEach(function (node) {
+        var at = node.position();
+        node.position({ x: at.x + dx, y: at.y + dy });
+      });
+    });
+  }
+
+  function firstId(part) {
+    var smallest = null;
+    part.nodes().forEach(function (node) { if (smallest === null || node.id() < smallest) { smallest = node.id(); } });
+    return smallest;
+  }
+
+  function runForceLayout(shown) {
+    var nodes = shown.nodes();
+    var partOfEdges = [];
+    shown.edges().forEach(function (edge) {
+      if (partOfType[edge.data('type')]) {
+        partOfEdges.push({ id: edge.id(), source: edge.source().id(), target: edge.target().id() });
+      }
+    });
+    var start = seededStart(nodes.map(function (node) { return node.id(); }), partOfEdges, FORCE_SEED);
+    var pulled = shown.filter(function (item) { return item.isNode() || !headerType[item.data('type')]; });
+    var parts = pulled.components().map(function (part) { return { part: part, size: part.nodes().length, first: firstId(part) }; });
+    parts.sort(function (a, b) { return b.size - a.size || (a.first < b.first ? -1 : a.first > b.first ? 1 : 0); });
+    var original = Math.random;
+    Math.random = seededGenerator(FORCE_SEED + 1);
+    try {
+      cy.batch(function () { nodes.forEach(function (node) { node.position(start[node.id()]); }); });
+      parts.forEach(function (entry) {
+        if (entry.size > 1) { entry.part.layout(forceOptions()).run(); }
+      });
+    } finally {
+      Math.random = original;
+    }
+    cy.batch(function () {
+      parts.forEach(function (entry) {
+        if (entry.size > 1) { turnToWindow(entry.part.nodes(), parts.length === 1 ? FORCE_MAX_STRETCH : 1); }
+      });
+      if (parts.length > 1) { packComponents(parts.map(function (entry) { return entry.part; })); }
+    });
+  }
+
+  // A layered layout of a star-shaped or very branching graph is one tall column (or one long row).
+  // Make the drawing fill the window. The drawing is cut along its long side into some strips of equal
+  // length that are put side by side (the order inside a strip, and so the ranks, are kept), and then
+  // stretched along the short side by at most MAX_STRETCH (distances only grow, so nothing overlaps).
+  // The strip count is the smallest one that brings the aspect ratio nearest to the window's. Pure
+  // function of the positions and the window size, so the result is deterministic.
+  var MAX_STRETCH = 2.5;
+  var STRIP_GAP = 90;
+
+  function aspectAfter(width, height, tall, count) {
+    if (tall) { return (width * count + STRIP_GAP * (count - 1)) / (height / count); }
+    return (width / count) / (height * count + STRIP_GAP * (count - 1));
+  }
+
+  function foldToWindow(nodes) {
+    var box = nodes.boundingBox({ includeLabels: false, includeOverlays: false });
+    var width = Math.max(box.w, 1);
+    var height = Math.max(box.h, 1);
+    var target = Math.max(cy.width(), 1) / Math.max(cy.height(), 1);
+    var tall = width / height < target;
+    var strips = 1;
+    var bestCost = Infinity;
+    var limit = Math.ceil(Math.sqrt(nodes.length)) + 1;
+    for (var count = 1; count <= limit; count += 1) {
+      var shape = aspectAfter(width, height, tall, count);
+      var reached = tall ? Math.min(target, shape * MAX_STRETCH) : Math.max(target, shape / MAX_STRETCH);
+      var cost = Math.abs(Math.log(reached / target));
+      if (cost + 0.05 < bestCost) { bestCost = cost; strips = count; }
+    }
+    var stretch = 1;
+    var folded = aspectAfter(width, height, tall, strips);
+    if (tall && folded < target) { stretch = Math.min(MAX_STRETCH, target / folded); }
+    if (!tall && folded > target) { stretch = Math.min(MAX_STRETCH, folded / target); }
+    cy.batch(function () {
+      nodes.forEach(function (node) {
+        var position = node.position();
+        var x = position.x - box.x1;
+        var y = position.y - box.y1;
+        if (tall) {
+          var strip = Math.min(strips - 1, Math.floor(y / (height / strips)));
+          x += strip * (width + STRIP_GAP);
+          y -= strip * (height / strips);
+          x *= stretch;
+        } else {
+          var row = Math.min(strips - 1, Math.floor(x / (width / strips)));
+          x -= row * (width / strips);
+          y += row * (height + STRIP_GAP);
+          y *= stretch;
+        }
+        node.position({ x: x, y: y });
+      });
+    });
+  }
+
+  function runLayout() {
+    var name = document.getElementById('layout').value;
+    var shown = visibleElements();
+    var count = shown.nodes().length;
+    if (count === 0) { statusBox.textContent = 'No visible nodes'; return; }
+    statusBox.textContent = 'Arranging ' + plural(count, 'node', 'nodes');
+    window.setTimeout(function () {
+      try {
+        // In the clustered view the header-level compositions do not take part in the layout and would
+        // fan out from the model node across the drawing, so they are drawn faintly there.
+        cy.batch(function () {
+          cy.edges().forEach(function (edge) { edge.toggleClass('faint', name === 'force' && !!headerType[edge.data('type')]); });
+        });
+        var began = window.performance.now();
+        if (name === 'force') {
+          runForceLayout(shown);
+        } else {
+          shown.layout(layoutOptions(name, count)).run();
+        }
+        if (name === 'dagre') { foldToWindow(shown.nodes()); }
+        document.body.setAttribute('data-arrange-ms', String(Math.round(window.performance.now() - began)));
+        cy.fit(shown, 40);
+        refreshMarks();       // the marks follow the zoom, so fit once more with them in place
+        cy.fit(shown, 40);
+        refreshMarks();
+        statusBox.textContent = plural(count, 'node', 'nodes') + ' arranged';
+      } catch (error) {
+        fail(error.message);
+      }
+    }, 20);
+  }
+
+  // ---------------------------------------------------------------------------------- summary
+
+  function updateSummary() {
+    var nodes = cy.nodes().not('.hidden').length;
+    var edges = cy.edges().not('.hidden').length;
+    var highlighted = cy.elements().filter(function (item) { return item.data('sev') !== ''; }).length;
+    document.getElementById('summary').textContent = nodes + ' of ' + plural(meta.shownNodeCount, 'node', 'nodes') +
+      ' and ' + edges + ' of ' + plural(meta.shownEdgeCount, 'edge', 'edges') + ' visible; ' +
+      plural(meta.findingCount, 'finding', 'findings') + ', ' +
+      plural(highlighted, 'element', 'elements') + ' highlighted';
+  }
+
+  function updateStatistics() {
+    var box = document.getElementById('stats');
+    clear(box);
+    var shown = visibleElements();
+    var parts = shown.components();
+    var sizes = parts.map(function (part, index) { return { index: index, size: part.nodes().length }; });
+    sizes.sort(function (a, b) { return b.size - a.size || a.index - b.index; });
+    var isolated = sizes.filter(function (s) { return s.size === 1; }).length;
+    box.appendChild(tableOf([
+      ['Visible nodes', shown.nodes().length],
+      ['Visible edges', shown.edges().length],
+      ['Components', parts.length],
+      ['Isolated nodes', isolated],
+      ['Largest component', sizes.length ? sizes[0].size : 0]
+    ]));
+    var list = el('ul', { 'class': 'results' });
+    sizes.slice(0, 6).forEach(function (entry) {
+      var button = el('button', { type: 'button', text: plural(entry.size, 'node', 'nodes') + ': show' });
+      button.addEventListener('click', function () {
+        cy.elements().unselect();
+        cy.fit(parts[entry.index], 40);
+      });
+      list.appendChild(el('li', {}, [button]));
+    });
+    box.appendChild(el('div', { 'class': 'subhead', text: 'Largest components' }));
+    box.appendChild(list);
+  }
+
+  // ----------------------------------------------------------------------------- the left panel
+
+  function buildFilters() {
+    var severityBox = document.getElementById('severity-filters');
+    var severityCounts = countBy(data.findings, function (f) { return f.severity; });
+    SEVERITIES.forEach(function (severity) {
+      severityBox.appendChild(checkRow('sev-' + severity, glyph(severity), severity,
+        severityCounts[severity] || 0, true, function (on) { state.severities[severity] = on; applyAll(); }));
+    });
+    var ruleBox = document.getElementById('rule-filters');
+    if (!ruleNames.length) { ruleBox.appendChild(el('div', { 'class': 'muted', text: 'No findings in this graph.' })); }
+    ruleNames.forEach(function (rule, index) {
+      ruleBox.appendChild(checkRow('rule-' + index, null, rule, ruleCounts[rule], true,
+        function (on) { state.rules[rule] = on; applyAll(); }));
+    });
+    function setAllRules(on) {
+      ruleNames.forEach(function (rule, index) {
+        state.rules[rule] = on;
+        document.getElementById('rule-' + index).checked = on;
+      });
+      applyAll();
+    }
+    document.getElementById('rules-all').addEventListener('click', function () { setAllRules(true); });
+    document.getElementById('rules-none').addEventListener('click', function () { setAllRules(false); });
+    document.getElementById('show-heuristic').addEventListener('change', function (event) {
+      state.showHeuristic = event.target.checked; applyAll();
+    });
+    document.getElementById('findings-only').addEventListener('change', function (event) {
+      state.findingsOnly = event.target.checked; applyAll(); runLayout();
+    });
+
+    var classCounts = countBy(data.nodes, function (n) { return n.label; });
+    var classBox = document.getElementById('class-filters');
+    classNames.forEach(function (name, index) {
+      var swatch = el('span', { 'class': 'swatch' });
+      swatch.style.backgroundColor = style.classColours[name];
+      classBox.appendChild(checkRow('cls-' + index, swatch, name, classCounts[name], true,
+        function (on) { state.hiddenClasses[name] = !on; applyVisibility(); }));
+    });
+    var typeCounts = countBy(data.edges, function (e) { return e.type; });
+    var typeBox = document.getElementById('type-filters');
+    typeNames.forEach(function (name, index) {
+      var sample = data.edges.filter(function (e) { return e.type === name; })[0];
+      var note = el('span', { 'class': 'muted', text: sample.directed ? ' directed' : ' undirected' });
+      var row = checkRow('type-' + index, null, name, typeCounts[name], true,
+        function (on) { state.hiddenTypes[name] = !on; applyVisibility(); });
+      row.querySelector('.name').parentNode.appendChild(note);
+      typeBox.appendChild(row);
+    });
+
+    document.getElementById('connected-only').addEventListener('change', function (event) {
+      state.connectedOnly = event.target.checked; applyVisibility();
+    });
+    document.getElementById('layout').addEventListener('change', runLayout);
+    document.getElementById('relayout').addEventListener('click', runLayout);
+    document.getElementById('fit').addEventListener('click', function () { cy.fit(visibleElements(), 30); });
+  }
+
+  // -------------------------------------------------------------------------------------- search
+
+  function searchText(node) {
+    var record = nodeById[node.id()];
+    var tag = record.properties && record.properties.tagName ? record.properties.tagName : '';
+    return [record.displayName, tag, record.label, record.iri].join('\n').toLowerCase();
+  }
+
+  function focusNode(id) {
+    var node = cy.getElementById(id);
+    if (!node.length) { return; }
+    if (node.hasClass('hidden')) {
+      statusBox.textContent = 'That node is hidden by a filter';
+      return;
+    }
+    cy.elements().unselect();
+    node.select();
+    cy.animate({ center: { eles: node }, zoom: Math.max(cy.zoom(), 1) }, { duration: 0 });
+    showSelection(node);
+  }
+
+  function runSearch() {
+    var query = document.getElementById('search').value.trim().toLowerCase();
+    var list = document.getElementById('search-results');
+    clear(list);
+    cy.nodes().removeClass('match');
+    var count = document.getElementById('search-count');
+    if (!query) { count.textContent = ''; return; }
+    var matches = cy.nodes().filter(function (node) { return searchText(node).indexOf(query) >= 0; });
+    matches.addClass('match');
+    count.textContent = matches.length + ' match' + (matches.length === 1 ? '' : 'es');
+    matches.slice(0, 30).forEach(function (node) {
+      var button = el('button', { type: 'button', text: node.data('name') + ' (' + node.data('cls') + ')' });
+      button.addEventListener('click', function () { focusNode(node.id()); });
+      list.appendChild(el('li', {}, [button]));
+    });
+  }
+
+  function buildSearch() {
+    var input = document.getElementById('search');
+    input.addEventListener('input', runSearch);
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        var first = cy.nodes('.match').not('.hidden')[0];
+        if (first) { focusNode(first.id()); }
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------------ details panel
+
+  function findingBlock(finding) {
+    var heuristic = finding.kind === 'heuristic';
+    var head = el('div', { 'class': 'head' }, [
+      glyph(finding.severity), el('strong', { text: finding.severity }),
+      el('span', { 'class': 'rule', text: finding.ruleId }),
+      el('span', { 'class': 'badge' + (heuristic ? ' heuristic' : ''), text: finding.kind || 'reserved' })
+    ]);
+    var block = el('div', { 'class': 'finding' }, [head, el('div', { text: finding.message })]);
+    if (heuristic) {
+      block.appendChild(el('div', { 'class': 'muted',
+        text: 'Heuristic: an observation about the file, not a proven violation.' }));
+    }
+    var where = finding.location.file + (finding.location.line ? ':' + finding.location.line : '');
+    block.appendChild(el('div', { 'class': 'muted', text: where }));
+    return block;
+  }
+
+  function pathButtons(node) {
+    var from = el('button', { type: 'button', text: 'Path starts here' });
+    from.addEventListener('click', function () { setPathEnd('pathFrom', node.id()); });
+    var to = el('button', { type: 'button', text: 'Path ends here' });
+    to.addEventListener('click', function () { setPathEnd('pathTo', node.id()); });
+    var around = el('button', { type: 'button', text: 'Show neighbourhood' });
+    around.addEventListener('click', function () { showNeighbourhood(); });
+    return el('div', {}, [from, to, around]);
+  }
+
+  function showSelection(item) {
+    var panel = document.getElementById('panel-selection');
+    clear(panel);
+    state.selected = item.id();
+    var isNode = item.isNode();
+    var record = isNode ? nodeById[item.id()] : edgeById[item.id()];
+    document.getElementById('neighbourhood').disabled = !isNode;
+    if (isNode) {
+      var tag = record.properties && record.properties.tagName;
+      panel.appendChild(el('h2', { text: record.displayName }));
+      var rows = [['Class', record.label]];
+      if (record.dexpiClass) { rows.push(['DEXPI class', record.dexpiClass]); }
+      if (record.dexpiClassUri) { rows.push(['DEXPI class address', record.dexpiClassUri]); }
+      rows.push(['Tag', tag || 'none'], ['Identifier', record.iri]);
+      panel.appendChild(tableOf(rows));
+      panel.appendChild(pathButtons(item));
+    } else {
+      panel.appendChild(el('h2', { text: record.type + ' (edge)' }));
+      var source = nodeById[record.source];
+      var target = nodeById[record.target];
+      panel.appendChild(tableOf([
+        ['Type', record.type],
+        ['From', source ? source.displayName : record.source],
+        ['To', target ? target.displayName : record.target],
+        ['Directed', record.directed ? 'yes (arrow)' : 'no'],
+        ['Origin', record.origin === 'inferred' ? 'inferred by the analyser (dashed)' : 'declared in the file'],
+        ['Identifier', record.iri]
+      ]));
+    }
+    var attached = (record.findingIds || []).map(function (id) { return findingsById[id]; });
+    panel.appendChild(el('h3', { text: 'Findings (' + attached.length + ')' }));
+    if (!attached.length) { panel.appendChild(el('div', { 'class': 'muted', text: 'None attached.' })); }
+    attached.forEach(function (finding) { panel.appendChild(findingBlock(finding)); });
+    var props = objectPairs(record.properties).filter(function (pair) { return pair[0] !== 'genericAttributes'; });
+    if (props.length) { panel.appendChild(el('h3', { text: 'Properties' })); panel.appendChild(tableOf(props)); }
+    var attributes = record.properties && record.properties.genericAttributes !== undefined
+      ? attributeTable(String(record.properties.genericAttributes)) : null;
+    if (attributes) { panel.appendChild(el('h3', { text: 'Generic attributes' })); panel.appendChild(attributes); }
+    else if (record.properties && record.properties.genericAttributes !== undefined) {
+      panel.appendChild(el('h3', { text: 'Generic attributes' }));
+      panel.appendChild(tableOf([['genericAttributes', record.properties.genericAttributes]]));
+    }
+    panel.appendChild(el('h3', { text: 'Provenance' }));
+    panel.appendChild(tableOf(objectPairs(record.provenance)));
+    selectTab('selection');
+  }
+
+  function showNothing() {
+    var panel = document.getElementById('panel-selection');
+    clear(panel);
+    state.selected = null;
+    document.getElementById('neighbourhood').disabled = true;
+    panel.appendChild(el('p', { 'class': 'muted',
+      text: 'Select a node or an edge to see its class, name, tag, provenance and the findings attached to it.' }));
+  }
+
+  function renderFindingsPanel() {
+    var panel = document.getElementById('panel-findings');
+    clear(panel);
+    var order = {};
+    SEVERITIES.forEach(function (s, i) { order[s] = i; });
+    var list = data.findings.slice().sort(function (a, b) {
+      return order[a.severity] - order[b.severity] || (a.ruleId < b.ruleId ? -1 : a.ruleId > b.ruleId ? 1 : 0) ||
+        (a.findingId < b.findingId ? -1 : 1);
+    }).filter(function (finding) { return activeFindings([finding.findingId]).length > 0; });
+    panel.appendChild(el('p', { 'class': 'muted', text: list.length + ' of ' + data.findings.length +
+      (data.findings.length === 1 ? ' finding matches' : ' findings match') + ' the filters. ' +
+      meta.undrawnFindingCount + (meta.undrawnFindingCount === 1 ? ' has' : ' have') +
+      ' no node or edge in this graph.' }));
+    list.slice(0, 300).forEach(function (finding) {
+      var block = findingBlock(finding);
+      var iri = finding.location.iri;
+      if (iri && cy.getElementById(iri).length) {
+        var button = el('button', { type: 'button', 'class': 'link', text: 'Show on the graph' });
+        button.addEventListener('click', function () {
+          var item = cy.getElementById(iri);
+          if (item.isNode()) { focusNode(iri); } else { cy.elements().unselect(); item.select(); showSelection(item); }
+        });
+        block.appendChild(button);
+      } else {
+        block.appendChild(el('div', { 'class': 'undrawn', text: 'Not drawn: this finding has no node or edge.' }));
+      }
+      panel.appendChild(block);
+    });
+    if (list.length > 300) {
+      panel.appendChild(el('p', { 'class': 'muted', text: 'Only the first 300 are listed. Use the filters.' }));
+    }
+  }
+
+  function selectTab(name) {
+    ['selection', 'findings'].forEach(function (tab) {
+      document.getElementById('tab-' + tab).setAttribute('aria-selected', String(tab === name));
+      document.getElementById('panel-' + tab).hidden = tab !== name;
+    });
+  }
+
+  // ------------------------------------------------------------------------ neighbourhood, path
+
+  function showNeighbourhood() {
+    if (!state.selected || !nodeById[state.selected]) { return; }
+    var depth = Math.max(1, Math.min(8, parseInt(document.getElementById('depth').value, 10) || 1));
+    state.neighbourhood = neighbourhoodOf(state.selected, depth);
+    document.getElementById('neighbourhood-reset').disabled = false;
+    document.getElementById('neighbourhood-status').textContent = 'Showing nodes within ' + depth +
+      ' step(s) of ' + nodeById[state.selected].displayName + '.';
+    applyVisibility();
+    runLayout();
+  }
+
+  function resetNeighbourhood() {
+    state.neighbourhood = null;
+    document.getElementById('neighbourhood-reset').disabled = true;
+    document.getElementById('neighbourhood-status').textContent = '';
+    applyVisibility();
+    runLayout();
+  }
+
+  function setPathEnd(which, id) {
+    state[which] = id;
+    document.getElementById(which === 'pathFrom' ? 'path-from' : 'path-to').textContent = nodeById[id].displayName;
+    document.getElementById('path-find').disabled = !(state.pathFrom && state.pathTo);
+  }
+
+  function clearPath() {
+    cy.elements().removeClass('dim').removeClass('onpath');
+    clear(document.getElementById('path-steps'));
+    document.getElementById('path-result').textContent = '';
+  }
+
+  function findPath() {
+    clearPath();
+    var follow = document.getElementById('path-directed').checked;
+    var start = state.pathFrom;
+    var goal = state.pathTo;
+    var previous = {};
+    previous[start] = null;
+    var queue = [start];
+    var cursor = 0;
+    while (cursor < queue.length && !(goal in previous)) {
+      var current = cy.getElementById(queue[cursor]);
+      cursor += 1;
+      current.connectedEdges().not('.hidden').forEach(function (edge) {
+        var forward = edge.source().id() === current.id();
+        if (follow && edge.data('directed') && !forward) { return; }
+        var other = forward ? edge.target() : edge.source();
+        if (other.hasClass('hidden') || other.id() in previous) { return; }
+        previous[other.id()] = { node: current.id(), edge: edge.id() };
+        queue.push(other.id());
+      });
+    }
+    var result = document.getElementById('path-result');
+    if (!(goal in previous)) {
+      result.textContent = 'No path between these nodes in the visible graph' +
+        (follow ? ' when directions are followed.' : '.');
+      return;
+    }
+    var nodeIds = [goal];
+    var edgeIds = [];
+    for (var step = previous[goal]; step; step = previous[step.node]) {
+      edgeIds.push(step.edge);
+      nodeIds.push(step.node);
+    }
+    nodeIds.reverse();
+    cy.elements().addClass('dim');
+    var onPath = cy.collection();
+    nodeIds.forEach(function (id) { onPath = onPath.union(cy.getElementById(id)); });
+    edgeIds.forEach(function (id) { onPath = onPath.union(cy.getElementById(id)); });
+    onPath.removeClass('dim').addClass('onpath');
+    result.textContent = 'Shortest path: ' + plural(nodeIds.length, 'node', 'nodes') + ', ' + plural(edgeIds.length, 'edge', 'edges') + '.';
+    var steps = document.getElementById('path-steps');
+    nodeIds.forEach(function (id) {
+      var button = el('button', { type: 'button', text: nodeById[id].displayName });
+      button.addEventListener('click', function () { focusNode(id); });
+      steps.appendChild(el('li', {}, [button]));
+    });
+    cy.fit(onPath, 60);
+  }
+
+  function buildFocus() {
+    document.getElementById('neighbourhood').addEventListener('click', showNeighbourhood);
+    document.getElementById('neighbourhood-reset').addEventListener('click', resetNeighbourhood);
+    document.getElementById('path-find').addEventListener('click', findPath);
+    document.getElementById('path-clear').addEventListener('click', function () {
+      clearPath();
+      state.pathFrom = null; state.pathTo = null;
+      document.getElementById('path-from').textContent = 'not set';
+      document.getElementById('path-to').textContent = 'not set';
+      document.getElementById('path-find').disabled = true;
+    });
+  }
+
+  // ---------------------------------------------------------------------------------- start up
+
+  // The address fragment holds key=value pairs joined by "&": node=<node identifier> (as written by
+  // report.html, percent-encoded) and layout=dagre or layout=force.
+  function hashValue(key) {
+    var parts = window.location.hash.replace(/^#/, '').split('&');
+    for (var i = 0; i < parts.length; i += 1) {
+      var cut = parts[i].indexOf('=');
+      if (cut > 0 && parts[i].slice(0, cut) === key) {
+        try { return decodeURIComponent(parts[i].slice(cut + 1)); } catch (error) { return null; }
+      }
+    }
+    return null;
+  }
+
+  function hashTarget() { return hashValue('node'); }
+
+  function layoutFromHash() {
+    var wanted = hashValue('layout');
+    if (wanted === 'force' || wanted === 'dagre') { document.getElementById('layout').value = wanted; }
+  }
+
+  function selectFromHash() {
+    var id = hashTarget();
+    if (id && cy.getElementById(id).length) { focusNode(id); }
+  }
+
+  document.getElementById('graph-title').textContent = meta.title;
+  document.title = 'Graph: ' + meta.title;
+  if (meta.reportHref) {
+    var link = document.getElementById('report-link');
+    link.setAttribute('href', meta.reportHref);
+    link.hidden = false;
+  }
+  buildFilters();
+  buildSearch();
+  buildFocus();
+
+  cy.on('tap', 'node, edge', function (event) { showSelection(event.target); });
+  cy.on('tap', function (event) {
+    if (event.target === cy) { cy.elements().unselect(); showNothing(); }
+  });
+  document.getElementById('tab-selection').addEventListener('click', function () { selectTab('selection'); });
+  document.getElementById('tab-findings').addEventListener('click', function () { selectTab('findings'); });
+  window.addEventListener('hashchange', function () {
+    var before = document.getElementById('layout').value;
+    layoutFromHash();
+    if (document.getElementById('layout').value !== before) { runLayoutThenSelect(); } else { selectFromHash(); }
+  });
+  cy.on('zoom', queueMarks);
+  cy.on('pan zoom resize position', queueMarkLabels);
+  var hint = document.getElementById('hint');
+  if (hint && !hint.hidden) {
+    document.getElementById('hint-findings').addEventListener('click', function () {
+      var box = document.getElementById('findings-only');
+      box.checked = true;
+      state.findingsOnly = true;
+      applyAll();
+      runLayout();
+      hint.hidden = true;
+    });
+    document.getElementById('hint-close').addEventListener('click', function () { hint.hidden = true; });
+  }
+
+  applyAll();
+  selectTab('selection');
+  layoutFromHash();
+  runLayoutThenSelect();
+
+  function runLayoutThenSelect() {
+    runLayout();
+    window.setTimeout(function () {
+      selectFromHash();
+      if (document.body.getAttribute('data-ready') !== 'error') {
+        document.body.setAttribute('data-ready', 'true');
+      }
+    }, 60);
+  }
+}());

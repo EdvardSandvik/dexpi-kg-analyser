@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-001",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The class name 'bad_class' does not matc"
+    }
+  ]
+}

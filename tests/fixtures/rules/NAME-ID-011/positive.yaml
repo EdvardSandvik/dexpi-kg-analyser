@@ -1,0 +1,7 @@
+comment: Nozzle has both blocks; the new class has neither
+replace:
+  classes:
+    - {name: Nozzle, internal: {reason: fixture}}
+add:
+  classes:
+    - {name: GoodThing, label: good thing, definition: "A good thing is a thing that is good", abstract: false}

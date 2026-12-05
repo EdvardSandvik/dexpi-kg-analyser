@@ -1,0 +1,4 @@
+comment: the definition of Nozzle follows the pattern
+replace:
+  classes:
+    - {name: Nozzle, definition: "A nozzle is a piping node owner that has an opening"}

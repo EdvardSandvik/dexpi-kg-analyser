@@ -1,0 +1,18 @@
+{
+  "comment": "Rule fixture META-FAIR-005, positive: no OriginatingSystemVersion.",
+  "sourceFile": "META-FAIR-005/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://example.org/fixture/n1",
+      "label": "DexpiModel",
+      "xpath": "/PlantModel[1]",
+      "elementId": "PlantModel-1",
+      "line": 2,
+      "properties": {
+        "originatingSystemVendor": "Acme"
+      }
+    }
+  ],
+  "edges": []
+}

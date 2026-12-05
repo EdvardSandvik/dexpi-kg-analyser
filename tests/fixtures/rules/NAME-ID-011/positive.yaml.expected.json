@@ -1,0 +1,13 @@
+{
+  "ruleId": "NAME-ID-011",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The class GoodThing has neither a dexpi "
+    },
+    {
+      "file": "run:",
+      "messageContains": "The class Nozzle has both a dexpi block "
+    }
+  ]
+}

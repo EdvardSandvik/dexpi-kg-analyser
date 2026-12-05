@@ -1,0 +1,9 @@
+{
+  "ruleId": "NAME-ID-003",
+  "findings": [
+    {
+      "file": "run:",
+      "messageContains": "The relationship HAS_NOZZLE has rdf_name"
+    }
+  ]
+}

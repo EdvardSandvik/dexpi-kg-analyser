@@ -1,0 +1,37 @@
+{
+  "comment": "valid instrument numbers; the equipment tag name is out of scope",
+  "sourceFile": "NAME-ID-019/negative.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n1",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]",
+      "line": 6,
+      "elementId": "F-1",
+      "properties": {
+        "processInstrumentationFunctionNumber": "FT 101A"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n2",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[2]",
+      "line": 7,
+      "elementId": "F-2",
+      "properties": {
+        "processInstrumentationFunctionNumber": "10-PAH-5A"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n3",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[3]",
+      "line": 8,
+      "elementId": "E-3",
+      "properties": {
+        "tagName": "not a tag at all"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comment": "n1 is longer than 20 characters; n2 carries a query string",
+  "sourceFile": "NAME-ID-016/positive.kg.json",
+  "dexpiVersion": "1.4",
+  "nodes": [
+    {
+      "iri": "https://ex.org/id/n1abcdefgh",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 6,
+      "elementId": "E-1"
+    },
+    {
+      "iri": "https://ex.org/?q=1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "line": 7,
+      "elementId": "E-2"
+    }
+  ]
+}

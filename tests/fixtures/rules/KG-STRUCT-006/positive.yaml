@@ -1,0 +1,11 @@
+comment: >-
+  Rule fixture KG-STRUCT-006, positive. The three classes of the schema that have two parents get one
+  parent; the new class TwoParents has two (the rule is disabled by default; the harness switches it on).
+replace:
+  classes:
+    - {name: PipingComponent, parents: [PipingNetworkSegmentItem]}
+    - {name: PipeOffPageConnector, parents: [PipingNetworkSegmentItem]}
+    - {name: PropertyBreak, parents: [PipingNetworkSegmentItem]}
+add:
+  classes:
+    - {name: TwoParents, label: twoparents, definition: "A twoparents is a thing for a fixture", abstract: false, parents: [Equipment, Nozzle]}

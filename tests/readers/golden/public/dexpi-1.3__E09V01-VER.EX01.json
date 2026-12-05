@@ -1,0 +1,102 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.3.1",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [],
+    "exportDate": "2019-07-08",
+    "exportTime": "03:02:01",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "P&ID Toolbox",
+    "originatingSystemVendor": "pnb plants & bytes GmbH, Aachen, Germany",
+    "originatingSystemVersion": "0.9",
+    "plantItems": [
+      "id:Tank-1"
+    ],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 2,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.1.1",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.3",
+    "documentKey": "public/dexpi-1.3/E09V01-VER.EX01.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "861ff607e401ed84f3c9e54fa3ed3985d878fa087c1d50125360573185007f66",
+    "sourceFile": "public/dexpi-1.3/E09V01-VER.EX01.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "associations": [],
+      "chambers": [],
+      "componentName": null,
+      "contained": [],
+      "dexpiClass": "Tank",
+      "dexpiClassUri": "http://data.posccaesar.org/rdl/RDS445139",
+      "genericAttributes": [
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/CylinderLength",
+          "format": "double",
+          "name": "CylinderLength",
+          "set": "DexpiAttributes",
+          "units": "Metre",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1332674",
+          "value": "2"
+        },
+        {
+          "attributeUri": "http://data.posccaesar.org/rdl/RDS2181987301",
+          "format": "string",
+          "language": "en",
+          "name": "EquipmentDescriptionAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "Vessel"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/NominalCapacity(Volume)",
+          "format": "double",
+          "name": "NominalCapacity(Volume)",
+          "set": "DexpiAttributes",
+          "units": "MetreCubed",
+          "unitsUri": "http://data.posccaesar.org/rdl/RDS1349099",
+          "value": "7.2"
+        },
+        {
+          "attributeUri": "http://sandbox.dexpi.org/rdl/TagNameAssignmentClass",
+          "format": "string",
+          "name": "TagNameAssignmentClass",
+          "set": "DexpiAttributes",
+          "value": "T-9"
+        }
+      ],
+      "key": "id:Tank-1",
+      "kind": "Equipment",
+      "nozzles": [],
+      "persistentIdentifier": null,
+      "persistentIdentifierContext": null,
+      "provenance": {
+        "elementId": "Tank-1",
+        "elementType": "Equipment",
+        "line": 6,
+        "xpath": "/PlantModel[1]/Equipment[1]"
+      },
+      "subEquipment": [],
+      "tagName": "T-9",
+      "tagNamePrefix": null,
+      "tagNameSequenceNumber": null,
+      "tagNameSuffix": null
+    }
+  ],
+  "inferredRelationships": []
+}

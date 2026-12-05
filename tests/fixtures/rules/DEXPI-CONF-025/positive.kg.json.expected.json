@@ -1,0 +1,20 @@
+{
+  "ruleId": "DEXPI-CONF-025",
+  "findings": [
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@FromNode",
+      "messageContains": "has 'signal'"
+    },
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode",
+      "messageContains": "has no Type"
+    },
+    {
+      "line": 21,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[2]/Connection[1]/@FromNode",
+      "messageContains": "is not a node (HAS_NODE)"
+    }
+  ]
+}

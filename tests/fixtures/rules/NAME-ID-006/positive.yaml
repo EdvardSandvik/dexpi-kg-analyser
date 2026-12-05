@@ -1,0 +1,4 @@
+comment: the new class has the label of Nozzle in capitals
+add:
+  classes:
+    - {name: NozzleCopy, label: "NOZZLE", definition: "A thing is an object that exists for the fixture", abstract: false, internal: {reason: fixture}}

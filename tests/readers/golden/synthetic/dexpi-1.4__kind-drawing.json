@@ -1,0 +1,58 @@
+{
+  "dexpiModel": {
+    "application": "Dexpi",
+    "applicationVersion": "1.4",
+    "companyName": null,
+    "discipline": "PID",
+    "drawings": [
+      "/PlantModel[1]/Drawing[1]"
+    ],
+    "exportDate": "2026-10-08",
+    "exportTime": "12:00:00",
+    "is3d": "no",
+    "key": "/PlantModel[1]",
+    "kind": "DexpiModel",
+    "metadata": [],
+    "originatingSystem": "Hand-written synthetic fixture",
+    "originatingSystemVendor": "dexpi-kg-analyser tests",
+    "originatingSystemVersion": "1.0",
+    "plantItems": [],
+    "projectCode": null,
+    "projectName": null,
+    "provenance": {
+      "elementId": null,
+      "elementType": "PlantModel",
+      "line": 3,
+      "xpath": "/PlantModel[1]"
+    },
+    "schemaVersion": "4.2",
+    "units": "mm"
+  },
+  "document": {
+    "dexpiVersion": "1.4",
+    "documentKey": "synthetic/dexpi-1.4/kind-drawing.xml",
+    "fileFormat": "proteusXml",
+    "kind": "DocumentProvenance",
+    "sha256": "a6c1836fb7a32fa146751fadb1be056d8b3a1d29a2382153e57557967a3f48eb",
+    "sourceFile": "synthetic/dexpi-1.4/kind-drawing.xml"
+  },
+  "dumpFormatVersion": 1,
+  "entities": [
+    {
+      "drawingName": "Synthetic sheet 1",
+      "drawingRevision": null,
+      "drawingTitle": "Synthetic plant",
+      "drawingType": "PID",
+      "genericAttributes": [],
+      "key": "/PlantModel[1]/Drawing[1]",
+      "kind": "Drawing",
+      "provenance": {
+        "elementId": null,
+        "elementType": "Drawing",
+        "line": 7,
+        "xpath": "/PlantModel[1]/Drawing[1]"
+      }
+    }
+  ],
+  "inferredRelationships": []
+}
