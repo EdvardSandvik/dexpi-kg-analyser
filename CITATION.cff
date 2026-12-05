@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "dexpi-kg-analyser: a knowledge graph analyser for DEXPI P&ID files"
+type: software
+authors:
+  - family-names: Sandvik
+    given-names: Edvard
+    affiliation: Norwegian University of Science and Technology (NTNU)
+version: 1.1.0
+date-released: "2026-12-05"
+license: Apache-2.0
+repository-code: "https://github.com/EdvardSandvik/dexpi-kg-analyser"
+keywords:
+  - DEXPI
+  - P&ID
+  - knowledge graph
+  - Proteus XML
+  - data quality
