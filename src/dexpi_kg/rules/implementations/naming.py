@@ -593,9 +593,42 @@ def dexpi_id_is_the_identity(ctx: RuleContext) -> Iterator[Violation]:
                 break
 
 
+#: The letter-code parts of a process instrumentation function, in tag order:
+#: the function category and the additional functions (spec13 9.22.9 and 9.22.12; spec14 9.23.9
+#: and 9.23.12). The modifier (spec14 9.23.10) is not in the knowledge graph.
+_FUNCTION_LETTERS: tuple[str, ...] = (
+    "processInstrumentationFunctionCategory",
+    "processInstrumentationFunctions",
+)
+_FUNCTION_NUMBER = "processInstrumentationFunctionNumber"
+
+
+def _function_tag(properties: Mapping[str, object]) -> tuple[str, dict[str, str]]:
+    """The whole tag of a process instrumentation function and the parts it is made of.
+
+    The tag is category, functions and number written together without a separator, because
+    DEXPI stores the parts apart and no separator. A number that already starts with the letter
+    code is taken as the whole tag.
+    """
+    parts = {
+        name: str(properties[name])
+        for name in (*_FUNCTION_LETTERS, _FUNCTION_NUMBER)
+        if properties.get(name) not in (None, "")
+    }
+    letters = "".join(parts.get(name, "") for name in _FUNCTION_LETTERS)
+    number = parts.get(_FUNCTION_NUMBER, "")
+    if letters and number.startswith(letters):
+        return number, parts
+    return letters + number, parts
+
+
 @register("NAME-ID-019")
 def tag_matches_pattern(ctx: RuleContext) -> Iterator[Violation]:
-    """Values of the scope properties that do not fully match the configured tag pattern."""
+    """Tags of the scope properties that do not fully match the configured tag pattern.
+
+    For ``processInstrumentationFunctionNumber`` the whole tag is tested (category, functions
+    and number, see :func:`_function_tag`); any other scope property is tested as it is.
+    """
     graph = _graph(ctx)
     if graph is None:
         return
@@ -608,12 +641,21 @@ def tag_matches_pattern(ctx: RuleContext) -> Iterator[Violation]:
             if name not in properties:
                 continue
             value = str(properties[name])
+            evidence: dict[str, str] = {"property": name, "value": value}
+            shown = f"The value {value!r} of {name}"
+            if name == _FUNCTION_NUMBER:
+                value, parts = _function_tag(properties)
+                evidence = {"property": name, "value": value, **parts}
+                shown = (
+                    f"The tag {value!r} of the process instrumentation function (made of "
+                    + ", ".join(f"{part} {text!r}" for part, text in parts.items())
+                    + ")"
+                )
             if pattern.fullmatch(value) is None:
                 yield Violation(
-                    message=f"The value {value!r} of {name} does not match the tag pattern "
-                    f"{pattern.pattern!r}.",
+                    message=f"{shown} does not match the tag pattern {pattern.pattern!r}.",
                     location=Location(iri=iri),
-                    evidence={"property": name, "value": value},
+                    evidence=evidence,
                 )
 
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<style>
+%%STYLE%%
+</style>
+</head>
+<body>
+<header id="top">
+  <h1>DEXPI drawing: %%HEADING%%</h1>
+  <span id="links">%%LINKS%%</span>
+</header>
+<div id="notice" class="%%NOTICE_CLASS%%" role="status"%%NOTICE_HIDDEN%%>%%NOTICE%%</div>
+<main>
+  <div id="stage">
+    %%SVG%%
+    %%EMPTY%%
+    <div id="tools">
+      <button id="reset" type="button">Reset view</button>
+      <button id="clear" type="button">Clear highlight</button>
+    </div>
+    <div id="help" class="muted">Mouse wheel: zoom around the pointer. Drag: pan. Click a drawn
+      item to select it.</div>
+  </div>
+  <aside id="side" aria-label="Details">
+    <section id="focus-panel">
+      <h2>Element in focus</h2>
+      <p id="focus-none" class="muted">Nothing selected. Open this page with
+        <code>#node=&lt;identifier&gt;</code>, use the "Drawing" link of a finding in the report, or click an
+        item in the drawing.</p>
+      <div id="focus-detail" hidden>
+        <p id="focus-name"></p>
+        <div id="focus-elements"></div>
+        <p id="focus-note"></p>
+        <p id="focus-neighbours" class="muted"></p>
+      </div>
+      <p id="path-info" hidden></p>
+    </section>
+    <section id="findings-panel">
+      <h2>Findings of the element</h2>
+      <p id="findings-none" class="muted">No element selected.</p>
+      <ul id="findings"></ul>
+    </section>
+    <section>
+      <h2>About this drawing</h2>
+      %%LEGEND%%
+      %%NOT_DRAWN%%
+      %%UNLOCATED%%
+    </section>
+  </aside>
+</main>
+<noscript><p class="noscript">Zooming and highlighting need JavaScript; the drawing above is
+complete without it.</p></noscript>
+<script type="application/json" id="drawing-data">%%DATA%%</script>
+<script>
+%%SCRIPT%%
+</script>
+</body>
+</html>

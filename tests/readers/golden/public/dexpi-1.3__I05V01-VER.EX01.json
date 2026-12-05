@@ -632,6 +632,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [
         "id:ActuatingFunction-1"
       ],
@@ -917,6 +918,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [
         {
@@ -1154,6 +1156,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [
         {
@@ -1512,6 +1515,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [
         {

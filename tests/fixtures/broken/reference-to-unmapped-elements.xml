@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Broken fixture; see README.md in this folder. Hand-written (brief 076): references whose value is the XML ID of an element of the file that the reader does not map, one per target kind, next to a real dangling reference and an empty one. -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.3" Date="2026-10-13" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.1.1" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <ShapeCatalogue Name="Symbols">
+    <Equipment ID="Template-Vessel" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674"/>
+  </ShapeCatalogue>
+  <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="V-101"/>
+    </GenericAttributes>
+    <Nozzle ID="V-101-N1" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214">
+      <ConnectionPoints NumPoints="2">
+        <Node ID="V-101-N1-DefaultNode"/>
+        <Node Type="process" ID="V-101-N1-PipingNode"/>
+      </ConnectionPoints>
+    </Nozzle>
+  </Equipment>
+  <ProcessInstrument ID="ProcessInstrument-1" ComponentClass="Transmitter">
+    <ConnectionPoints NumPoints="3">
+      <Node ID="ProcessInstrument-1-DefaultNode"/>
+      <Node Type="process" ID="ProcessInstrument-1-Node-1"/>
+      <Node Type="process" ID="ProcessInstrument-1-Node-2"/>
+    </ConnectionPoints>
+  </ProcessInstrument>
+  <SignalConnectorSymbol ID="SignalConnectorSymbol-1"/>
+  <ActuatingElectricalSystem ID="ActuatingElectricalSystem-1" ComponentClass="ActuatingElectricalSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingElectricalSystem"/>
+  <Note ID="Note-1" ComponentClass="Note" ComponentClassURI="http://sandbox.dexpi.org/rdl/Note"/>
+  <ProcessInstrumentationFunction ID="ProcessInstrumentationFunction-1" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction">
+    <Association Type="is associated with" ItemID="SignalConnectorSymbol-1"/>
+    <Association Type="is associated with" ItemID="ProcessInstrument-1"/>
+    <Association Type="is associated with" ItemID="V-101-N1-DefaultNode"/>
+    <Association Type="is associated with" ItemID="Template-Vessel"/>
+    <Association Type="is referenced in comment" ItemID="Note-1"/>
+    <Association Type="is associated with" ItemID="Missing-1"/>
+    <ActuatingElectricalFunction ID="ActuatingElectricalFunction-1" ComponentClass="ActuatingElectricalFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingElectricalFunction">
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="ActuatingElectricalFunctionNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/ActuatingElectricalFunctionNumberAssignmentClass" Format="string" Value="M-01"/>
+      </GenericAttributes>
+      <Association Type="is located in" ItemID="V-101-N1"/>
+      <Association Type="is fulfilled by" ItemID="ActuatingElectricalSystem-1"/>
+      <Association Type="is logical end of" ItemID="SignalLineFunction-1"/>
+    </ActuatingElectricalFunction>
+    <InformationFlow ID="SignalLineFunction-1" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+      <Association Type="has logical start" ItemID="ProcessInstrumentationFunction-1"/>
+      <Association Type="has logical end" ItemID="ActuatingElectricalFunction-1"/>
+    </InformationFlow>
+  </ProcessInstrumentationFunction>
+  <PipingNetworkSystem ID="PipingNetworkSystem-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <PipingNetworkSegment ID="PipingNetworkSegment-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <Connection FromID="ProcessInstrument-1" ToID="V-101-N1-DefaultNode"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="PipingNetworkSegment-2" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <Connection FromID="SignalConnectorSymbol-1" ToID="ActuatingElectricalSystem-1"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="PipingNetworkSegment-3" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <Connection FromID="" ToID="Note-1"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="PipingNetworkSegment-4" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <Connection FromID="Missing-2" ToID="Template-Vessel"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+</PlantModel>

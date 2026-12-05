@@ -28,26 +28,56 @@
 # the other categories are not renumbered.
 # A rule with `status: withdrawn` (with withdrawn_reason and withdrawn_on) keeps its text for traceability; it has
 # no implementation or fixtures, is never run, is not counted, and its identifier is not reused.
-catalogue_version: 1.4.0
+catalogue_version: 1.11.0
 status: >-
-  Complete (87 active rules and 1 withdrawn, version 1.1.0): every active rule is implemented and has a
-  positive and a negative fixture (status present), measured on the 35 official examples (brief 056,
-  corrected by brief 058). Version 1.1.0 (brief 067, user decisions of 2026-10-11): DEXPI-CONF-005 and
-  DEXPI-CONF-006 accept a patch level of the fixed version, and DEXPI-CONF-006 is withdrawn (it cannot fire
-  on any file the reader accepts). Version 1.2.0 (brief 069, user decisions of 2026-10-12): one family
-  definition for DEXPI-CONF-005 and -007 and the reader (no leading zeros, a fixed trailing '.0' is not
-  widened), DEXPI-CONF-001 gives no finding for the fixed-value error on SchemaVersion when the value is in
-  the family of the schema's fixed value, and the reader accepts a further patch level of a known
-  SchemaVersion. History: draft 3
+  Complete (91 active rules and 2 withdrawn since version 1.10.0; 88 and 2 in versions 1.8.0 and 1.9.0; 86 and
+  2 in version 1.7.0; 87 and 1 from version 1.1.0): every active rule is implemented and has a positive and a negative fixture (status present),
+  measured on the 35 official examples (brief 056, corrected by brief 058). History, in version order. Draft 3
   (brief 032, 2026-10-08) with category B dropped; review 025 rule findings M5 to M7, m8, m9 and m11 applied;
   review 031 N1 to N5 applied (DEXPI-CONF-030 added); DEXPI-CONF-031 to -033 added by user decision. Phase 4
-  gate review 057 and the user decisions of 2026-10-10 applied by brief 058. Version 1.3.0 (brief 071, user
-  decisions of 2026-10-12, before the rule freeze): META-FAIR-013 reports one finding per file that lists every
-  missing item (rule version 2.0.0, emission per-file), and category_names gives each category its name.
-  Version 1.4.0 (brief 074, user decision of 2026-10-13 on review 073 M1, before the rule freeze):
-  DEXPI-CONF-015 (rule version 1.1.0) checks only the predefined data attributes, the GenericAttribute
-  children of GenericAttributes with Set='DexpiAttributes'; custom and tool-specific attribute sets are out of
-  its scope.
+  gate review 057 and the user decisions of 2026-10-10 applied by brief 058. Version 1.1.0 (brief 067, user
+  decisions of 2026-10-11): DEXPI-CONF-005 and DEXPI-CONF-006 accept a patch level of the fixed version, and
+  DEXPI-CONF-006 is withdrawn (it cannot fire on any file the reader accepts). Version 1.2.0 (brief 069, user
+  decisions of 2026-10-12): one family definition for DEXPI-CONF-005 and -007 and the reader (no leading zeros,
+  a fixed trailing '.0' is not widened), DEXPI-CONF-001 gives no finding for the fixed-value error on
+  SchemaVersion when the value is in the family of the schema's fixed value, and the reader accepts a further
+  patch level of a known SchemaVersion. Version 1.3.0 (brief 071, user decisions of 2026-10-12, before the rule
+  freeze): META-FAIR-013 reports one finding per file that lists every missing item (rule version 2.0.0,
+  emission per-file), and category_names gives each category its name. Version 1.4.0 (brief 074, user decision
+  of 2026-10-13 on review 073 M1, before the rule freeze): DEXPI-CONF-015 (rule version 1.1.0) checks only the
+  predefined data attributes, the GenericAttribute children of GenericAttributes with Set='DexpiAttributes';
+  custom and tool-specific attribute sets are out of its scope. Version 1.5.0 (brief 076, 2026-10-13, after the
+  rule freeze, a later change justified by spec13 3.5, 8.54.26 and 8.54.28): DEXPI-CONF-021 (1.1.0) and DEXPI-CONF-022 (1.2.0) no longer say that an
+  XML ID which exists in the file matches no ID; they report a reference to an element that the reader does not
+  map with its own message, and not at all when that element is of a DEXPI class that may be the target (a gap
+  of the analyser). Version 1.6.0 (brief 077, 2026-10-13, after the rule freeze, user decision of 2026-10-13, a later change justified by spec13 8.54.26 and 8.54.28, which define Connection@FromID and @ToID for a
+  piping network segment only, and spec13 9.26.6 to 9.28, which give a signal line its logical start and end;): DEXPI-CONF-028 (2.2.0) no longer judges the class at either end
+  of a signal line's drawn Connection and checks the logical start and end of a signal line against the class
+  tables; DEXPI-CONF-022 (1.3.0) reports a signal line's drawn Connection only when its identifier is absent,
+  empty or ambiguous. Piping network segment ends are checked as before. Version 1.7.0 (brief 078, 2026-10-17,
+  later change justified by the specification and by user decisions of 2026-10-17): reference data library addresses with the host posccaesar.org and
+  data.posccaesar.org and the same rest are one address (DEXPI-CONF-017 2.2.0, -018 1.3.0, -019 1.2.0, -020
+  2.1.0); DEXPI-CONF-017 also checks a ComponentClass without ComponentClassURI by name; DEXPI-CONF-020 accepts
+  the graphics attribute SymbolRegistrationNumberAssignmentClass on shapes of a ShapeCatalogue and says where a
+  value written under its information-model name belongs; KG-STRUCT-018 (2.0.0) counts distinct linked nodes and
+  leaves out plant-structure membership; NAME-ID-019 (2.0.0) tests the whole tag of a process instrumentation
+  function; META-FAIR-001 (1.1.0) says where the metadata probably is; KG-STRUCT-006 is withdrawn. Reported
+  lines are exact after line 65 535. Version 1.8.0 (brief 079, 2026-10-18, later change justified by
+  spec13 8.19, 8.54 and 9.26 to 9.28 and by user decisions of 2026-10-17): DEXPI-CONF-034 (piping network segment with items but no pipe and no end)
+  and DEXPI-CONF-035 (signal line without a logical start or end) added as minor heuristics; DEXPI-CONF-024
+  (1.1.0) and DEXPI-CONF-027 (1.1.0) no longer check the drawn Connection of a signal line. Version 1.9.0 (brief
+  081, 2026-10-18, review 080 m7, m8 and m10; message and text changes later): DEXPI-CONF-034 (1.1.0) gives a segment with one item its own message;
+  NAME-ID-019 (2.0.1) says in its description, pattern description and fix hint that a process instrumentation
+  function tag is tested in its joined form (for example 'TIC101'); this status text is in version order and
+  cites the specification as spec13 and spec14 throughout. No rule finds anything different. Version 1.10.0
+  (brief 092, 2026-10-20, later change by user decision of 2026-10-20, justified by spec13 8.54.26 to
+  8.54.29, 8.19, 4.2 and 4.3.1, chapter 13 and the Proteus 4.1.1 schema): three minor heuristics added:
+  DEXPI-CONF-036 (a drawn piping network segment with no Connection end whose drawn end lies on
+  another element), DEXPI-CONF-037 (a shape-catalogue entry without geometry that placed elements use) and
+  DEXPI-CONF-038 (a file with no plant item); the note of DEXPI-CONF-031 points to DEXPI-CONF-036. Version
+  1.11.0 (brief 094, 2026-10-20, later change):
+  DEXPI-CONF-037 (1.1.0) counts only placed elements without a drawing primitive of their own, as the drawing
+  view does (brief 088); an element that carries its own lines or texts is drawn and is not invisible.
 id_scheme:
   A: DEXPI-CONF
   C: KG-STRUCT
@@ -1054,18 +1084,23 @@ rules:
     The graphics exemption is a list of tags in the implementation, because the class table names the chapter
     13 classes, not their tags (handoff 048, question 5).
 - id: DEXPI-CONF-017
-  version: 2.1.0
+  version: 2.2.0
   title: >-
     ComponentClass and ComponentClassURI name a class of one of the two DEXPI versions, matching the element tag
   description: >-
     For a class-mapped element, the pair (ComponentClass, ComponentClassURI) is looked up in the class table
     of the declared version and, if it is not there, in the class table of the other DEXPI version (1.3 or
     1.4); it must resolve to at least one class, in the table where it was found, whose xml_tag equals the
-    element's tag. A pair that is in neither table is reported.
+    element's tag. A pair that is in neither table is reported. A reference data library address written
+    with the host posccaesar.org instead of data.posccaesar.org (same path and identifier) is the same address
+    (user decision of 2026-10-17, brief 078 A); https, another path or another identifier is a different address.
     The lookup is by pair and may return several classes (Fan and Blower share a URI; ComponentClass differs
     from the class name for 19 classes in 1.3). Graphics elements (the tag list of DEXPI-CONF-016, and every
-    element inside a ShapeCatalogue) are exempt, an element missing ComponentClass or ComponentClassURI is
-    skipped (that is DEXPI-CONF-016), and so is an InstrumentNozzle element with ComponentClass ProcessNozzle
+    element inside a ShapeCatalogue) are exempt. An element without ComponentClass is skipped (that is
+    DEXPI-CONF-016). An element with a ComponentClass and no ComponentClassURI is checked by name only: it is
+    reported when the name names no class with the element's tag in either table (for example a tool's own
+    container name or the abstract name PipingComponent), and message and evidence say that only the name was
+    checked; the missing address itself stays DEXPI-CONF-016 (user decision of 2026-10-17, brief 078 G). So is an InstrumentNozzle element with ComponentClass ProcessNozzle
     in a 1.4 file (an unconfirmed table row, see notes). A class of the other version (for example the 1.4
     spelling PlantSectionIso10209-2012 in a 1.3 file) is not reported, because both spellings are in use (see
     notes). For the 1.3 class tags that the XSD lacks (xml_tag_in_xsd false) the XSD's tag is accepted.
@@ -1098,7 +1133,9 @@ rules:
       Layer: raw XML with the class tables of both DEXPI versions. Index each table by (component_class,
       component_class_uri) to the set of class names; look the pair up in the declared version's table first
       and in the other version's table second; require at least one candidate whose xml_tag equals the element
-      tag, checked in the table where the pair was found. The two tables are never merged.
+      tag, checked in the table where the pair was found. The two tables are never merged. Addresses are
+      compared in the canonical form of spec/tables.py canonical_rdl_address (the two posccaesar.org hosts are
+      one). Without ComponentClassURI, the ComponentClass alone is looked up in both tables.
   applies_to_versions:
   - '1.3'
   - '1.4'
@@ -1140,7 +1177,7 @@ rules:
     tables but is unconfirmed (review 025 Q5): the rule exempts that pair until it is confirmed against the
     1.4 specification; the exemption is removed then.
 - id: DEXPI-CONF-018
-  version: 1.2.0
+  version: 1.3.0
   title: Enumeration attribute Value and ValueURI are a literal of the attribute's enumeration
   description: >-
     For a GenericAttribute whose class attribute has an enumeration type (found by xml_name and attribute_uri
@@ -1151,6 +1188,7 @@ rules:
     Set 'DexpiAttributes'. The owning class is taken from the ComponentClass (and ComponentClassURI) of the
     element that holds the group; an attribute whose owner is not a class of the table, or that is no class
     attribute, is not checked here (DEXPI-CONF-017 and -020). One finding per attribute.
+    Reference data library addresses (AttributeURI, ValueURI, UnitsURI) are compared in the canonical form: the hosts posccaesar.org and data.posccaesar.org with the same rest are one address (brief 078 A).
   rationale: >-
     DEXPI enumerations have fixed literals with RDL URIs; the XSD does not constrain GenericAttribute@Value
     (digest 2.12, 2.14).
@@ -1203,7 +1241,7 @@ rules:
     Brief 018 cross-check: all 17 distinct enumeration usages in the official examples are in the tables.
     That cross-check is not a run of this rule; the run is the measurement in the basis above.
 - id: DEXPI-CONF-019
-  version: 1.1.0
+  version: 1.2.0
   title: Units and UnitsURI of a physical quantity belong to the attribute's quantity
   description: >-
     For a GenericAttribute whose class attribute is a physical quantity, Units is a literal name of the
@@ -1213,6 +1251,7 @@ rules:
     the URI of the unit is. The rule applies to every GenericAttribute with Name, AttributeURI and Units,
     wherever it appears and whatever the Set of its group, with the owning class resolved as in
     DEXPI-CONF-018. One finding per attribute.
+    Reference data library addresses (AttributeURI, ValueURI, UnitsURI) are compared in the canonical form: the hosts posccaesar.org and data.posccaesar.org with the same rest are one address (brief 078 A).
   rationale: >-
     The XSD leaves GenericAttribute@Units unconstrained; the spec binds each quantity to a unit enumeration
     (digest 2.12, 2.14).
@@ -1263,7 +1302,7 @@ rules:
     Brief 018 cross-check: all 10 distinct (Units, UnitsURI) pairs in the examples are in the tables;
     not a run of this rule.
 - id: DEXPI-CONF-020
-  version: 2.0.0
+  version: 2.1.0
   title: Attributes in a DexpiAttributes group are defined for the owning class
   description: >-
     Every GenericAttribute inside a GenericAttributes group with Set='DexpiAttributes' matches an attribute
@@ -1271,6 +1310,15 @@ rules:
     defined there, in the class table of the other DEXPI version (1.3 or 1.4), by xml_name and attribute_uri. An
     attribute that is in neither table for the class is reported. Groups with another Set (custom attributes, including the DexpiCustomAttributes
     spelling seen in practice) are not checked. One finding per attribute.
+    Reference data library addresses (AttributeURI, ValueURI, UnitsURI) are compared in the canonical form: the hosts posccaesar.org and data.posccaesar.org with the same rest are one address (brief 078 A).
+    The graphics attribute SymbolRegistrationNumber of the class Shape (spec14 13.75.4, p. 1256), written as
+    SymbolRegistrationNumberAssignmentClass with the sandbox address (graphics table, Proteus name of practice:
+    the 51 uses in the official examples), is accepted on an element inside a ShapeCatalogue; on a plant item on
+    the drawing it is reported with a message that it belongs to the shape in the ShapeCatalogue (ShapeUsage,
+    spec14 13.77, has no such attribute; brief 078 B). When the Name is the information-model name of an
+    attribute the class has (for example HeatTracingType for the Proteus name HeatTracingTypeSpecialization),
+    the message says so, gives the Proteus name and AttributeURI from the table, and says that a DEXPI reader
+    looks for that name and will not find the value (brief 078 E).
   rationale: >-
     The spec says the DexpiAttributes group must not contain content other than the predefined data attributes,
     so an unknown name is either a custom attribute in the wrong group or a misspelling.
@@ -1337,20 +1385,31 @@ rules:
     ones sit in a DexpiAttributes group was not measured. Interpretation of the Set rule for DexpiCustomAttributes
     is KD-3 (no rule).
 - id: DEXPI-CONF-021
-  version: 1.0.0
-  title: Association@ItemID resolves to an element in the file
+  version: 1.1.0
+  title: Association@ItemID resolves to a DEXPI object in the file
   description: >-
-    Every Association@ItemID names an ID that exists in the file. One finding per unresolved reference,
-    naming the referencing element and the missing ID. Detected through the canonical model's explicit
-    unresolved-reference records with referenceAttribute 'ItemID' and reason 'notFound' only. Associations
+    Every Association@ItemID names the XML ID of a DEXPI object of the file. One finding per unresolved
+    reference, naming the referencing element and the value. Detected through the canonical model's explicit
+    unresolved-reference records with referenceAttribute 'ItemID' and two reasons, each with its own message:
+    'notFound' (the value matches no XML ID of the file; the message says so) and, since version 1.1.0
+    (brief 076, after the rule freeze), 'targetNotModelled' (the value is the XML ID of an element that the
+    reader does not map). The second is reported when that element is not a DEXPI object: a drawing
+    (graphics) element such as SignalConnectorSymbol, a Node of a ConnectionPoints element, a plain Proteus
+    element such as ProcessInstrument, or a template inside the shape catalogue; the message names the
+    element and the evidence carries targetElement and targetKind. An element whose tag is the XML tag of a
+    DEXPI class (of either version) that the reader does not map, such as ActuatingElectricalSystem or the
+    DEXPI 1.4 Note, is not reported: that is a gap of the analyser, not a fault of the file. Associations
     that reference by name or have no reference are not reported here but by DEXPI-CONF-030 (ADR-0008, review
     025 m10, review 031 N1).
   rationale: >-
     Associations implement the reference attributes of the information model (spec 3.5); a dangling ItemID
     loses a relationship such as a sensing location or a loop membership. The XSD types ItemID as IDREF,
-    but the check must not depend on the XSD being available. The rule is limited to a present ItemID that
-    matches no ID: that is a violation of the IDREF typing. Other reference forms are not a spec violation
-    (see DEXPI-CONF-030).
+    but the check must not depend on the XSD being available. A present ItemID that matches no ID violates
+    the IDREF typing. An ItemID that names an element that is not a DEXPI object satisfies IDREF but cannot be
+    the value of any reference attribute: every reference attribute of the class tables has a DEXPI class as
+    its type (spec 3.5 and the class tables), so the relationship is lost in the same way. Version 1.0.0
+    reported such references as matching no ID, which was untrue (brief 076). Other
+    reference forms are not a spec violation (see DEXPI-CONF-030).
   category: A
   severity: important
   severity_rationale: >-
@@ -1371,8 +1430,9 @@ rules:
     emission: per-violation
     description: >-
       Layer: canonical model. Read UnresolvedReference records with referenceAttribute 'ItemID' and reason
-      'notFound' (FR-ING-007); records with reason 'unsupportedForm' or 'noReference' are ignored (they belong
-      to DEXPI-CONF-030). No XML access.
+      'notFound', or reason 'targetNotModelled' with a targetKind other than 'dexpiClass' (FR-ING-007); records
+      with reason 'unsupportedForm' or 'noReference' are ignored (they belong to DEXPI-CONF-030). No XML
+      access: the reader records the target element's name, kind and DEXPI class.
   applies_to_versions:
   - '1.3'
   - '1.4'
@@ -1390,22 +1450,44 @@ rules:
     negative:
       path: tests/fixtures/rules/DEXPI-CONF-021/negative.xml
       status: present
-  fix_hint: Point ItemID at an existing element ID or remove the association.
+  fix_hint: Point ItemID at the XML ID of an existing DEXPI object or remove the association.
   requirements:
   - FR-RUL-A2
   - FR-ING-007
 - id: DEXPI-CONF-022
-  version: 1.1.0
-  title: Connection@FromID and @ToID resolve to an element ID in the file
+  version: 1.3.0
+  title: Connection@FromID and @ToID resolve to an item in the file
   description: >-
-    Each Connection@FromID and @ToID resolves, first as an XML ID, then in tag form, to one element in the
-    file. An attribute that matches no ID and no tag-form reference (reason notFound) gives one finding. So
-    does a value that is the tag of more than one element (reason ambiguousTag): the connection end cannot be
-    resolved; the finding has its own message and the evidence key reason. A tag-form reference that resolves
-    to one element is DEXPI-CONF-023.
+    Each Connection@FromID and @ToID resolves, first as an XML ID, then in tag form, to one item in the
+    file. An attribute that matches no ID and no tag-form reference (reason notFound; an empty value always)
+    gives one finding. So does a value that is the tag of more than one element (reason ambiguousTag): the
+    connection end cannot be resolved. Since version 1.2.0 (brief 076, after the rule freeze), a value that
+    is the XML ID of an element that the reader does not map (reason targetNotModelled) gives one finding
+    when that element is not a DEXPI object (a drawing element such as SignalConnectorSymbol, a plain
+    Proteus element such as ProcessInstrument, a template inside the shape catalogue) or is a Node of a
+    ConnectionPoints element (the connection must name the item and give the node in FromNode or ToNode),
+    or when it is of a DEXPI class that is not allowed at that end: the classes allowed are the ones
+    DEXPI-CONF-028 allows for the target of HAS_SOURCE_ITEM (FromID) and HAS_TARGET_ITEM (ToID). Since
+    version 1.3.0 (brief 077, user decision of 2026-10-13), on the Connection of a signal line
+    (InformationFlow), which the specification does not define, only notFound and ambiguousTag are
+    reported: an identifier of an element that exists in the file is never a finding there. The XML ID
+    wins over the tag form. Each reason has its own message, which names the target element for
+    targetNotModelled, and the evidence key reason (with targetElement, targetKind and, when known,
+    targetDexpiClass). An element of a DEXPI class that is allowed at that end but that the reader does not
+    map is not reported (a gap of the analyser). A tag-form reference that resolves to one element is
+    DEXPI-CONF-023.
   rationale: >-
     DEXPI narrows the Proteus string to the XML ID of the source or target item; the XSD types both attributes
-    xsd:string and checks nothing.
+    xsd:string and checks nothing. An ID of an element that exists but is not an item of an allowed class
+    (spec 8.54.26 and 8.54.28: the SourceItem is a PipingSourceItem, the TargetItem a PipingTargetItem) loses
+    the segment end as a dangling ID does. Version 1.1.0 reported such values as matching no XML ID, which was
+    untrue and contradicted DEXPI-CONF-027 on the same connection (brief 076). The
+    case stays in this rule and not in DEXPI-CONF-028: that rule checks the endpoints of knowledge graph
+    edges, and an element that the reader does not map has no node, so there is no edge to check; keeping it
+    here also keeps the finding identifiers of these findings stable. On a signal line's Connection,
+    which the specification does not define (it gives FromID and ToID to a piping network segment only,
+    spec 8.54.26 and 8.54.28), only an identifier that names nothing is a fault; DEXPI-CONF-028 does not judge
+    the class there either (brief 077).
   category: A
   severity: important
   severity_rationale: >-
@@ -1426,7 +1508,11 @@ rules:
     emission: per-violation
     description: >-
       Layer: canonical model. UnresolvedReference records with referenceAttribute 'FromID' or 'ToID' and
-      reason 'notFound' or 'ambiguousTag'.
+      reason 'notFound' or 'ambiguousTag', or reason 'targetNotModelled' unless the target is of a DEXPI class
+      (with its class-table ancestors, the file's version first) in the range_includes of HAS_SOURCE_ITEM or
+      HAS_TARGET_ITEM in kg_schema.yaml or in the class-table types of the attributes they implement. On a
+      signal line (the holder is an InformationFlow) a record with reason 'targetNotModelled' is never
+      reported (brief 077).
   applies_to_versions:
   - '1.3'
   - '1.4'
@@ -1445,7 +1531,7 @@ rules:
     negative:
       path: tests/fixtures/rules/DEXPI-CONF-022/negative.xml
       status: present
-  fix_hint: Correct the ID or remove the connection end.
+  fix_hint: Point the attribute at the XML ID of the source or target item (not at a node, symbol or other element), or remove the connection end.
   requirements:
   - FR-RUL-A2
   - FR-ING-007
@@ -1504,12 +1590,15 @@ rules:
   - FR-RUL-A2
   - FR-ING-007
 - id: DEXPI-CONF-024
-  version: 1.0.0
+  version: 1.1.0
   title: FromNode and ToNode index a node of the referenced item
   description: >-
-    FromNode (ToNode) is a valid index of a Node in the ConnectionPoints of the element named by FromID
-    (ToID): it is at least 1 (index 0 is the owner's own node, irrelevant for DEXPI), less than NumPoints,
-    and the element has ConnectionPoints at all. One finding per bad index, naming the item and the index.
+    FromNode (ToNode) of a piping network segment's Connection is a valid index of a Node in the
+    ConnectionPoints of the element named by FromID (ToID): it is at least 1 (index 0 is the owner's own node,
+    irrelevant for DEXPI), less than NumPoints, and the element has ConnectionPoints at all. One finding per
+    bad index, naming the item and the index. Since version 1.1.0 (brief 079, user decision of 2026-10-17, a later change) the drawn Connection of a signal line is not checked: the specification defines
+    FromNode and ToNode for piping network segments (spec13 8.54.26 to 8.54.29), and a signal line's ends are
+    its logical start and end (9.26 to 9.28), as decided for DEXPI-CONF-028 on 2026-10-13.
   rationale: >-
     The segment's source and target nodes must belong to the source and target items; the XSD types the
     attributes positiveInteger and cannot check them against the target.
@@ -1533,7 +1622,8 @@ rules:
     emission: per-violation
     description: >-
       Layer: canonical model. UnresolvedReference records with referenceAttribute 'FromNode' or 'ToNode'
-      and reason 'indexOutOfRange' or 'noConnectionPoints' (FR-ING-007, FR-MOD-006).
+      and reason 'indexOutOfRange' or 'noConnectionPoints' (FR-ING-007, FR-MOD-006), except those held by a
+      signal line (SignalConveyingFunction).
   applies_to_versions:
   - '1.3'
   - '1.4'
@@ -1658,11 +1748,15 @@ rules:
   requirements:
   - FR-RUL-A3
 - id: DEXPI-CONF-027
-  version: 1.0.0
+  version: 1.1.0
   title: FromNode or ToNode is omitted although the item has several process nodes
   description: >-
-    A Connection that names an item through FromID (ToID) whose ConnectionPoints contain more than one
-    Node of Type 'process' omits FromNode (ToNode). One finding per omission.
+    A Connection of a piping network segment that names an item through FromID (ToID) whose ConnectionPoints
+    contain more than one Node of Type 'process' omits FromNode (ToNode). One finding per omission. Since
+    version 1.1.0 (brief 079, user decision of 2026-10-17, a later change) the drawn Connection of a
+    signal line is not checked: a signal line does not attach to a pipe end, and the specification gives its
+    ends as its logical start and end (spec13 9.26 to 9.28; FromNode and ToNode are defined for piping network
+    segments, 8.54.26 to 8.54.29).
   rationale: >-
     The spec allows omitting FromNode 'when clear from context' but does not define the context; with
     several process nodes the end is ambiguous. This is a heuristic reading, not a spec requirement.
@@ -1682,8 +1776,8 @@ rules:
     method: python-predicate
     emission: per-violation
     description: >-
-      Layer: raw XML. Resolve FromID or ToID to the element, count Node[@Type='process'] in its ConnectionPoints,
-      and test for the missing node attribute.
+      Layer: raw XML. For each Connection whose parent is a PipingNetworkSegment, resolve FromID or ToID to the
+      element, count Node[@Type='process'] in its ConnectionPoints, and test for the missing node attribute.
   applies_to_versions:
   - '1.3'
   - '1.4'
@@ -1705,7 +1799,7 @@ rules:
   - FR-RUL-A3
   notes: '''Clear from context'' is undefined in the spec (digest 2.6, UNVERIFIED), hence heuristic.'
 - id: DEXPI-CONF-028
-  version: 2.1.0
+  version: 2.2.0
   title: A reference points to a class that the specification allows for that attribute
   description: >-
     For each KG edge of a relationship type with domain_includes or range_includes in the KG schema
@@ -1719,6 +1813,14 @@ rules:
     owner class, with its subclasses, in either DEXPI version) is allowed as well, so that classes the schema
     lists do not name, such as Mount (DEXPI 1.4 SensingLocation) or ActuatingElectricalFunction
     (SignalConveyingFunctionTarget), are accepted. The builder checks only the generic domain and range (KG-STRUCT-013); this rule checks the stricter lists.
+    Since version 2.2.0 (brief 077, after the rule freeze, user decision of 2026-10-13): a HAS_SOURCE_ITEM or
+    HAS_TARGET_ITEM edge whose source is a signal line (SignalConveyingFunction, the Proteus Connection of an
+    InformationFlow) is not judged, because the specification defines a Connection for a piping network segment
+    only; a segment's ends are checked against range_includes as before. The targets of HAS_LOGICAL_START and
+    HAS_LOGICAL_END, a signal line's specified ends, are checked against the class tables rather than against
+    range_includes: the type of SignalConveyingFunction.Source (SignalConveyingFunctionSource) or .Target
+    (SignalConveyingFunctionTarget) with its subclasses, so a flow-out signal off-page connector is not a
+    logical start and a flow-in one not a logical end. Both DEXPI versions are accepted, as for the other lists.
   rationale: >-
     The lists come from the spec's type definitions of the reference attributes (SourceItem is a PipingSourceItem,
     SensingLocation is one of Nozzle, PipingComponent, PipingNetworkSegment, and in DEXPI 1.4 also Mount, and so on). A legal-looking
@@ -1735,10 +1837,12 @@ rules:
     locator: >-
       8.54.26, p. 854 and 8.54.28, p. 856 (SourceItem: PipingSourceItem, TargetItem: PipingTargetItem);
       9.25, p. 996 (SensingLocation types); 9.26.6, p. 1001 and 9.26.7, p. 1002 (signal source and target
-      types); 9.4.3, p. 925; 9.4.4, p. 926 and 9.23.5, p. 990 (digest 2.6, 2.10; lists from the brief
+      types); 9.27, p. 1003 and 9.28, p. 1004 (their subclasses, brief 077); 9.4.3, p. 925; 9.4.4, p. 926 and 9.23.5, p. 990 (digest 2.6, 2.10; lists from the brief
       018 tables)
   - key: spec14
-    locator: same attributes; SensingLocation adds Mount in 1.4 (tables)
+    locator: >-
+      same attributes; SensingLocation adds Mount in 1.4 (tables); 9.27.6, 9.27.7, 9.28 and 9.29 (logical
+      start and end of a signal line, tables)
   - key: dexpi-class-tables
     locator: classes.*.ancestors; association types per attribute
   detection:
@@ -1748,7 +1852,9 @@ rules:
     emission: per-violation
     description: >-
       Layer: KG. For each edge, read the relationship's domain_includes and range_includes from
-      kg_schema.yaml and test the endpoints' dexpiClass (expanded to its ancestors in the class tables of the
+      kg_schema.yaml (HAS_SOURCE_ITEM and HAS_TARGET_ITEM edges whose source is a SignalConveyingFunction are
+      skipped; for the target of HAS_LOGICAL_START and HAS_LOGICAL_END the class-table type of
+      SignalConveyingFunction.Source or .Target with its subclasses is used instead of range_includes) and test the endpoints' dexpiClass (expanded to its ancestors in the class tables of the
       declared version, and the other version when the class is not in it) and schema label (expanded to its
       schema ancestors). The endpoint also passes when one of its classes is the type or owner class of a
       reference attribute listed in the relationship's dexpi.attributes (class tables of both versions). Edges
@@ -1785,6 +1891,11 @@ rules:
     does not allow, is not detected. The class tables could express it (PipingSourceItem is an ancestor of
     FlowInPipeOffPageConnector only); that needs a change of the lists or of the rule text and is not made
     here.
+    Brief 077 (later, user decision of 2026-10-13): the specification defines no Connection for an
+    InformationFlow, so the rule does not judge the class at a signal line's drawn Connection. A first version
+    of the brief checked it against the logical-end classes; that would have reported, among others, the
+    official examples' measuring lines drawn from a sensing location and signal lines drawn to a controlled
+    actuator, and signal lines drawn to valves in other files, none of which the specification forbids.
 - id: DEXPI-CONF-029
   version: 1.0.0
   title: Single-valued reference attributes have at most one value
@@ -1961,7 +2072,8 @@ rules:
   - FR-RUL-011
   notes: >-
     Moved here from the dropped category B (FR-RUL-B1 and B3) by user decision, journal 2026-10-08. A segment
-    with no Connection at all is not covered.
+    with no Connection at all is not covered here: DEXPI-CONF-034 reports one that holds items but has no
+    CenterLine, and DEXPI-CONF-036 (brief 092) one whose drawn end lies on another element of the drawing.
 - id: DEXPI-CONF-032
   version: 1.1.0
   title: Tag name occurs on more than one tagged plant item
@@ -2079,6 +2191,371 @@ rules:
   notes: >-
     Moved here from the dropped category B (FR-RUL-B1 and B3) by user decision, journal 2026-10-08. The old rule
     was limited to six paired relationship types in the KG; this one uses the model and the full spec tables.
+- id: DEXPI-CONF-034
+  version: 1.1.0
+  title: Piping network segment holds items but has no pipe and no end
+  description: >-
+    A PipingNetworkSegment outside the ShapeCatalogue has at least one segment item (PipingComponent,
+    PropertyBreak, PipeOffPageConnector), no CenterLine child and no Connection that names a FromID or a ToID.
+    Such a segment is a container whose items are not placed in any pipe. One observation per segment, with the
+    number of items and of the connected-to links that the knowledge graph derives from it. A segment with one
+    item is reported too, with its own message: it has no connected-to link to distrust, but it still describes no
+    piping and its item is in no pipe (version 1.1.0, brief 081).
+  rationale: >-
+    A segment is the piping limited by its ends (spec13 8.54.1), and its pipes are its CenterLine elements
+    (8.54.3); a segment with neither does not describe any piping. By 8.19 two successive items of a segment are
+    directly connected, so the knowledge graph links the items of such a segment in document order
+    (CONNECTED_TO); the observation warns the reader that these links are only what the file states. The
+    specification does not forbid the case (SourceItem and TargetItem are 0..1, 8.54.26 to 8.54.29), so this is
+    a heuristic. Added by user decision of 2026-10-17 (brief 079): the user wants such a
+    container marked, not repaired; the drawing view will show it.
+  category: A
+  severity: minor
+  severity_rationale: >-
+    FR-RUL-003: heuristic rules are minor by default. A user who considers the container more serious can raise
+    the severity in the project configuration (FR-RUL-008).
+  kind: heuristic
+  enabled_by_default: true
+  sources:
+  - key: spec13
+    locator: >-
+      8.54.1, p. 834-836 (a segment is the piping limited by its ends); 8.54.3, p. 837 (CenterLine is a Pipe);
+      8.19, p. 763 (DirectPipingConnection given implicitly by two successive items); 8.54.26 to 8.54.29,
+      p. 854-858 (SourceItem and TargetItem 0..1); allows the case
+  detection:
+    layer: raw-xml
+    subject: source-file
+    method: python-predicate
+    emission: per-violation
+    description: >-
+      Layer: raw XML. For each PipingNetworkSegment outside the ShapeCatalogue, count the segment-item children;
+      report when there is at least one, no CenterLine child, and no Connection child with a non-empty FromID or
+      ToID. Neither the class name nor any tool-specific text is used.
+  applies_to_versions:
+  - '1.3'
+  - '1.4'
+  parameters: []
+  known_deviations: []
+  official_examples:
+    expectation: silent
+    basis: >-
+      measured by brief 079 on 2026-10-18: 0 findings in 0 of 35 files
+  fixtures:
+    positive:
+      path: tests/fixtures/rules/DEXPI-CONF-034/positive.xml
+      status: present
+    negative:
+      path: tests/fixtures/rules/DEXPI-CONF-034/negative.xml
+      status: present
+  fix_hint: >-
+    Put each item into the segment of the pipe it sits on, with its CenterLines and Connection ends, or
+    correct the export setting of the originating tool.
+  requirements:
+  - FR-RUL-A4
+  - FR-RUL-010
+  - FR-RUL-011
+  notes: >-
+    Later addition (brief 079). A segment without
+    CenterLine but with Connection ends (a file without graphics) is not reported. Version 1.1.0 (brief 081,
+    review 080 m7, later message change): the message of a
+    segment with one item no longer speaks of "0 connected-to link(s)" that "should not be trusted"; it says
+    that the item is in no pipe and that the file does not say where it sits. The one-item case stays reported
+    because the first half of the rationale (spec13 8.54.1 and 8.54.3: the segment describes no piping) holds
+    for one item as for many; what the rule finds is unchanged.
+- id: DEXPI-CONF-035
+  version: 1.0.0
+  title: Signal line without a logical start or a logical end
+  description: >-
+    A signal line (SignalConveyingFunction, the Proteus InformationFlow) has no Association of type 'has logical
+    start' (its Source) or none of type 'has logical end' (its Target). One observation per signal line, with
+    evidence naming the missing end or ends and whether a drawn Connection is present. A drawn Connection does
+    not count as an end.
+  rationale: >-
+    The specification gives a signal line its ends as its logical start and end, Source and Target (spec13
+    9.26.6, 9.26.7, with the allowed classes in 9.27 and 9.28); the drawn Connection of a signal line is not a
+    specified end (user decision of 2026-10-13). Both have multiplicity 0..1, so an open end is allowed and the
+    rule is an observation, like DEXPI-CONF-031 for piping network segments. Added by user
+    decision of 2026-10-17 (brief 079): a signal line with both ends is not a fault, one with an open end is
+    reported.
+  category: A
+  severity: minor
+  severity_rationale: >-
+    FR-RUL-003: heuristic rules are minor by default; the user confirmed minor on 2026-10-17.
+  kind: heuristic
+  enabled_by_default: true
+  sources:
+  - key: spec13
+    locator: 9.26.6 and 9.26.7, p. 1001-1002 (Source and Target, 0..1, association types 'has logical start' and 'has logical end'); allows the case
+  detection:
+    layer: model
+    subject: model
+    method: python-predicate
+    emission: per-violation
+    description: >-
+      Layer: canonical model. For each SignalConveyingFunction, collect the verbatim Association types and
+      report the missing 'has logical start' and 'has logical end'.
+  applies_to_versions:
+  - '1.3'
+  - '1.4'
+  parameters: []
+  known_deviations: []
+  official_examples:
+    expectation: fires
+    basis: >-
+      measured by brief 079 on 2026-10-18: 3 findings in 2 of 35 files (minor 3); files I06V01-VER.EX01 (two
+      signal lines) and I07V01-VER.EX01 (one), each with a logical start and no logical end
+  fixtures:
+    positive:
+      path: tests/fixtures/rules/DEXPI-CONF-035/positive.xml
+      status: present
+    negative:
+      path: tests/fixtures/rules/DEXPI-CONF-035/negative.xml
+      status: present
+  fix_hint: Add the missing logical start or end Association, or ignore the observation if the open end is intended.
+  requirements:
+  - FR-RUL-A4
+  - FR-RUL-010
+  - FR-RUL-011
+  notes: Later addition (brief 079).
+- id: DEXPI-CONF-036
+  version: 1.0.0
+  title: Drawn piping network segment touches another element but has no Connection end
+  description: >-
+    A PipingNetworkSegment outside the ShapeCatalogue has a drawn centre line (a CenterLine with at least two
+    points), no Connection child with a non-empty FromID or ToID, and at least one drawn end that lies on another
+    element of the drawing. The drawn ends are the first point of its first centre line and the last point of
+    its last. An end lies on an element when it is inside the drawn box of an Equipment, Nozzle,
+    PipingComponent or PipeOffPageConnector that is not part of the segment itself, or when it is within the
+    tolerance of an end of a centre line of another segment. One observation per segment; the evidence names,
+    for each end, the identifier and the class of the element it touches (the smallest touched box, the first
+    in document order on a tie; another segment's end only when no box is touched), so that the place can be found in the drawing view and the XML view. Without graphics, or
+    when no end touches anything, the rule is silent.
+  rationale: >-
+    The ends of a segment are its SourceItem and TargetItem, written as Connection@FromID and @ToID (spec13
+    8.54.26 to 8.54.29); its pipes are its CenterLine elements (8.54.3), and in Proteus a CenterLine is the
+    drawn locus of the segment (Proteus 4.1.1 schema, CenterLine). When the drawing shows an end of the segment
+    on a nozzle, a piping component, an equipment, an off-page connector or another segment, the file holds the
+    attachment in its graphics but not in its model, so the knowledge graph has no link for it. The
+    specification does not forbid the case (both ends are 0..1, and the graphics package of DEXPI 1.3 is
+    informative, chapter 13), so this is a heuristic. A segment with no Connection is not reported on that
+    ground alone: an open end can be intended (a vent, a drain, a line continued elsewhere). Added by user decision of 2026-10-20 (brief 092).
+  category: A
+  severity: minor
+  severity_rationale: >-
+    FR-RUL-003: heuristic rules are minor by default (user decision of 2026-10-20). A user who wants the
+    missing ends treated as more serious can raise the severity in the project configuration (FR-RUL-008).
+  kind: heuristic
+  enabled_by_default: true
+  sources:
+  - key: spec13
+    locator: >-
+      8.54.26 to 8.54.29, p. 854-858 (SourceItem and TargetItem 0..1, written as Connection@FromID and @ToID);
+      8.54.3, p. 837 (CenterLine is a Pipe of the segment); 8.19, p. 763 (segment items); chapter 13 Package
+      Graphics, p. 1183-1198 (informative; coordinates of the drawing); allows the case
+  - key: proteus-411rc1-xsd
+    locator: >-
+      CenterLine (L846-868: Coordinate 0..n, 'the locus of the CenterLine for a PipingSegment'); Position,
+      Scale and ComponentName of a placed symbol (docs/research/proteus-graphics.md sections 2.4 and 3)
+  detection:
+    layer: raw-xml
+    subject: source-file
+    method: python-predicate
+    emission: per-violation
+    description: >-
+      Layer: raw XML. Candidates are the segments outside the ShapeCatalogue with an ID, a CenterLine child and
+      no Connection child with a non-empty FromID or ToID. Only when there is a candidate, the drawing is read
+      once per file by the drawing view's own reader (dexpi_kg.drawing.read_drawing, through
+      RawXmlAccess.drawing, decision record 0012), so the boxes are the located boxes the drawing view shows
+      (own geometry only, grown to the minimum size of the view). The tolerance is 'tolerance_share' times the
+      diagonal of the sheet (Drawing/Extent, else the drawn content). Elements inside the segment (its items
+      and their nozzles) are not counted. Neither the class name nor any tool-specific text is used.
+  applies_to_versions:
+  - '1.3'
+  - '1.4'
+  parameters:
+  - name: tolerance_share
+    type: number
+    default: 0.002
+    description: >-
+      Distance within which a drawn end counts as lying on a box or on another segment end, as a share of the
+      diagonal of the sheet (0.002 is about 1 mm on an A3 sheet).
+    source: >-
+      project choice (brief 092); no source gives a snapping tolerance. It is relative to the sheet because the
+      drawing units of a file are not reliable (docs/research/proteus-graphics.md section 2.1)
+  known_deviations: []
+  official_examples:
+    expectation: silent
+    basis: >-
+      measured by brief 092 on 2026-10-20: 0 findings in 0 of 35 files
+  fixtures:
+    positive:
+      path: tests/fixtures/rules/DEXPI-CONF-036/positive.xml
+      status: present
+    negative:
+      path: tests/fixtures/rules/DEXPI-CONF-036/negative.xml
+      status: present
+  fix_hint: >-
+    Add a Connection with the FromID (and FromNode) and ToID (and ToNode) of the elements that the drawn ends
+    touch, or correct the export setting of the originating tool; ignore the observation if the end is meant
+    to be open.
+  requirements:
+  - FR-RUL-A4
+  - FR-RUL-010
+  - FR-RUL-011
+  notes: >-
+    Later addition (brief 092). Complements DEXPI-CONF-031
+    (a Connection with one end) and DEXPI-CONF-034 (a segment with items but no CenterLine and no end). A segment
+    without an ID is not checked, because the drawing view cannot attribute its centre lines to it. The drawing
+    package is imported lazily by the rule context, only when a candidate exists.
+- id: DEXPI-CONF-037
+  version: 1.1.0
+  title: Shape-catalogue entry without geometry is used by placed elements
+  description: >-
+    A child of a ShapeCatalogue with a ComponentName has no drawing primitive anywhere below it (no PolyLine,
+    Line, Circle, Ellipse, TrimmedCurve, Shape, Text, BsplineCurve or CompositeCurve), and at least one placed
+    element outside the catalogue (an element with that ComponentName and a Position child) that has no drawing
+    primitive of its own uses it. Such elements are invisible on the drawing. A primitive is the element's own
+    when it is reached without passing through another element with an ID or a ComponentName (such as a nozzle
+    or a nested label), and a Text without String does not count; this is the drawing view's test. A placed
+    element with its own lines or texts is drawn by them and does not make the entry reported (version 1.1.0,
+    brief 094). One observation per entry, with the number of invisible placed elements and, separately, the
+    number that draw themselves. A name resolves to the first catalogue entry with that name, as in the drawing
+    view, so only that entry is judged.
+  rationale: >-
+    A placed element is drawn by the primitives of the catalogue entry that its ComponentName names, mirrored,
+    scaled, rotated and moved to its Position (docs/research/proteus-graphics.md section 2.4; Proteus 4.1.1
+    schema, ShapeCatalogue and ComponentName). An entry without any primitive gives these elements no shape, so
+    the drawing hides them although the model holds them. Neither the Proteus schema nor the specification
+    requires a catalogue entry to hold a primitive, and the graphics package of DEXPI 1.3 is informative
+    (spec13 chapter 13). DEXPI 1.4 makes the graphics package normative (spec14 section 13.1), but it gives no
+    Proteus mapping for a placed symbol (ShapeUsage), and the project has not verified its prose (docs/sources.md,
+    spec14 status partial). So the rule is a heuristic, not a standard. Added by user
+    decision of 2026-10-20 (brief 092).
+  category: A
+  severity: minor
+  severity_rationale: >-
+    FR-RUL-003: heuristic rules are minor by default (user decision of 2026-10-20). The model is unaffected;
+    only the drawing hides the elements.
+  kind: heuristic
+  enabled_by_default: true
+  sources:
+  - key: spec13
+    locator: chapter 13 Package Graphics, p. 1183-1198 (informative); allows the case
+  - key: spec14
+    locator: >-
+      13.1, p. 1169 (the graphics package is normative); 13.75 to 13.77 Shape, ShapeCatalogue, ShapeUsage (no
+      Proteus mapping for ShapeUsage), as read for docs/research/proteus-graphics.md; UNVERIFIED in
+      docs/sources.md (prose status partial)
+  - key: proteus-411rc1-xsd
+    locator: >-
+      ShapeCatalogue (L2029-2075; entries are elements of the plant item types with a ComponentName, no
+      required primitive); ComponentName optional on PlantItem (L1366) and AnnotationItem (L716)
+  detection:
+    layer: raw-xml
+    subject: source-file
+    method: python-predicate
+    emission: per-violation
+    description: >-
+      Layer: raw XML. Map each ComponentName to the first ShapeCatalogue child that has it; keep the entries
+      with no primitive element anywhere below them; per such name, count the elements outside the
+      ShapeCatalogue with that ComponentName and a Position child, split into those without and those with a
+      drawable primitive of their own (dexpi_kg.drawing.reader.has_own_primitives, shared through
+      RawXmlAccess.draws_itself); report each entry with at least one element without; evidence
+      invisibleElements and selfDrawnElements.
+  applies_to_versions:
+  - '1.3'
+  - '1.4'
+  parameters: []
+  known_deviations: []
+  official_examples:
+    expectation: silent
+    basis: >-
+      measured by brief 092 on 2026-10-20: 0 findings in 0 of 35 files; still 0 in 0 of 35 files with version 1.1.0
+      (brief 094; the three graphics files have no catalogue entry without geometry)
+  fixtures:
+    positive:
+      path: tests/fixtures/rules/DEXPI-CONF-037/positive.xml
+      status: present
+    negative:
+      path: tests/fixtures/rules/DEXPI-CONF-037/negative.xml
+      status: present
+  fix_hint: >-
+    Export the symbol geometry into the catalogue entry (or point the elements to an entry that has it), or
+    correct the export setting of the originating tool.
+  requirements:
+  - FR-RUL-A4
+  - FR-RUL-010
+  - FR-RUL-011
+  notes: >-
+    Later addition (brief 092). An entry without geometry
+    that no placed element uses is not reported. A placed element that names no catalogue entry at all is not
+    this rule's case (the drawing view draws a placeholder cross for it). Version 1.1.0 (brief 094, later change): an element that uses an empty entry but carries its own drawing primitives is drawn and no longer
+    counted; before, every placed user counted (evidence placedElements).
+- id: DEXPI-CONF-038
+  version: 1.0.0
+  title: File holds no plant item
+  description: >-
+    The canonical model of the file holds no plant item at all: no equipment, nozzle, piping, instrumentation or
+    other element that the reader maps to a DEXPI class of the plant. Only the model itself, its Drawing,
+    MetaData or plant structure items (or nothing) are there. One observation per file, with the number and the
+    classes of the other elements. Elements of a Proteus type without a DEXPI class mapping (for example
+    ProcessInstrument) and the shape catalogue do not count as plant items.
+  rationale: >-
+    A DexpiModel is the whole Proteus document and its ConceptualModel is "a container for the conceptual
+    content" (spec13 4.2 and 4.3.1; digest 2.1). A file whose model holds no plant item exchanges no plant, and
+    its knowledge graph has nothing but the document, so the reader of the report should be told rather than
+    left with a short list of metadata findings. The Proteus schema allows the case (the plant items of
+    PlantModel are an optional choice, minOccurs 0), so this is a heuristic. Category A, not C: the fault is in
+    the file and can be traced there; category C judges the knowledge graph and its schema, where a fault points
+    to the builder (catalogue conventions, decision record 0011). Added by user decision of
+    2026-10-20 (brief 092).
+  category: A
+  severity: minor
+  severity_rationale: >-
+    FR-RUL-003: heuristic rules are minor by default (user decision of 2026-10-20).
+  kind: heuristic
+  enabled_by_default: true
+  sources:
+  - key: spec13
+    locator: >-
+      4.2, p. 29-38 (ConceptualModel, the container of the conceptual content); 4.3.1, p. 39 (a DexpiModel is
+      the whole Proteus document)
+  - key: proteus-411rc1-xsd
+    locator: >-
+      PlantModel (L1391-1409): PlantInformation required, the plant items in an xsd:choice with minOccurs 0;
+      allows the case
+  detection:
+    layer: model
+    subject: model
+    method: python-predicate
+    emission: per-file
+    description: >-
+      Layer: canonical model. Report the file when every entity other than the DexpiModel is a Drawing,
+      MetaData or PlantStructureItem (or there is none).
+  applies_to_versions:
+  - '1.3'
+  - '1.4'
+  parameters: []
+  known_deviations: []
+  official_examples:
+    expectation: silent
+    basis: >-
+      measured by brief 092 on 2026-10-20: 0 findings in 0 of 35 files
+  fixtures:
+    positive:
+      path: tests/fixtures/rules/DEXPI-CONF-038/positive.xml
+      status: present
+    negative:
+      path: tests/fixtures/rules/DEXPI-CONF-038/negative.xml
+      status: present
+  fix_hint: >-
+    Check that the export included the plant content (equipment, piping, instrumentation), or that the right
+    file was analysed.
+  requirements:
+  - FR-RUL-A4
+  - FR-RUL-010
+  - FR-RUL-011
+  notes: Later addition (brief 092).
 - id: KG-STRUCT-001
   version: 1.0.0
   title: Schema class or relationship type is not connected to any other schema element
@@ -2322,6 +2799,13 @@ rules:
   requirements:
   - FR-RUL-C1
 - id: KG-STRUCT-006
+  status: withdrawn
+  withdrawn_on: '2026-10-17'
+  withdrawn_reason: >-
+    The rule reported classes of the analyser's own knowledge graph schema, not faults in a drawing. The DEXPI
+    class model defines these classes with several parents (for example PipingComponent is a
+    PipingNetworkSegmentItem and a PipingNodeOwner, spec13 8.52, p. 827, tables), and the rule text already said that
+    this is not an error. Withdrawn by user decision of 2026-10-17 (brief 078 H); the number of classes with several parents is not reported.
   version: 1.0.0
   title: Schema class has several direct superclasses
   description: >-
@@ -2357,10 +2841,10 @@ rules:
   fixtures:
     positive:
       path: tests/fixtures/rules/KG-STRUCT-006/positive.yaml
-      status: present
+      status: withdrawn
     negative:
       path: tests/fixtures/rules/KG-STRUCT-006/negative.yaml
-      status: present
+      status: withdrawn
   fix_hint: No action needed unless the multiple parent is unintended.
   requirements:
   - FR-RUL-C2
@@ -2435,7 +2919,7 @@ rules:
         rules:
           parameters:
             KG-STRUCT-007:
-              min_ratio: 0.125
+              min_ratio: 0.12
   fix_hint: >-
     Check whether the unused classes should have instances in this file; a small P&ID legitimately uses
     a subset.
@@ -2506,7 +2990,7 @@ rules:
         rules:
           parameters:
             KG-STRUCT-008:
-              min_ratio: 0.03125
+              min_ratio: 0.029
   fix_hint: Check whether the unused relationship types should occur in this file.
   requirements:
   - FR-RUL-C3
@@ -2949,15 +3433,23 @@ rules:
   - FR-RUL-C2
   - FR-CFG-003
 - id: KG-STRUCT-018
-  version: 1.0.0
+  version: 2.0.0
   title: Node degree above the supernode threshold
   description: >-
-    A node has more than 'max_degree' incident edges, counted over non-composition relationship types;
-    DexpiModel and SourceDocument nodes (composition roots) are excluded. One finding per node, with the
-    degree.
+    A node is linked to more than 'max_degree' distinct other nodes, counted over the edges that are neither
+    composition nor plant-structure membership; DexpiModel and SourceDocument nodes (composition roots) are
+    excluded. Links between the same two nodes count once: a reference attribute is one relation although
+    Proteus writes it as an association on the owner and its opposite association on the target (spec14
+    6.3.4, p. 103, and every 'Implementation in Proteus Schema' block of a reference attribute: 'Association
+    type for the attribute owner' and 'Opposite association type'). Plant-structure membership is an
+    ASSOCIATED_WITH edge of the association types "is a part of", "is a collection including", "is located
+    in" or "is the location of" with a PlantStructureItem at one end (ParentStructure, PlantArea, PlantSystem
+    and PlantTrain: spec13 6.3.4, 6.6.2, 6.7.2, 6.11.2, 6.13.2, 6.14.2, 6.16.2, 6.17.2, tables): the plant
+    breakdown hierarchy the specification intends, like composition (user decision of 2026-10-17, brief 078
+    C). One finding per node, with the degree.
   rationale: >-
-    Hub nodes dominate paths and layouts and may stem from wrong links; composition edges are excluded
-    because a container always has many children.
+    Hub nodes dominate paths and layouts and may stem from wrong links; composition and plant-structure
+    membership edges are excluded because a container or a plant-structure item always has many members.
   category: C
   severity: minor
   severity_rationale: 'FR-RUL-003: heuristic rules are minor by default'
@@ -2972,7 +3464,8 @@ rules:
     method: graph-algorithm
     emission: per-violation
     description: >-
-      Layer: KG. Degree per node over edges whose relationship has composition false; linear. Answers
+      Layer: KG. Degree per node = number of distinct other nodes over edges whose relationship has
+      composition false and that are not plant-structure membership; self-loops ignored; linear. Answers
       CQ-12.
   applies_to_versions:
   - '1.3'
@@ -3969,14 +4462,22 @@ rules:
   requirements:
   - FR-KG-003
 - id: NAME-ID-019
-  version: 1.0.0
-  title: Tag number does not match the configured tag pattern
+  version: 2.0.1
+  title: Tag does not match the configured tag pattern
   description: >-
-    The value of an identifier property in 'scope_properties' does not match 'pattern', a regular expression
-    with an ISA-5.1-style default. Default scope: the instrument identifiers (processInstrumentationFunctionNumber,
-    instrumentationLoopFunctionNumber); the equipment TagName is out of scope unless the user adds it,
-    because ISA-5.1 identifies instrumentation. An invalid pattern is rejected at load time. One finding
-    per tag.
+    The tag of an identifier property in 'scope_properties' does not match 'pattern', a regular expression
+    with an ISA-5.1-style default. For processInstrumentationFunctionNumber the whole tag of the process
+    instrumentation function is tested: ProcessInstrumentationFunctionCategory, ProcessInstrumentationFunctions
+    and ProcessInstrumentationFunctionNumber written together without a separator (for example 'F' + 'IC' +
+    '032' gives 'FIC032'), because DEXPI stores the letter code apart from the number (spec13 9.22.9, 9.22.11,
+    9.22.12; spec14 9.23.9, 9.23.11, 9.23.12); a number that already starts with the letter code is the
+    whole tag. A project pattern is therefore tested against the joined form (for example 'TIC101', not
+    'TIC-101'): a pattern that requires a separator between the letters and the number reports every tag whose
+    parts are stored apart. Any other scope property is tested as it is. Default scope: processInstrumentationFunctionNumber
+    only. The InstrumentationLoopFunctionNumber is not tested by default, because an instrumentation loop
+    function has a number and no letter code in DEXPI and the specification gives the number no grammar;
+    the equipment TagName is out of scope unless the user adds it, because ISA-5.1 identifies
+    instrumentation. An invalid pattern is rejected at load time. One finding per tag.
   rationale: >-
     Tag formats are plant conventions; the DEXPI spec defines no grammar (TagName is a free string). The
     check reports deviations from the convention the user sets.
@@ -4004,33 +4505,43 @@ rules:
     method: python-predicate
     emission: per-violation
     description: >-
-      Layer: KG. re.fullmatch of each value of the scope properties against the compiled pattern. Answers
-      CQ-16.
+      Layer: KG. re.fullmatch of each tag (the composed tag for processInstrumentationFunctionNumber, the
+      value for any other scope property) against the compiled pattern. Answers CQ-16.
   applies_to_versions:
   - '1.3'
   - '1.4'
   parameters:
   - name: pattern
     type: regex
-    default: ^(?:[0-9]{1,3}[- ]?)?[A-Z]{1,5}[- ]?[0-9]{1,6}(?:[- ]?[A-Z]{1,2})?$
+    default: ^(?:[0-9]{1,3}[- ]?)?[A-Z]{1,5}[- ]?[0-9]{1,6}(?:\.[0-9]{1,3})?(?:[- ]?[A-Z]{1,2})?$
     description: >-
       ISA-5.1-style: optional numeric area prefix, 1 to 5 identification letters, optional hyphen or space,
-      loop number of 1 to 6 digits, optional 1 to 2 letter suffix; upper case only.
+      loop number of 1 to 6 digits, optional sub-number of a dot and 1 to 3 digits, optional 1 to 2 letter
+      suffix; upper case only. For processInstrumentationFunctionNumber the pattern is tested against the
+      letters and the number joined with no separator (for example 'TIC101'), so a separator must stay
+      optional.
     source: >-
-      handoff 018 proposal; secondary sources only; the claim that ISA-5.1 prescribes it is UNVERIFIED
+      handoff 018 proposal; secondary sources only; the claim that ISA-5.1 prescribes it is UNVERIFIED. The
+      dotted sub-number (brief 078 F): a process instrumentation function number "usually contains the
+      identifier of the InstrumentationLoopFunction", example "H4750.01" (spec14 9.23.11, p. 961)
   - name: scope_properties
     type: list
     default:
     - processInstrumentationFunctionNumber
-    - instrumentationLoopFunctionNumber
-    description: Identifier properties the pattern is applied to.
-    source: 'handoff 018 interpretation: ISA-5.1 is about instrumentation'
+    description: >-
+      Identifier properties the pattern is applied to; processInstrumentationFunctionNumber stands for the whole
+      tag of the process instrumentation function.
+    source: >-
+      handoff 018 interpretation: ISA-5.1 is about instrumentation; brief 078 F: the instrumentation loop number
+      left out (no letter code in DEXPI)
   known_deviations: []
   official_examples:
     expectation: fires
     basis: >-
-      measured by brief 056 on 2026-10-10: 61 findings in 18 of 35 files (minor 61); no known deviation set;
-      the rule is disabled by default and was measured with pack full
+      measured by brief 078 on 2026-10-17: 4 findings in 2 of 35 files (minor 4; whole tag): the letter codes
+      'IS⁺Z⁺A' and 'I(Z)' (twice) in C02V03-VER.EX02 and the number '031.' with a trailing dot in I05V01-VER.EX01;
+      no known deviation set; the rule is disabled by default and was measured with pack full. Before (brief 056,
+      2026-10-10, number alone): 61 findings in 18 of 35 files
   fixtures:
     positive:
       path: tests/fixtures/rules/NAME-ID-019/positive.kg.json
@@ -4038,14 +4549,19 @@ rules:
     negative:
       path: tests/fixtures/rules/NAME-ID-019/negative.kg.json
       status: present
-  fix_hint: Rename the tag, or set the pattern to your plant's convention in the configuration.
+  fix_hint: >-
+    Rename the tag, or set the pattern to your plant's convention in the configuration. For a process
+    instrumentation function the pattern is tested against the letters and the number joined with no separator
+    (for example 'TIC101', not 'TIC-101'), so a pattern for that tag must not require a separator there.
   requirements:
   - FR-RUL-D2
   - FR-CFG-004
   notes: >-
     Positive and negative fixtures run with the rule enabled. Handoff 018 test list: valid TIC-103, TIC103,
     FT 101A, 10-PAH-5A, PDT-2001, LSLL-305B, FV101, P-4713, V15, K 2750; invalid 103-TIC, 'TIC-', tic-103,
-    T1C-103, TIC-1O3, '', TIC--103, XYZABCD-1, -101, TIC-103-.
+    T1C-103, TIC-1O3, '', TIC--103, XYZABCD-1, -101, TIC-103-. Version 2.0.1 (brief 081, review 080 m8, a text change
+    only): the description, the pattern description and the fix hint say that the pattern is tested against the
+    joined form of a process instrumentation function tag; the joining itself is unchanged.
 - id: NAME-ID-020
   version: 1.0.0
   title: TagName is not consistent with its prefix, sequence number and suffix
@@ -4272,9 +4788,13 @@ rules:
   notes: >-
     Split from NAME-ID-015 by review 025 M7. The meaning of P40 is not 'redefinition'; the Zaveri metric is.
 - id: META-FAIR-001
-  version: 1.0.0
+  version: 1.1.0
   title: File has no MetaData element
-  description: The PlantModel has no MetaData child. One finding per file.
+  description: >-
+    The PlantModel has no MetaData child. One finding per file. The message says that a DEXPI reader does not
+    find the drawing and plant metadata where DEXPI puts them and that some of it may be elsewhere in the file;
+    when the Drawing element has a Name (Proteus Drawing@Name, knowledge graph property drawingName), it adds
+    that this Name is probably the drawing number and gives it in the evidence (brief 078 E).
   rationale: >-
     MetaData is the DEXPI container for drawing and plant metadata (spec 5.2.1). The spec makes it optional,
     so its absence is a FAIR-style completeness gap, not a conformance error.

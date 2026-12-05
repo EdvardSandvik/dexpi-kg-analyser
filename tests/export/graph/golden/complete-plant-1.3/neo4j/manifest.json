@@ -282,7 +282,7 @@
     }
   ],
   "idSpace": "dataset",
-  "kgSchemaVersion": "0.2.0",
+  "kgSchemaVersion": "0.3.1",
   "nodeCount": 31,
   "nodesPerLabel": {
     "ActuatingFunction": 1,

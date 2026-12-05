@@ -13,7 +13,7 @@ from datetime import datetime
 
 from dexpi_kg.export.options import ExportOptions
 from dexpi_kg.export.turtle import RDF, RDFS, is_valid_iri, rdf_view
-from dexpi_kg.kg.graph import GraphView, KnowledgeGraph
+from dexpi_kg.kg.graph import Edge, GraphView, KnowledgeGraph
 from dexpi_kg.rules.base import Location, Violation
 from dexpi_kg.rules.context import RuleContext
 from dexpi_kg.rules.registry import register
@@ -309,18 +309,6 @@ def several_domains_or_ranges(ctx: RuleContext) -> Iterator[Violation]:
             yield Violation(
                 message=f"The relationship type {rel.name}: {'; '.join(problems)}.",
                 evidence={"name": rel.name, "domain": rel.domain, "range": rel.range},
-            )
-
-
-@register("KG-STRUCT-006")
-def several_direct_superclasses(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``kg`` (schema): a class with more than one parent (informational)."""
-    for cls in ctx.kg.schema.classes:
-        if len(cls.parents) > 1:
-            yield Violation(
-                message=f"The class {cls.name} has {len(cls.parents)} parents: "
-                f"{', '.join(cls.parents)}.",
-                evidence={"name": cls.name, "parents": list(cls.parents)},
             )
 
 
@@ -729,35 +717,62 @@ def small_component(ctx: RuleContext) -> Iterator[Violation]:
             )
 
 
+#: The association types of plant-structure membership: "is a part of" / "is a collection
+#: including" (ParentStructure) and "is located in" / "is the location of" (PlantArea, PlantSystem,
+#: PlantTrain); spec13 6.3.4, 6.6.2, 6.7.2, 6.11.2, 6.13.2, 6.14.2, 6.16.2, 6.17.2 (tables).
+_PLANT_STRUCTURE_ASSOCIATIONS: frozenset[str] = frozenset(
+    {"is a part of", "is a collection including", "is located in", "is the location of"}
+)
+
+
+def _plant_structure_membership(graph: KnowledgeGraph, schema: Schema, edge: Edge) -> bool:
+    """Whether an ``ASSOCIATED_WITH`` edge links a PlantStructureItem with one of its members."""
+    if edge.type != "ASSOCIATED_WITH":
+        return False
+    if graph.properties(edge.iri).get("associationType") not in _PLANT_STRUCTURE_ASSOCIATIONS:
+        return False
+    return any(
+        schema.is_a(graph.label(end), "PlantStructureItem") for end in (edge.source, edge.target)
+    )
+
+
 @register("KG-STRUCT-018")
 def supernode(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``kg``: a node with more non-composition edges than ``max_degree``."""
+    """Layer ``kg``: a node linked to more than ``max_degree`` distinct other nodes.
+
+    Composition edges and plant-structure membership edges are left out; the links between the
+    same two nodes (an association and its inverse, or several edges) count as one.
+    """
     graph = ctx.kg.graph
     if graph is None:
         return
     maximum = int(_as_number(ctx.params["max_degree"]))
     excluded = set(_as_names(ctx.params["excluded_classes"]))
-    composition = {r.name for r in ctx.kg.schema.relationships if r.composition}
-    degrees: dict[str, int] = {}
+    schema = ctx.kg.schema
+    composition = {r.name for r in schema.relationships if r.composition}
+    neighbours: dict[str, set[str]] = {}
     for edge in graph.edges():
-        if edge.type in composition:
+        if edge.type in composition or edge.source == edge.target:
             continue
-        degrees[edge.source] = degrees.get(edge.source, 0) + 1
-        degrees[edge.target] = degrees.get(edge.target, 0) + 1
+        if _plant_structure_membership(graph, schema, edge):
+            continue
+        neighbours.setdefault(edge.source, set()).add(edge.target)
+        neighbours.setdefault(edge.target, set()).add(edge.source)
     declared = set(_declared_nodes(graph))
-    for iri in sorted(degrees):
-        if degrees[iri] <= maximum or iri not in declared:
+    for iri in sorted(neighbours):
+        degree = len(neighbours[iri])
+        if degree <= maximum or iri not in declared:
             continue
         label = graph.label(iri)
         if label in excluded:
             continue
         yield Violation(
             message=(
-                f"The node {iri} (class {label}) has {degrees[iri]} edges apart from "
-                f"composition edges, more than {maximum}."
+                f"The node {iri} (class {label}) is linked to {degree} distinct other nodes apart "
+                f"from composition and plant-structure membership, more than {maximum}."
             ),
             location=Location(iri=iri),
-            evidence={"degree": degrees[iri], "maxDegree": maximum, "label": label},
+            evidence={"degree": degree, "maxDegree": maximum, "label": label},
         )
 
 

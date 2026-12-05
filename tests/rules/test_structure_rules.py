@@ -46,14 +46,6 @@ def test_the_packaged_schema_has_no_schema_finding(rule_id: str) -> None:
     assert findings_of(rule_id, files) == []
 
 
-def test_several_parents_are_reported_for_the_three_known_classes() -> None:
-    from rules_support import _stand_in  # the packaged schema in an empty graph
-
-    found = findings_of("KG-STRUCT-006", [_stand_in("run-check")])
-    names = sorted(f.evidence["name"] for f in found)
-    assert names == ["PipeOffPageConnector", "PipingComponent", "PropertyBreak"]
-
-
 def test_utilisation_above_the_minimum_ratio_is_silent_and_below_reports_the_percentage() -> None:
     files = fixture_files("KG-STRUCT-007/positive.kg.json")
     quiet = findings_of("KG-STRUCT-007", files, parameters("KG-STRUCT-007", min_ratio=0.01))
@@ -177,6 +169,8 @@ def test_a_blank_node_finding_does_not_depend_on_the_blank_node_label() -> None:
     assert all(run == runs[0] for run in runs)
 
 
-def test_the_fixture_folder_names_all_eighteen_rules() -> None:
+def test_the_fixture_folder_names_all_seventeen_rules() -> None:
+    """Eighteen KG-STRUCT rules have fixtures, less KG-STRUCT-006 (withdrawn)."""
     folders = {p.name for p in RULE_FIXTURES.glob("KG-STRUCT-*")}
-    assert len(folders - {"KG-STRUCT-009"}) == 18
+    assert "KG-STRUCT-006" not in folders
+    assert len(folders - {"KG-STRUCT-009"}) == 17

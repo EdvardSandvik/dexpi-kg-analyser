@@ -1,5 +1,5 @@
 {
-  "comment": "Rule fixture KG-STRUCT-018, negative (default maximum degree 25): a SourceDocument with 30 non-composition edges is excluded, and the hub has 4 edges.",
+  "comment": "Rule fixture KG-STRUCT-018, negative (default maximum degree 25): a SourceDocument with 30 non-composition edges is excluded, and the hub has 4 edges. The process plant pp1 with 30 members through 'is a collection including' / 'is a part of' is plant-structure membership (not counted); h1 has an association and its inverse to each of 13 distinct nodes (26 edges, degree 13).",
   "sourceFile": "KG-STRUCT-018/negative.kg.json",
   "dexpiVersion": "1.4",
   "nodes": [
@@ -362,6 +362,456 @@
       "properties": {
         "displayName": "Equipment m29"
       }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1",
+      "label": "PlantStructureItem",
+      "xpath": "/PlantModel[1]/PlantStructureItem[pp1]",
+      "elementId": "PlantStructureItem-pp1",
+      "line": 10,
+      "properties": {
+        "displayName": "PlantStructureItem pp1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m1]",
+      "elementId": "Equipment-pp1m1",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m2",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m2]",
+      "elementId": "Equipment-pp1m2",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m3",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m3]",
+      "elementId": "Equipment-pp1m3",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m4",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m4]",
+      "elementId": "Equipment-pp1m4",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m5",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m5]",
+      "elementId": "Equipment-pp1m5",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m5"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m6",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m6]",
+      "elementId": "Equipment-pp1m6",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m6"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m7",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m7]",
+      "elementId": "Equipment-pp1m7",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m7"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m8",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m8]",
+      "elementId": "Equipment-pp1m8",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m8"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m9",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m9]",
+      "elementId": "Equipment-pp1m9",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m9"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m10",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m10]",
+      "elementId": "Equipment-pp1m10",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m10"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m11",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m11]",
+      "elementId": "Equipment-pp1m11",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m11"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m12",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m12]",
+      "elementId": "Equipment-pp1m12",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m12"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m13",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m13]",
+      "elementId": "Equipment-pp1m13",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m13"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m14",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m14]",
+      "elementId": "Equipment-pp1m14",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m14"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m15",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m15]",
+      "elementId": "Equipment-pp1m15",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m15"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m16",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m16]",
+      "elementId": "Equipment-pp1m16",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m16"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m17",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m17]",
+      "elementId": "Equipment-pp1m17",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m17"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m18",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m18]",
+      "elementId": "Equipment-pp1m18",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m18"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m19",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m19]",
+      "elementId": "Equipment-pp1m19",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m19"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m20",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m20]",
+      "elementId": "Equipment-pp1m20",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m20"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m21",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m21]",
+      "elementId": "Equipment-pp1m21",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m21"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m22",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m22]",
+      "elementId": "Equipment-pp1m22",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m22"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m23",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m23]",
+      "elementId": "Equipment-pp1m23",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m23"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m24",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m24]",
+      "elementId": "Equipment-pp1m24",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m24"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m25",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m25]",
+      "elementId": "Equipment-pp1m25",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m25"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m26",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m26]",
+      "elementId": "Equipment-pp1m26",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m26"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m27",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m27]",
+      "elementId": "Equipment-pp1m27",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m27"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m28",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m28]",
+      "elementId": "Equipment-pp1m28",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m28"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m29",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m29]",
+      "elementId": "Equipment-pp1m29",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m29"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1m30",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[pp1m30]",
+      "elementId": "Equipment-pp1m30",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment pp1m30"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[h1]",
+      "elementId": "ProcessInstrumentationFunction-h1",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessInstrumentationFunction h1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m1",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m1]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m1",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m2",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m2]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m2",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m3",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m3]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m3",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m4",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m4]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m4",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m5",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m5]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m5",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m5"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m6",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m6]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m6",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m6"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m7",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m7]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m7",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m7"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m8",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m8]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m8",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m8"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m9",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m9]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m9",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m9"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m10",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m10]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m10",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m10"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m11",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m11]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m11",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m11"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m12",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m12]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m12",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m12"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m13",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m13]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m13",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m13"
+      }
     }
   ],
   "edges": [
@@ -602,6 +1052,866 @@
       "source": "https://example.org/fixture/d1",
       "target": "https://example.org/fixture/m29",
       "xpath": "/PlantModel[1]/Edge[x29]"
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m1",
+      "xpath": "/PlantModel[1]/Association[pp1f1]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m1",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i1]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m2",
+      "xpath": "/PlantModel[1]/Association[pp1f2]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m2",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i2]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m3",
+      "xpath": "/PlantModel[1]/Association[pp1f3]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m3",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i3]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m4",
+      "xpath": "/PlantModel[1]/Association[pp1f4]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m4",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i4]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f5",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m5",
+      "xpath": "/PlantModel[1]/Association[pp1f5]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i5",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m5",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i5]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f6",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m6",
+      "xpath": "/PlantModel[1]/Association[pp1f6]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i6",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m6",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i6]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f7",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m7",
+      "xpath": "/PlantModel[1]/Association[pp1f7]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i7",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m7",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i7]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f8",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m8",
+      "xpath": "/PlantModel[1]/Association[pp1f8]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i8",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m8",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i8]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f9",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m9",
+      "xpath": "/PlantModel[1]/Association[pp1f9]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i9",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m9",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i9]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f10",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m10",
+      "xpath": "/PlantModel[1]/Association[pp1f10]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i10",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m10",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i10]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f11",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m11",
+      "xpath": "/PlantModel[1]/Association[pp1f11]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i11",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m11",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i11]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f12",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m12",
+      "xpath": "/PlantModel[1]/Association[pp1f12]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i12",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m12",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i12]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f13",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m13",
+      "xpath": "/PlantModel[1]/Association[pp1f13]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i13",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m13",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i13]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f14",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m14",
+      "xpath": "/PlantModel[1]/Association[pp1f14]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i14",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m14",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i14]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f15",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m15",
+      "xpath": "/PlantModel[1]/Association[pp1f15]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i15",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m15",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i15]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f16",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m16",
+      "xpath": "/PlantModel[1]/Association[pp1f16]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i16",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m16",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i16]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f17",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m17",
+      "xpath": "/PlantModel[1]/Association[pp1f17]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i17",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m17",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i17]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f18",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m18",
+      "xpath": "/PlantModel[1]/Association[pp1f18]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i18",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m18",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i18]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f19",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m19",
+      "xpath": "/PlantModel[1]/Association[pp1f19]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i19",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m19",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i19]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f20",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m20",
+      "xpath": "/PlantModel[1]/Association[pp1f20]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i20",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m20",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i20]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f21",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m21",
+      "xpath": "/PlantModel[1]/Association[pp1f21]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i21",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m21",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i21]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f22",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m22",
+      "xpath": "/PlantModel[1]/Association[pp1f22]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i22",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m22",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i22]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f23",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m23",
+      "xpath": "/PlantModel[1]/Association[pp1f23]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i23",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m23",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i23]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f24",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m24",
+      "xpath": "/PlantModel[1]/Association[pp1f24]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i24",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m24",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i24]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f25",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m25",
+      "xpath": "/PlantModel[1]/Association[pp1f25]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i25",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m25",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i25]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f26",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m26",
+      "xpath": "/PlantModel[1]/Association[pp1f26]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i26",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m26",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i26]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f27",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m27",
+      "xpath": "/PlantModel[1]/Association[pp1f27]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i27",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m27",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i27]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f28",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m28",
+      "xpath": "/PlantModel[1]/Association[pp1f28]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i28",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m28",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i28]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f29",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m29",
+      "xpath": "/PlantModel[1]/Association[pp1f29]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i29",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m29",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i29]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1f30",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1",
+      "target": "https://example.org/fixture/pp1m30",
+      "xpath": "/PlantModel[1]/Association[pp1f30]",
+      "properties": {
+        "associationType": "is a collection including"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/pp1i30",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/pp1m30",
+      "target": "https://example.org/fixture/pp1",
+      "xpath": "/PlantModel[1]/Association[pp1i30]",
+      "properties": {
+        "associationType": "is a part of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m1",
+      "xpath": "/PlantModel[1]/Association[h1f1]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m1",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i1]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m2",
+      "xpath": "/PlantModel[1]/Association[h1f2]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m2",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i2]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m3",
+      "xpath": "/PlantModel[1]/Association[h1f3]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m3",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i3]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m4",
+      "xpath": "/PlantModel[1]/Association[h1f4]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m4",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i4]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f5",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m5",
+      "xpath": "/PlantModel[1]/Association[h1f5]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i5",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m5",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i5]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f6",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m6",
+      "xpath": "/PlantModel[1]/Association[h1f6]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i6",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m6",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i6]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f7",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m7",
+      "xpath": "/PlantModel[1]/Association[h1f7]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i7",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m7",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i7]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f8",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m8",
+      "xpath": "/PlantModel[1]/Association[h1f8]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i8",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m8",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i8]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f9",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m9",
+      "xpath": "/PlantModel[1]/Association[h1f9]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i9",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m9",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i9]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f10",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m10",
+      "xpath": "/PlantModel[1]/Association[h1f10]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i10",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m10",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i10]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f11",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m11",
+      "xpath": "/PlantModel[1]/Association[h1f11]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i11",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m11",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i11]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f12",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m12",
+      "xpath": "/PlantModel[1]/Association[h1f12]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i12",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m12",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i12]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f13",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m13",
+      "xpath": "/PlantModel[1]/Association[h1f13]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i13",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m13",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i13]",
+      "properties": {
+        "associationType": "has logical start"
+      }
     }
   ]
 }

@@ -34,6 +34,8 @@ COMMON_TAG_KINDS: Mapping[str, str] = MappingProxyType(
         "InstrumentationLoopFunction": "InstrumentationLoopFunction",
         "ProcessSignalGeneratingFunction": "ProcessSignalGeneratingFunction",
         "ActuatingFunction": "ActuatingFunction",
+        # Proteus 4.1.1 and 4.2 (DEXPI 1.3 and 1.4 section 9.1).
+        "ActuatingElectricalFunction": "ActuatingElectricalFunction",
         "InformationFlow": "SignalConveyingFunction",
         "SignalOffPageConnector": "SignalOffPageConnector",
         "SignalOffPageConnectorReference": "SignalOffPageConnectorReference",

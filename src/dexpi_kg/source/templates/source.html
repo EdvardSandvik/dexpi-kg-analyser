@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<style>
+%%STYLE%%
+</style>
+</head>
+<body>
+<header id="top">
+  <h1>DEXPI XML source: %%HEADING%%</h1>
+  <span id="links">%%LINKS%%</span>
+</header>
+<div id="toolbar">
+  <form id="search-form" role="search">
+    <label for="search">Search</label>
+    <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Plain text">
+    <button id="search-previous" type="button" title="Previous match (Shift+Enter)">Previous</button>
+    <button id="search-next" type="submit" title="Next match (Enter)">Next</button>
+    <label class="check"><input id="search-case" type="checkbox"> Match case</label>
+    <span id="search-status" class="muted" role="status"></span>
+  </form>
+  <form id="goto-form">
+    <label for="goto">Go to line</label>
+    <input id="goto" type="text" inputmode="numeric" autocomplete="off" size="9" placeholder="n or n-m">
+    <button type="submit">Go</button>
+  </form>
+  <button id="clear" type="button">Clear highlight</button>
+  <span id="info" class="muted"></span>
+</div>
+<div id="notice" class="%%NOTICE_CLASS%%" role="status"%%NOTICE_HIDDEN%%>%%NOTICE%%</div>
+<div id="focus" class="muted" role="status"></div>
+<main id="viewport" tabindex="0" aria-label="File text">
+  <div id="spacer"><div id="rows"></div></div>
+</main>
+<div id="popup" role="dialog" aria-label="Findings on this line" hidden>
+  <div id="popup-head"><strong id="popup-title"></strong>
+    <button id="popup-close" type="button" aria-label="Close">Close</button></div>
+  <ul id="popup-list"></ul>
+</div>
+<script type="application/json" id="source-data">%%DATA%%</script>
+<script type="application/json" id="source-text">%%TEXT%%</script>
+<script>
+%%SCRIPT%%
+</script>
+</body>
+</html>

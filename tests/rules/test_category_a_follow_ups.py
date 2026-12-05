@@ -119,7 +119,8 @@ def test_the_withdrawn_known_deviations_are_gone_from_the_rule_module() -> None:
 def test_conf_022_reports_an_ambiguous_tag_with_its_own_message(tmp_path: Path) -> None:
     findings = run("DEXPI-CONF-022", fixture_text("DEXPI-CONF-022", "positive"), tmp_path)
     by_reason = {f.evidence["reason"]: f for f in findings}
-    assert set(by_reason) == {"notFound", "ambiguousTag"}
+    # The positive fixture also shows targetNotModelled.
+    assert set(by_reason) == {"notFound", "ambiguousTag", "targetNotModelled"}
     assert "more than one element" in by_reason["ambiguousTag"].message
     assert "more than one element" not in by_reason["notFound"].message
     assert by_reason["ambiguousTag"].evidence["attribute"] == "ToID"

@@ -343,6 +343,13 @@ class _Builder:
             "referenceValue": record.value,
             "unresolvedReason": record.reason,
         }
+        for name, value in (
+            ("targetElement", record.target_element),
+            ("targetKind", record.target_kind),
+            ("targetDexpiClass", record.target_dexpi_class),
+        ):
+            if value is not None:
+                properties[name] = value
         properties["displayName"] = self.display_name(
             "UnresolvedReference", record.key, properties, None
         )

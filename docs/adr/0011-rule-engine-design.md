@@ -28,7 +28,7 @@ Constraints from the earlier ADRs:
   (decided in section 5).
 - FR-RUL-007: only category A rules may use the raw XML or the XSD result.
 
-The catalogue has 87 active rules (and one withdrawn rule, DEXPI-CONF-006, brief 067) in four categories, A (DEXPI-CONF), C (KG-STRUCT), D (NAME-ID) and E (META-FAIR);
+The catalogue has 86 active rules (and two withdrawn rules, DEXPI-CONF-006, brief 067, and KG-STRUCT-006, brief 078) in four categories, A (DEXPI-CONF), C (KG-STRUCT), D (NAME-ID) and E (META-FAIR);
 the handoff note gives the counts. There is no category B: on 2026-10-08 the user dropped the P&ID topology
 rules (`PID-TOPO-*`, FR-RUL-B1 to B3) because the analyser flags faults that can be traced in the file or in
 the knowledge graph it builds and does not judge engineering design. The topology stays in the KG for queries
@@ -419,6 +419,60 @@ give only an element identifier or an XPath. Section 9 is extended as follows; t
    `PlantInformation` rule). Losses: DEXPI-CONF-011 2 to 0 and DEXPI-CONF-032 6 to 5, findings on the duplicated
    identifier `Vessel-1` of the fixture that duplicates it (rule 3 above). The ordered list of finding identifiers
    is identical before and after.
+
+## Amendment 4 (2026-10-13, brief 076): references to elements the reader does not map
+
+A later change, justified by the DEXPI 1.3 specification (section 3.5: the reference
+attributes are implemented by XML identifiers; sections 8.54.26 and 8.54.28: `FromID` and `ToID` are the XML
+identifier of the source and target item) and.
+
+1. **Reader.** The reader keeps an index of every XML identifier of the file with the first element that carries
+   it, whether it maps the element or not. A reference whose value is the identifier of an unmapped element is an
+   unresolved reference with the new reason `targetNotModelled`, and the record names the element (`targetElement`),
+   its kind (`targetKind`: `dexpiClass`, `connectionPoint`, `graphics`, `outOfScope` or `proteus`) and, when the
+   class tables identify it, its DEXPI class (`targetDexpiClass`). `notFound` is kept for a value that matches no
+   identifier of the file (an empty value always) and, for `FromID` and `ToID`, no tag-form reference. The XML
+   identifier wins over the tag form. A `FromNode` or `ToNode` whose item is such an element gets the same reason.
+   The knowledge graph schema (0.3.0) has the reason, the enumeration and the three optional properties.
+2. **Rules.** DEXPI-CONF-021 (1.1.0) and DEXPI-CONF-022 (1.2.0) keep their message for `notFound` and give a
+   message that names the target element for `targetNotModelled`. They apply the rule "as if the element were
+   mapped": a reference to an element of a DEXPI class that the reader does not map is a gap of the analyser and
+   gives no finding, unless it is a connection end of a class that DEXPI-CONF-028 would reject for
+   `HAS_SOURCE_ITEM` or `HAS_TARGET_ITEM`. A reference to an element that is not a DEXPI object (drawing element,
+   connection point `Node`, plain Proteus element, shape catalogue template) is reported with the same severity.
+3. **Why not DEXPI-CONF-028.** That rule reads the endpoints of knowledge graph edges; an unmapped element has no
+   node and the reference no edge, so the rule would need a second detection path on another layer. The
+   consequence for the file is the same as for a dangling identifier (the relationship is lost), and keeping the
+   case in DEXPI-CONF-021 and -022 keeps the finding identifiers of these findings (rule, file, location)
+   unchanged.
+4. **DEXPI-CONF-027.** That raw XML rule already resolves `FromID` and `ToID` against every element of the file.
+   After this amendment the two rules agree that the element exists; DEXPI-CONF-027 is not changed.
+
+## Amendment 5 (2026-10-13, brief 077): the drawn connection of a signal line is not judged by class
+
+A later change, on the user's decision of 2026-10-13, justified by the DEXPI 1.3
+specification: sections 8.54.26 and 8.54.28 define `Connection@FromID` and `@ToID` for a piping network segment
+only, and sections 9.26.6 and 9.26.7 give a signal line its specified ends, the logical start and end (`Source`,
+`Target`), typed `SignalConveyingFunctionSource` and `SignalConveyingFunctionTarget`, whose subclasses are listed
+in sections 9.27 and 9.28 (DEXPI 1.4 sections 9.27.6, 9.27.7, 9.28 and 9.29).
+
+1. **Drawn connection of a signal line.** The Proteus `<Connection>` of an `<InformationFlow>` is not defined by
+   DEXPI. DEXPI-CONF-028 (2.2.0) skips `HAS_SOURCE_ITEM` and `HAS_TARGET_ITEM` edges whose source is a
+   `SignalConveyingFunction`: nothing is allowed or forbidden at either end. DEXPI-CONF-022 (1.3.0) reports such a
+   connection only when its identifier names nothing (`notFound`, including an empty value) or is an ambiguous tag
+   form (`ambiguousTag`); an identifier of an existing element that the reader does not map (`targetNotModelled`:
+   a drawing symbol, a `ProcessInstrument`, a connection point, an unmapped class) is not a finding.
+2. **Piping network segments** are unchanged: their connection ends are checked against `range_includes`
+   (DEXPI-CONF-028) and `targetNotModelled` is reported as in amendment 4 (DEXPI-CONF-022).
+3. **Logical start and end.** DEXPI-CONF-028 checks the targets of `HAS_LOGICAL_START` and `HAS_LOGICAL_END`
+   against the class tables (the type of `SignalConveyingFunction.Source` or `.Target` with its subclasses, both
+   DEXPI versions accepted), not against `range_includes`, whose label `SignalOffPageConnector` covers both the
+   flow-in and the flow-out kind. On files read by the analyser this changes nothing, because the reader types
+   such an association only when the class tables allow its target (any other becomes `ASSOCIATED_WITH`).
+4. **Superseded first version.** A first version of brief 077 checked the drawn connection against the logical-end
+   classes plus the classes tied to them by location or fulfilling system. The user rejected it: the
+   specification gives no basis for judging the class at a connection it does not define.
+5. **DEXPI-CONF-021** (associations) is unchanged.
 
 ## Sources
 

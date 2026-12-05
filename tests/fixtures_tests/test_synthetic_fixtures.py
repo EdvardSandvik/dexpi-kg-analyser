@@ -209,6 +209,7 @@ WELL_FORMED = [
     "connection-one-end.xml",
     "segment-two-connections.xml",
     "external-entity.xml",
+    "reference-to-unmapped-elements.xml",
 ]
 
 
@@ -281,6 +282,7 @@ XSD_EXPECTATION = {
     "duplicate-ids.xml": False,
     "dangling-item-id.xml": True,
     "connection-one-end.xml": True,
+    "reference-to-unmapped-elements.xml": False,
 }
 
 

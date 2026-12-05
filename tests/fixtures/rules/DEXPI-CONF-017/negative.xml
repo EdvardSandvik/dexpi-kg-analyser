@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DEXPI-CONF-017 negative: pairs resolve to classes with the element's tag; Fan and Blower share the pair BlowerFan. Hand-written. -->
+<!-- DEXPI-CONF-017 negative: pairs resolve to classes with the element's tag; Fan and Blower share the pair BlowerFan; a Vessel with the short host form http://posccaesar.org/rdl/ of the same address; a Vessel without ComponentClassURI (a DEXPI name; the missing address is DEXPI-CONF-016). Hand-written. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -10,5 +10,7 @@
     </GenericAttributes>
   </Equipment>
   <Equipment ID="Fan-1" ComponentClass="BlowerFan" ComponentClassURI="http://sandbox.dexpi.org/rdl/BlowerFan"/>
+  <Equipment ID="Vessel-2" ComponentClass="Vessel" ComponentClassURI="http://posccaesar.org/rdl/RDS414674"/>
+  <Equipment ID="Vessel-3" ComponentClass="Vessel"/>
   <Nozzle ID="N1" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214"/>
 </PlantModel>

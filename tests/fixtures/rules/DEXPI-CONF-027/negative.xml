@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DEXPI-CONF-027 negative: FromNode given for the valve with two process nodes; ToID names an item with no process node. Hand-written. -->
+<!-- DEXPI-CONF-027 negative: FromNode given for the valve with two process nodes; ToID names an item with no process node. Hand-written. Brief 079: a signal line drawn to the valve with two process nodes without ToNode is not checked. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -21,4 +21,11 @@
       <Connection FromID="GlobeValve-1" FromNode="2" ToID="Vessel-1"/>
     </PipingNetworkSegment>
   </PipingNetworkSystem>
+  <ProcessInstrumentationFunction ID="PIF-SL" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction">
+    <InformationFlow ID="SignalLine-1" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+      <Association Type="has logical start" ItemID="PIF-SL"/>
+      <Association Type="has logical end" ItemID="PIF-SL"/>
+      <Connection FromID="PIF-SL" ToID="GlobeValve-1"/>
+    </InformationFlow>
+  </ProcessInstrumentationFunction>
 </PlantModel>

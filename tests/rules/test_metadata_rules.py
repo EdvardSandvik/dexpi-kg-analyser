@@ -255,3 +255,19 @@ def test_generating_activity_expects_start_time_only_while_timestamps_are_enable
     )
     assert len(_run_path("META-FAIR-009", path)) == 1
     assert _run_path("META-FAIR-009", path, {"output": {"timestamp": False}}) == []
+
+
+def test_no_metadata_message_without_a_drawing_name(tmp_path: Path) -> None:
+    """The message says the metadata may be elsewhere; no drawing name, no guess."""
+    data = json.loads((FIXTURES / "META-FAIR-001" / "positive.kg.json").read_text("utf-8"))
+    edit = {
+        "nodes": [n for n in data["nodes"] if n["label"] != "Drawing"],
+        "edges": [e for e in data["edges"] if e["type"] != "HAS_DRAWING"],
+    }
+    findings = _run_path(
+        "META-FAIR-001", _edited(tmp_path, "META-FAIR-001", "positive.kg.json", edit)
+    )
+    assert len(findings) == 1
+    assert "may be elsewhere in the file" in findings[0].message
+    assert "probably the drawing number" not in findings[0].message
+    assert dict(findings[0].evidence) == {}

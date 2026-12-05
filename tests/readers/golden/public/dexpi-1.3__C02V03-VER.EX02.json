@@ -3834,6 +3834,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [
         {
@@ -4064,6 +4065,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [
         {
@@ -4635,6 +4637,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [
         {

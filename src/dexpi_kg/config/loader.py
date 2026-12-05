@@ -45,6 +45,8 @@ class CommandLineOverrides:
     fail_on: str | None = None
     timestamp: bool | None = None
     combined: bool | None = None
+    drawing: bool | None = None
+    source: bool | None = None
 
 
 def load_configuration(
@@ -81,6 +83,10 @@ def apply_overrides(config: Configuration, overrides: CommandLineOverrides) -> C
         output = replace(output, timestamp=overrides.timestamp)
     if overrides.combined is not None:
         output = replace(output, combined=overrides.combined)
+    if overrides.drawing is not None:
+        output = replace(output, drawing=overrides.drawing)
+    if overrides.source is not None:
+        output = replace(output, source=overrides.source)
     return replace(config, rules=rules, output=output)
 
 
@@ -247,10 +253,16 @@ def _check_instant(name: str, value: ParameterValue) -> None:
         raise ConfigurationError(f"setting '{name}' must be an ISO 8601 instant, not {value!r}")
 
 
+def _check_share(name: str, value: ParameterValue) -> None:
+    if isinstance(value, bool) or not isinstance(value, int | float) or not 0 <= value <= 1:
+        raise ConfigurationError(f"setting '{name}' must be a number from 0 to 1, not {value!r}")
+
+
 #: Checks of the value of one parameter beyond its catalogue type, by ``(rule, parameter)``.
 #: A bad value is a configuration error (exit code 2), found when the configuration is loaded.
 _VALUE_CHECKS: Mapping[tuple[str, str], Callable[[str, ParameterValue], None]] = {
     ("META-FAIR-006", "reference_time"): _check_instant,
+    ("DEXPI-CONF-036", "tolerance_share"): _check_share,
 }
 
 
@@ -327,7 +339,11 @@ def _parse_limits(table: Mapping[str, Any]) -> LimitsConfig:
 
 
 def _parse_output(table: Mapping[str, Any]) -> OutputConfig:
-    _only_keys("output.", table, {"timestamp", "combined", "fail_on", "graph_node_limit"})
+    _only_keys(
+        "output.",
+        table,
+        {"timestamp", "combined", "fail_on", "graph_node_limit", "drawing", "source"},
+    )
     fail_on = _string(table, "fail_on", "output.")
     if fail_on is not None:
         _check_choice("setting 'output.fail_on'", fail_on, SEVERITY_ORDER)
@@ -337,6 +353,8 @@ def _parse_output(table: Mapping[str, Any]) -> OutputConfig:
         fail_on=fail_on,
         graph_node_limit=_integer(table, "graph_node_limit", DEFAULT_GRAPH_NODE_LIMIT, "output.")
         or DEFAULT_GRAPH_NODE_LIMIT,
+        drawing=_boolean(table, "drawing", True, "output."),
+        source=_boolean(table, "source", True, "output."),
     )
 
 

@@ -1,9 +1,11 @@
 """Category A rules on the model and knowledge graph layers.
 
 Model layer rules read the canonical model of one file: the reader's unresolved-reference records
-(DEXPI-CONF-021 to -024 and -030), the resolved reference forms, and the connections, tags and
-associations of the entities (DEXPI-CONF-031 to -033). Knowledge graph layer rules read the graph
-(DEXPI-CONF-025, -028 and -029). No module here reads the XML tree or imports a reader.
+(DEXPI-CONF-021 to -024 and -030; DEXPI-CONF-021 and -022 also read the class tables and the
+schema's endpoint lists for a reference to an element that the reader does not map),
+the resolved reference forms, and the connections, tags and associations of the entities
+(DEXPI-CONF-031 to -033). Knowledge graph layer rules read the graph (DEXPI-CONF-025, -028 and
+-029). No module here reads the XML tree or imports a reader.
 
 DEXPI-CONF-030 to -033 are heuristics: the catalogue labels them, and the engine sets their kind
 and severity; a rule here never does.
@@ -11,6 +13,7 @@ and severity; a rule here never does.
 
 from __future__ import annotations
 
+import functools
 import weakref
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
@@ -18,15 +21,21 @@ from collections.abc import Iterator, Mapping
 from dexpi_kg.kg.graph import Edge, KnowledgeGraph
 from dexpi_kg.model.entities import (
     Association,
+    DexpiModel,
+    Drawing,
     Entity,
     Equipment,
+    MetaData,
     PipingNetworkSegment,
+    PlantStructureItem,
     SegmentConnection,
+    SignalConveyingFunction,
 )
 from dexpi_kg.model.references import Reference, ResolvedReference, UnresolvedReference
 from dexpi_kg.rules.base import EvidenceInput, Location, Violation
 from dexpi_kg.rules.context import RuleContext
 from dexpi_kg.rules.registry import register
+from dexpi_kg.schema import load_schema
 from dexpi_kg.schema.types import RelationshipDef
 from dexpi_kg.spec.tables import class_tables
 
@@ -62,13 +71,106 @@ def _location(holder: Entity, reference: Reference) -> Location:
     )
 
 
+# ------------------------------------------------- references to elements the reader does not map
+
+#: How a message names an element that is in the file but not a DEXPI object of the plant.
+_NOT_A_DEXPI_OBJECT: Mapping[str, str] = {
+    "graphics": "a drawing (graphics) element, not a DEXPI object",
+    "connectionPoint": "a connection point of an item, not a DEXPI object",
+    "outOfScope": "inside a part of the file that holds no plant data (such as the shape "
+    "catalogue), not a DEXPI object of the plant",
+    "proteus": "not a DEXPI class",
+}
+
+
+def _article(word: str) -> str:
+    return "an" if word[:1].lower() in "aeiou" else "a"
+
+
+def _target_evidence(record: UnresolvedReference) -> dict[str, EvidenceInput]:
+    """The evidence keys that describe a ``targetNotModelled`` record's target."""
+    evidence: dict[str, EvidenceInput] = {"reason": record.reason}
+    if record.target_element is not None:
+        evidence["targetElement"] = record.target_element
+    if record.target_kind is not None:
+        evidence["targetKind"] = record.target_kind
+    if record.target_dexpi_class is not None:
+        evidence["targetDexpiClass"] = record.target_dexpi_class
+    return evidence
+
+
+def _target_phrase(record: UnresolvedReference) -> str:
+    """``a SignalConnectorSymbol element, a drawing (graphics) element, not a DEXPI object``."""
+    element = record.target_element or "unknown"
+    kind = record.target_kind or "proteus"
+    what = _NOT_A_DEXPI_OBJECT.get(kind, "not a DEXPI class")
+    named = f"{_article(element)} {element} element"
+    if kind == "connectionPoint":
+        return f"{_article(element)} {element} of a ConnectionPoints element, {what}"
+    if kind == "outOfScope":
+        return f"{named} {what}"
+    if kind == "proteus":
+        return f"{named}, which is {what}"
+    return f"{named}, {what}"
+
+
+def _dexpi_candidates(version: str | None, record: UnresolvedReference) -> frozenset[str]:
+    """The DEXPI classes (with their ancestors) that the target element may implement.
+
+    The class the reader identified, else every class whose XML tag is the element's tag; each
+    with its ancestors from the class tables of the file's version first and the other version
+    second (as DEXPI-CONF-028 does).
+    """
+    found: set[str] = set()
+    for table_version in _versions_to_try(version):
+        tables = class_tables(table_version)
+        if record.target_dexpi_class is not None:
+            names = [record.target_dexpi_class]
+        else:
+            names = [
+                name for name, tags in tables.accepted_tags.items() if record.target_element in tags
+            ]
+        for name in names:
+            entry = tables.classes.get(name)
+            if entry is not None:
+                found.update((name, *entry.get("ancestors", ())))
+        if found:
+            break
+    return frozenset(found)
+
+
 # ------------------------------------------------------------------------------ DEXPI-CONF-021
 
 
 @register("DEXPI-CONF-021")
 def association_item_id_resolves(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``model``: Association@ItemID that matches no element in the file."""
-    for holder, record in _unresolved(ctx, ("ItemID",), ("notFound",)):
+    """Layer ``model``: Association@ItemID that names no DEXPI object of the file.
+
+    ``notFound``: the value matches no XML ID of the file. ``targetNotModelled``: the
+    value is the XML ID of an element that is not a DEXPI object (a drawing element, a connection
+    point, a plain Proteus element or a template in the shape catalogue); every reference attribute
+    of the class tables has a DEXPI class as its type, so such an element cannot be its value
+    (specification 1.3 section 3.5). An element whose tag is the XML tag of a DEXPI class that the
+    reader does not map is not reported: that is a gap of the analyser, not of the file.
+    """
+    for holder, record in _unresolved(ctx, ("ItemID",), ("notFound", "targetNotModelled")):
+        if record.reason == "targetNotModelled":
+            if record.target_kind == "dexpiClass":
+                continue
+            yield Violation(
+                message=(
+                    f"Association@ItemID '{record.value}' on {_describe(holder)} refers to "
+                    f"{_target_phrase(record)}, so it cannot be the value of a DEXPI reference "
+                    "attribute."
+                ),
+                location=_location(holder, record),
+                evidence={
+                    "attribute": record.attribute,
+                    "value": record.value,
+                    **_target_evidence(record),
+                },
+            )
+            continue
         yield Violation(
             message=(
                 f"Association@ItemID '{record.value}' on {_describe(holder)} matches no element "
@@ -84,13 +186,71 @@ def association_item_id_resolves(ctx: RuleContext) -> Iterator[Violation]:
 
 @register("DEXPI-CONF-022")
 def connection_ends_resolve(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``model``: Connection@FromID and @ToID that name no element, or name several by tag.
+    """Layer ``model``: Connection@FromID and @ToID that name no item, or name several by tag.
 
-    Two reasons are reported, each with its own message: ``notFound`` (no XML ID and no tag-form
-    reference matches) and ``ambiguousTag`` (the tag form matches more than one element, so the
-    connection end cannot be resolved).
+    Three reasons are reported, each with its own message: ``notFound`` (no XML ID and no tag-form
+    reference matches), ``ambiguousTag`` (the tag form matches more than one element, so the
+    connection end cannot be resolved) and ``targetNotModelled`` (the value is the XML
+    ID of an element that the reader does not map). The last is reported when the element is not
+    a DEXPI object (drawing element, connection point, plain Proteus element, shape catalogue
+    template) or is of a DEXPI class that may not be that end of a connection; the classes allowed
+    are the ones DEXPI-CONF-028 allows for ``HAS_SOURCE_ITEM`` and ``HAS_TARGET_ITEM``. An element
+    of a DEXPI class that may be the end is not reported: the reader's gap, not the file's.
+
+    The ``<Connection>`` of a signal line (the holder is a ``SignalConveyingFunction``) is not
+    defined by the specification, which gives ``FromID`` and ``ToID`` to a piping network segment
+    only (spec13 8.54.26, 8.54.28); a signal line's specified ends are its logical start and end.
+    So on a signal line only ``notFound`` and ``ambiguousTag`` are reported: an identifier of an
+    existing element is never a finding there, whatever the element (user decision of 2026-10-13).
     """
-    for _, record in _unresolved(ctx, ("FromID", "ToID"), ("notFound", "ambiguousTag")):
+    for holder, record in _unresolved(
+        ctx, ("FromID", "ToID"), ("notFound", "ambiguousTag", "targetNotModelled")
+    ):
+        evidence: dict[str, EvidenceInput] = {
+            "attribute": record.attribute,
+            "value": record.value,
+            "reason": record.reason,
+        }
+        if record.reason == "targetNotModelled":
+            if isinstance(holder, SignalConveyingFunction):
+                continue
+            end = "start" if record.attribute == "FromID" else "end"
+            if record.target_kind == "dexpiClass":
+                allowed = _connection_end_classes(record.attribute)
+                classes = _dexpi_candidates(ctx.dexpi_version, record)
+                if not classes.isdisjoint(frozenset(allowed[0]) | allowed[1]):
+                    continue
+                shown = record.target_dexpi_class or record.target_element
+                message = (
+                    f"Connection@{record.attribute} '{record.value}' refers to "
+                    f"{_article(record.target_element or '')} {record.target_element} element "
+                    f"(DEXPI class {shown}), which is not a class that a connection may {end} at: "
+                    f"{', '.join(allowed[0])}."
+                )
+            elif record.target_kind == "connectionPoint":
+                node = "FromNode" if record.attribute == "FromID" else "ToNode"
+                message = (
+                    f"Connection@{record.attribute} '{record.value}' refers to a "
+                    f"{record.target_element} of a ConnectionPoints element, not to an item; a "
+                    f"connection names the item that owns the node and gives the node in {node}."
+                )
+            else:
+                message = (
+                    f"Connection@{record.attribute} '{record.value}' refers to "
+                    f"{_target_phrase(record)}, so it is not an item that a connection may "
+                    f"{end} at."
+                )
+            evidence.update(_target_evidence(record))
+            yield Violation(
+                message=message,
+                location=Location(
+                    line=record.provenance.line,
+                    xpath=record.provenance.xpath,
+                    element_id=record.provenance.element_id,
+                ),
+                evidence=evidence,
+            )
+            continue
         if record.reason == "ambiguousTag":
             message = (
                 f"Connection@{record.attribute} '{record.value}' matches no XML ID and is the tag "
@@ -108,12 +268,24 @@ def connection_ends_resolve(ctx: RuleContext) -> Iterator[Violation]:
                 xpath=record.provenance.xpath,
                 element_id=record.provenance.element_id,
             ),
-            evidence={
-                "attribute": record.attribute,
-                "value": record.value,
-                "reason": record.reason,
-            },
+            evidence=evidence,
         )
+
+
+def _connection_end_classes(attribute: str) -> tuple[tuple[str, ...], frozenset[str]]:
+    """The classes allowed at a piping network segment's connection end: the schema list, and the
+    class-table types.
+
+    ``FromID`` is the end of ``HAS_SOURCE_ITEM`` and ``ToID`` of ``HAS_TARGET_ITEM``; the answer is
+    the relationship's ``range_includes`` (shown in messages) and the types of the class-table
+    attributes it implements, exactly what DEXPI-CONF-028 accepts for the edge's target. A signal
+    line's connection ends are not judged by class.
+    """
+    name = "HAS_SOURCE_ITEM" if attribute == "FromID" else "HAS_TARGET_ITEM"
+    relationship = load_schema().get_relationship(name)
+    assert relationship is not None
+    _, table_types = _table_classes_of(relationship)
+    return relationship.range_includes, table_types
 
 
 # ------------------------------------------------------------------------------ DEXPI-CONF-023
@@ -152,10 +324,16 @@ def connection_ends_are_xml_ids(ctx: RuleContext) -> Iterator[Violation]:
 
 @register("DEXPI-CONF-024")
 def node_index_valid(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``model``: a FromNode or ToNode index outside the nodes of the referenced item."""
+    """Layer ``model``: a FromNode or ToNode index outside the nodes of the referenced item.
+
+    Only piping network segments are checked: a signal line's ends are its logical start and end,
+    and its drawn Connection is not judged (user decision of 2026-10-17).
+    """
     for holder, record in _unresolved(
         ctx, ("FromNode", "ToNode"), ("indexOutOfRange", "noConnectionPoints")
     ):
+        if isinstance(holder, SignalConveyingFunction):
+            continue
         item_attribute = "FromID" if record.attribute == "FromNode" else "ToID"
         item = _connection_item(holder, item_attribute)
         item_name = f"'{item.value}'" if item is not None else "the referenced item"
@@ -256,6 +434,80 @@ def connection_with_one_end(ctx: RuleContext) -> Iterator[Violation]:
             ),
             evidence={"missingEnd": missing, "presentEnd": present, "value": present_ref.value},
         )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-035
+
+_LOGICAL_ENDS = (("has logical start", "logical start"), ("has logical end", "logical end"))
+
+
+@register("DEXPI-CONF-035")
+def signal_line_with_open_end(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: a signal line without a logical start or without a logical end.
+
+    Heuristic observation: Source and Target have multiplicity 0..1 (spec13 9.26.6, 9.26.7). The
+    drawn Connection does not count as an end, because the specification gives a signal line its
+    ends only as associations (9.26 to 9.28; user decision of 2026-10-13).
+    """
+    for line in ctx.model.of_type(SignalConveyingFunction):
+        types = {association.association_type for association in line.associations}
+        missing = [name for kind, name in _LOGICAL_ENDS if kind not in types]
+        if not missing:
+            continue
+        drawn = line.connection is not None and (
+            line.connection.source_item is not None or line.connection.target_item is not None
+        )
+        yield Violation(
+            message=(
+                f"The signal line {_describe(line)} has no "
+                + " and no ".join(missing)
+                + (
+                    " association; its drawn Connection does not count as an end."
+                    if drawn
+                    else " association."
+                )
+            ),
+            location=Location(
+                line=line.provenance.line,
+                xpath=line.provenance.xpath,
+                element_id=line.provenance.element_id,
+            ),
+            evidence={"missingEnds": missing, "drawnConnection": drawn},
+        )
+
+
+# ------------------------------------------------------------------------------ DEXPI-CONF-038
+
+#: The entities of the model that are not plant items: the model itself, the drawing, the
+#: metadata and the plant breakdown structure. Every other entity (equipment, nozzles, piping,
+#: instrumentation, their nodes and pipes) belongs to a plant item.
+_NOT_PLANT_ITEMS = (DexpiModel, Drawing, MetaData, PlantStructureItem)
+
+
+@register("DEXPI-CONF-038")
+def file_without_plant_items(ctx: RuleContext) -> Iterator[Violation]:
+    """Layer ``model``: the model holds no plant item at all (decision of 2026-10-20).
+
+    Heuristic observation, one per file: no element of the file is read as equipment, piping,
+    instrumentation or another DEXPI class of the plant; only the model, its drawing, metadata or
+    plant structure are there.
+    """
+    model = ctx.model
+    if any(not isinstance(entity, _NOT_PLANT_ITEMS) for entity in model.entities):
+        return
+    present = sorted({type(entity).__name__ for entity in model.entities})
+    provenance = model.dexpi_model.provenance
+    yield Violation(
+        message=(
+            "The file holds no plant item: no equipment, piping, instrumentation or other element "
+            "of a DEXPI class of the plant, so the knowledge graph describes no plant."
+            + (f" It holds only: {', '.join(present)}." if present else "")
+        ),
+        location=Location(
+            line=provenance.line, xpath=provenance.xpath, element_id=provenance.element_id
+        ),
+        evidence={"plantItems": 0, "otherElements": len(model.entities), "otherClasses": present},
+    )
 
 
 # ------------------------------------------------------------------------------ DEXPI-CONF-032
@@ -518,6 +770,55 @@ def _table_classes_of(relationship: RelationshipDef) -> tuple[frozenset[str], fr
     return frozenset(owners), frozenset(types)
 
 
+#: The connection-end relationships, which a signal line's drawn ``<Connection>`` also gives. The
+#: specification defines ``FromID`` and ``ToID`` for a piping network segment only (spec13 8.54.26,
+#: p. 854, and 8.54.28, p. 856), so the class at either end of a signal line's connection is not
+#: judged (user decision of 2026-10-13).
+_CONNECTION_ENDS = ("HAS_SOURCE_ITEM", "HAS_TARGET_ITEM")
+
+#: The schema label of the owner of a signal line's ``<Connection>``.
+_SIGNAL_LINE_OWNER = "SignalConveyingFunction"
+
+#: The logical-end relationships of a signal line with the reference attribute of
+#: ``SignalConveyingFunction`` that they implement: ``Source`` (spec13 9.26.6, p. 1001; spec14
+#: 9.27.6) and ``Target`` (spec13 9.26.7, p. 1002; spec14 9.27.7).
+_LOGICAL_END_ATTRIBUTE = {"HAS_LOGICAL_START": "Source", "HAS_LOGICAL_END": "Target"}
+
+
+@functools.cache
+def _logical_end_classes_of(relationship: str, version: str) -> tuple[str, ...]:
+    """The type of ``SignalConveyingFunction.Source`` or ``.Target`` in one DEXPI version, with its
+    direct subclasses (spec13 9.27, p. 1003, and 9.28, p. 1004; spec14 9.28 and 9.29)."""
+    tables = class_tables(version)
+    end_type = tables.classes["SignalConveyingFunction"]["attributes"][
+        _LOGICAL_END_ATTRIBUTE[relationship]
+    ]["type"]
+    return tuple(sorted({end_type, *tables.classes[end_type].get("subclasses", ())}))
+
+
+def logical_end_classes(
+    relationship: str, dexpi_version: str | None
+) -> tuple[tuple[str, ...], frozenset[str]]:
+    """The classes allowed at the logical start (``HAS_LOGICAL_START``) or end of a signal line.
+
+    Read from the class tables, not from the schema list: the schema names the label
+    ``SignalOffPageConnector`` for both kinds, but only the flow-in kind is a
+    ``SignalConveyingFunctionSource`` and only the flow-out kind a
+    ``SignalConveyingFunctionTarget``.
+    The first part is the list of the file's version (both versions when it is unknown), shown in
+    messages; the second is what is accepted, the lists of both versions, as for the other lists of
+    DEXPI-CONF-028 (user decision of 2026-10-10). An endpoint matches through its DEXPI class and
+    that class's class-table ancestors.
+    """
+    shown: set[str] = set()
+    for version in ("1.3", "1.4") if dexpi_version is None else (dexpi_version,):
+        shown.update(_logical_end_classes_of(relationship, version))
+    accepted = frozenset(
+        _logical_end_classes_of(relationship, "1.3") + _logical_end_classes_of(relationship, "1.4")
+    )
+    return tuple(sorted(shown)), accepted
+
+
 @register("DEXPI-CONF-028")
 def reference_class_allowed(ctx: RuleContext) -> Iterator[Violation]:
     """Layer ``kg``: the endpoints of an edge are of a class that the schema lists for its type.
@@ -527,6 +828,12 @@ def reference_class_allowed(ctx: RuleContext) -> Iterator[Violation]:
     the class tables, and its schema label with that label's ancestors. A class is also allowed if
     the class tables allow it for a reference attribute that the relationship implements (the
     attribute's type or owner class, including subclasses), in either version.
+
+    User decision of 2026-10-13: a ``HAS_SOURCE_ITEM`` or ``HAS_TARGET_ITEM`` edge of a
+    signal line (a ``SignalConveyingFunction``) is not judged, because the specification defines a
+    ``<Connection>`` for a piping network segment only; a segment's edges are checked as before.
+    The targets of ``HAS_LOGICAL_START`` and ``HAS_LOGICAL_END``, a signal line's specified ends,
+    are checked against the class tables (:func:`logical_end_classes`).
     """
     graph = ctx.kg.graph
     if graph is None:
@@ -538,15 +845,29 @@ def reference_class_allowed(ctx: RuleContext) -> Iterator[Violation]:
         if not (relationship.domain_includes or relationship.range_includes):
             continue
         table_owners, table_types = _table_classes_of(relationship)
+        if relationship.name in _LOGICAL_END_ATTRIBUTE:
+            range_shown, range_accepted = logical_end_classes(relationship.name, ctx.dexpi_version)
+        else:
+            range_shown = relationship.range_includes
+            range_accepted = frozenset(relationship.range_includes) | table_types
         for edge in edges_of.get(relationship.name, ()):
-            for end, iri, allowed, from_tables in (
-                ("source", edge.source, relationship.domain_includes, table_owners),
-                ("target", edge.target, relationship.range_includes, table_types),
+            if relationship.name in _CONNECTION_ENDS and schema.is_a(
+                graph.label(edge.source), _SIGNAL_LINE_OWNER
+            ):
+                continue
+            for end, iri, allowed, accepted in (
+                (
+                    "source",
+                    edge.source,
+                    relationship.domain_includes,
+                    frozenset(relationship.domain_includes) | table_owners,
+                ),
+                ("target", edge.target, range_shown, range_accepted),
             ):
                 if not allowed:
                     continue
                 classes = _endpoint_classes(ctx, cache, iri)
-                if classes.isdisjoint(allowed) and classes.isdisjoint(from_tables):
+                if classes.isdisjoint(accepted):
                     shown = graph.properties(iri).get("dexpiClass", graph.label(iri))
                     yield Violation(
                         message=(

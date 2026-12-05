@@ -14,6 +14,7 @@ from types import MappingProxyType
 from lxml import etree
 
 from dexpi_kg.model.read_result import ReadResult
+from dexpi_kg.readers.elementlines import ElementLines
 
 
 def _frozen(counts: Mapping[str, int]) -> Mapping[str, int]:
@@ -65,12 +66,14 @@ class RawXmlView:
     """The raw XML for the category A rules: the parsed tree, an ID index and the coverage.
 
     ``id_index`` maps each ``ID`` value of a mapped or structural element to its elements in
-    document order, so that duplicates are visible.
+    document order, so that duplicates are visible. ``lines`` gives the exact line of every
+    element (the first line of its start tag); ``None`` means the parser's lines.
     """
 
     tree: etree._ElementTree
     id_index: Mapping[str, tuple[etree._Element, ...]]
     coverage: MappingCoverage
+    lines: ElementLines | None = None
 
 
 def coverage_of(result: ReadResult) -> MappingCoverage | None:

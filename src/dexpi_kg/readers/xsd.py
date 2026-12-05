@@ -18,9 +18,11 @@ from pathlib import Path
 from lxml import etree
 
 from dexpi_kg.model.read_result import ReaderContext, XsdResult, XsdViolation
+from dexpi_kg.readers.elementlines import ElementLines
 from dexpi_kg.readers.xmlsafe import (
     file_sha256,
     iter_start_elements,
+    node_line,
     parse_schema_document,
     schema_reference_problem,
 )
@@ -207,12 +209,19 @@ def _is_family_version_error(entry: etree._LogEntry, declared: str, fixed: str |
 
 
 def validate(
-    tree: etree._ElementTree, compiled: CompiledSchema, schema_version: str, *, max_violations: int
+    tree: etree._ElementTree,
+    compiled: CompiledSchema,
+    schema_version: str,
+    *,
+    max_violations: int,
+    lines: ElementLines | None = None,
 ) -> XsdResult:
     """Validate a parsed tree; the violations become findings in rule category A.
 
     ``schema_version`` is the ``SchemaVersion`` the file declares. When it is in the same family as
-    the value the schema fixes, the validator's fixed-value error on it is dropped.
+    the value the schema fixes, the validator's fixed-value error on it is dropped. With ``lines``
+    a violation's line is the first line of the start tag of the element its XPath names; otherwise,
+    or when the XPath names no element, the line libxml2 reports.
     """
     compiled.schema.validate(tree)
     fixed = declared_schema_version(compiled.path)
@@ -223,10 +232,15 @@ def validate(
     ]
     violations: list[XsdViolation] = []
     for entry in log[:max_violations]:
+        path = canonical_xpath(entry.path)
         violations.append(
             XsdViolation(
-                line=entry.line or None,
-                path=canonical_xpath(entry.path),
+                line=(
+                    lines.line_of_xpath(path, entry.line)
+                    if lines is not None
+                    else node_line(entry.line)
+                ),
+                path=path,
                 message=entry.message,
                 domain_code=entry.type_name,
             )

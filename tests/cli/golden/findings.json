@@ -1,5 +1,5 @@
 {
-  "configHash": "edadac2f1c87b6ffefad8d348b17276f0a061c6cac353a95145b7886b469c210",
+  "configHash": "bda7883318d82ad7d2e1cb16f46c74076a03fa1e41b269a247daf0f17dfd6df6",
   "configuration": {
     "export": {},
     "limits": {
@@ -16,6 +16,9 @@
       "overrides": {},
       "pack": "default",
       "parameters": {
+        "DEXPI-CONF-036": {
+          "tolerance_share": 0.002
+        },
         "KG-STRUCT-007": {
           "exclude_terms": [
             "UnresolvedReference"
@@ -213,8 +216,8 @@
   },
   "suppressed": [],
   "tool": {
-    "catalogueVersion": "1.4.0",
+    "catalogueVersion": "1.11.0",
     "name": "dexpi-kg-analyser",
-    "version": "0.9.0"
+    "version": "1.0.0"
   }
 }

@@ -11,7 +11,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 from pathlib import Path
-from typing import NoReturn
+from typing import NoReturn, TextIO
 
 from dexpi_kg import __version__
 from dexpi_kg.api import (
@@ -34,6 +34,12 @@ from dexpi_kg.config import (
 )
 from dexpi_kg.export import OutputDirectoryError, UnsafePathError, check_output_directory
 from dexpi_kg.rules import default_rule_set
+from dexpi_kg.ui.settings import (
+    DEFAULT_MAX_UPLOAD_MB,
+    ServerSettings,
+    ServerStartError,
+    default_work_dir,
+)
 
 DESCRIPTION = (
     "Build and analyse knowledge graphs from piping and instrumentation diagram files in the "
@@ -59,14 +65,27 @@ LAYOUT_HELP = (
     "build-kg writes the page without findings. Above "
     f"{DEFAULT_GRAPH_NODE_LIMIT} nodes (the setting graph_node_limit in the [output] table of "
     "the configuration file) the page shows only the nodes with findings and their neighbours, "
-    "and says so. A file that gives no graph is not counted: with two input "
+    "and says so. In analyse, every input file that gives a graph also gets drawing.html, its "
+    "drawing as Proteus describes it, with the element of a finding highlighted, and view.html, "
+    "the drawing and the graph page side by side; both are written beside the file's graph.html, "
+    "and "
+    "with --combined into drawings/<file>/ (one pair per file, linked to the one combined "
+    "graph.html). report.html links each finding with a node to the graph, to the drawing and to "
+    "the side-by-side view. --no-drawing (or drawing = false in the [output] table of the "
+    "configuration file) leaves the two pages out. Beside them (in the same folder) goes "
+    "source.html, the file's XML text with line numbers, opened at the lines of an element "
+    "(#node=) or at #line=; report.html links each finding with a line to it ('show in XML'). "
+    "The page holds a full copy of the input file's text; --no-source (or source = false in the "
+    "[output] table) leaves it out. A file that gives no graph is not counted: with "
+    "two input "
     "files of which one fails to read, the one graph goes straight into the output folder. "
     "findings.json and report.html are always in the output folder itself. Existing files with "
     "the same names are overwritten; other files already in the output folder are left in place. "
     "Nothing is ever written outside the output folder, and the tool refuses to write through a "
     "symbolic link that leaves the folder it writes to, through a symbolic link that points to "
-    "nothing, or through a symbolic link at the name of a file it writes. The report names and "
-    "the graph folders are checked before the first write, so a refusal there leaves no new "
+    "nothing, or through a symbolic link at the name of a file it writes. The report names, "
+    "the graph folders, the drawing pages and the XML source pages are checked before the first "
+    "write, so a refusal there leaves no new "
     "output; a refusal at a file inside a graph folder can leave the reports and earlier graphs "
     "already written."
 )
@@ -104,6 +123,18 @@ def _add_common(parser: argparse.ArgumentParser, *, with_rules: bool) -> None:
     )
     if with_rules:
         parser.add_argument(
+            "--no-drawing",
+            action="store_true",
+            help="do not write the drawing page (drawing.html) and the side-by-side page "
+            "(view.html) of each file, and leave the links to them out of report.html",
+        )
+        parser.add_argument(
+            "--no-source",
+            action="store_true",
+            help="do not write the XML source page (source.html, a full copy of each input "
+            "file's text with line numbers), and leave the links to it out of the other pages",
+        )
+        parser.add_argument(
             "--rules",
             choices=PACKS,
             metavar="PACK",
@@ -139,8 +170,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="read the files, build the knowledge graphs and write the findings and the exports",
         description="Read DEXPI files, build one knowledge graph per file, and write the findings "
         "(findings.json, report.html) and the knowledge graph exports (Turtle, GraphML and "
-        "Neo4j import files) and the interactive graph page (graph.html) into the output folder. "
-        + LAYOUT_HELP,
+        "Neo4j import files), the interactive graph page (graph.html), and the drawing page "
+        "(drawing.html), the side-by-side page (view.html) and the XML source page (source.html) "
+        "of each file into the output folder. " + LAYOUT_HELP,
         epilog=EXIT_CODES_HELP,
     )
     _add_common(analyse_parser, with_rules=True)
@@ -170,7 +202,82 @@ def build_parser() -> argparse.ArgumentParser:
     rules_list.add_argument(
         "--rules", choices=PACKS, metavar="PACK", help=f"rule pack, one of: {', '.join(PACKS)}"
     )
+    _add_serve(commands)
     return parser
+
+
+SERVE_HELP = (
+    "Start the local user interface: a small web server on this computer only (address "
+    "127.0.0.1), with a home screen where you pick DEXPI files, choose the rule pack and see the "
+    "report and the graph pages of each run in your browser. The server answers only requests "
+    "addressed to 127.0.0.1 or localhost at its own port, changes nothing without the session "
+    "token of its home page, serves only files inside the run folders, and sends nothing to "
+    "another address. Each run is stored in <working folder>/runs/<date and time>-<random>/, "
+    "with the uploaded files in input/, the outputs of the analyse command in out/ and a summary "
+    "in run.json. Stop the server with Ctrl+C."
+)
+
+
+def _port(text: str) -> int:
+    value = int(text)
+    if not 0 <= value <= 65535:
+        raise argparse.ArgumentTypeError(f"not a port number (0 to 65535): {text}")
+    return value
+
+
+def _megabytes(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"must be at least 1: {text}")
+    return value
+
+
+def _add_serve(commands: argparse._SubParsersAction[_Parser]) -> None:
+    serve_parser = commands.add_parser(
+        "serve",
+        help="start the local user interface in the browser (a server on 127.0.0.1 only)",
+        description=SERVE_HELP,
+    )
+    serve_parser.add_argument(
+        "--port",
+        type=_port,
+        default=0,
+        metavar="N",
+        help="port to listen on at 127.0.0.1 (default: a free port chosen by the operating system)",
+    )
+    serve_parser.add_argument(
+        "--work-dir",
+        type=Path,
+        default=None,
+        metavar="DIRECTORY",
+        help="working folder for the runs (default: ~/.dexpi-kg, the folder .dexpi-kg in your "
+        "home folder; never the current folder unless you name it here)",
+    )
+    serve_parser.add_argument(
+        "--no-browser",
+        action="store_true",
+        help="do not open the browser; only print the address of the home screen",
+    )
+    serve_parser.add_argument(
+        "--max-upload-mb",
+        type=_megabytes,
+        default=DEFAULT_MAX_UPLOAD_MB,
+        metavar="N",
+        help="largest upload accepted, in megabytes, for all files of one run together "
+        f"(default: {DEFAULT_MAX_UPLOAD_MB})",
+    )
+
+
+def _serve(args: argparse.Namespace, *, stdout: TextIO) -> int:
+    from dexpi_kg.ui.server import run_server
+
+    settings = ServerSettings(
+        work_dir=args.work_dir if args.work_dir is not None else default_work_dir(),
+        port=args.port,
+        open_browser=not args.no_browser,
+        max_upload_bytes=args.max_upload_mb * 1024 * 1024,
+    )
+    return run_server(settings, stdout=stdout)
 
 
 def _configuration(args: argparse.Namespace, *, with_rules: bool) -> Configuration:
@@ -179,11 +286,13 @@ def _configuration(args: argparse.Namespace, *, with_rules: bool) -> Configurati
         fail_on=getattr(args, "fail_on", None),
         timestamp=False if getattr(args, "no_timestamp", False) else None,
         combined=True if getattr(args, "combined", False) else None,
+        drawing=False if getattr(args, "no_drawing", False) else None,
+        source=False if getattr(args, "no_source", False) else None,
     )
     return load_configuration(args.config, overrides)
 
 
-def _run_analysis(args: argparse.Namespace, *, full: bool) -> int:
+def _run_analysis(args: argparse.Namespace, *, full: bool, stdout: TextIO, stderr: TextIO) -> int:
     config = _configuration(args, with_rules=full)
     check_output_directory(args.out)
     result: AnalysisResult = analyse(args.path, config, with_rules=full)
@@ -198,14 +307,15 @@ def _run_analysis(args: argparse.Namespace, *, full: bool) -> int:
         f"Analysed {len(result.files)} file(s): {summary['total']} finding(s) "
         f"(critical {summary['bySeverity']['critical']}, "
         f"important {summary['bySeverity']['important']}, minor {summary['bySeverity']['minor']}); "
-        f"{len(written)} output file(s) written to {args.out}."
+        f"{len(written)} output file(s) written to {args.out}.",
+        file=stdout,
     )
     if not full:
         unread = sum(1 for f in result.files if f.graph is None)
         if unread:
             print(
                 f"{unread} file(s) gave no knowledge graph; run analyse to see why.",
-                file=sys.stderr,
+                file=stderr,
             )
     return result.exit_code(apply_fail_on=full)
 
@@ -232,8 +342,20 @@ def _rules_list(args: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """Run the command line and return the exit code."""
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    stdout: TextIO | None = None,
+    stderr: TextIO | None = None,
+) -> int:
+    """Run the command line and return the exit code.
+
+    ``stdout`` and ``stderr`` replace the standard streams for the messages of the commands (the
+    local user interface runs ``analyse`` through this function and keeps its messages per run);
+    ``--help`` and ``--version`` still print to the standard output.
+    """
+    out = sys.stdout if stdout is None else stdout
+    err = sys.stderr if stderr is None else stderr
     parser = build_parser()
     try:
         args = parser.parse_args(argv)
@@ -242,9 +364,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         if args.command == "rules":
             return _rules_list(args)
-        return _run_analysis(args, full=args.command == "analyse")
+        if args.command == "serve":
+            return _serve(args, stdout=out)
+        return _run_analysis(args, full=args.command == "analyse", stdout=out, stderr=err)
     except UsageError as error:
-        print(f"dexpi-kg: error: {error}", file=sys.stderr)
+        print(f"dexpi-kg: error: {error}", file=err)
         return EXIT_USAGE
     except (
         ConfigurationError,
@@ -252,13 +376,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         NotADirectoryError,
         OutputDirectoryError,
         UnsafePathError,
+        ServerStartError,
     ) as error:
-        print(f"dexpi-kg: error: {error}", file=sys.stderr)
+        print(f"dexpi-kg: error: {error}", file=err)
         return EXIT_USAGE
     except Exception as error:
         print(
             f"dexpi-kg: internal error: {type(error).__name__}: {error}. "
             "Please report this defect.",
-            file=sys.stderr,
+            file=err,
         )
         return EXIT_INTERNAL

@@ -5,6 +5,16 @@
       "line": 10,
       "xpath": "/PlantModel[1]/Equipment[1]/GenericAttributes[1]/GenericAttribute[2]",
       "messageContains": "The attribute 'DesignPressureHead' (AttributeURI 'http://san"
+    },
+    {
+      "line": 15,
+      "xpath": "/PlantModel[1]/PipingNetworkSegment[1]/GenericAttributes[1]/GenericAttribute[1]",
+      "messageContains": "has the attribute 'HeatTracingType', but the file writes it under its information-model name. Its Proteus name is 'HeatTracingTypeSpecialization'"
+    },
+    {
+      "line": 20,
+      "xpath": "/PlantModel[1]/Equipment[2]/GenericAttributes[1]/GenericAttribute[1]",
+      "messageContains": "belongs to the graphics class Shape (the symbol in the shape catalogue)"
     }
   ]
 }

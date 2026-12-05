@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DEXPI-CONF-020 positive: a Vessel has a 'DesignPressureHead' attribute that belongs to Pump, not to Vessel or its ancestors, in neither the 1.3 nor the 1.4 table. Hand-written. -->
+<!-- DEXPI-CONF-020 positive: a Vessel has a 'DesignPressureHead' attribute that belongs to Pump, not to Vessel or its ancestors, in neither the 1.3 nor the 1.4 table; a PipingNetworkSegment writes HeatTracingType under its information-model name (Proteus name HeatTracingTypeSpecialization, SPEC14 8.54.6); a Vessel on the drawing carries SymbolRegistrationNumberAssignmentClass, an attribute of the graphics class Shape (SPEC14 13.75.4). Hand-written. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -8,6 +8,16 @@
     <GenericAttributes Set="DexpiAttributes" Number="2">
       <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="V-101"/>
       <GenericAttribute Name="DesignPressureHead" AttributeURI="http://sandbox.dexpi.org/rdl/DesignPressureHead" Format="string" Value="3"/>
+    </GenericAttributes>
+  </Equipment>
+  <PipingNetworkSegment ID="Seg-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="HeatTracingType" AttributeURI="http://sandbox.dexpi.org/rdl/HeatTracingType" Format="anyURI" Value="http://sandbox.dexpi.org/rdl/ElectricalHeatTracingSystem"/>
+    </GenericAttributes>
+  </PipingNetworkSegment>
+  <Equipment ID="Vessel-2" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="SymbolRegistrationNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SymbolRegistrationNumberAssignmentClass" Format="string" Value="X01"/>
     </GenericAttributes>
   </Equipment>
 </PlantModel>

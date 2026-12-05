@@ -66,13 +66,19 @@ class OutputConfig:
     """Output behaviour: timestamp, one combined graph, the failure threshold and the node limit.
 
     ``graph_node_limit`` is the number of nodes above which ``graph.html`` shows only the nodes
-    with findings and their one-hop neighbours (requirement FR-VIZ-004).
+    with findings and their one-hop neighbours (requirement FR-VIZ-004). ``drawing`` writes the
+    drawing page ``drawing.html`` and the side-by-side page ``view.html`` of every analysed file
+    (architecture decision record 0012; ``--no-drawing`` turns it off). ``source`` writes the XML
+    source page ``source.html`` of every analysed file, a full copy of the file's text
+    (``--no-source`` turns it off).
     """
 
     timestamp: bool = True
     combined: bool = False
     fail_on: str | None = None
     graph_node_limit: int = DEFAULT_GRAPH_NODE_LIMIT
+    drawing: bool = True
+    source: bool = True
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

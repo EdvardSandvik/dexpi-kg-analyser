@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<style>
+%%STYLE%%
+</style>
+</head>
+<body>
+<header id="top">
+  <h1>Side by side: %%HEADING%%</h1>
+  <span id="current" class="muted">Nothing selected</span>
+  <span id="links">%%LINKS%%</span>
+</header>
+<main>
+  <section id="drawing-pane" aria-label="Drawing">
+    <iframe id="drawing-frame" name="dexpi-kg-view-drawing" title="Drawing"></iframe>
+  </section>
+  <section id="graph-pane" aria-label="Knowledge graph">
+    <iframe id="graph-frame" name="dexpi-kg-view-graph" title="Knowledge graph"></iframe>
+  </section>
+</main>
+%%XML_PANEL%%<noscript><p class="noscript">The side-by-side view needs JavaScript. Open the pages on their own:
+%%LINKS%%</p></noscript>
+<script type="application/json" id="view-data">%%DATA%%</script>
+<script>
+%%SCRIPT%%
+</script>
+</body>
+</html>

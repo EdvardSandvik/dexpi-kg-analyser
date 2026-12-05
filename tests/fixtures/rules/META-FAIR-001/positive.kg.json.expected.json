@@ -7,7 +7,10 @@
       "xpath": "/PlantModel[1]",
       "elementId": "PlantModel-1",
       "iri": "https://example.org/fixture/n1",
-      "messageContains": "no MetaData element"
+      "messageContains": "The Drawing element has the Name 'PID-4711', which is probably the drawing number.",
+      "evidence": {
+        "drawingName": "PID-4711"
+      }
     }
   ]
 }

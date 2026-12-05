@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Rule fixture DEXPI-CONF-024, negative: both node indices are valid; unchanged copy; minimal edit of synthetic/dexpi-1.4/kind-piping.xml. -->
+<!-- Rule fixture DEXPI-CONF-024, negative: both node indices are valid; unchanged copy; minimal edit of synthetic/dexpi-1.4/kind-piping.xml. Brief 079: a signal line whose drawn Connection gives FromNode 1 on an item without ConnectionPoints is not checked. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-08" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -83,4 +83,11 @@
       <Connection FromID="V-101-N2" FromNode="1" ToID="P-101-N1" ToNode="1"/>
     </PipingNetworkSegment>
   </PipingNetworkSystem>
+  <ProcessInstrumentationFunction ID="PIF-SL" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction">
+    <InformationFlow ID="SignalLine-1" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+      <Association Type="has logical start" ItemID="PIF-SL"/>
+      <Association Type="has logical end" ItemID="PIF-SL"/>
+      <Connection FromID="Pump-1" FromNode="1" ToID="PIF-SL"/>
+    </InformationFlow>
+  </ProcessInstrumentationFunction>
 </PlantModel>

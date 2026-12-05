@@ -60,7 +60,7 @@
     }
   ],
   "idSpace": "dataset",
-  "kgSchemaVersion": "0.2.0",
+  "kgSchemaVersion": "0.3.1",
   "nodeCount": 9,
   "nodesPerLabel": {
     "DexpiModel": 1,

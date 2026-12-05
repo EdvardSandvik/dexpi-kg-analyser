@@ -13,7 +13,13 @@
     a owl:Ontology ;
     dcterms:license <https://spdx.org/licenses/Apache-2.0> ;
     dcterms:title "DEXPI knowledge-graph schema" ;
-    owl:versionInfo "0.2.0" .
+    owl:versionInfo "0.3.1" .
+
+dkg:ActuatingElectricalFunction
+    a owl:Class ;
+    rdfs:label "actuating electrical function"@en ;
+    rdfs:subClassOf dkg:ConceptualObject ;
+    skos:definition "An actuating electrical function is a conceptual object that sets an electrical actuation, such as a motor or a heater, as part of a process instrumentation function."@en .
 
 dkg:ActuatingFunction
     a owl:Class ;
@@ -210,6 +216,12 @@ dkg:UnresolvedReference
     a owl:Class ;
     rdfs:label "unresolved reference"@en ;
     skos:definition "An unresolved reference is a diagnostic record that stands for a reference in the source whose target the reader could not find, and that keeps the reference value for reporting."@en .
+
+dkg:actuatingElectricalFunctionNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "actuating electrical function number"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "An actuating electrical function number property is an identification property that gives the number of an actuating electrical function."@en .
 
 dkg:actuatingFunctionNumber
     a owl:DatatypeProperty ;
@@ -437,6 +449,20 @@ dkg:genericAttributes
     rdfs:label "generic attributes"@en ;
     rdfs:range xsd:string ;
     skos:definition "A generic attributes property is a data property that holds, losslessly and in source order, all generic attributes of the element with all their XML attributes and their enclosing set name."@en .
+
+dkg:hasActuatingElectricalFunction
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ProcessInstrumentationFunction ;
+    rdfs:label "has actuating electrical function"@en ;
+    rdfs:range dkg:ActuatingElectricalFunction ;
+    skos:definition "A has actuating electrical function relationship is a composition relationship that links a process instrumentation function to an actuating electrical function that is part of it."@en .
+
+dkg:hasActuatingElectricalLocation
+    a owl:ObjectProperty ;
+    rdfs:domain dkg:ActuatingElectricalFunction ;
+    rdfs:label "has actuating electrical location"@en ;
+    rdfs:range dkg:ConceptualObject ;
+    skos:definition "A has actuating electrical location relationship is a reference relationship that links an actuating electrical function to the nozzle or piping network segment at which it acts."@en .
 
 dkg:hasActuatingFunction
     a owl:ObjectProperty ;
@@ -903,6 +929,24 @@ dkg:tagNameSuffix
     rdfs:label "tag name suffix"@en ;
     rdfs:range xsd:string ;
     skos:definition "A tag name suffix property is an identification property that gives the suffix part of a tag."@en .
+
+dkg:targetDexpiClass
+    a owl:DatatypeProperty ;
+    rdfs:label "target DEXPI class"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A target DEXPI class property is a diagnostic property that gives the DEXPI class, from the class tables, of the element that an unresolved reference names when that element is in the file but is not part of the graph."@en .
+
+dkg:targetElement
+    a owl:DatatypeProperty ;
+    rdfs:label "target element"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A target element property is a diagnostic property that gives the element name of the element that an unresolved reference names when that element is in the file but is not part of the graph."@en .
+
+dkg:targetKind
+    a owl:DatatypeProperty ;
+    rdfs:label "target kind"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "A target kind property is a diagnostic property that states what kind of element an unresolved reference names when that element is in the file but is not part of the graph."@en .
 
 dkg:units
     a owl:DatatypeProperty ;

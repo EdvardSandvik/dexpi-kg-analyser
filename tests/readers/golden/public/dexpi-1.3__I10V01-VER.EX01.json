@@ -191,6 +191,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [
         {

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +31,18 @@ from dexpi_kg.config import (
     effective_configuration,
 )
 from dexpi_kg.config.model import SEVERITY_ORDER
+from dexpi_kg.drawing import (
+    DRAWING_FILE,
+    VIEW_FILE,
+    DrawingModel,
+    PageOptions,
+    ViewOptions,
+    read_drawing,
+    read_drawing_file,
+    write_drawing_page,
+    write_view_page,
+)
+from dexpi_kg.drawing.details import Describer
 from dexpi_kg.export import GRAPH_EXPORTERS
 from dexpi_kg.export.common import prepared_scope
 from dexpi_kg.export.findings import FileRecord, build_report, severity_rank
@@ -49,11 +61,20 @@ from dexpi_kg.model import CanonicalModel, ReaderContext, ReadResult
 from dexpi_kg.model.findings import RUN_SCOPE_FILE, Finding, FindingLocation
 from dexpi_kg.model.provenance import BuildTimestampError, resolve_build_timestamp
 from dexpi_kg.readers import coverage_of, default_context, read_file, sniff
+from dexpi_kg.readers.coverage import RawXmlView
 from dexpi_kg.readers.xmlsafe import file_sha256
 from dexpi_kg.rules import (
     RuleEngineError,
     SuppressedFinding,
     run_rule_engine,
+)
+from dexpi_kg.source import (
+    SOURCE_FILE,
+    SourceOptions,
+    SourceRanges,
+    panel_data,
+    read_source,
+    write_source_page,
 )
 from dexpi_kg.viz import GRAPH_FILE, VizOptions
 from dexpi_kg.viz import write as write_graph_page
@@ -338,7 +359,13 @@ def analyse(
 
 
 def write_outputs(
-    result: AnalysisResult, out_dir: Path, *, reports: bool = True, graphs: bool = True
+    result: AnalysisResult,
+    out_dir: Path,
+    *,
+    reports: bool = True,
+    graphs: bool = True,
+    drawings: bool = True,
+    sources: bool = True,
 ) -> list[Path]:
     """Write the outputs of ``result`` below ``out_dir`` and return the paths written.
 
@@ -350,6 +377,23 @@ def write_outputs(
     shows none. With the combined graph one page covers all files, and every finding of a file
     in it links to that page.
 
+    The drawing page ``drawing.html`` and the side-by-side page ``view.html`` (architecture
+    decision record 0012) are written once per input file that gave a knowledge graph, each with
+    that file's own graph, when ``reports``, ``graphs``, ``drawings`` and the configuration's
+    ``output.drawing`` are all true (so ``build-kg``, which writes no findings, writes none). They
+    go beside the file's ``graph.html``: into ``out_dir`` for a single per-file graph, into
+    ``graphs/<file>/`` for several. With the combined graph they go into ``drawings/<file>/``
+    for every file, even a single one, because the combined page shows all files while a drawing
+    shows one, and a Proteus ``ID`` is unique only within its file; their links lead to the one
+    ``graph.html`` in ``out_dir``, whose node identifiers are those of the per-file graphs.
+
+    The XML source page ``source.html`` goes into the same folder as the file's
+    drawing pages, under the same conditions with ``sources`` and the configuration's
+    ``output.source`` in place of the drawing switches. It holds a full copy of the input file's
+    text. With it, ``report.html`` links each finding with a line to it ("show in XML"), the graph
+    page's node panel and the drawing page link to it, and ``view.html`` gets its XML panel. The
+    file is read once for all of these, from the tree the reader already parsed when it kept one.
+
     Nothing is written outside ``out_dir``: a symbolic link inside it that leads out, at any level,
     raises :class:`UnsafePathError` before the folder behind it is created. An output path that is
     a file, or that cannot be written to, raises :class:`OutputDirectoryError`. Existing files of
@@ -357,6 +401,16 @@ def write_outputs(
     """
     written: list[Path] = []
     single = len(result.graphs) == 1
+    drawing_folders = (
+        _drawing_folders(result)
+        if reports and graphs and drawings and result.configuration.output.drawing
+        else {}
+    )
+    source_folders = (
+        _drawing_folders(result)
+        if reports and graphs and sources and result.configuration.output.source
+        else {}
+    )
     # Check every report name and graph folder before the first write, so that a refusal leaves
     # no fresh reports behind. The names of the files inside a graph folder are
     # known only to the exporters, so a link at one of those can still be refused after the
@@ -369,17 +423,239 @@ def write_outputs(
             check_output_path(out_dir, f"graphs/{name}")
     if graphs and single:
         check_output_path(out_dir, GRAPH_FILE, is_file=True)
+    for folder in sorted(set(drawing_folders.values())):
+        if folder:
+            check_output_path(out_dir, folder)
+        for name in (DRAWING_FILE, VIEW_FILE):
+            check_output_path(out_dir, _join(folder, name), is_file=True)
+    for folder in sorted(set(source_folders.values())):
+        if folder:
+            check_output_path(out_dir, folder)
+        check_output_path(out_dir, _join(folder, SOURCE_FILE), is_file=True)
+    sources_read = {
+        analysis.path: _source_ranges(result, analysis)
+        for analysis in result.files
+        if analysis.path in source_folders
+    }
     prepare_output_directory(out_dir)
     if reports:
         written.append(write_json(out_dir, "findings.json", result.report))
         pages = _graph_pages(result) if graphs else None
-        written.append(safe_write_text(out_dir, "report.html", render_report(result.report, pages)))
+        drawing_pages = {
+            file: (_join(folder, DRAWING_FILE), _join(folder, VIEW_FILE))
+            for file, folder in drawing_folders.items()
+        }
+        written.append(
+            safe_write_text(
+                out_dir,
+                "report.html",
+                render_report(
+                    result.report,
+                    pages,
+                    drawing_pages,
+                    _source_links(result.report, source_folders, sources_read),
+                    {file: _join(folder, SOURCE_FILE) for file, folder in source_folders.items()},
+                    _element_titles(result),
+                ),
+            )
+        )
     if graphs and result.graphs:
         try:
             with prepared_scope():
-                written.extend(_write_graphs(result, out_dir, single, reports=reports))
+                written.extend(
+                    _write_graphs(
+                        result,
+                        out_dir,
+                        single,
+                        reports=reports,
+                        sources=source_folders,
+                        drawings=drawing_folders,
+                    )
+                )
         finally:
             result.rdf_views.release()  # the export is done: do not keep the RDF views alive
+    if drawing_folders:
+        written.extend(_write_drawings(result, out_dir, drawing_folders, sources_read))
+    if source_folders:
+        written.extend(
+            _write_sources(result, out_dir, source_folders, sources_read, set(drawing_folders))
+        )
+    return written
+
+
+def _element_titles(result: AnalysisResult) -> dict[str, str]:
+    """The readable title of each element a finding points to, by node identifier.
+
+    The report names the element with it when it is opened at ``#node=``; the title is the one the
+    drawing and side-by-side pages show, taken from the file's own graph.
+    """
+    graphs = {f.path: f.graph for f in result.files if f.graph is not None}
+    describers: dict[str, Describer] = {}
+    titles: dict[str, str] = {}
+    for finding in result.report.get("findings", []):
+        location = finding.get("location", {})
+        iri, file = location.get("iri"), location.get("file")
+        graph = graphs.get(file) if isinstance(file, str) else None
+        if not isinstance(iri, str) or graph is None or iri in titles:
+            continue
+        describer = describers.setdefault(file, Describer(graph, None))
+        if describer.known(iri):
+            titles[iri] = describer.title(iri)
+    return titles
+
+
+def _join(folder: str, name: str) -> str:
+    return f"{folder}/{name}" if folder else name
+
+
+def _drawing_folders(result: AnalysisResult) -> dict[str, str]:
+    """The folder (relative to the output folder, ``""`` for itself) of each file's drawing pages.
+
+    Only files that gave a knowledge graph get drawing pages. Without the combined graph the pages
+    go beside the file's ``graph.html``; with it, into ``drawings/<file>/``.
+    """
+    files = [f.path for f in result.files if f.graph is not None]
+    if result.combined_graph is not None:
+        return {name: f"drawings/{name}" for name in files}
+    if len(result.graphs) == 1:
+        return dict.fromkeys(files, "")
+    return {name: f"graphs/{name}" for name in files}
+
+
+def _drawing_model(result: AnalysisResult, analysis: FileAnalysis) -> DrawingModel:
+    """The file's drawing, read from the tree the reader kept, or from the file again."""
+    raw = analysis.read.raw_xml
+    if isinstance(raw, RawXmlView):
+        return read_drawing(raw.tree)
+    return read_drawing_file(result.input_root / analysis.path)
+
+
+def _source_ranges(result: AnalysisResult, analysis: FileAnalysis) -> SourceRanges:
+    """The file's text and element line ranges, from the tree the reader kept if there is one."""
+    raw = analysis.read.raw_xml
+    tree = raw.tree if isinstance(raw, RawXmlView) else None
+    return read_source(result.input_root / analysis.path, tree)
+
+
+def _source_links(
+    report: Mapping[str, Any],
+    folders: Mapping[str, str],
+    sources: Mapping[str, SourceRanges],
+) -> dict[str, tuple[str, int, int]]:
+    """For each finding with lines in a file with a source page: that page and the lines."""
+    links: dict[str, tuple[str, int, int]] = {}
+    for finding in report.get("findings", []):
+        location = finding.get("location", {})
+        file = location.get("file")
+        if file not in sources:
+            continue
+        found = sources[file].range_of_location(location)
+        if found is not None:
+            links[finding["findingId"]] = (
+                _join(folders[file], SOURCE_FILE),
+                found.first,
+                found.last,
+            )
+    return links
+
+
+def _write_sources(
+    result: AnalysisResult,
+    out_dir: Path,
+    folders: Mapping[str, str],
+    sources: Mapping[str, SourceRanges],
+    with_drawing: set[str],
+) -> list[Path]:
+    """Write ``source.html`` of every file in ``folders``."""
+    written: list[Path] = []
+    combined = result.combined_graph is not None
+    for analysis in result.files:
+        folder = folders.get(analysis.path)
+        if folder is None or analysis.graph is None:
+            continue
+        up = "../" * (len(folder.split("/")) if folder else 0)
+        drawn = analysis.path in with_drawing
+        options = SourceOptions(
+            title=analysis.path,
+            file_key=analysis.path,
+            report_href=up + "report.html",
+            view_href=VIEW_FILE if drawn else None,
+            drawing_href=DRAWING_FILE if drawn else None,
+            graph_href=up + GRAPH_FILE if combined else GRAPH_FILE,
+        )
+        written.append(
+            write_source_page(
+                out_dir,
+                result.input_root / analysis.path,
+                sources[analysis.path],
+                result.report,
+                options,
+                graph=analysis.graph,
+                relative_name=_join(folder, SOURCE_FILE),
+            )
+        )
+    return written
+
+
+def _write_drawings(
+    result: AnalysisResult,
+    out_dir: Path,
+    folders: Mapping[str, str],
+    sources: Mapping[str, SourceRanges] | None = None,
+) -> list[Path]:
+    """Write ``drawing.html`` and ``view.html`` of every file in ``folders``.
+
+    A file in ``sources`` also has ``source.html`` in the same folder: the drawing page links to
+    it and the side-by-side page gets the XML panel.
+    """
+    sources = sources or {}
+    written: list[Path] = []
+    combined = result.combined_graph is not None
+    for analysis in result.files:
+        folder = folders.get(analysis.path)
+        if folder is None or analysis.graph is None:
+            continue
+        up = "../" * (len(folder.split("/")) if folder else 0)
+        graph_href = up + GRAPH_FILE if combined else GRAPH_FILE
+        report_href = up + "report.html"
+        source = sources.get(analysis.path)
+        source_href = SOURCE_FILE if source is not None else None
+        written.append(
+            write_drawing_page(
+                out_dir,
+                _drawing_model(result, analysis),
+                analysis.graph,
+                result.report,
+                options=PageOptions(
+                    title=analysis.path,
+                    report_href=report_href,
+                    graph_href=graph_href,
+                    source_href=source_href,
+                    view_href=VIEW_FILE,
+                ),
+                relative_name=_join(folder, DRAWING_FILE),
+            )
+        )
+        written.append(
+            write_view_page(
+                out_dir,
+                ViewOptions(
+                    title=analysis.path,
+                    drawing_href=DRAWING_FILE,
+                    graph_href=graph_href,
+                    report_href=report_href,
+                    source_href=source_href,
+                    source_panel=(
+                        None
+                        if source is None
+                        else panel_data(
+                            source, analysis.graph, result.report, file_key=analysis.path
+                        )
+                    ),
+                ),
+                relative_name=_join(folder, VIEW_FILE),
+            )
+        )
     return written
 
 
@@ -401,7 +677,13 @@ def _graph_pages(result: AnalysisResult) -> dict[str, str]:
 
 
 def _write_graphs(
-    result: AnalysisResult, out_dir: Path, single: bool, *, reports: bool
+    result: AnalysisResult,
+    out_dir: Path,
+    single: bool,
+    *,
+    reports: bool,
+    sources: Mapping[str, str] | None = None,
+    drawings: Mapping[str, str] | None = None,
 ) -> list[Path]:
     """Write the knowledge graph exports and the graph page of every graph of ``result``."""
     written: list[Path] = []
@@ -428,6 +710,26 @@ def _write_graphs(
             title=f"combined graph of {len(result.files)} file(s)" if combined else name,
             report_href="../" * depth + "report.html" if reports else None,
         )
+        # the source page of each file of this graph, relative to the graph page: the same
+        # folder for a per-file graph, drawings/<file>/ below the combined page
+        source_pages = tuple(
+            (file, _join(folder, SOURCE_FILE) if combined else SOURCE_FILE)
+            for file, folder in sorted((sources or {}).items())
+            if combined or file == name
+        )
+        # the drawing and side-by-side pages of each file of this graph, in the same way
+        drawing_pages = tuple(
+            (
+                file,
+                (
+                    _join(folder, DRAWING_FILE) if combined else DRAWING_FILE,
+                    _join(folder, VIEW_FILE) if combined else VIEW_FILE,
+                ),
+            )
+            for file, folder in sorted((drawings or {}).items())
+            if combined or file == name
+        )
+        page_options = replace(page_options, source_pages=source_pages, drawing_pages=drawing_pages)
         report = result.report if reports else {}
         written.extend(write_graph_page(view, graph.schema, target, report, page_options))
     return written

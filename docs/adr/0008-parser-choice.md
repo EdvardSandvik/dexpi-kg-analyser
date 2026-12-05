@@ -327,3 +327,29 @@ amendment applies.
   attribute, is kept.
 - **Version note.** `ReadResult.version_note` is set for a patch level that is not itself a known value;
   it is a note on the file's entry in the report, not a finding.
+
+## Amendment 2026-10-19: element lines from the file's text (brief 090)
+
+- **Convention.** The line of an element (provenance, findings, schema validation errors) is the first line
+  of its start tag, the line of its `<`. libxml2 reports the line of the `>` that closes the start tag; for a
+  start tag over several lines that is its last line. The first line is where an editor's "go to line" should
+  land, it is where the XML source view's highlighted range begins (decision record 0009, amendment "XML
+  source page"), and it does not depend on how a writer wrapped the attributes.
+- **Why not `sourceline`.** libxml2 keeps a node's line in 16 bits. From line 65 535 on it takes an element's
+  line from its first child, else its next sibling, else its previous sibling, so the line is right, one too
+  high (the usual case, which the correction of brief 078 handled), stuck at 65 535, or further off, depending on
+  the element's neighbours (measured with lxml 6.1 and libxml2 2.14, briefs 089 and 090). The note in
+  "Options considered" (B) that `sourceline` was correct beyond 65 535 lines held only for the measured file.
+- **How.** After parsing (stage 2) the reader decodes the file's bytes once more and scans the text with the
+  tokenizer of the XML source view, now in `dexpi_kg.readers.elementlines` (comments, CDATA sections,
+  processing instructions, the document type declaration and `>` in attribute values); the *k*-th start tag is
+  the *k*-th element of the tree. The lines are computed once per file and used by the mapper, the schema
+  validation (by the XPath of each error) and the raw XML view of the category A rules. The safe parser
+  settings are unchanged.
+- **Check and fallback.** The numbers of elements must agree, every start tag must be closed, and below line
+  65 535 the line of each start tag's `>` must equal `sourceline`. If the check fails, or the file cannot be
+  read again or decoded, the lines are `xmlsafe.element_line` as before and the file's report entry carries a
+  note (in `versionNote`, the entry's one note field).
+- **Effect.** Only locations change, and only in files with a start tag over several lines or more than
+  65 535 lines; no public example or fixture has either, so the public baseline and the golden files are
+  unchanged. Cost: see handoff 090, task 4.

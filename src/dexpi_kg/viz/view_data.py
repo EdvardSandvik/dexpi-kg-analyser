@@ -49,6 +49,11 @@ class VizOptions:
     those of one input file (a per-file graph); ``None`` keeps all of them (a combined graph, or a
     graph of a one-file run). ``title`` names the graph in the page. ``report_href`` is the relative
     link from the page to ``report.html``, or ``None`` when no report is written.
+    ``source_pages`` pairs an input file (the nodes' ``sourceFile``) with the relative link from
+    the page to that file's XML source page ``source.html``; a node of such a file then gets a
+    link "show in XML" in its panel. ``drawing_pages`` pairs an input file with the
+    relative links from the page to that file's drawing page ``drawing.html`` and side-by-side page
+    ``view.html``; a node of such a file then offers them among the links of its panel.
     """
 
     node_limit: int = DEFAULT_NODE_LIMIT
@@ -56,6 +61,8 @@ class VizOptions:
     file: str | None = None
     title: str = "Knowledge graph"
     report_href: str | None = None
+    source_pages: tuple[tuple[str, str], ...] = ()
+    drawing_pages: tuple[tuple[str, tuple[str, str]], ...] = ()
 
 
 def _clean(value: PropertyValue) -> PropertyValue:
@@ -245,6 +252,13 @@ def build_view_data(
         meta["buildTimestamp"] = view.build_info.build_timestamp
     if opts.report_href is not None:
         meta["reportHref"] = opts.report_href
+    if opts.source_pages:
+        meta["sourcePages"] = {_text(file): _text(href) for file, href in opts.source_pages}
+    if opts.drawing_pages:
+        meta["drawingPages"] = {
+            _text(file): [_text(drawing), _text(view)]
+            for file, (drawing, view) in opts.drawing_pages
+        }
     return {"meta": meta, "nodes": nodes, "edges": edges, "findings": findings}
 
 

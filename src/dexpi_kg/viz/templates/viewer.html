@@ -77,8 +77,12 @@
       </div>
       <div id="neighbourhood-status" class="muted"></div>
     </details>
-    <details>
+    <details id="path-section">
       <summary>Path finder</summary>
+      <p class="muted">Select a node and press "Path starts here", then another and press "Path ends
+      here"; the shortest path is shown at once. The header relationships (has model, has
+      metadata, has drawing, has plant item) are not followed, because through the model node they
+      would join almost any two nodes.</p>
       <div>From: <span id="path-from" class="muted">not set</span></div>
       <div>To: <span id="path-to" class="muted">not set</span></div>
       <label class="check"><input id="path-directed" type="checkbox">

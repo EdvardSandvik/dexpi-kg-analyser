@@ -22,7 +22,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from functools import cached_property
 from types import MappingProxyType
-from typing import TypeVar
+from typing import TYPE_CHECKING, TypeVar
 
 from lxml import etree
 
@@ -34,8 +34,12 @@ from dexpi_kg.model.canonical import CanonicalModel
 from dexpi_kg.model.provenance import BuildInfo, DocumentProvenance
 from dexpi_kg.model.read_result import XsdResult
 from dexpi_kg.readers.coverage import RawXmlView
+from dexpi_kg.readers.xmlsafe import element_line
 from dexpi_kg.rules.base import Layer, LayerUnavailableError
 from dexpi_kg.schema.types import Schema
+
+if TYPE_CHECKING:
+    from dexpi_kg.drawing.model import DrawingModel
 
 T = TypeVar("T")
 
@@ -59,6 +63,35 @@ class RawXmlAccess:
 
     def __init__(self, view: RawXmlView) -> None:
         self._view = view
+        self._drawing: DrawingModel | None = None
+
+    def drawing(self) -> DrawingModel:
+        """The drawing model of the tree, read once per file by the drawing view's own reader.
+
+        The rules that judge the drawn geometry (DEXPI-CONF-036) use the same reading
+        as the drawing view (``dexpi_kg.drawing.read_drawing``, decision record 0012), so a finding
+        and the drawing agree on where an element is. The import is deferred: the drawing package
+        is loaded only when such a rule asks for it.
+        """
+        if self._drawing is None:
+            from dexpi_kg.drawing.reader import read_drawing
+
+            self._drawing = read_drawing(self._view.tree)
+        return self._drawing
+
+    @staticmethod
+    def draws_itself(element: etree._Element) -> bool:
+        """Whether a placed element carries a drawing primitive of its own.
+
+        The drawing view's own test (``dexpi_kg.drawing.reader.has_own_primitives``):
+        a drawable primitive reached without passing through another element with an ``ID`` or a
+        ``ComponentName``; a ``Text`` without ``String`` does not count. Shared so that rule
+        DEXPI-CONF-037 and the drawing's "no geometry" count agree. The import is deferred, as
+        for :meth:`drawing`.
+        """
+        from dexpi_kg.drawing.reader import has_own_primitives
+
+        return has_own_primitives(element)
 
     @property
     def id_index(self) -> Mapping[str, tuple[etree._Element, ...]]:
@@ -91,10 +124,16 @@ class RawXmlAccess:
             raise TypeError(f"the expression {expression!r} does not select nodes")
         return tuple(item for item in selected if isinstance(item, etree._Element))
 
-    @staticmethod
-    def line_of(element: etree._Element) -> int | None:
-        """The start line of an element, or ``None`` when the parser gave none."""
-        return element.sourceline or None
+    def line_of(self, element: etree._Element) -> int | None:
+        """The first line of an element's start tag, or ``None`` when no line is known.
+
+        The reader's exact element lines are used; a view without them, or an element
+        they do not know, gets the parser's line.
+        """
+        lines = self._view.lines
+        if lines is None:
+            return element_line(element)
+        return lines.line_of(element)
 
     @staticmethod
     def xpath_of(element: etree._Element) -> str:

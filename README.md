@@ -1,110 +1,366 @@
 # dexpi-kg-analyser
 
-Builds a knowledge graph (KG) from DEXPI P&ID files (Proteus XML, DEXPI 1.3; DEXPI 2.0 planned) and
-analyses it for:
+Builds a knowledge graph from DEXPI (Data Exchange in the Process Industry) piping and instrumentation
+diagram files and analyses the file and the graph for faults. It reads DEXPI 1.3 and 1.4 files in their
+Proteus XML (Extensible Markup Language) serialisation; DEXPI 2.0 files are recognised but not read (see
+"Known limitations").
 
-- DEXPI and XML conformance problems,
-- P&ID topology and connectivity problems,
-- KG-quality pitfalls (orphans, dangling references, naming violations, …),
-- gaps in metadata, provenance and FAIR-readiness.
+The analysis reports:
 
-Each finding comes with a severity, location, rationale and the source that justifies the rule.
+- DEXPI and XML conformance problems (schema validity, class names and addresses, references that do not
+  resolve, connections with a missing end, and so on),
+- piping and instrumentation topology and connectivity problems,
+- knowledge graph quality pitfalls (orphans, dangling references, naming violations, and so on),
+- gaps in metadata, provenance and FAIR-readiness (findable, accessible, interoperable, reusable).
 
-> **Status:** Phase 3 (core build) is complete. The tool reads DEXPI 1.3 and 1.4 files, builds the
-> knowledge graph and exports it (Turtle, GraphML, Neo4j comma-separated files, JavaScript Object
-> Notation and a HyperText Markup Language report). **Phase 4 (the analysis rules) is in progress**:
-> `dexpi-kg analyse` runs the rule engine and the rules implemented so far, and
-> `dexpi-kg rules list` shows which catalogue rules are implemented.
+Each finding has a rule identifier, a severity (critical, important or minor), a location (file, line,
+XML path, graph node), a message, a rationale and the source that justifies the rule. The rules are listed
+in `docs/rules/` (generated from `rules/catalogue.yaml`).
 
-## Quick start
+**What it does not do.** The analyser reports only faults that can be traced in the file or in the
+knowledge graph built from it: a fault that is wrong whatever the drawing is for. It does not judge the
+engineering design (whether a valve is needed, whether a line is sized right, whether an open pipe end is a
+vent or a mistake). This is a user principle of 2026-10-08.
+
+> **Status:** version 1.0.0 (2026-10-21).
+
+## Installation
+
+You need Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv sync
+uv sync                       # creates .venv/ with the analyser and its dependencies
 .venv/bin/dexpi-kg --version
-make xsd     # fetch the Proteus XML schemas into .cache/proteus-xsd/ (needs the network once)
-make check
+make xsd                      # fetch the Proteus XML schemas into .cache/proteus-xsd/ (needs the network once)
 ```
 
-`make check` fails when the schema cache is missing, and so does `pytest` for every test that needs
-it, because such tests would otherwise skip and the check would pass without them. To check without
-the cache on purpose, set `ALLOW_MISSING_XSD=1` (for example `make check ALLOW_MISSING_XSD=1`); the
-skipped tests are then listed in the pytest summary. Continuous integration runs `make xsd` first.
+`make xsd` is needed for schema validation (rule DEXPI-CONF-001). Without the schemas the analyser still
+runs, but the file is not validated and its entry in `findings.json` says so (`"xsd": "skipped"`). The
+schemas are looked for in `.cache/proteus-xsd/` below the working folder, in the folder named by the
+environment variable `DEXPI_KG_XSD_DIR`, or in the `[xsd]` table of the configuration file.
+
+For developers: `make check` runs lint, type checks and the tests (it fails when the schema cache is
+missing, so that tests that need it cannot skip silently; `make check ALLOW_MISSING_XSD=1` allows it on
+purpose). See `CONTRIBUTING.md`.
+
+## Example: analysing a public DEXPI example
+
+The repository holds the 35 public DEXPI 1.3 example files in `tests/fixtures/public/dexpi-1.3/`.
+`C01V04-VER.EX01.xml` is the DEXPI reference piping and instrumentation diagram, one of the three examples
+with drawing information. Analyse it with:
+
+```sh
+.venv/bin/dexpi-kg analyse tests/fixtures/public/dexpi-1.3/C01V04-VER.EX01.xml --out out/C01V04
+```
+
+The tool prints one line and exits with code 0 (the run below took about 2 seconds):
+
+```text
+Analysed 1 file(s): 6 finding(s) (critical 0, important 0, minor 6); 60 output file(s) written to out/C01V04.
+```
+
+The six findings (default rule pack, rule catalogue of 2026-10-20) are:
+
+| Rule | Severity | Findings | What |
+|---|---|---:|---|
+| DEXPI-CONF-031 | minor | 4 | a piping segment's `Connection` names a nozzle at one end and nothing at the other |
+| META-FAIR-004 | minor | 1 | the `Drawing` has no `Revision` attribute |
+| META-FAIR-013 | minor | 1 | the analyser's own export has no descriptive dataset metadata (a check of the output, not of the input) |
+
+The file is valid against its schema (`"xsd": "validated"`, 0 violations). Every input element is mapped
+or counted: 1 400 mapped, 3 357 graphics elements, 459 shape-catalogue elements out of scope, 0 unmapped
+(`mappingCoverage` in `findings.json`). The numbers can change when rules change; the rule catalogue
+version is printed in `report.html`.
+
+### What the output folder holds
+
+| File | What it is |
+|---|---|
+| `report.html` | The findings report: summary by severity, category and kind, then every finding with its message, location, rationale and source. Each finding links to the other views (see "The views and their links"). |
+| `findings.json` | The same findings in machine-readable form, with the configuration, the tool and catalogue versions and, per file, the DEXPI version, the schema validation result and the mapping coverage. The format is described by `src/dexpi_kg/schemas/findings.schema.json`. |
+| `graph.html` | The interactive knowledge graph, with the findings highlighted; works offline (`docs/visualisation.md`, "The graph page"). |
+| `drawing.html` | The file's own piping and instrumentation diagram, drawn from the Proteus graphics in the file, with the element of a finding highlighted (`docs/visualisation.md`, "Drawing view"). |
+| `view.html` | Side by side: the drawing (left) and the knowledge graph (right) at the same element, with the element's XML lines below (`docs/visualisation.md`, "Side-by-side view"). |
+| `source.html` | The XML source view: the input file's text with line numbers, opened at an element's lines, with search and "go to line" (`docs/visualisation.md`, "XML source view"). It holds a full copy of the input file's text. |
+| `kg.ttl` | The knowledge graph in Turtle (Resource Description Framework). |
+| `kg.graphml` | The knowledge graph in GraphML (Graph Markup Language), for general graph tools. |
+| `neo4j/` | Import files for the Neo4j graph database: one comma-separated values file per node label (21 here) and per relationship type (28 here), `import.sh` with the `neo4j-admin database import full` command, `manifest.json` (licence, versions, counts) and `README.txt`. Not verified on a real Neo4j installation (see "Known limitations"). |
+
+The schema of the knowledge graph is in `docs/kg-schema.md` (generated); the decisions behind the outputs
+are in architecture decision record 0009 (`docs/adr/0009-output-formats.md`).
+
+![Side-by-side view of C01V04: the drawing and the knowledge graph at the same element (nozzle N3 of heat exchanger H1007), with the element's XML lines below](docs/images/view-C01V04.png)
+
+![The drawing page of C01V04 with the piping network segment of a minor finding in focus: outlined, boxed and crossed by the two fading lines to the sheet edges, its neighbours in black, and the links to the other views in the header and the panel](docs/images/drawing-C01V04-highlight.png)
+
+![XML source view of C01V04: the lines of a piping network segment highlighted](docs/images/source-C01V04.png)
+
+### The views and their links
+
+Every page offers the same set of links to the other views of the same element: **Report, Graph,
+Drawing, Side by side, XML**. "Report" opens the element's findings in `report.html`, "Graph" the node in
+`graph.html`, "Drawing" the element in `drawing.html`, "Side by side" both in `view.html`, and "XML" the
+element's lines in `source.html`. A view that was switched off (see below) is left out of the set. A
+click on an element in the drawing or in the graph of the side-by-side view selects the same element in
+the other pane. Details: `docs/visualisation.md`, "Links between the views".
+
+### Several files
+
+Give a folder instead of a file to analyse every `.xml` file in it (any letter case):
+
+```sh
+.venv/bin/dexpi-kg analyse tests/fixtures/public/dexpi-1.3 --out out/examples
+```
+
+The output folder is laid out by the number of graphs that were built, not by the number of input files:
+
+- One graph gives its outputs (`kg.ttl`, `kg.graphml`, `neo4j/`, `graph.html`, `drawing.html`,
+  `view.html`, `source.html`) directly in the output folder. That is the case for a single input file,
+  and also whenever `--combined` is given.
+- Several graphs give the outputs of each in `graphs/<file>/`, named by the path of the file relative to
+  the input folder.
+- A file that gives no graph is not counted. For example, a folder with one valid file and one empty file
+  gives one graph, so its outputs go directly in the output folder, and the empty file appears only in the
+  findings.
+- `--combined` builds one graph for all files instead of one per file. There is then one `graph.html`
+  for all files, and the drawing, side-by-side and XML pages of each file go into `drawings/<file>/`.
+- `findings.json` and `report.html` are always directly in the output folder.
+- Existing files with the same name are overwritten. Other files in the folder are left in place.
+- Nothing is written outside the output folder. The tool refuses to write through a symbolic link that
+  leaves the folder it writes to, through a symbolic link that points to nothing, and through a symbolic
+  link at the name of a file it writes (even if the link stays inside the output folder). The report
+  names, the graph folders, the drawing pages and the XML source pages are checked before the first
+  write, so such a refusal leaves no new output. A refusal at a file inside a graph folder is found only
+  when that file is written, so the reports and earlier graphs can already be on disk.
+
+This layout is a user decision of 2026-10-09 (architecture decision record 0009).
+
+## Commands and options
+
+| Command | What it does |
+|---|---|
+| `dexpi-kg analyse PATH --out DIRECTORY` | Reads the files, builds the knowledge graphs, runs the rules and writes all the outputs above. |
+| `dexpi-kg build-kg PATH --out DIRECTORY` | Builds the knowledge graphs and writes only the exports and `graph.html` (without findings, drawing, side-by-side or XML pages). |
+| `dexpi-kg rules list` | Lists every rule of the catalogue with its category, kind, severity, whether the chosen pack selects it and whether it is implemented. |
+| `dexpi-kg serve` | Starts the local user interface (below). |
+
+Options of `analyse`:
+
+| Option | Effect |
+|---|---|
+| `--rules PACK` | Rule pack: `default`, `conformance`, `kg-quality`, `minimal` or `full` (default `default`; `full` adds the rules that are off by default, such as the tag-pattern rule NAME-ID-019). |
+| `--config FILE` | Configuration file (below). Command-line options override it, and it overrides the defaults. |
+| `--fail-on SEVERITY` | Exit with code 1 when a finding has this severity or a more severe one (`critical`, `important`, `minor`). By default findings do not change the exit code. |
+| `--no-drawing` | Leave out `drawing.html` and `view.html`, and the "Drawing" and "Side by side" links. |
+| `--no-source` | Leave out `source.html`, and the "XML" links. Use it when the output is shared and the input file's text should not be copied into it. |
+| `--combined` | Build one knowledge graph for all files. |
+| `--no-timestamp` | Leave the build timestamp out of every output, so that repeated runs give byte-identical files. |
+
+Exit codes: **0** success; **1** a finding at or above the `--fail-on` severity; **2** a usage or
+configuration error (including a malformed `SOURCE_DATE_EPOCH`); **3** an internal error finding, reported
+after all outputs are written (it takes precedence over 1). A malformed input file never stops the run: it
+gives a `parse` finding and the analyser goes on with the other files.
+
+### Configuration
+
+The configuration is a TOML (Tom's Obvious Minimal Language) file given with `--config`. Precedence:
+command line, then the file, then the defaults. Every key is optional. An example that runs on the example
+above (it exits with code 1, because the overridden findings are now important):
+
+```toml
+[rules]
+pack = "default"
+disable_categories = ["E"]          # categories A, C, D, E (docs/rules/)
+
+[rules.overrides.DEXPI-CONF-031]
+severity = "important"              # or: enabled = false
+
+[output]
+fail_on = "important"
+graph_node_limit = 5000             # above this many nodes graph.html shows only findings and neighbours
+drawing = true                      # false is the same as --no-drawing
+source = false                      # the same as --no-source
+```
+
+The other tables are `[rules.parameters.<rule>]` (parameters of a rule, for example the tag pattern of
+NAME-ID-019, listed in the rule's page in `docs/rules/`), `[xsd]` (`dir`, or `paths` per schema version),
+`[limits]` (`max_file_bytes`, default 500 000 000; `max_xsd_violations`, default 1 000; `max_depth`) and
+`[export]` (`data_license`, the licence written into the exports). Errors in the file name the setting and
+give exit code 2. The requirements are FR-CFG-001 to FR-CFG-005 in `docs/requirements.md`.
+
+## Local user interface
+
+`dexpi-kg serve` starts a small web server on this computer and opens the browser on a home screen, so the
+analyser can be used without the command line (architecture decision record 0012, requirements FR-UI-001
+and FR-UI-002):
+
+```sh
+.venv/bin/dexpi-kg serve                     # free port, opens the browser
+.venv/bin/dexpi-kg serve --port 8765 --no-browser --work-dir ./my-runs --max-upload-mb 500
+```
+
+- Choose or drop one or more DEXPI files (`.xml`), choose the rule pack (`default` or `full`) and start
+  the analysis. The run page then shows the pages of the output folder (`report.html`, `view.html`,
+  `drawing.html`, `graph.html`, `source.html` and any other page the analysis wrote), with the analyser's
+  messages and exit status. The links between the views work inside the run page.
+- Every run is stored in `<working folder>/runs/<date>-<time>-<random>/`: the uploaded files in `input/`,
+  the outputs of `dexpi-kg analyse` in `out/` (laid out as in "Several files" above) and a summary in
+  `run.json`. The home screen lists the earlier runs and can delete them.
+- The working folder is `~/.dexpi-kg` (the folder `.dexpi-kg` in your home folder) unless `--work-dir`
+  names another; the server never writes to the current folder on its own.
+- Options: `--port N` (default: chosen by the operating system), `--work-dir DIRECTORY`, `--no-browser`
+  (only print the address), `--max-upload-mb N` (default 200, for all files of one run together). Stop the
+  server with Ctrl+C.
+- Security: the server listens on `127.0.0.1` only and answers only requests addressed to
+  `127.0.0.1:<port>` or `localhost:<port>` (against Domain Name System (DNS) rebinding). Uploads and
+  deletions need the random session token of the home screen and must come from the server's own origin.
+  Only files inside the runs' `out/` folders are served, with path traversal and symbolic links refused.
+  Every response carries a strict `Content-Security-Policy` (inline scripts only by hash, nothing from
+  another address; for the analyser's output pages, see "Known limitations") and `X-Content-Type-Options: nosniff`. The XML security settings are those of `analyse`, and
+  nothing is sent to another address. No dependency beyond the Python standard library is added.
+
+![Home screen of the local user interface](docs/images/ui-home.png)
+
+![Run page with the report of a public example and the links to its pages (report, side-by-side view, drawing, graph and XML source)](docs/images/ui-run.png)
+
+## Library use
+
+The same pipeline is available from Python (`src/dexpi_kg/api.py`, requirement FR-API-001). `analyse`
+works in memory and writes nothing; `write_outputs` writes the output folder as the command does:
+
+```python
+from pathlib import Path
+from dexpi_kg.api import analyse, write_outputs
+
+result = analyse(Path("tests/fixtures/public/dexpi-1.3/C01V04-VER.EX01.xml"))
+print(len(result.findings))  # 6
+write_outputs(result, Path("out/C01V04"))  # returns the paths written
+```
 
 ## Benchmark and property tests
 
-`make bench` writes synthetic plants of 50 000 and 100 000 plant items into `.cache/bench/`
-(git-ignored), runs the whole pipeline on each and prints the wall time and peak memory per stage, with the rule
-stage as its own stage and the ten slowest rules listed.
-It exits with a non-zero code when 50 000 items take more than 120 seconds or 4 GB, or when the time
-for 100 000 items is more than 2.5 times that for 50 000 (requirements NFR-PERF-001 and NFR-PERF-002).
-It takes about six minutes and is not part of `make check`. The generator is
-`scripts/gen_bench_plant.py`: the same item count and seed give a byte-identical file. On Windows the
-peak memory is reported as not available and the memory limit is not asserted.
+`make bench` writes synthetic plants of 50 000 and 100 000 plant items into `.cache/bench/` (git-ignored),
+runs the whole pipeline on each and prints the wall time and peak memory per stage, with the rule stage as
+its own stage and the ten slowest rules listed. It exits with a non-zero code when 50 000 items take more
+than 120 seconds or 4 GB, or when the time for 100 000 items is more than 2.5 times that for 50 000
+(requirements NFR-PERF-001 and NFR-PERF-002). It takes about six minutes and is not part of `make check`.
+The generator is `scripts/gen_bench_plant.py`: the same item count and seed give a byte-identical file. On
+Windows the peak memory is reported as not available and the memory limit is not asserted.
+
+The last recorded run (handoff 090, 2026-10-19, all outputs including the drawing and XML pages): 50 000
+items in 92.7 seconds with a peak of 2.71 GB; 100 000 items in 185.5 seconds with a peak of 4.63 GB; ratio
+2.00. All thresholds passed, but 50 000 items use about three quarters of the time limit.
 
 `make check` also runs Hypothesis property tests of the knowledge graph builder
-(`tests/kg/test_kg_properties.py`, 40 generated plants per property): determinism, no dangling
-edges, every node typed, full provenance and an origin on every edge.
+(`tests/kg/test_kg_properties.py`, 40 generated plants per property): determinism, no dangling edges,
+every node typed, full provenance and an origin on every edge.
 
-## Output folder
+## Known limitations
 
-The `--out` folder is laid out by the number of graphs that were built, not by the number of input
-files:
+**Input and reading**
 
-- One graph gives its outputs (`kg.ttl`, `kg.graphml`, `neo4j/`, `graph.html`) directly in the output folder. That is
-  the case for a single input file, and also whenever `--combined` is given.
-- Several graphs give the outputs of each in `graphs/<file>/`, named by the path of the file relative to
-  the input folder.
-- A file that gives no graph is not counted. For example, a folder with one valid file and one empty
-  file gives one graph, so its outputs go directly in the output folder, and the empty file appears
-  only in the findings.
-- `--combined` builds one graph for all files instead of one per file.
-- `findings.json` and `report.html` are always directly in the output folder.
-- `graph.html` is the interactive graph page: it works offline, highlights the findings, and each
-  finding with a node in `report.html` links to that node. With `--combined` there is one page for all
-  files; `build-kg` writes it without findings. Above `graph_node_limit` nodes (setting in the `[output]`
-  table of the configuration file, default 5 000) it shows only the nodes with findings and their
-  neighbours and says so. See `docs/visualisation.md`.
-- Existing files with the same name are overwritten. Other files in the folder are left in place.
-- Nothing is written outside the output folder. The tool refuses to write through a symbolic link that
-  leaves the folder it writes to, through a symbolic link that points to nothing, and through a
-  symbolic link at the name of a file it writes (even if the link stays inside the output folder). The
-  report names and the graph folders are checked before the first write, so such a refusal leaves no
-  new output. A refusal at a file inside a graph folder is found only when that file is written, so
-  the reports and earlier graphs can already be on disk.
-
-This behaviour is a user decision of 2026-10-09 and may be revisited later.
-
-## Known limitations (version 1)
-
-- **Unmapped input.** The reader and the knowledge graph builder do not yet map the following. Each is
-  counted as unmapped in the mapping coverage of the run and is never silently lost:
-  - Proteus XML attributes of plant items, such as `Status`, `Revision`, `Specification`,
-    `StockNumber` and the `TagName` attribute;
-  - `Node@Name`;
+- **DEXPI 2.0 is not read.** A DEXPI 2.0 file (DEXPI XML, root element `Model`) is recognised and
+  reported as `unsupported-version`; the reader is a stub (`src/dexpi_kg/readers/dexpi_xml/stub.py`), so no
+  knowledge graph, no findings on the content and no drawing are produced (architecture decision record
+  0003).
+- **Not everything is mapped.** These are counted as unmapped in the mapping coverage of the run, never
+  silently lost:
+  - the plant-data elements of `PlantItem`, such as `NominalDiameter`, `Description`, `Weight` and
+    `Rating`, and administrative elements (`History`, `Identifier`, `Transaction`, `Remark`);
   - the second and later `PersistentID` elements of an element (only the first is kept);
-  - the plant data elements of `PlantItem`, such as `NominalDiameter`, `Description`, `Weight` and
-    `Rating`;
   - `Note` (DEXPI 1.4);
-  - the electrical actuating classes (`ActuatingElectricalSystem`, its components and
-    `ActuatingElectricalFunction`).
-- **Display names have no language tag.** Display names copied from input files are written as
-  plain literals, because their language is unknown. Only the knowledge graph schema's own terms are
-  expected to carry a language tag (rule NAME-ID-021).
-- **Version inconsistencies are not yet reported.** A file that mixes versions, for example a
-  `MeasuringSystem` element in a DEXPI 1.3 file, is read, and the unmapped element is recorded. The
-  finding itself comes from the rules in Phase 4.
-- **Neo4j import.** The option `--multiline-fields=true` and the header format of the Neo4j export
-  were checked against the Neo4j 5 Operations Manual (see `docs/sources.md`, key `neo4j-import`),
-  but the import has not been run against a Neo4j installation. Run it once before the first release.
+  - the electrical actuating system classes (`ActuatingElectricalSystem` and its components;
+    `ActuatingElectricalFunction` is mapped).
+
+  Proteus XML attributes of plant items such as `Status`, `Revision`, `Specification`, `StockNumber`
+  and the `TagName` attribute (read only to find tags shared by several items), and `Node@Name`, are not
+  copied into the knowledge graph.
+- **Classes of the other DEXPI version are accepted.** A DEXPI 1.4 class name or spelling in a DEXPI 1.3
+  file (or the reverse) is not reported, because the official examples themselves use the other version's
+  spellings (user decision of 2026-10-10; rule DEXPI-CONF-017 in `docs/rules/`).
+- **Display names have no language tag.** Display names copied from input files are written as plain
+  literals, because their language is unknown. Only the knowledge graph schema's own terms carry a language
+  tag (rule NAME-ID-021).
+
+**Drawing and source views**
+
+- **Few public files have graphics.** Only 3 of the 35 public DEXPI 1.3 examples (C01V04, C02V03, C03V04)
+  carry drawing information; the other 32 get a notice instead of a drawing
+  (`docs/research/proteus-graphics.md`). No public DEXPI 1.4 file was available, so the drawing of 1.4 files
+  is built from the specification and schema only.
+- **Labels that are not bound to their items cannot be checked.** When a tool writes a tag label as free
+  text on the sheet instead of binding it to its plant item, the drawn tag cannot be compared with the tag
+  in the model, and the analyser does not try.
+- **Literal backslash-n texts are not reported**. A drawing text that
+  holds the two characters `\` and `n` instead of a line break is drawn exactly as written, and counted in
+  the drawing page's notice, but no rule reports it (user decision of 2026-10-20).
+- **Text width in the drawing view.** Texts are drawn with a fallback font when the font the file names
+  (for example Calibri) is not available in the browser. A wider fallback font can make neighbouring texts
+  overlap; the position and size of each text are as the file gives them.
+- **Line numbers.** The line of an element in findings and in the XML view is the first line of its start
+  tag, taken from the file's text (architecture decision record 0008, amendment of 2026-10-19). When the
+  text cannot be scanned or does not match the parsed tree (for example a UTF-32 file), the lines fall back
+  to the XML parser's, which can be off by one or stuck at 65 535 above line 65 535; the file's
+  `versionNote` in `findings.json` then says so.
+
+**Exports and performance**
+
+- **Neo4j import not verified.** The Neo4j export (`neo4j/` with its comma-separated values files,
+  `import.sh` and manifest) has **not been verified on a real Neo4j installation** (user decision of
+  2026-10-19). The option `--multiline-fields=true` and the header format were checked against the Neo4j 5
+  Operations Manual only (`docs/sources.md`, key `neo4j-import`; handoff 043).
+- **No SARIF output.** Findings in SARIF (Static Analysis Results Interchange Format), for code-review
+  tools, were a "should" requirement (FR-EXP-006) and are not produced in version 1.
+- **Large files.** The 50 000-item benchmark plant takes about 93 seconds and 2.7 GB, close to the 120
+  second limit; the rule and export stages take most of it. `source.html` is about 1.3 times the size of
+  the input file, and `graph.html` above 5 000 nodes shows only the nodes with findings and their
+  neighbours.
+
+**Local user interface**
+
+- **Script policy of the output pages.** For an output page (`report.html`, `graph.html`, `drawing.html`,
+  `view.html`, `source.html`) the server allows by hash every inline script the page holds, not a fixed
+  list taken from the page templates. The protection against a script written into a page from a DEXPI
+  file therefore rests on the escaping of the pages (which is tested), not on the policy; the server is
+  reachable from the same computer only (user decision of 2026-10-21, review 097 finding m1).
+
+**Rules and evaluation**
+
+- **The analyser's own export has no dataset description.** Every run reports one minor META-FAIR-013
+  finding: the knowledge graph the analyser writes carries no dataset description (title, licence,
+  publisher). The finding is kept on purpose as a known limitation (user decision of 2026-10-21, review
+  097 finding m7).
+
+- **Open questions:** logical ends of a wrong class get no finding; one systematic
+  export error gives one finding per occurrence (hundreds of findings with the same cause); drawing symbols
+  that carry relations are not graph nodes.
+- **Heuristic rules are minor.** Every heuristic rule has severity minor by default (requirement
+  FR-RUL-003); raise it per project in the configuration file if needed.
+
+## Recommended next steps
+
+1. Run the Neo4j import once on a real Neo4j 5 installation and record the result.
+2. A DEXPI 2.0 reader (the 2.0.1 drawing model names the object each drawing group represents, so a 2.0
+   drawing would be simpler to locate; `docs/research/proteus-graphics.md`), and a DEXPI 1.4 example file
+   to test the 1.4 reading and drawing on.
+3. New evaluation data that the rules have not seen, for a blind figure of the current catalogue.
+4. A grouped view in `report.html` for findings with one cause, and a rule for logical ends of a wrong
+   class.
+5. Map the remaining DEXPI classes (`ActuatingElectricalSystem`, `Note`) and the plant-data elements.
+6. Decide whether literal backslash-n texts and unbound labels should be reported.
 
 ## Repository map
 
 | Path | What |
 |---|---|
-| `src/dexpi_kg/` | Library and CLI |
-| `rules/catalogue.yaml` | Single source of truth for analysis rules (Phase 2) |
-| `docs/` | Requirements, architecture, ADRs, research, sources, licenses |
+| `src/dexpi_kg/` | Library and command-line tool (`docs/architecture.md` lists the components) |
+| `rules/catalogue.yaml` | Single source of truth for the analysis rules; `docs/rules/` is generated from it |
+| `tests/` | Tests, fixtures and golden files; `tests/fixtures/public/` holds the public DEXPI examples |
+| `vendor/dexpi/` | Vendored public DEXPI 2.0.1 files with their origin (`SOURCE.md`) |
+| `scripts/` | Generators, the benchmark, the schema fetcher |
+| `docs/` | Requirements, architecture, architecture decision records, research, sources, licences |
 
-## License
+## Licence
 
-Apache-2.0
+Apache-2.0 (`LICENSE`). The licences of the dependencies, vendored files and public example files are in
+`docs/licenses.md`.

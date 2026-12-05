@@ -15,6 +15,16 @@
       "line": 41,
       "xpath": "/PlantModel[1]/Equipment[1]/Connection[1]/@FromID",
       "messageContains": "of class Vessel"
+    },
+    {
+      "line": 51,
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[1]/@ItemID",
+      "messageContains": "HAS_LOGICAL_START edge is of class FlowOutSignalOffPageConnector"
+    },
+    {
+      "line": 61,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[2]/Connection[1]/@ToID",
+      "messageContains": "HAS_TARGET_ITEM edge is of class FlowOutSignalOffPageConnector"
     }
   ]
 }

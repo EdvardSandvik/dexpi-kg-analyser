@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Rule fixture DEXPI-CONF-021, positive: an Association whose ItemID names no element; minimal edit of synthetic/dexpi-1.4/kind-piping.xml. -->
+<!-- Rule fixture DEXPI-CONF-021, positive: an Association whose ItemID names no element (notFound), and one whose ItemID is the XML ID of a connection point node, an element of the file that the reader does not map (targetNotModelled, brief 076; review 080 m6); minimal edit of synthetic/dexpi-1.4/kind-piping.xml. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-08" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -9,6 +9,7 @@
       <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="V-101"/>
     </GenericAttributes>
     <Association Type="is located in" ItemID="Missing-Item"/>
+    <Association Type="is associated with" ItemID="P-101-N1-DefaultNode"/>
     <Nozzle ID="V-101-N1" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214">
       <ConnectionPoints NumPoints="2">
         <Node ID="V-101-N1-DefaultNode"/>

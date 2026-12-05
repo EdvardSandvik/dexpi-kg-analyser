@@ -33,14 +33,16 @@ from dexpi_kg.model.read_result import ReaderContext, ReaderStatus, ReadResult, 
 from dexpi_kg.model.references import (
     ReferenceAttribute,
     ResolvedReference,
+    TargetKind,
     UnresolvedReason,
     UnresolvedReference,
 )
 from dexpi_kg.readers import xsd
 from dexpi_kg.readers.coverage import MappingCoverage, RawXmlView
 from dexpi_kg.readers.diagnostics import parse_finding, xsd_unavailable_finding
+from dexpi_kg.readers.elementlines import ElementLines, element_lines
 from dexpi_kg.readers.proteus.associations import resolve_attribute
-from dexpi_kg.readers.proteus.graphics import CONTEXT_GRAPHICS, GRAPHICS_ELEMENTS
+from dexpi_kg.readers.proteus.graphics import CONTEXT_GRAPHICS, GRAPHICS_ELEMENTS, is_graphics
 from dexpi_kg.readers.proteus.profile import ProteusProfile
 from dexpi_kg.readers.sniff import SourceSignature
 from dexpi_kg.readers.xmlsafe import (
@@ -50,6 +52,7 @@ from dexpi_kg.readers.xmlsafe import (
     parse_document,
 )
 from dexpi_kg.schema import load_schema
+from dexpi_kg.spec.tables import class_tables
 
 Reference = ResolvedReference | UnresolvedReference
 
@@ -118,6 +121,9 @@ GENERIC_ATTRIBUTE_FIELDS: Mapping[str, Mapping[str, tuple[str, ...]]] = {
         "process_signal_generating_function_number": ("ProcessSignalGeneratingFunctionNumber",)
     },
     "ActuatingFunction": {"actuating_function_number": ("ActuatingFunctionNumber",)},
+    "ActuatingElectricalFunction": {
+        "actuating_electrical_function_number": ("ActuatingElectricalFunctionNumber",)
+    },
     "ActuatingSystem": {"actuating_system_number": ("ActuatingSystemNumber",)},
     "MeasuringSystem": {
         "measuring_system_number": ("MeasuringSystemNumber", "ProcessSignalGeneratingSystemNumber")
@@ -148,6 +154,9 @@ PLACEMENT: Mapping[tuple[str, str], str] = {
     ),
     ("ProcessInstrumentationFunction", "SignalConveyingFunction"): "signal_conveying_functions",
     ("ProcessInstrumentationFunction", "SignalOffPageConnector"): "signal_connectors",
+    ("ProcessInstrumentationFunction", "ActuatingElectricalFunction"): (
+        "actuating_electrical_functions"
+    ),
     ("ActuatingSystem", "ActuatingSystemComponent"): "components",
     ("MeasuringSystem", "MeasuringSystemComponent"): "components",
     ("PipeOffPageConnector", "PipeOffPageConnectorReference"): "connector_references",
@@ -274,6 +283,26 @@ class _Frame:
         self.set_name: str | None = None
 
 
+class _IdTarget:
+    """The first element of the file that carries an XML ID, for references to unmapped elements."""
+
+    __slots__ = ("component_class", "component_class_uri", "in_out_of_scope", "parent_tag", "tag")
+
+    def __init__(
+        self, element: etree._Element, tag: str, parent_tag: str | None, in_out_of_scope: bool
+    ) -> None:
+        self.tag = tag
+        self.parent_tag = parent_tag
+        self.in_out_of_scope = in_out_of_scope
+        self.component_class = element.get("ComponentClass")
+        self.component_class_uri = element.get("ComponentClassURI")
+
+
+#: The DEXPI versions whose class tables identify the class of an unmapped element, in the order
+#: they are tried for a file of each version (the file's own version first).
+_TABLE_ORDER: Mapping[str, tuple[str, str]] = {"1.3": ("1.3", "1.4"), "1.4": ("1.4", "1.3")}
+
+
 class MappingOutcome:
     """What the core returns: the model parts, findings and the counters."""
 
@@ -292,9 +321,12 @@ class ProteusMapper:
         profile: ProteusProfile,
         document: DocumentProvenance,
         context: ReaderContext,
+        lines: ElementLines | None = None,
     ) -> None:
         self.profile = profile
         self.spec = profile.spec
+        #: The exact element lines; without them the parser's lines are used.
+        self.lines = lines if lines is not None else ElementLines(None)
         self.document = document
         self.context = context
         self.schema = load_schema()
@@ -315,6 +347,8 @@ class ProteusMapper:
         self.depth_reported = False
         self._tag_index: dict[str, list[ElementKey]] | None = None
         self._by_key: dict[ElementKey, _Draft] = {}
+        #: Every XML ID of the file -> its first element (mapped or not).
+        self.all_ids: dict[str, _IdTarget] = {}
 
     # ------------------------------------------------------------------------------ counting
 
@@ -357,17 +391,20 @@ class ProteusMapper:
     def _open(self, element: etree._Element, parent: _Frame | None) -> _Frame:
         tag = local_name(str(element.tag))
         if parent is None:
+            self._note_id(element, tag, None, in_out_of_scope=False)
             return self._open_root(element, tag)
         depth = parent.depth + 1
         position = parent.child_counts.get(tag, 0) + 1
         parent.child_counts[tag] = position
         if parent.mode == "oos":
             assert parent.oos is not None
+            self._note_id(element, tag, parent.tag, in_out_of_scope=True)
             self._count(self.out_of_scope, parent.oos)
             frame = _Frame("oos", tag, depth)
             frame.oos = parent.oos
             return frame
         entry = self.schema.out_of_scope_entry(tag)
+        self._note_id(element, tag, parent.tag, in_out_of_scope=entry is not None)
         if entry is not None:
             self._count(self.out_of_scope, entry.name)
             frame = _Frame("oos", tag, depth)
@@ -385,7 +422,7 @@ class ProteusMapper:
                             f"of {max_depth}; deeper elements are not mapped."
                         ),
                         severity="important",
-                        line=element.sourceline,
+                        line=self.lines.line_of(element),
                         reason="depthExceeded",
                         evidence={"maxDepth": max_depth},
                     )
@@ -419,6 +456,19 @@ class ProteusMapper:
                 return _Frame("ga", tag, depth)
             return self._inert(tag, parent.tag, depth)
         return self._open_in_entity(element, parent, tag, depth, position, xpath)
+
+    def _note_id(
+        self,
+        element: etree._Element,
+        tag: str,
+        parent_tag: str | None,
+        *,
+        in_out_of_scope: bool,
+    ) -> None:
+        """Remember the first element with each XML ID, whether the reader maps it or not."""
+        element_id = element.get("ID")
+        if element_id and element_id not in self.all_ids:
+            self.all_ids[element_id] = _IdTarget(element, tag, parent_tag, in_out_of_scope)
 
     # ------------------------------------------------------------------------------- root
 
@@ -496,7 +546,7 @@ class ProteusMapper:
             owner.has_connection_points = True
             owner.connection_points_key = key
             owner.connection_points_xpath = xpath
-            owner.connection_points_line = element.sourceline or None
+            owner.connection_points_line = self.lines.line_of(element)
             for name in ("FlowIn", "FlowOut"):
                 value = element.get(name)
                 if value is not None:
@@ -658,7 +708,7 @@ class ProteusMapper:
             document=self.document,
             xpath=xpath,
             element_id=element_id or None,
-            line=element.sourceline if element.sourceline and element.sourceline > 0 else None,
+            line=self.lines.line_of(element),
             element_type=tag,
         )
 
@@ -715,16 +765,75 @@ class ProteusMapper:
         return None if chosen is None else chosen.value
 
     def _find_item(self, value: str) -> tuple[_Draft | None, str, UnresolvedReason | None]:
-        """Resolve an item reference: first as an XML ID, then in tag form."""
+        """Resolve an item reference: first as an XML ID, then in tag form.
+
+        The XML ID is the form the specification defines (DEXPI 1.3 section 8.54.26 and 8.54.28),
+        so an ID of an element that the reader does not map wins over the tag form and gives
+        ``targetNotModelled``.
+        """
         draft = self.first_by_id.get(value)
         if draft is not None:
             return draft, "id", None
+        if value in self.all_ids:
+            return None, "id", "targetNotModelled"
         keys = self._tags().get(value, [])
         if len(keys) == 1:
             return self._by_key[keys[0]], "tag", None
         if len(keys) > 1:
             return None, "tag", "ambiguousTag"
         return None, "id", "notFound"
+
+    def _target_details(self, value: str) -> dict[str, Any]:
+        """The ``target_*`` fields of a ``targetNotModelled`` record for the ID ``value``."""
+        target = self.all_ids[value]
+        kind: TargetKind
+        dexpi_class: str | None = None
+        if target.in_out_of_scope:
+            kind = "outOfScope"
+        elif target.tag == "Node" and target.parent_tag == "ConnectionPoints":
+            kind = "connectionPoint"
+        elif is_graphics(target.tag, target.parent_tag):
+            kind = "graphics"
+        else:
+            kind = "proteus"
+            for version in _TABLE_ORDER.get(self.profile.dexpi_version, ("1.3", "1.4")):
+                tables = class_tables(version)
+                if target.tag not in tables.mapped_tags:
+                    continue
+                kind = "dexpiClass"
+                dexpi_class = _class_of(
+                    tables, target.tag, target.component_class, target.component_class_uri
+                )
+                if dexpi_class is not None:
+                    break
+        return {
+            "target_element": target.tag,
+            "target_kind": kind,
+            "target_dexpi_class": dexpi_class,
+        }
+
+    def _unresolved(
+        self,
+        key: ElementKey,
+        attribute: ReferenceAttribute,
+        value: str,
+        reason: UnresolvedReason,
+        provenance: ElementProvenance,
+        target_id: str | None = None,
+    ) -> UnresolvedReference:
+        """An unresolved-reference record; ``target_id`` names the unmapped target, if any."""
+        details: dict[str, Any] = {}
+        if reason == "targetNotModelled":
+            assert target_id is not None
+            details = self._target_details(target_id)
+        return UnresolvedReference(
+            key=key,
+            attribute=attribute,
+            value=value,
+            reason=reason,
+            provenance=provenance,
+            **details,
+        )
 
     def _resolve_node(
         self,
@@ -733,9 +842,23 @@ class ProteusMapper:
         value: str,
         key: ElementKey,
         provenance: ElementProvenance,
+        unmapped_item: str | None = None,
     ) -> Reference:
-        """Resolve a node index (``FromNode``, ``ToNode``, ``FlowIn`` or ``FlowOut``) to a node."""
+        """Resolve a node index (``FromNode``, ``ToNode``, ``FlowIn`` or ``FlowOut``) to a node.
+
+        ``unmapped_item`` is the XML ID of the item when it is an element the reader does not map;
+        the index then cannot be resolved for that reason (``targetNotModelled``).
+        """
         reason: UnresolvedReason
+        if owner is None and unmapped_item is not None:
+            return self._unresolved(
+                key.attribute(attribute),
+                attribute,
+                value,
+                "targetNotModelled",
+                provenance,
+                unmapped_item,
+            )
         if owner is None:
             reason = "notFound"
         elif not owner.has_connection_points:
@@ -766,11 +889,14 @@ class ProteusMapper:
         for item_attribute, node_attribute in (("FromID", "FromNode"), ("ToID", "ToNode")):
             item_value = values[item_attribute]
             item: _Draft | None = None
+            unmapped_item: str | None = None
             parts[item_attribute] = None
             if item_value is not None:
                 prov = self._attribute_provenance(connection.provenance, item_attribute)
                 found, form, reason = self._find_item(item_value)
                 item = found
+                if reason == "targetNotModelled":
+                    unmapped_item = item_value
                 if found is not None:
                     parts[item_attribute] = ResolvedReference(
                         attribute=item_attribute,  # type: ignore[arg-type]
@@ -781,12 +907,13 @@ class ProteusMapper:
                     )
                 else:
                     assert reason is not None
-                    parts[item_attribute] = UnresolvedReference(
-                        key=connection.key.attribute(item_attribute),
-                        attribute=item_attribute,  # type: ignore[arg-type]
-                        value=item_value,
-                        reason=reason,
-                        provenance=prov,
+                    parts[item_attribute] = self._unresolved(
+                        connection.key.attribute(item_attribute),
+                        item_attribute,  # type: ignore[arg-type]
+                        item_value,
+                        reason,
+                        prov,
+                        unmapped_item,
                     )
             node_value = values[node_attribute]
             parts[node_attribute] = None
@@ -797,6 +924,7 @@ class ProteusMapper:
                     node_value,
                     connection.key,
                     self._attribute_provenance(connection.provenance, node_attribute),
+                    unmapped_item,
                 )
         return SegmentConnection(
             provenance=connection.provenance,
@@ -828,12 +956,14 @@ class ProteusMapper:
                     attribute="ItemID", value=item_id, target=target_draft.key, provenance=prov
                 )
             else:
-                target = UnresolvedReference(
-                    key=item.key.attribute("ItemID"),
-                    attribute="ItemID",
-                    value=item_id,
-                    reason="notFound",
-                    provenance=prov,
+                unmapped = item_id in self.all_ids
+                target = self._unresolved(
+                    item.key.attribute("ItemID"),
+                    "ItemID",
+                    item_id,
+                    "targetNotModelled" if unmapped else "notFound",
+                    prov,
+                    item_id if unmapped else None,
                 )
         else:
             name = next((n for n in BY_NAME_ATTRIBUTES if item.attributes[n] is not None), None)
@@ -943,6 +1073,33 @@ class ProteusMapper:
         return CanonicalModel(document=self.document, dexpi_model=model, entities=entities)
 
 
+def _class_of(
+    tables: Any, tag: str, component_class: str | None, component_class_uri: str | None
+) -> str | None:
+    """The one DEXPI class that an element with ``tag`` and ``ComponentClass`` implements, or None.
+
+    A class counts only when the element's tag is one of the class's XML tags (the class tables'
+    ``xml_tag``). The ``ComponentClass`` (with its URI when that narrows the choice) picks the
+    class; without one, the class whose name is the tag.
+    """
+    accepted = tables.accepted_tags
+    found = sorted(
+        name for name in tables.candidates(component_class, None) if tag in accepted.get(name, ())
+    )
+    if len(found) > 1 and component_class_uri:
+        narrowed = sorted(
+            name
+            for name in tables.candidates(component_class, component_class_uri)
+            if name in found
+        )
+        found = narrowed or found
+    if len(found) == 1:
+        return str(found[0])
+    if not found and tag in accepted.get(tag, ()):
+        return tag
+    return None
+
+
 def _boolean(value: str | None) -> bool | None:
     if value is None:
         return None
@@ -1018,12 +1175,15 @@ class ProteusReader:
                     reason="documentTypeIgnored",
                 )
             )
-        xsd_result = self._validate(tree, signature, context, findings)
-        mapper = ProteusMapper(self.profile, document, context)
+        lines = element_lines(path, tree)
+        xsd_result = self._validate(tree, signature, context, findings, lines)
+        mapper = ProteusMapper(self.profile, document, context, lines)
         outcome = mapper.run(tree.getroot())
         findings.extend(outcome.findings)
         status: ReaderStatus = "partial" if any(f.rule_id == "parse" for f in findings) else "ok"
-        view = RawXmlView(tree=tree, id_index=outcome.id_index, coverage=outcome.coverage)
+        view = RawXmlView(
+            tree=tree, id_index=outcome.id_index, coverage=outcome.coverage, lines=lines
+        )
         return ReadResult(
             reader_id=self.reader_id,
             status=status,
@@ -1035,7 +1195,7 @@ class ProteusReader:
             mapping_coverage=outcome.coverage.unmapped,
             out_of_scope_counts=outcome.coverage.out_of_scope,
             graphics_counts=outcome.coverage.graphics,
-            version_note=self._version_note(signature.schema_version),
+            version_note=_join_notes(self._version_note(signature.schema_version), lines.note),
         )
 
     def _version_note(self, declared: str | None) -> str | None:
@@ -1057,6 +1217,7 @@ class ProteusReader:
         signature: SourceSignature,
         context: ReaderContext,
         findings: list[Finding],
+        lines: ElementLines | None = None,
     ) -> XsdResult:
         declared = signature.schema_version or ""
         xsd_key = self.profile.xsd_key_for(declared) or declared
@@ -1079,7 +1240,13 @@ class ProteusReader:
             )
             return XsdResult(status="unavailable", schema_version=declared)
         try:
-            return xsd.validate(tree, compiled, declared, max_violations=context.max_xsd_violations)
+            return xsd.validate(
+                tree,
+                compiled,
+                declared,
+                max_violations=context.max_xsd_violations,
+                lines=lines,
+            )
         except etree.LxmlError as error:
             findings.append(
                 xsd_unavailable_finding(
@@ -1090,3 +1257,14 @@ class ProteusReader:
                 )
             )
             return XsdResult(status="unavailable", schema_version=declared)
+
+
+def _join_notes(*notes: str | None) -> str | None:
+    """The notes of a file's report entry joined into one, or ``None`` when there are none.
+
+    The entry has one note field (``versionNote``); the note that the element lines fell back to
+    the parser's lines is added to it, since a field of its own would change the
+    findings format.
+    """
+    present = [note for note in notes if note]
+    return " ".join(present) if present else None

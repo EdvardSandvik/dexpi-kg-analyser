@@ -101,6 +101,13 @@ SYNTHETIC_1_4 = sorted((FIXTURES / "synthetic" / "dexpi-1.4").glob("*.xml"))
 #: not a conformance error (no normative sentence requires the inverse, requirements section 6.5.1),
 #: and an added association would change the edge counts that tests outside tests/rules pin.
 ALLOWED_OBSERVATIONS = {"DEXPI-CONF-033"}
+#: Per file, observations that are the file's purpose: the two fixtures that test one element kind
+#: without any plant item (a drawing; metadata and a plant structure) are files with no plant item,
+#: which DEXPI-CONF-038 reports.
+ALLOWED_PER_FILE = {
+    "kind-drawing.xml": {"DEXPI-CONF-038"},
+    "kind-metadata-plant-structure.xml": {"DEXPI-CONF-038"},
+}
 
 
 @pytest.mark.parametrize("path", SYNTHETIC_1_4, ids=lambda p: p.name)
@@ -113,5 +120,6 @@ def test_a_synthetic_1_4_fixture_has_no_conformance_finding_from_a_fixture_mista
     config = Configuration(rules=RulesConfig(pack="full"))
     findings = run_rules([analysed(path)], config)
     category_a = {f.rule_id for f in findings if f.category == "A"}
-    assert category_a <= ALLOWED_OBSERVATIONS, sorted(category_a)
+    allowed = ALLOWED_OBSERVATIONS | ALLOWED_PER_FILE.get(path.name, set())
+    assert category_a <= allowed, sorted(category_a)
     assert [f.rule_id for f in findings if f.kind == "standard"] == []

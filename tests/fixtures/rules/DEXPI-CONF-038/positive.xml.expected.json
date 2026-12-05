@@ -1,0 +1,15 @@
+{
+  "ruleId": "DEXPI-CONF-038",
+  "findings": [
+    {
+      "line": 3,
+      "xpath": "/PlantModel[1]",
+      "evidence": {
+        "plantItems": 0,
+        "otherElements": 3,
+        "otherClasses": ["Drawing", "MetaData", "PlantStructureItem"]
+      },
+      "messageContains": "The file holds no plant item"
+    }
+  ]
+}

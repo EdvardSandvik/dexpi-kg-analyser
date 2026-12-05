@@ -9,6 +9,7 @@ from dexpi_kg.model.dump import dump_model, model_to_json_data
 from dexpi_kg.model.entities import (
     COMPOSITION_FIELDS,
     ENTITY_TYPES,
+    ActuatingElectricalFunction,
     ActuatingFunction,
     ActuatingSystem,
     ActuatingSystemComponent,
@@ -91,6 +92,7 @@ __all__ = [
     "ENTITY_TYPES",
     "RESERVED_RULE_IDS",
     "RUN_SCOPE_FILE",
+    "ActuatingElectricalFunction",
     "ActuatingFunction",
     "ActuatingSystem",
     "ActuatingSystemComponent",

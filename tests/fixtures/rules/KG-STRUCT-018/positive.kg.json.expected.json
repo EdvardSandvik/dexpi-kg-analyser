@@ -8,6 +8,14 @@
         "maxDegree": 3
       },
       "file": "KG-STRUCT-018/positive.kg.json"
+    },
+    {
+      "iri": "https://example.org/fixture/h1",
+      "evidence": {
+        "degree": 4,
+        "maxDegree": 3
+      },
+      "file": "KG-STRUCT-018/positive.kg.json"
     }
   ]
 }

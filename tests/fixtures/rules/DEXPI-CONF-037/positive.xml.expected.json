@@ -1,0 +1,27 @@
+{
+  "ruleId": "DEXPI-CONF-037",
+  "findings": [
+    {
+      "line": 12,
+      "xpath": "/PlantModel[1]/ShapeCatalogue[1]/Equipment[1]",
+      "evidence": {
+        "componentName": "EMPTY_TANK_SHAPE",
+        "entryClass": "Equipment",
+        "invisibleElements": 2,
+        "selfDrawnElements": 1
+      },
+      "messageContains": "'EMPTY_TANK_SHAPE' (Equipment) has no drawing primitive, and 2 placed element(s) use it by ComponentName without a drawing primitive of their own; they are invisible on the drawing (1 other placed element(s) using it draw their own lines or texts)"
+    },
+    {
+      "line": 17,
+      "xpath": "/PlantModel[1]/ShapeCatalogue[1]/PipingComponent[1]",
+      "evidence": {
+        "componentName": "EMPTY_VALVE_SHAPE",
+        "entryClass": "PipingComponent",
+        "invisibleElements": 1,
+        "selfDrawnElements": 0
+      },
+      "messageContains": "they are invisible on the drawing."
+    }
+  ]
+}

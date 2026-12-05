@@ -109,6 +109,10 @@ def effective_configuration(config: Configuration, input_root: Path) -> dict[str
         output["failOn"] = config.output.fail_on
     if config.output.graph_node_limit != DEFAULT_GRAPH_NODE_LIMIT:
         output["graphNodeLimit"] = config.output.graph_node_limit
+    if not config.output.drawing:  # only when off, so that the default hash stays the same
+        output["drawing"] = False
+    if not config.output.source:  # likewise
+        output["source"] = False
     export: dict[str, Any] = {}
     if config.export.data_license is not None:
         export["dataLicense"] = config.export.data_license

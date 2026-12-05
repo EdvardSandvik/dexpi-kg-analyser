@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-037 positive: the catalogue entry EMPTY_TANK_SHAPE has no drawing primitive. Placed tank T-1 has nothing of its own (invisible); T-2 carries its own PolyLine (draws itself, counted separately); T-3 has only a nozzle with an ID and its own line (the nozzle's, not the tank's) and a Text without String (not drawable), so it is invisible too. EMPTY_VALVE_SHAPE has none and is used by the placed valve V-1 (invisible; valve V-2 uses it without a Position, so it is not counted). Hand-written (briefs 092 and 094). -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-20" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Drawing Name="Synthetic" Type="PID">
+    <Presentation R="1" G="1" B="1"/>
+    <Extent><Min X="0" Y="0"/><Max X="420" Y="297"/></Extent>
+  </Drawing>
+  <ShapeCatalogue Name="Synthetic catalogue">
+    <Equipment ComponentName="EMPTY_TANK_SHAPE">
+      <GenericAttributes Number="1" Set="DexpiAttributes">
+        <GenericAttribute Name="SymbolRegistrationNumberAssignmentClass" Format="string" Value="X"/>
+      </GenericAttributes>
+    </Equipment>
+    <PipingComponent ComponentName="EMPTY_VALVE_SHAPE"/>
+  </ShapeCatalogue>
+  <Equipment ID="T-1" ComponentClass="Tank" ComponentClassURI="http://data.posccaesar.org/rdl/RDS445139" ComponentName="EMPTY_TANK_SHAPE">
+    <Position><Location X="60" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+  </Equipment>
+  <Equipment ID="T-2" ComponentClass="Tank" ComponentClassURI="http://data.posccaesar.org/rdl/RDS445139" ComponentName="EMPTY_TANK_SHAPE">
+    <Position><Location X="160" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+    <PolyLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="150" Y="140"/><Coordinate X="170" Y="160"/></PolyLine>
+  </Equipment>
+  <Equipment ID="T-3" ComponentClass="Tank" ComponentClassURI="http://data.posccaesar.org/rdl/RDS445139" ComponentName="EMPTY_TANK_SHAPE">
+    <Position><Location X="260" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+    <Text Font="Calibri" Height="2" Width="0"><Position><Location X="260" Y="160" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position></Text>
+    <Nozzle ID="N-1" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214">
+      <PolyLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="270" Y="150"/><Coordinate X="275" Y="150"/></PolyLine>
+    </Nozzle>
+  </Equipment>
+  <PipingNetworkSystem ID="PNS-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <PipingNetworkSegment ID="S-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <PipingComponent ID="V-1" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204" ComponentName="EMPTY_VALVE_SHAPE">
+        <Position><Location X="110" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+      </PipingComponent>
+      <PipingComponent ID="V-2" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204" ComponentName="EMPTY_VALVE_SHAPE"/>
+      <Connection FromID="T-1" ToID="T-2"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+</PlantModel>

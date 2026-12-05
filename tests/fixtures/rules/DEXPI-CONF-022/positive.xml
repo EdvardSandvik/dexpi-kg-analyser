@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Rule fixture DEXPI-CONF-022, positive: FromID names no element and ToID is the tag P-101 of two equipment items (ambiguousTag); minimal edit of synthetic/dexpi-1.4/kind-piping.xml. -->
+<!-- Rule fixture DEXPI-CONF-022, positive: FromID names no element and ToID is the tag P-101 of two equipment items (ambiguousTag); in a second segment, FromID is the XML ID of a connection point node, an element of the file that the reader does not map (targetNotModelled, brief 076; review 080 m6); minimal edit of synthetic/dexpi-1.4/kind-piping.xml. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-08" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -86,6 +86,13 @@
         </ConnectionPoints>
       </PipeOffPageConnector>
       <Connection FromID="Missing-A" FromNode="1" ToID="P-101" ToNode="1"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="PipingNetworkSegment-2" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="SegmentNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SegmentNumberAssignmentClass" Format="string" Value="2"/>
+      </GenericAttributes>
+      <CenterLine NumPoints="0"/>
+      <Connection FromID="V-101-N1-DefaultNode" ToID="V-101-N2" ToNode="1"/>
     </PipingNetworkSegment>
   </PipingNetworkSystem>
 </PlantModel>

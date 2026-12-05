@@ -7,6 +7,7 @@ definition and never opens a network connection (FR-ING-010, NFR-SEC-001).
 
 from __future__ import annotations
 
+import functools
 import hashlib
 from dataclasses import dataclass
 from pathlib import Path
@@ -79,6 +80,45 @@ def _position(error: etree.XMLSyntaxError) -> tuple[int | None, int | None]:
         return (int(line) if line else None, int(column) if column else None)
     line = getattr(error, "lineno", None)
     return (int(line) if line else None, None)
+
+
+#: libxml2 keeps a node's line in 16 bits; from line 65 535 on it falls back to another count.
+_BIG_LINE = 65_535
+
+
+@functools.cache
+def _big_line_offset() -> int:
+    """How many lines too high libxml2 reports a node from line 65 535 on (0 when it is exact).
+
+    libxml2 2.14 (with lxml 6.1) reports every node that starts at line 65 535 or later one line
+    too high. The offset is measured once on a synthetic document with this parser,
+    so the correction disappears by itself with a libxml2 that counts right.
+    """
+    lines = _BIG_LINE + 4
+    text = b"<r>\n" + b"<e/>\n" * (lines - 2) + b"</r>"
+    root = etree.fromstring(text, safe_parser())
+    last = root[-1]  # starts at line lines - 1
+    reported = last.sourceline or 0
+    return max(0, reported - (lines - 1))
+
+
+def node_line(line: int | None) -> int | None:
+    """The true line of a node line that libxml2 reported (``sourceline``, a validation error).
+
+    Every line of an element or of a schema validation error goes through here, so that reported
+    lines are exact for any file length. A reported line above 65 535 is lowered by the measured
+    offset; a missing or non-positive line gives ``None``.
+    """
+    if not line or line <= 0:
+        return None
+    if line > _BIG_LINE:
+        return line - _big_line_offset()
+    return line
+
+
+def element_line(element: etree._Element) -> int | None:
+    """The exact line at which libxml2 places an element (see :func:`node_line`)."""
+    return node_line(element.sourceline)
 
 
 def parse_document(path: Path) -> etree._ElementTree:

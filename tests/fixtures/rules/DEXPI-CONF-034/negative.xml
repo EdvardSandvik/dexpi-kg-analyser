@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-034 negative: one segment with a CenterLine, one without graphics but with Connection ends, one with no items. Hand-written (brief 079). -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-18" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674"/>
+  <PipingNetworkSystem ID="PNS-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <PipingNetworkSegment ID="PNSeg-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="2">
+        <Coordinate X="0" Y="0"/>
+        <Coordinate X="10" Y="0"/>
+      </CenterLine>
+      <PipingComponent ID="V-1" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204">
+        <ConnectionPoints FlowIn="1" FlowOut="2" NumPoints="3">
+          <Node ID="V-1-D"/>
+          <Node Type="process" ID="V-1-In"/>
+          <Node Type="process" ID="V-1-Out"/>
+        </ConnectionPoints>
+      </PipingComponent>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="PNSeg-2" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <PipingComponent ID="V-2" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204">
+        <ConnectionPoints FlowIn="1" FlowOut="2" NumPoints="3">
+          <Node ID="V-2-D"/>
+          <Node Type="process" ID="V-2-In"/>
+          <Node Type="process" ID="V-2-Out"/>
+        </ConnectionPoints>
+      </PipingComponent>
+      <Connection FromID="V-2" FromNode="2" ToID="Vessel-1"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="PNSeg-3" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704"/>
+  </PipingNetworkSystem>
+</PlantModel>

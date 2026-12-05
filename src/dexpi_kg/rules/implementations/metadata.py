@@ -58,12 +58,28 @@ def no_metadata(ctx: RuleContext) -> Iterator[Violation]:
     if graph is None:
         return
     for iri in graph.nodes("DexpiModel"):
-        if not graph.out_edges(iri, "HAS_METADATA"):
-            yield Violation(
-                message="The PlantModel has no MetaData element, so the drawing and plant "
-                "metadata (drawing number, revision, dates) are not available.",
-                location=Location(iri=iri),
+        if graph.out_edges(iri, "HAS_METADATA"):
+            continue
+        names = sorted(
+            {
+                str(name)
+                for edge in graph.out_edges(iri, "HAS_DRAWING")
+                if not _is_blank(name := graph.properties(edge.target).get("drawingName"))
+            }
+        )
+        message = (
+            "The PlantModel has no MetaData element, so a DEXPI reader does not find the drawing "
+            "and plant metadata (drawing number, revision, dates) where DEXPI puts them; some of "
+            "it may be elsewhere in the file, for example on the Drawing element."
+        )
+        evidence: dict[str, str] = {}
+        if names:
+            message += (
+                " The Drawing element has the Name '" + "', '".join(names) + "', which is "
+                "probably the drawing number."
             )
+            evidence["drawingName"] = names[0]
+        yield Violation(message=message, location=Location(iri=iri), evidence=evidence)
 
 
 # ------------------------------------------------------------------------------------ META-FAIR-002

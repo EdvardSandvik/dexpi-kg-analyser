@@ -31,8 +31,8 @@ Abbreviations used in the schema text:
 |---|---|
 | Identifier | dexpi-kg |
 | Title | DEXPI knowledge-graph schema |
-| Version | 0.2.0 |
-| Status | draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); see the change list at the end of this file |
+| Version | 0.3.1 |
+| Status | draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); see the change list at the end of this file |
 | Base namespace | https://w3id.org/dexpi-kg/ |
 | Term namespace | https://w3id.org/dexpi-kg/def/ |
 | Instance namespace | https://w3id.org/dexpi-kg/id/ |
@@ -41,7 +41,7 @@ Abbreviations used in the schema text:
 | Label language | en |
 | Namespace note | The w3id.org base IRI is provisional until v1.0.0 (user decision of 2026-10-08); registration at w3id.org, a publication outside the repository, is decided at Phase 7 (ADR-0005 section 1). |
 | Decision records | ADR-0003, ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0009 |
-| Contents | 33 classes (4 abstract), 33 relationship types, 82 properties, 12 enumerations |
+| Contents | 34 classes (4 abstract), 35 relationship types, 86 properties, 13 enumerations |
 
 ## Naming conventions
 
@@ -116,6 +116,9 @@ Properties:
 | `referenceAttribute` | reference attribute | string | yes | own |
 | `referenceValue` | reference value | string | yes | own |
 | `unresolvedReason` | unresolved reason | string | yes | own |
+| `targetElement` | target element | string | no | own |
+| `targetKind` | target kind | string | no | own |
+| `targetDexpiClass` | target DEXPI class | string | no | own |
 | `iri` | IRI | iri | yes | all nodes and edges |
 | `displayName` | display name | string | yes | all |
 | `sourceFile` | source file | string | yes | all nodes and edges |
@@ -220,7 +223,7 @@ A conceptual object is a DEXPI model element that belongs to the conceptual cont
 | Name | `ConceptualObject` |
 | Abstract | yes |
 | Parents | - |
-| Subclasses | `MetaData`, `PlantStructureItem`, `Equipment`, `Chamber`, `PipingNodeOwner`, `PipingNetworkSystem`, `PipingNetworkSegment`, `PipingNetworkSegmentItem`, `Pipe`, `ConnectionNode`, `ProcessInstrumentationFunction`, `InstrumentationLoopFunction`, `ProcessSignalGeneratingFunction`, `ActuatingFunction`, `SignalConveyingFunction`, `SignalOffPageConnector`, `ActuatingSystem`, `MeasuringSystem`, `ActuatingSystemComponent`, `MeasuringSystemComponent`, `PipeOffPageConnectorReference`, `SignalOffPageConnectorReference` |
+| Subclasses | `MetaData`, `PlantStructureItem`, `Equipment`, `Chamber`, `PipingNodeOwner`, `PipingNetworkSystem`, `PipingNetworkSegment`, `PipingNetworkSegmentItem`, `Pipe`, `ConnectionNode`, `ProcessInstrumentationFunction`, `InstrumentationLoopFunction`, `ProcessSignalGeneratingFunction`, `ActuatingFunction`, `ActuatingElectricalFunction`, `SignalConveyingFunction`, `SignalOffPageConnector`, `ActuatingSystem`, `MeasuringSystem`, `ActuatingSystemComponent`, `MeasuringSystemComponent`, `PipeOffPageConnectorReference`, `SignalOffPageConnectorReference` |
 | Identifier property | - |
 | DEXPI concept | ConceptualObject (abstract-class) |
 | Specification | spec14 (abstract base class of all classes used in a ConceptualModel; tables, dexpi_1_4.yaml) |
@@ -1040,6 +1043,46 @@ Properties:
 | `buildTimestamp` | build timestamp | dateTime | when timestamps are enabled | all nodes and edges |
 | `sourceDocumentLink` | source document link | iri | yes | all nodes and edges |
 
+### actuating electrical function (`ActuatingElectricalFunction`)
+
+An actuating electrical function is a conceptual object that sets an electrical actuation, such as a motor or a heater, as part of a process instrumentation function.
+
+| Field | Value |
+|---|---|
+| Name | `ActuatingElectricalFunction` |
+| Abstract | no |
+| Parents | `ConceptualObject` |
+| Subclasses | - |
+| Identifier property | `actuatingElectricalFunctionNumber` |
+| DEXPI concept | ActuatingElectricalFunction (class) |
+| Specification | spec13 9.1, p. 914 (tables); spec14 9.1, p. 890 (tables) |
+| Serialisation | Proteus &lt;ActuatingElectricalFunction> child of &lt;ProcessInstrumentationFunction> (added in Proteus 4.1.1 release candidate 1, L1931-1953; also in 4.2) |
+| Reference data library URI | http://sandbox.dexpi.org/rdl/ActuatingElectricalFunction |
+| Note | Added in schema 0.3.0 (brief 076); before, the reader left the element unmapped. |
+
+Properties:
+
+| Name | Label | Datatype | Required | Source |
+|---|---|---|---|---|
+| `actuatingElectricalFunctionNumber` | actuating electrical function number | string | no | own |
+| `dexpiClass` | DEXPI class | string | no | inherited from ConceptualObject |
+| `dexpiClassUri` | DEXPI class URI | iri | no | inherited from ConceptualObject |
+| `componentName` | component name | string | no | inherited from ConceptualObject |
+| `persistentIdentifier` | persistent identifier | string | no | inherited from ConceptualObject |
+| `persistentIdentifierContext` | persistent identifier context | string | no | inherited from ConceptualObject |
+| `genericAttributes` | generic attributes | json | no | inherited from ConceptualObject |
+| `iri` | IRI | iri | yes | all nodes and edges |
+| `displayName` | display name | string | yes | all |
+| `sourceFile` | source file | string | yes | all nodes and edges |
+| `sourceElementId` | source element ID | string | no | all nodes and edges |
+| `sourceXpath` | source XPath | string | yes | all nodes and edges |
+| `sourceLine` | source line | integer | no | all nodes and edges |
+| `sourceElementType` | source element type | string | no | all nodes and edges |
+| `dexpiVersion` | DEXPI version | string | yes | all nodes and edges |
+| `analyserVersion` | analyser version | string | yes | all nodes and edges |
+| `buildTimestamp` | build timestamp | dateTime | when timestamps are enabled | all nodes and edges |
+| `sourceDocumentLink` | source document link | iri | yes | all nodes and edges |
+
 ### signal conveying function (`SignalConveyingFunction`)
 
 A signal conveying function is a conceptual object that carries a signal from a logical start to a logical end, such as a signal line.
@@ -1655,7 +1698,7 @@ A has source item relationship is a reference relationship that links a piping n
 | Derivation | - |
 | DEXPI concept | PipingNetworkSegment.SourceItem (type PipingSourceItem) (reference) |
 | Specification | spec13 8.54.26, p. 854 (tables; digest 2.6) |
-| Note | PipingSourceItem's subclasses are Nozzle, PipingComponent, PropertyBreak and FlowInPipeOffPageConnector (tables), so only the flow-in kind of off-page connector is a legal source item of a segment. Widened in schema 0.2.0 to the Proteus &lt;Connection> of an &lt;InformationFlow> (signal line, Proteus-4.1.1rc1 InformationFlow L2077; digest 2.10), which has the same FromID and ToID attributes; 11 such connections in the public examples C01, C02 and C03. DEXPI defines the logical start and end of a signal line by associations (HAS_LOGICAL_START, HAS_LOGICAL_END); this edge records the Proteus attachment (brief 035). |
+| Note | PipingSourceItem's subclasses are Nozzle, PipingComponent, PropertyBreak and FlowInPipeOffPageConnector (tables), so only the flow-in kind of off-page connector is a legal source item of a segment. Widened in schema 0.2.0 to the Proteus &lt;Connection> of an &lt;InformationFlow> (signal line, Proteus-4.1.1rc1 InformationFlow L2077; digest 2.10), which has the same FromID and ToID attributes; 11 such connections in the public examples C01, C02 and C03. DEXPI defines the logical start and end of a signal line by associations (HAS_LOGICAL_START, HAS_LOGICAL_END); this edge records the Proteus attachment (brief 035). Ends per owner (schema 0.3.1, brief 077, user decision of 2026-10-13): range_includes is the list for a PipingNetworkSegment only. The specification defines FromID and ToID for a segment only (spec13 8.54.26, 8.54.28) and no Connection for an InformationFlow; a signal line's specified ends are its logical start and end (HAS_LOGICAL_START, HAS_LOGICAL_END; spec13 9.26.6 to 9.28). So the class of the item at a signal line's drawn connection is not constrained, and DEXPI-CONF-028 does not judge it. |
 
 ### has source node (`HAS_SOURCE_NODE`)
 
@@ -1703,7 +1746,7 @@ A has target item relationship is a reference relationship that links a piping n
 | Derivation | - |
 | DEXPI concept | PipingNetworkSegment.TargetItem (type PipingTargetItem) (reference) |
 | Specification | spec13 8.54.28, p. 856 (digest 2.6) |
-| Note | Only the flow-out kind of off-page connector is a PipingTargetItem (tables). Widened in schema 0.2.0 to the Proteus &lt;Connection> of a signal line, as HAS_SOURCE_ITEM (brief 035). |
+| Note | Only the flow-out kind of off-page connector is a PipingTargetItem (tables). Widened in schema 0.2.0 to the Proteus &lt;Connection> of a signal line, as HAS_SOURCE_ITEM (brief 035). Ends per owner (schema 0.3.1, brief 077): range_includes is the list for a PipingNetworkSegment only; the class of the item at a signal line's drawn connection is not constrained, as for HAS_SOURCE_ITEM. |
 
 ### has target node (`HAS_TARGET_NODE`)
 
@@ -1798,6 +1841,29 @@ A has actuating function relationship is a composition relationship that links a
 | Derivation | - |
 | DEXPI concept | ProcessInstrumentationFunction.ActuatingFunctions (composition) |
 | Specification | spec13 9.22.3, p. 973 (tables) |
+
+### has actuating electrical function (`HAS_ACTUATING_ELECTRICAL_FUNCTION`)
+
+A has actuating electrical function relationship is a composition relationship that links a process instrumentation function to an actuating electrical function that is part of it.
+
+| Field | Value |
+|---|---|
+| Name | `HAS_ACTUATING_ELECTRICAL_FUNCTION` |
+| RDF name | `hasActuatingElectricalFunction` |
+| Domain | `ProcessInstrumentationFunction` |
+| Domain includes | - |
+| Range | `ActuatingElectricalFunction` |
+| Range includes | - |
+| Directed | yes |
+| Basis | spec |
+| Composition | yes |
+| Cardinality | - |
+| Own properties | - |
+| Projections | `instrumentation` |
+| Provenance element | the &lt;ActuatingElectricalFunction> element |
+| Derivation | - |
+| DEXPI concept | ProcessInstrumentationFunction.ActuatingElectricalFunctions (composition) |
+| Specification | spec13 9.22.2, p. 972 (tables); spec14 9.23.2, p. 955 (tables) |
 
 ### has signal generating function (`HAS_SIGNAL_GENERATING_FUNCTION`)
 
@@ -1915,7 +1981,7 @@ A has logical start relationship is a reference relationship that links a signal
 | DEXPI concept | SignalConveyingFunction.Source (type SignalConveyingFunctionSource) (association) |
 | DEXPI attributes implemented | `SignalConveyingFunction.Source` |
 | Specification | spec13 9.26.6, p. 1001 (tables; digest 2.10) |
-| Note | Of the signal off page connectors only the flow-in kind is a SignalConveyingFunctionSource (tables). |
+| Note | Of the signal off page connectors only the flow-in kind is a SignalConveyingFunctionSource (tables). Since schema 0.3.1 (brief 077) DEXPI-CONF-028 checks the target against the class tables (SignalConveyingFunctionSource and its subclasses, spec13 9.27, p. 1003) rather than against range_includes, whose label SignalOffPageConnector covers both kinds. |
 
 ### has logical end (`HAS_LOGICAL_END`)
 
@@ -1928,7 +1994,7 @@ A has logical end relationship is a reference relationship that links a signal c
 | Domain | `SignalConveyingFunction` |
 | Domain includes | - |
 | Range | `ConceptualObject` |
-| Range includes | `ActuatingFunction`, `ProcessInstrumentationFunction`, `SignalOffPageConnector` |
+| Range includes | `ActuatingElectricalFunction`, `ActuatingFunction`, `ProcessInstrumentationFunction`, `SignalOffPageConnector` |
 | Directed | yes |
 | Basis | spec |
 | Composition | no |
@@ -1940,7 +2006,7 @@ A has logical end relationship is a reference relationship that links a signal c
 | DEXPI concept | SignalConveyingFunction.Target (type SignalConveyingFunctionTarget) (association) |
 | DEXPI attributes implemented | `SignalConveyingFunction.Target` |
 | Specification | spec13 9.26.7, p. 1002 (tables; digest 2.10) |
-| Note | SignalConveyingFunctionTarget also includes ActuatingElectricalFunction, which this schema version does not map (handoff 020 open issue); only the flow-out kind of signal off page connector is a target. |
+| Note | SignalConveyingFunctionTarget includes ActuatingElectricalFunction (tables), mapped since schema 0.3.0 (brief 076); only the flow-out kind of signal off page connector is a target. Since schema 0.3.1 (brief 077) DEXPI-CONF-028 checks the target against the class tables (SignalConveyingFunctionTarget and its subclasses, spec13 9.28, p. 1004). |
 
 ### has sensing location (`HAS_SENSING_LOCATION`)
 
@@ -1992,6 +2058,31 @@ A has actuating location relationship is a reference relationship that links an 
 | Specification | spec13 9.4.3, p. 925 (tables); spec14 p. 900 (tables) |
 | Note | association_type "is located in", opposite_association_type "is the location of" (class tables, handoff 027). "is located in" implements 20 attributes, so the reader's association map is keyed by (owner class, attribute name) and disambiguated by the target's class (ADR-0003). |
 
+### has actuating electrical location (`HAS_ACTUATING_ELECTRICAL_LOCATION`)
+
+A has actuating electrical location relationship is a reference relationship that links an actuating electrical function to the nozzle or piping network segment at which it acts.
+
+| Field | Value |
+|---|---|
+| Name | `HAS_ACTUATING_ELECTRICAL_LOCATION` |
+| RDF name | `hasActuatingElectricalLocation` |
+| Domain | `ActuatingElectricalFunction` |
+| Domain includes | - |
+| Range | `ConceptualObject` |
+| Range includes | `Nozzle`, `PipingNetworkSegment` |
+| Directed | yes |
+| Basis | spec |
+| Composition | no |
+| Cardinality | at most out 1 |
+| Own properties | `declaredBy` |
+| Projections | `instrumentation` |
+| Provenance element | the forward &lt;Association> ("is located in"), else the inverse one ("is the location of") |
+| Derivation | - |
+| DEXPI concept | ActuatingElectricalFunction.ActuatingElectricalLocation (type ActuatingElectricalLocation; association pair "is located in" / "is the location of") (association) |
+| DEXPI attributes implemented | `ActuatingElectricalFunction.ActuatingElectricalLocation` |
+| Specification | spec13 9.1.3, p. 915; ActuatingElectricalLocation 9.2, p. 917 (tables); spec14 9.1.3, p. 891 (tables) |
+| Note | ActuatingElectricalLocation's subclasses are Nozzle and PipingNetworkSegment (tables). Added in schema 0.3.0 (brief 076). |
+
 ### fulfilled by (`FULFILLED_BY`)
 
 A fulfilled by relationship is a reference relationship that links an actuating or signal generating function to the system that physically fulfils it.
@@ -2001,7 +2092,7 @@ A fulfilled by relationship is a reference relationship that links an actuating 
 | Name | `FULFILLED_BY` |
 | RDF name | `fulfilledBy` |
 | Domain | `ConceptualObject` |
-| Domain includes | `ActuatingFunction`, `ProcessSignalGeneratingFunction` |
+| Domain includes | `ActuatingElectricalFunction`, `ActuatingFunction`, `ProcessSignalGeneratingFunction` |
 | Range | `ConceptualObject` |
 | Range includes | `ActuatingSystem`, `MeasuringSystem` |
 | Directed | yes |
@@ -2013,9 +2104,9 @@ A fulfilled by relationship is a reference relationship that links an actuating 
 | Provenance element | the forward &lt;Association> ("is fulfilled by", held by the function), else the inverse one ("fulfills", held by the system) |
 | Derivation | - |
 | DEXPI concept | ActuatingFunction.Systems and ProcessSignalGeneratingFunction.Systems (association pair "is fulfilled by" / "fulfills") (association) |
-| DEXPI attributes implemented | `ActuatingFunction.Systems`, `ProcessSignalGeneratingFunction.Systems` |
+| DEXPI attributes implemented | `ActuatingElectricalFunction.Systems`, `ActuatingFunction.Systems`, `ProcessSignalGeneratingFunction.Systems` |
 | Specification | spec13 9.4.4, p. 926 and 9.23.5, p. 990 (tables); spec14 9.4.4, p. 901 (tables); association pair observed in example I02V01 (digest 2.10) |
-| Note | association_type "is fulfilled by" (held by the function, so function to system is the forward side), opposite_association_type "fulfills" (class tables, handoff 027). Targets: ActuatingSystem for ActuatingFunction.Systems; ProcessSignalGeneratingSystem (1.3) or MeasuringSystem (1.4) for ProcessSignalGeneratingFunction.Systems, both the KG class MeasuringSystem. The same pair also implements ActuatingElectricalFunction.Systems (spec13 9.1.4, p. 916), which schema 0.1.0 does not map (handoff 020), so such associations become ASSOCIATED_WITH. |
+| Note | association_type "is fulfilled by" (held by the function, so function to system is the forward side), opposite_association_type "fulfills" (class tables, handoff 027). Targets: ActuatingSystem for ActuatingFunction.Systems; ProcessSignalGeneratingSystem (1.3) or MeasuringSystem (1.4) for ProcessSignalGeneratingFunction.Systems, both the KG class MeasuringSystem. The same pair also implements ActuatingElectricalFunction.Systems (spec13 9.1.4, p. 916), listed since schema 0.3.0 (brief 076); its target class ActuatingElectricalSystem is not mapped by the reader, so such an association has no edge yet (an unresolved reference with reason targetNotModelled). |
 
 ### associated with (`ASSOCIATED_WITH`)
 
@@ -2953,6 +3044,19 @@ An actuating function number property is an identification property that gives t
 | Group | identification |
 | DEXPI attribute | ActuatingFunction.ActuatingFunctionNumber (spec13 9.4.2, p. 924, tables) |
 
+### actuating electrical function number (`actuatingElectricalFunctionNumber`)
+
+An actuating electrical function number property is an identification property that gives the number of an actuating electrical function.
+
+| Field | Value |
+|---|---|
+| Name | `actuatingElectricalFunctionNumber` |
+| Datatype | string |
+| Applies to | `ActuatingElectricalFunction` |
+| Required | no |
+| Group | identification |
+| DEXPI attribute | ActuatingElectricalFunction.ActuatingElectricalFunctionNumber (spec13 9.1.2, p. 915, tables; spec14 9.1, tables) |
+
 ### actuating system number (`actuatingSystemNumber`)
 
 An actuating system number property is an identification property that gives the number of an actuating system.
@@ -3124,6 +3228,43 @@ An unresolved reason property is a diagnostic property that states why a referen
 | Required | yes |
 | Group | diagnostic |
 
+### target element (`targetElement`)
+
+A target element property is a diagnostic property that gives the element name of the element that an unresolved reference names when that element is in the file but is not part of the graph.
+
+| Field | Value |
+|---|---|
+| Name | `targetElement` |
+| Datatype | string |
+| Applies to | `UnresolvedReference` |
+| Required | no |
+| Group | diagnostic |
+
+### target kind (`targetKind`)
+
+A target kind property is a diagnostic property that states what kind of element an unresolved reference names when that element is in the file but is not part of the graph.
+
+| Field | Value |
+|---|---|
+| Name | `targetKind` |
+| Datatype | string |
+| Enumeration | `targetKind` |
+| Applies to | `UnresolvedReference` |
+| Required | no |
+| Group | diagnostic |
+
+### target DEXPI class (`targetDexpiClass`)
+
+A target DEXPI class property is a diagnostic property that gives the DEXPI class, from the class tables, of the element that an unresolved reference names when that element is in the file but is not part of the graph.
+
+| Field | Value |
+|---|---|
+| Name | `targetDexpiClass` |
+| Datatype | string |
+| Applies to | `UnresolvedReference` |
+| Required | no |
+| Group | diagnostic |
+
 ### order (`order`)
 
 An order property is an edge property that gives the one-based position of a part within its composition, in document order.
@@ -3173,7 +3314,7 @@ A declared by property is an edge property that states whether the forward assoc
 | Name | `declaredBy` |
 | Datatype | string |
 | Enumeration | `declaredBy` |
-| Applies to | `INCLUDES_FUNCTION`, `HAS_LOGICAL_START`, `HAS_LOGICAL_END`, `HAS_SENSING_LOCATION`, `HAS_ACTUATING_LOCATION`, `FULFILLED_BY`, `REFERS_TO` |
+| Applies to | `INCLUDES_FUNCTION`, `HAS_LOGICAL_START`, `HAS_LOGICAL_END`, `HAS_SENSING_LOCATION`, `HAS_ACTUATING_LOCATION`, `HAS_ACTUATING_ELECTRICAL_LOCATION`, `FULFILLED_BY`, `REFERS_TO` |
 | Required | yes |
 | Group | edge |
 
@@ -3218,7 +3359,8 @@ A direction evidence property is an edge property that names the source construc
 | `declaredBy` | `forward`, `inverse`, `both` | ADR-0004 (association pairs); digest 2.10 | - |
 | `directionEvidence` | `segmentOrientation`, `dualFlow` | FR-MOD-005 evidence ranks 1 and 3; digest 2.7 | - |
 | `referenceAttribute` | `FromID`, `ToID`, `FromNode`, `ToNode`, `ItemID`, `TagName`, `Name`, `ItemURI`, `PersistentIDIdentifier`, `FlowIn`, `FlowOut` | digest 2.3, 2.6, 2.7, 2.10; review 025 m10 (Proteus-4.1.1rc1 ItemReferenceGroup, L542-549); ConnectionPoints@FlowIn and @FlowOut, Proteus-4.1.1rc1 L930 | Values are the verbatim XML attribute names of the referencing Proteus attribute. FlowIn and FlowOut are the node indices of ConnectionPoints (XSD L930), resolved like FromNode and ToNode (added in schema 0.2.0). TagName, Name, ItemURI and PersistentIDIdentifier are the by-name forms an Association may use instead of ItemID (Proteus ItemReferenceGroup); v1 records them as unresolved with reason unsupportedForm (ADR-0008 stage 4). Their exact spelling is as quoted in review 025 m10 and is re-checked against the XSD in the Phase 3 reader brief. |
-| `unresolvedReason` | `notFound`, `indexOutOfRange`, `noConnectionPoints`, `ambiguousTag`, `unsupportedForm`, `noReference` | FR-ING-007, FR-MOD-006; ADR-0008 stage 4 | unsupportedForm - an Association that references by a by-name form, which v1 does not resolve; noReference - an Association with no reference attribute at all (ADR-0008 stage 4). |
+| `unresolvedReason` | `notFound`, `indexOutOfRange`, `noConnectionPoints`, `ambiguousTag`, `unsupportedForm`, `noReference`, `targetNotModelled` | FR-ING-007, FR-MOD-006; ADR-0008 stage 4; spec13 3.5 (references by XML ID; digest 2.10) | unsupportedForm - an Association that references by a by-name form, which v1 does not resolve; noReference - an Association with no reference attribute at all (ADR-0008 stage 4); targetNotModelled - the value is the XML ID of an element of the file that the reader does not map (added in schema 0.3.0, brief 076); notFound is kept for a value that matches no XML ID of the file and, for FromID and ToID, no tag-form reference. |
+| `targetKind` | `dexpiClass`, `connectionPoint`, `graphics`, `outOfScope`, `proteus` | brief 076; class tables (xml_tag); src/dexpi_kg/readers/proteus/graphics.py | What a targetNotModelled reference names. dexpiClass - an element whose tag is the XML tag of a class of the DEXPI 1.3 or 1.4 class tables that the reader does not map; connectionPoint - a Node of a ConnectionPoints element that is not a node of the graph; graphics - a Proteus drawing element; outOfScope - an element inside an out_of_scope part; proteus - any other element, such as the Proteus ProcessInstrument, which is not a DEXPI class (added in schema 0.3.0, brief 076). |
 
 ## Datatypes
 
@@ -3246,7 +3388,7 @@ A direction evidence property is an edge property that names the source construc
 | `pipingConnectivity` | piping connectivity | `CONNECTED_TO` | no | unconnected nozzles (CQ-01), dead ends (CQ-06) |
 | `processTopology` | process topology | `CONNECTED_TO`, `HAS_NOZZLE`, `HAS_CHAMBER`, `HAS_SUB_EQUIPMENT` | no | disconnected sub-networks and their sizes (CQ-09, FR-KG-009) |
 | `flowNetwork` | flow network | `FLOWS_TO` | yes | downstream queries (CQ-05), flow-direction consistency (CQ-20) |
-| `instrumentation` | instrumentation | `HAS_ACTUATING_FUNCTION`, `HAS_SIGNAL_GENERATING_FUNCTION`, `HAS_SIGNAL_CONVEYING_FUNCTION`, `HAS_SIGNAL_CONNECTOR`, `INCLUDES_FUNCTION`, `HAS_LOGICAL_START`, `HAS_LOGICAL_END`, `HAS_SENSING_LOCATION`, `HAS_ACTUATING_LOCATION`, `FULFILLED_BY`, `HAS_SYSTEM_COMPONENT`, `REFERS_TO` | yes | instrumentation without process connection (CQ-02), loop membership and the valves a loop operates (CQ-18) |
+| `instrumentation` | instrumentation | `HAS_ACTUATING_FUNCTION`, `HAS_ACTUATING_ELECTRICAL_FUNCTION`, `HAS_SIGNAL_GENERATING_FUNCTION`, `HAS_SIGNAL_CONVEYING_FUNCTION`, `HAS_SIGNAL_CONNECTOR`, `INCLUDES_FUNCTION`, `HAS_LOGICAL_START`, `HAS_LOGICAL_END`, `HAS_SENSING_LOCATION`, `HAS_ACTUATING_LOCATION`, `HAS_ACTUATING_ELECTRICAL_LOCATION`, `FULFILLED_BY`, `HAS_SYSTEM_COMPONENT`, `REFERS_TO` | yes | instrumentation without process connection (CQ-02), loop membership and the valves a loop operates (CQ-18) |
 
 ## Out of scope
 
@@ -3257,6 +3399,16 @@ Source elements that are not part of the knowledge graph. Readers skip them, tog
 | `shapeCatalogue` | shape catalogue | `ShapeCatalogue` | A Proteus &lt;ShapeCatalogue> holds symbol definitions for the graphics, not plant items. Its &lt;Equipment>, &lt;Nozzle>, &lt;PipingComponent> and other children look like plant items but are templates; mapping them would add phantom elements to the graph. In the public examples C01, C02 and C03 it holds 7 Equipment, 4 Nozzle, 19 PipingComponent, 4 ProcessInstrumentationFunction and other elements (public-examples inventory; counted in brief 035). | Proteus-4.1.1rc1 PlantModel sequence (ShapeCatalogue); spec13 chapter 13 graphics (tables, uncovered area) |
 
 ## Change list
+
+### 0.3.1 (2026-10-13, brief 077)
+
+- HAS_SOURCE_ITEM and HAS_TARGET_ITEM: range_includes is documented as the list for a PipingNetworkSegment; the class of the item at a signal line's drawn connection is not constrained (the specification defines a Connection for segments only). HAS_LOGICAL_START and HAS_LOGICAL_END: notes say that their targets are checked against the class tables. No class, relationship type, property or enumeration is added or removed; the graph is unchanged.
+
+### 0.3.0 (2026-10-13, brief 076)
+
+- New class ActuatingElectricalFunction (DEXPI 1.3 and 1.4 section 9.1) with the property actuatingElectricalFunctionNumber, the composition HAS_ACTUATING_ELECTRICAL_FUNCTION from ProcessInstrumentationFunction and the reference relationship HAS_ACTUATING_ELECTRICAL_LOCATION; both are in the instrumentation projection, and declaredBy applies to the latter.
+- HAS_LOGICAL_END range_includes and FULFILLED_BY domain_includes gain ActuatingElectricalFunction; FULFILLED_BY implements ActuatingElectricalFunction.Systems as well.
+- Enumeration unresolvedReason gains targetNotModelled; new enumeration targetKind; new optional properties targetElement, targetKind and targetDexpiClass of UnresolvedReference.
 
 ### 0.2.0 (2026-10-08, brief 035)
 

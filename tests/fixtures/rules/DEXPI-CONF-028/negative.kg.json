@@ -1,5 +1,5 @@
 {
-  "comment": "Every endpoint is of a class that the schema lists: a segment starts at a globe valve (a piping component), and a signal generating function senses at a nozzle.",
+  "comment": "Every endpoint is of a class that the schema lists: a segment starts at a globe valve (a piping component), and a signal generating function senses at a nozzle. Brief 077: a signal line's drawn connection runs from a vessel to a globe valve, which is not judged (the specification defines a Connection for piping network segments only); its logical start is a flow-in signal off-page connector and its logical end a flow-out one, and a second signal line ends logically at an actuating electrical function, all allowed by the class tables.",
   "sourceFile": "DEXPI-CONF-028/negative.kg.json",
   "dexpiVersion": "1.4",
   "nodes": [
@@ -42,6 +42,66 @@
         "dexpiClass": "Nozzle"
       },
       "elementId": "N1"
+    },
+    {
+      "iri": "https://example.org/fixture/vessel",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[1]",
+      "line": 2,
+      "properties": {
+        "dexpiClass": "Vessel"
+      },
+      "elementId": "Vessel-1"
+    },
+    {
+      "iri": "https://example.org/fixture/line1",
+      "label": "SignalConveyingFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]",
+      "line": 40,
+      "properties": {
+        "dexpiClass": "SignalLineFunction"
+      },
+      "elementId": "Line-1"
+    },
+    {
+      "iri": "https://example.org/fixture/line2",
+      "label": "SignalConveyingFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]",
+      "line": 45,
+      "properties": {
+        "dexpiClass": "MeasuringLineFunction"
+      },
+      "elementId": "Line-2"
+    },
+    {
+      "iri": "https://example.org/fixture/sin",
+      "label": "SignalOffPageConnector",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/SignalOffPageConnector[1]",
+      "line": 35,
+      "properties": {
+        "dexpiClass": "FlowInSignalOffPageConnector"
+      },
+      "elementId": "SOPC-In"
+    },
+    {
+      "iri": "https://example.org/fixture/sout",
+      "label": "SignalOffPageConnector",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/SignalOffPageConnector[2]",
+      "line": 36,
+      "properties": {
+        "dexpiClass": "FlowOutSignalOffPageConnector"
+      },
+      "elementId": "SOPC-Out"
+    },
+    {
+      "iri": "https://example.org/fixture/aef",
+      "label": "ActuatingElectricalFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ActuatingElectricalFunction[1]",
+      "line": 34,
+      "properties": {
+        "dexpiClass": "ActuatingElectricalFunction"
+      },
+      "elementId": "AEF-1"
     }
   ],
   "edges": [
@@ -66,6 +126,78 @@
       "line": 31,
       "properties": {
         "origin": "declared"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e3",
+      "type": "HAS_SOURCE_ITEM",
+      "source": "https://example.org/fixture/line1",
+      "target": "https://example.org/fixture/vessel",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Connection[1]/@FromID",
+      "line": 43,
+      "properties": {
+        "origin": "declared",
+        "referenceForm": "id"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e4",
+      "type": "HAS_TARGET_ITEM",
+      "source": "https://example.org/fixture/line1",
+      "target": "https://example.org/fixture/valve",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Connection[1]/@ToID",
+      "line": 43,
+      "properties": {
+        "origin": "declared",
+        "referenceForm": "id"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e5",
+      "type": "HAS_LOGICAL_START",
+      "source": "https://example.org/fixture/line1",
+      "target": "https://example.org/fixture/sin",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[1]/@ItemID",
+      "line": 41,
+      "properties": {
+        "origin": "declared",
+        "declaredBy": "forward"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e6",
+      "type": "HAS_LOGICAL_END",
+      "source": "https://example.org/fixture/line1",
+      "target": "https://example.org/fixture/sout",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]/Association[2]/@ItemID",
+      "line": 42,
+      "properties": {
+        "origin": "declared",
+        "declaredBy": "forward"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e7",
+      "type": "HAS_LOGICAL_START",
+      "source": "https://example.org/fixture/line2",
+      "target": "https://example.org/fixture/psgf",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]/Association[1]/@ItemID",
+      "line": 46,
+      "properties": {
+        "origin": "declared",
+        "declaredBy": "forward"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/e8",
+      "type": "HAS_LOGICAL_END",
+      "source": "https://example.org/fixture/line2",
+      "target": "https://example.org/fixture/aef",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]/Association[2]/@ItemID",
+      "line": 47,
+      "properties": {
+        "origin": "declared",
+        "declaredBy": "forward"
       }
     }
   ]

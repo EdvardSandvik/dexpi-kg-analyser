@@ -11141,7 +11141,7 @@ graphics:
     attributes:
       Name: {category: data, multiplicity: '1', type: String, basis: standard, source: SPEC14 13.75.2 p.1256}
       Primitives: {category: composition, multiplicity: '*', type: GraphicalPrimitive, basis: standard, source: SPEC14 13.75.3 p.1256}
-      SymbolRegistrationNumber: {category: data, multiplicity: 0..1, type: NullableString, basis: standard, source: SPEC14 13.75.4 p.1256}
+      SymbolRegistrationNumber: {category: data, multiplicity: 0..1, type: NullableString, implementation: generic_attribute_string, generic_attribute_format: string, xml_name: SymbolRegistrationNumberAssignmentClass, attribute_uri: 'http://sandbox.dexpi.org/rdl/SymbolRegistrationNumberAssignmentClass', basis: standard, source: SPEC14 13.75.4 p.1256, proteus_name_basis: practice, proteus_name_source: 'brief 078: SPEC14 gives no Proteus implementation for Shape (13.75) or ShapeUsage (13.77); xml_name and attribute_uri as written 51 times in the official DEXPI 1.3.1 examples C01V04, C02V03, C03V04 (docs/research/dexpi-class-tables.md section 5), the sandbox <Name>AssignmentClass pattern of SPEC14 8.9.5 p.725'}
     complete: false
     complete_note: Proteus mapping of graphics classes not analysed (out of scope for brief 018)
     basis: standard

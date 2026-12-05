@@ -66,7 +66,7 @@
   <graph id="G" edgedefault="directed">
       <data key="g_analyserVersion">0.0.0-test</data>
       <data key="g_dexpiVersions">["1.4"]</data>
-      <data key="g_kgSchemaVersion">0.2.0</data>
+      <data key="g_kgSchemaVersion">0.3.1</data>
       <data key="g_toolLicense">Apache-2.0</data>
     <node id="https://w3id.org/dexpi-kg/id/n3mjoeezqd7xhkaul4tfhisqtp2">
       <data key="n_label">DexpiModel</data>

@@ -1,0 +1,29 @@
+{
+  "ruleId": "DEXPI-CONF-036",
+  "findings": [
+    {
+      "line": 29,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]",
+      "evidence": {
+        "segment": "S-1",
+        "startTouches": "N-1",
+        "startTouchesClass": "Nozzle",
+        "endTouches": "V-9",
+        "endTouchesClass": "PipingComponent"
+      },
+      "messageContains": "its drawn start lies on Nozzle 'N-1' and its drawn end lies on PipingComponent 'V-9'"
+    },
+    {
+      "line": 39,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[3]",
+      "evidence": {
+        "segment": "S-3",
+        "startTouches": "",
+        "startTouchesClass": "",
+        "endTouches": "S-4",
+        "endTouchesClass": "PipingNetworkSegment"
+      },
+      "messageContains": "although its drawn end lies on PipingNetworkSegment 'S-4'"
+    }
+  ]
+}

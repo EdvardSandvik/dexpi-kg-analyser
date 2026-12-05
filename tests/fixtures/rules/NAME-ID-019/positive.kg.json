@@ -1,5 +1,5 @@
 {
-  "comment": "two instrument numbers do not match the default pattern; one does",
+  "comment": "whole tags of process instrumentation functions (category, functions, number; brief 078 F): a number without letter code, a lower-case number, and the letter code 'I(Z)' do not match the default pattern; T + IC + 103 does",
   "sourceFile": "NAME-ID-019/positive.kg.json",
   "dexpiVersion": "1.4",
   "nodes": [
@@ -8,9 +8,9 @@
       "label": "ProcessInstrumentationFunction",
       "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]",
       "line": 6,
-      "elementId": "F-1",
+      "elementId": "E-1",
       "properties": {
-        "processInstrumentationFunctionNumber": "4712.01"
+        "processInstrumentationFunctionNumber": "001"
       }
     },
     {
@@ -18,7 +18,7 @@
       "label": "ProcessInstrumentationFunction",
       "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[2]",
       "line": 7,
-      "elementId": "F-2",
+      "elementId": "E-2",
       "properties": {
         "processInstrumentationFunctionNumber": "tic-103"
       }
@@ -28,9 +28,23 @@
       "label": "ProcessInstrumentationFunction",
       "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[3]",
       "line": 8,
-      "elementId": "F-3",
+      "elementId": "E-3",
       "properties": {
-        "processInstrumentationFunctionNumber": "TIC-103"
+        "processInstrumentationFunctionCategory": "T",
+        "processInstrumentationFunctions": "IC",
+        "processInstrumentationFunctionNumber": "103"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n4",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[4]",
+      "line": 9,
+      "elementId": "E-4",
+      "properties": {
+        "processInstrumentationFunctionCategory": "P",
+        "processInstrumentationFunctions": "I(Z)",
+        "processInstrumentationFunctionNumber": "275003A"
       }
     }
   ]

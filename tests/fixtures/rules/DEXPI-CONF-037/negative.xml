@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-037 negative: TANK_SHAPE has its primitive nested in a child element (it counts); UNUSED_SHAPE has no primitive but no element uses it; UNPLACED_SHAPE has no primitive and is used only by an element without a Position; DUPLICATE_SHAPE is first defined with a primitive (the entry the name resolves to) and then again without one; SELF_DRAWN_SHAPE has no primitive, but every placed element using it draws itself: tank T-2 with its own PolyLine, tank T-3 with a Text with a String inside a child without an ID, and label L-1 (inside tank T-1) with its own Text (brief 094). Hand-written (briefs 092 and 094). -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-20" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Drawing Name="Synthetic" Type="PID">
+    <Presentation R="1" G="1" B="1"/>
+    <Extent><Min X="0" Y="0"/><Max X="420" Y="297"/></Extent>
+  </Drawing>
+  <ShapeCatalogue Name="Synthetic catalogue">
+    <Equipment ComponentName="TANK_SHAPE">
+      <Label>
+        <PolyLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="-20" Y="-20"/><Coordinate X="20" Y="20"/></PolyLine>
+      </Label>
+    </Equipment>
+    <Equipment ComponentName="UNUSED_SHAPE"/>
+    <PipingComponent ComponentName="UNPLACED_SHAPE"/>
+    <PipingComponent ComponentName="DUPLICATE_SHAPE">
+      <Circle Radius="3"><Presentation R="0" G="0" B="0"/><Position><Location X="0" Y="0" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position></Circle>
+    </PipingComponent>
+    <PipingComponent ComponentName="DUPLICATE_SHAPE"/>
+    <Equipment ComponentName="SELF_DRAWN_SHAPE"/>
+  </ShapeCatalogue>
+  <Equipment ID="T-1" ComponentClass="Tank" ComponentClassURI="http://data.posccaesar.org/rdl/RDS445139" ComponentName="TANK_SHAPE">
+    <Position><Location X="60" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+    <Label ID="L-1" ComponentName="SELF_DRAWN_SHAPE">
+      <Position><Location X="60" Y="170" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+      <Text Font="Calibri" Height="2" Width="0" String="T-1"><Position><Location X="60" Y="170" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position></Text>
+    </Label>
+  </Equipment>
+  <Equipment ID="T-2" ComponentClass="Tank" ComponentClassURI="http://data.posccaesar.org/rdl/RDS445139" ComponentName="SELF_DRAWN_SHAPE">
+    <Position><Location X="200" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+    <PolyLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="190" Y="140"/><Coordinate X="210" Y="160"/></PolyLine>
+  </Equipment>
+  <Equipment ID="T-3" ComponentClass="Tank" ComponentClassURI="http://data.posccaesar.org/rdl/RDS445139" ComponentName="SELF_DRAWN_SHAPE">
+    <Position><Location X="300" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+    <Label>
+      <Text Font="Calibri" Height="2" Width="0" String="T-3"><Position><Location X="300" Y="160" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position></Text>
+    </Label>
+  </Equipment>
+  <PipingNetworkSystem ID="PNS-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <PipingNetworkSegment ID="S-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <PipingComponent ID="V-1" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204" ComponentName="UNPLACED_SHAPE"/>
+      <PipingComponent ID="V-2" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204" ComponentName="DUPLICATE_SHAPE">
+        <Position><Location X="110" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+      </PipingComponent>
+      <Connection FromID="T-1" ToID="V-2"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+</PlantModel>

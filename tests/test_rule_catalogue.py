@@ -246,7 +246,7 @@ def test_a_withdrawn_rule_has_a_reason_a_date_and_no_fixtures(
     all_rules: list[dict[str, Any]],
 ) -> None:
     withdrawn = [r for r in all_rules if r.get("status") == "withdrawn"]
-    assert [r["id"] for r in withdrawn] == ["DEXPI-CONF-006"]
+    assert [r["id"] for r in withdrawn] == ["DEXPI-CONF-006", "KG-STRUCT-006"]
     for rule in withdrawn:
         assert len(rule["withdrawn_reason"]) >= 20, rule["id"]
         assert re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", rule["withdrawn_on"]), rule["id"]
@@ -578,7 +578,9 @@ def test_measured_expectations_have_a_basis(rules: list[dict[str, Any]]) -> None
         # Every rule was measured: none is "unmeasured", and the basis gives the count.
         assert expectation["expectation"] in {"fires", "silent"}, rule["id"]
         assert re.search(
-            r"measured by brief (056 on 2026-10-10|067 on 2026-10-11|071 on 2026-10-12): "
+            r"measured by brief "
+            r"(056 on 2026-10-10|067 on 2026-10-11|071 on 2026-10-12|078 on 2026-10-17"
+            r"|079 on 2026-10-18|092 on 2026-10-20): "
             r"\d+ findings in \d+ of 35 files",
             expectation["basis"],
         ), rule["id"]

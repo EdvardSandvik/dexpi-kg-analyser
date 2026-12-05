@@ -21,6 +21,7 @@ from importlib import resources
 from typing import Any
 
 from dexpi_kg.schema import Schema, load_schema
+from dexpi_kg.viz.navigation import navigation_script
 from dexpi_kg.viz.view_data import SEVERITY_ORDER
 
 #: The Okabe-Ito palette, which is distinguishable under the common forms of colour blindness
@@ -269,7 +270,7 @@ def render_graph_html(data: Mapping[str, Any]) -> str:
         "LAYOUT_BASE": _asset("vendor/layout-base.js"),
         "COSE_BASE": _asset("vendor/cose-base.js"),
         "CYTOSCAPE_FCOSE": _asset("vendor/cytoscape-fcose.js"),
-        "VIEWER": _asset("templates/viewer.js"),
+        "VIEWER": navigation_script() + _asset("templates/viewer.js"),
     }
     template = _asset("templates/viewer.html")
     return _MARKER.sub(lambda match: values[match.group(1)], template)

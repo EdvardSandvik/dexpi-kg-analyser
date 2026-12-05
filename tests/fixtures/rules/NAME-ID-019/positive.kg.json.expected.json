@@ -4,12 +4,17 @@
     {
       "file": "NAME-ID-019/positive.kg.json",
       "iri": "https://w3id.org/dexpi-kg/id/n1",
-      "messageContains": "The value '4712.01' of processInstrument"
+      "messageContains": "The tag '001' of the process instrumentation function (made of processInstrumentationFunctionNumber '001')"
     },
     {
       "file": "NAME-ID-019/positive.kg.json",
       "iri": "https://w3id.org/dexpi-kg/id/n2",
-      "messageContains": "The value 'tic-103' of processInstrument"
+      "messageContains": "The tag 'tic-103' of the process instrumentation function"
+    },
+    {
+      "file": "NAME-ID-019/positive.kg.json",
+      "iri": "https://w3id.org/dexpi-kg/id/n4",
+      "messageContains": "The tag 'PI(Z)275003A' of the process instrumentation function (made of processInstrumentationFunctionCategory 'P', processInstrumentationFunctions 'I(Z)', processInstrumentationFunctionNumber '275003A')"
     }
   ]
 }

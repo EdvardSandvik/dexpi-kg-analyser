@@ -1,5 +1,5 @@
 {
-  "comment": "Rule fixture KG-STRUCT-018, positive (maximum degree 3): n1 has 4 connectivity edges.",
+  "comment": "Rule fixture KG-STRUCT-018, positive (maximum degree 3): n1 has 4 connectivity edges; h1 has an association and its inverse to each of 4 distinct nodes (8 edges, degree 4); the plant system ps1 with 6 members through 'is the location of' / 'is located in' is plant-structure membership and is not counted.",
   "sourceFile": "KG-STRUCT-018/positive.kg.json",
   "dexpiVersion": "1.4",
   "nodes": [
@@ -52,6 +52,126 @@
       "properties": {
         "displayName": "Pipe n5"
       }
+    },
+    {
+      "iri": "https://example.org/fixture/h1",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[h1]",
+      "elementId": "ProcessInstrumentationFunction-h1",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessInstrumentationFunction h1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m1",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m1]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m1",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m2",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m2]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m2",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m3",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m3]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m3",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1m4",
+      "label": "ProcessSignalGeneratingFunction",
+      "xpath": "/PlantModel[1]/ProcessSignalGeneratingFunction[h1m4]",
+      "elementId": "ProcessSignalGeneratingFunction-h1m4",
+      "line": 10,
+      "properties": {
+        "displayName": "ProcessSignalGeneratingFunction h1m4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1",
+      "label": "PlantStructureItem",
+      "xpath": "/PlantModel[1]/PlantStructureItem[ps1]",
+      "elementId": "PlantStructureItem-ps1",
+      "line": 10,
+      "properties": {
+        "displayName": "PlantStructureItem ps1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1m1",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[ps1m1]",
+      "elementId": "Equipment-ps1m1",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment ps1m1"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1m2",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[ps1m2]",
+      "elementId": "Equipment-ps1m2",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment ps1m2"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1m3",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[ps1m3]",
+      "elementId": "Equipment-ps1m3",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment ps1m3"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1m4",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[ps1m4]",
+      "elementId": "Equipment-ps1m4",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment ps1m4"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1m5",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[ps1m5]",
+      "elementId": "Equipment-ps1m5",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment ps1m5"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1m6",
+      "label": "Equipment",
+      "xpath": "/PlantModel[1]/Equipment[ps1m6]",
+      "elementId": "Equipment-ps1m6",
+      "line": 10,
+      "properties": {
+        "displayName": "Equipment ps1m6"
+      }
     }
   ],
   "edges": [
@@ -82,6 +202,206 @@
       "source": "https://example.org/fixture/n1",
       "target": "https://example.org/fixture/n5",
       "xpath": "/PlantModel[1]/Edge[e5]"
+    },
+    {
+      "iri": "https://example.org/fixture/h1f1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m1",
+      "xpath": "/PlantModel[1]/Association[h1f1]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m1",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i1]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m2",
+      "xpath": "/PlantModel[1]/Association[h1f2]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m2",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i2]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m3",
+      "xpath": "/PlantModel[1]/Association[h1f3]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m3",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i3]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1f4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1",
+      "target": "https://example.org/fixture/h1m4",
+      "xpath": "/PlantModel[1]/Association[h1f4]",
+      "properties": {
+        "associationType": "is logical start of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/h1i4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/h1m4",
+      "target": "https://example.org/fixture/h1",
+      "xpath": "/PlantModel[1]/Association[h1i4]",
+      "properties": {
+        "associationType": "has logical start"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1f1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1",
+      "target": "https://example.org/fixture/ps1m1",
+      "xpath": "/PlantModel[1]/Association[ps1f1]",
+      "properties": {
+        "associationType": "is the location of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1i1",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1m1",
+      "target": "https://example.org/fixture/ps1",
+      "xpath": "/PlantModel[1]/Association[ps1i1]",
+      "properties": {
+        "associationType": "is located in"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1f2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1",
+      "target": "https://example.org/fixture/ps1m2",
+      "xpath": "/PlantModel[1]/Association[ps1f2]",
+      "properties": {
+        "associationType": "is the location of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1i2",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1m2",
+      "target": "https://example.org/fixture/ps1",
+      "xpath": "/PlantModel[1]/Association[ps1i2]",
+      "properties": {
+        "associationType": "is located in"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1f3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1",
+      "target": "https://example.org/fixture/ps1m3",
+      "xpath": "/PlantModel[1]/Association[ps1f3]",
+      "properties": {
+        "associationType": "is the location of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1i3",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1m3",
+      "target": "https://example.org/fixture/ps1",
+      "xpath": "/PlantModel[1]/Association[ps1i3]",
+      "properties": {
+        "associationType": "is located in"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1f4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1",
+      "target": "https://example.org/fixture/ps1m4",
+      "xpath": "/PlantModel[1]/Association[ps1f4]",
+      "properties": {
+        "associationType": "is the location of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1i4",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1m4",
+      "target": "https://example.org/fixture/ps1",
+      "xpath": "/PlantModel[1]/Association[ps1i4]",
+      "properties": {
+        "associationType": "is located in"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1f5",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1",
+      "target": "https://example.org/fixture/ps1m5",
+      "xpath": "/PlantModel[1]/Association[ps1f5]",
+      "properties": {
+        "associationType": "is the location of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1i5",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1m5",
+      "target": "https://example.org/fixture/ps1",
+      "xpath": "/PlantModel[1]/Association[ps1i5]",
+      "properties": {
+        "associationType": "is located in"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1f6",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1",
+      "target": "https://example.org/fixture/ps1m6",
+      "xpath": "/PlantModel[1]/Association[ps1f6]",
+      "properties": {
+        "associationType": "is the location of"
+      }
+    },
+    {
+      "iri": "https://example.org/fixture/ps1i6",
+      "type": "ASSOCIATED_WITH",
+      "source": "https://example.org/fixture/ps1m6",
+      "target": "https://example.org/fixture/ps1",
+      "xpath": "/PlantModel[1]/Association[ps1i6]",
+      "properties": {
+        "associationType": "is located in"
+      }
     }
   ]
 }

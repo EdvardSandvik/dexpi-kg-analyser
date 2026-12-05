@@ -231,6 +231,9 @@
           "xpath": "/PlantModel[1]/Equipment[2]/Nozzle[1]/ConnectionPoints[1]/@FlowIn"
         },
         "reason": "indexOutOfRange",
+        "targetDexpiClass": null,
+        "targetElement": null,
+        "targetKind": null,
         "value": "7"
       },
       "flowOut": null,
@@ -362,6 +365,9 @@
             "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]/Connection[1]/@ToNode"
           },
           "reason": "indexOutOfRange",
+          "targetDexpiClass": null,
+          "targetElement": null,
+          "targetKind": null,
           "value": "99"
         }
       },
@@ -445,6 +451,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [],
       "associations": [],
       "componentName": null,
@@ -551,6 +558,9 @@
               "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/ProcessSignalGeneratingFunction[1]/Association[2]/@ItemID"
             },
             "reason": "notFound",
+            "targetDexpiClass": null,
+            "targetElement": null,
+            "targetKind": null,
             "value": "MS-9"
           }
         }

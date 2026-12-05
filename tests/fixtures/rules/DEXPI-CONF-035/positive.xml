@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-035 positive: one signal line has no logical end; one has neither logical start nor end but a drawn Connection. Hand-written (brief 079). -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-18" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <ProcessInstrumentationFunction ID="PIF-1" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction">
+    <InformationFlow ID="SignalLine-1" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+      <Association Type="has logical start" ItemID="PIF-1"/>
+    </InformationFlow>
+    <InformationFlow ID="SignalLine-2" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+      <Connection FromID="PIF-1" ToID="PIF-1"/>
+    </InformationFlow>
+  </ProcessInstrumentationFunction>
+</PlantModel>

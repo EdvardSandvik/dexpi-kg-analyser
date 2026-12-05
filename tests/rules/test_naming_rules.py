@@ -234,3 +234,25 @@ def test_name_id_023_sees_a_class_declaration_of_a_foreign_term(tmp_path: Path) 
 def test_name_id_023_allows_foreign_terms_as_predicates_and_objects(tmp_path: Path) -> None:
     file = turtle(tmp_path, "dkg:Nozzle a owl:Class ;\n    rdfs:subClassOf dkg:Equipment .\n")
     assert run("NAME-ID-023", file) == []
+
+
+def test_name_id_019_tests_a_user_scope_property_as_it_is() -> None:
+    """A scope property other than the function number is tested as written."""
+    from rules_support import load_kg_fixture
+
+    file = load_kg_fixture(ROOT / "tests/fixtures/rules/NAME-ID-019/negative.kg.json")
+    assert run("NAME-ID-019", file) == []
+    scope = {
+        "rules": {
+            "parameters": {
+                "NAME-ID-019": {
+                    "scope_properties": ["instrumentationLoopFunctionNumber"],
+                    "pattern": "^[0-9]{3}$",
+                }
+            }
+        }
+    }
+    findings = run("NAME-ID-019", file, extra=scope)
+    assert [(f.evidence["property"], f.evidence["value"]) for f in findings] == [
+        ("instrumentationLoopFunctionNumber", "4712")
+    ]

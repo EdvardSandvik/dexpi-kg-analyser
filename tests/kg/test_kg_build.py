@@ -488,8 +488,8 @@ def test_statistics() -> None:
     assert data["edgeCount"] == 47
     assert data["componentSizes"] == [8]
     assert data["isolatedNodes"] == 0
-    assert data["classUtilisation"] == {"used": 21, "defined": 29}
-    assert data["relationshipUtilisation"] == {"used": 25, "defined": 33}
+    assert data["classUtilisation"] == {"used": 21, "defined": 30}
+    assert data["relationshipUtilisation"] == {"used": 25, "defined": 35}
     assert sum(stats.degree_histogram.values()) == 31
 
 

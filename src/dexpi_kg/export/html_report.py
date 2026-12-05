@@ -13,6 +13,7 @@ from typing import Any
 from urllib.parse import quote
 
 from dexpi_kg.rules.categories import category_label
+from dexpi_kg.viz.navigation import links_html
 
 _STYLE = """
 body { font-family: sans-serif; margin: 1.5rem; color: #1b1b1b; background: #ffffff; }
@@ -26,25 +27,100 @@ tr.severity-important td:first-child { border-left: 6px solid #e08a00; }
 tr.severity-minor td:first-child { border-left: 6px solid #5a7d9a; }
 code { word-break: break-all; }
 .muted { color: #555555; }
+.views { display: inline-flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; margin-left: 0.4rem; }
+tr.marked td { background: #fff3c4; }
+#focus-line { padding: 0.3rem 0.6rem; background: #eef5fb; border-left: 4px solid #0072b2; }
+#focus-line[hidden] { display: none; }
 """
 
 _SCRIPT = """
+// #node=<identifier> shows only the findings of that element; #finding=<finding identifier>
+// marks one finding and scrolls to it. Texts are written with textContent.
+var nodeFilter = null;
+function hashValues() {
+  var values = {};
+  window.location.hash.replace(/^#/, '').split('&').forEach(function (part) {
+    var at = part.indexOf('=');
+    if (at <= 0) { return; }
+    try {
+      values[part.slice(0, at)] = decodeURIComponent(part.slice(at + 1));
+    } catch (e) { /* ignored */ }
+  });
+  return values;
+}
+function findingRows() {
+  return Array.prototype.slice.call(document.querySelectorAll('tr.finding'));
+}
 function applyFilters() {
   var wanted = {};
   document.querySelectorAll('select[data-filter]').forEach(function (select) {
     wanted[select.getAttribute('data-filter')] = select.value;
   });
-  document.querySelectorAll('tr.finding').forEach(function (row) {
-    var show = true;
+  findingRows().forEach(function (row) {
+    var show = nodeFilter === null || row.getAttribute('data-node') === nodeFilter;
     for (var key in wanted) {
       if (wanted[key] !== '' && row.getAttribute('data-' + key) !== wanted[key]) { show = false; }
     }
     row.hidden = !show;
   });
 }
+function showAll() {
+  try {
+    var address = window.location.pathname + window.location.search;
+    window.history.pushState(null, document.title, address);
+  } catch (e) {
+    window.location.hash = '';
+  }
+  fromHash();
+}
+function fromHash() {
+  var values = hashValues();
+  var line = document.getElementById('focus-line');
+  var rows = findingRows();
+  var target = null;
+  nodeFilter = null;
+  rows.forEach(function (row) { row.classList.remove('marked'); });
+  if (line) { line.textContent = ''; line.hidden = true; }
+  if (values.finding !== undefined) {
+    rows.forEach(function (row) {
+      if (!target && row.getAttribute('data-finding') === values.finding) { target = row; }
+    });
+    if (target && line) {
+      target.classList.add('marked');
+      var of = target.getAttribute('data-title');
+      line.textContent = 'Marked: finding ' + values.finding + ' (' +
+        target.getAttribute('data-rule') + ')' + (of ? ' of ' + of : '') + '.';
+      line.hidden = false;
+    }
+  } else if (values.node !== undefined && values.node !== '') {
+    nodeFilter = values.node;
+    var own = rows.filter(function (row) { return row.getAttribute('data-node') === nodeFilter; });
+    target = own[0] || null;
+    var title = (target && target.getAttribute('data-title')) || nodeFilter;
+    if (line) {
+      line.appendChild(document.createTextNode(own.length
+        ? 'Showing the ' + own.length + (own.length === 1 ? ' finding' : ' findings') +
+          ' of ' + title + '; '
+        : 'No findings of ' + title + '; '));
+      var all = document.createElement('a');
+      all.setAttribute('href', '#');
+      all.id = 'show-all';
+      all.textContent = 'show all';
+      all.addEventListener('click', function (event) { event.preventDefault(); showAll(); });
+      line.appendChild(all);
+      line.appendChild(document.createTextNode('.'));
+      line.hidden = false;
+    }
+  }
+  applyFilters();
+  if (target) { target.scrollIntoView({ block: 'center' }); }
+  else if (nodeFilter !== null && line) { line.scrollIntoView({ block: 'center' }); }
+}
 document.querySelectorAll('select[data-filter]').forEach(function (select) {
   select.addEventListener('change', applyFilters);
 });
+window.addEventListener('hashchange', fromHash);
+fromHash();
 """
 
 
@@ -122,22 +198,60 @@ def _location_text(location: Mapping[str, Any]) -> str:
     return text
 
 
-def _graph_link(finding: Mapping[str, Any], graph_pages: Mapping[str, str] | None) -> str:
-    """A link to the finding's node in the graph page, or nothing (requirement FR-REP-007).
+def _view_links(
+    finding: Mapping[str, Any],
+    graph_pages: Mapping[str, str] | None,
+    drawing_pages: Mapping[str, tuple[str, str]] | None = None,
+    source_links: Mapping[str, tuple[str, int, int]] | None = None,
+    source_pages: Mapping[str, str] | None = None,
+) -> str:
+    """The links of a finding to the same finding and element in every view.
 
-    ``graph_pages`` maps the file of a finding (``location.file``) to the relative address of the
-    graph page that shows it. The viewer reads the fragment ``#node=<identifier>``.
+    The set, the order, the words and the fragments come from :mod:`dexpi_kg.viz.navigation`
+    (Report, Graph, Drawing, Side by side, XML). ``graph_pages`` maps the file of a finding
+    (``location.file``) to the relative address of the graph page that shows it (requirement
+    FR-REP-007); ``drawing_pages`` maps it to the addresses of its drawing page and its
+    side-by-side page; ``source_pages`` to its XML source page. ``source_links`` maps a finding
+    identifier to the XML source page of its file and the finding's first and last line, which
+    the XML link then also carries (``&line=<first>-<last>``). The graph, drawing and side-by-side
+    links open on the finding's element (``#node=``) and are offered only when it has one; the
+    report link (``#finding=``) marks the finding on this page. A view that is not written is not
+    offered.
     """
     location = finding["location"]
-    page = None if graph_pages is None else graph_pages.get(location["file"])
-    if page is None or "iri" not in location:
-        return ""
-    target = f"{quote(page, safe='/.')}#node={quote(location['iri'], safe='')}"
-    return f" <a class='node-link' href='{_e(target)}'>show in graph</a>"
+    file = location.get("file")
+    iri = location.get("iri") if isinstance(location.get("iri"), str) else None
+    pages: dict[str, str | None] = {"report": "report.html"}
+    pages["graph"] = None if graph_pages is None else graph_pages.get(file)
+    pair = None if drawing_pages is None else drawing_pages.get(file)
+    if pair is not None:
+        pages["drawing"], pages["view"] = pair
+    # without lines the XML view can open only on the finding's element
+    pages["source"] = None if source_pages is None or iri is None else source_pages.get(file)
+    extra: dict[str, str] = {}
+    entry = None if source_links is None else source_links.get(finding["findingId"])
+    if entry is not None:
+        page, first, last = entry
+        pages["source"] = page
+        extra["source"] = "&line=" + (f"{first}" if first == last else f"{first}-{last}")
+    encoded = {key: quote(page, safe="/.") for key, page in pages.items() if page}
+    if set(encoded) == {"report"}:
+        return ""  # no other view is written: a link to this page alone is left out
+    return " " + links_html(encoded, iri, finding["findingId"], extra=extra)
 
 
-def _finding_row(finding: Mapping[str, Any], graph_pages: Mapping[str, str] | None = None) -> str:
+def _finding_row(
+    finding: Mapping[str, Any],
+    graph_pages: Mapping[str, str] | None = None,
+    drawing_pages: Mapping[str, tuple[str, str]] | None = None,
+    source_links: Mapping[str, tuple[str, int, int]] | None = None,
+    source_pages: Mapping[str, str] | None = None,
+    element_titles: Mapping[str, str] | None = None,
+) -> str:
     kind = finding.get("kind", "")
+    location = finding["location"]
+    iri = location.get("iri") if isinstance(location.get("iri"), str) else ""
+    title = (element_titles or {}).get(iri) or str(location.get("elementId") or iri)
     sources = ", ".join(finding["sources"])
     detail = (
         f"<div><strong>Rationale.</strong> {_e(finding['rationale'])}</div>"
@@ -150,11 +264,12 @@ def _finding_row(finding: Mapping[str, Any], graph_pages: Mapping[str, str] | No
     return (
         f"<tr class='finding severity-{_e(finding['severity'])}' "
         f"data-severity='{_e(finding['severity'])}' data-category='{_e(finding['category'])}' "
-        f"data-kind='{_e(kind)}'>"
+        f"data-kind='{_e(kind)}' data-finding='{_e(finding['findingId'])}' "
+        f"data-rule='{_e(finding['ruleId'])}' data-node='{_e(iri)}' data-title='{_e(title)}'>"
         f"<td>{_e(finding['severity'])}</td><td>{_e(finding['category'])}</td><td>{_e(kind)}</td>"
         f"<td><code>{_e(finding['ruleId'])}</code></td>"
         f"<td><code>{_e(_location_text(finding['location']))}</code>"
-        f"{_graph_link(finding, graph_pages)}</td>"
+        f"{_view_links(finding, graph_pages, drawing_pages, source_links, source_pages)}</td>"
         f"<td>{_e(finding['message'])}{detail}</td>"
         f"<td><code>{_e(finding['findingId'])}</code></td></tr>"
     )
@@ -172,12 +287,30 @@ def _filter(
     )
 
 
-def render_report(report: Mapping[str, Any], graph_pages: Mapping[str, str] | None = None) -> str:
+def render_report(
+    report: Mapping[str, Any],
+    graph_pages: Mapping[str, str] | None = None,
+    drawing_pages: Mapping[str, tuple[str, str]] | None = None,
+    source_links: Mapping[str, tuple[str, int, int]] | None = None,
+    source_pages: Mapping[str, str] | None = None,
+    element_titles: Mapping[str, str] | None = None,
+) -> str:
     """The report page for a report object built by ``build_report``.
 
     ``graph_pages`` maps an input file path (and ``run:`` for findings that belong to no file) to
     the relative address of the graph page that shows its graph; a finding with a node identifier
-    then links to that node. Without it the report has no links to the graph.
+    then links to that node. Without it the report has no links to the graph. ``drawing_pages``
+    maps an input file path to the relative addresses of its drawing page (``drawing.html``) and
+    its side-by-side page (``view.html``); a finding of that file with a node identifier then also
+    links to "show in drawing" and "show side by side". ``source_links`` maps a finding
+    identifier to the XML source page of its file and the finding's first and last line; that
+    finding then links to "XML" with those lines. ``source_pages`` maps an input file path to
+    its XML source page; a finding of that file with a node identifier but no lines still links
+    to "XML" on its element. Every finding offers the same links as the other pages
+    (:mod:`dexpi_kg.viz.navigation`). ``element_titles`` maps a node identifier to the
+    element's readable title, which the page names when it is opened at ``#node=<identifier>``
+    (it then shows only that element's findings) or at ``#finding=<finding identifier>`` (it then
+    marks that finding); without a title the element is named by its ``ID`` or identifier.
     """
     summary = report["summary"]
     tool = report["tool"]
@@ -198,7 +331,7 @@ def render_report(report: Mapping[str, Any], graph_pages: Mapping[str, str] | No
             + _filter("severity", "Severity", list(summary["bySeverity"]))
             + _filter("category", "Category", list(summary["byCategory"]), categories)
             + _filter("kind", "Kind", list(summary["byKind"]))
-            + "</p><table id='findings'><tr>"
+            + "</p><p id='focus-line' role='status' hidden></p><table id='findings'><tr>"
             + _cells(
                 [
                     "Severity",
@@ -212,7 +345,12 @@ def render_report(report: Mapping[str, Any], graph_pages: Mapping[str, str] | No
                 "th",
             )
             + "</tr>"
-            + "".join(_finding_row(f, graph_pages) for f in findings)
+            + "".join(
+                _finding_row(
+                    f, graph_pages, drawing_pages, source_links, source_pages, element_titles
+                )
+                for f in findings
+            )
             + "</table>"
         )
     else:

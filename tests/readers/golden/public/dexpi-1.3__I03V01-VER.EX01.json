@@ -642,6 +642,7 @@
       }
     },
     {
+      "actuatingElectricalFunctions": [],
       "actuatingFunctions": [
         "id:ActuatingFunction-1"
       ],

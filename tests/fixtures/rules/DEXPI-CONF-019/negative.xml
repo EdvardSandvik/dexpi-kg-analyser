@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DEXPI-CONF-019 negative: a unit of VolumeUnit with its URI. Hand-written. -->
+<!-- DEXPI-CONF-019 negative: a unit of VolumeUnit with its URI, once with the data host and once with the short host form http://posccaesar.org/rdl/ of the reference data library address (the same address, brief 078; review 080 m5). Hand-written. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -7,6 +7,11 @@
   <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
     <GenericAttributes Set="DexpiAttributes" Number="1">
       <GenericAttribute Name="NominalCapacity(Volume)" AttributeURI="http://sandbox.dexpi.org/rdl/NominalCapacity(Volume)" Format="double" Value="5" Units="CentimetreCubed" UnitsURI="http://data.posccaesar.org/rdl/RDS1357874"/>
+    </GenericAttributes>
+  </Equipment>
+  <Equipment ID="Vessel-2" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+    <GenericAttributes Set="DexpiAttributes" Number="1">
+      <GenericAttribute Name="NominalCapacity(Volume)" AttributeURI="http://sandbox.dexpi.org/rdl/NominalCapacity(Volume)" Format="double" Value="5" Units="CentimetreCubed" UnitsURI="http://posccaesar.org/rdl/RDS1357874"/>
     </GenericAttributes>
   </Equipment>
 </PlantModel>

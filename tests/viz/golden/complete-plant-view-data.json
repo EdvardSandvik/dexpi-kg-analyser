@@ -1005,7 +1005,7 @@
   "filterReason": "none",
   "filtered": false,
   "findingCount": 3,
-  "kgSchemaVersion": "0.2.0",
+  "kgSchemaVersion": "0.3.1",
   "nodeLimit": 5000,
   "shownEdgeCount": 47,
   "shownNodeCount": 31,

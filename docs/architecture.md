@@ -1,10 +1,12 @@
 # Architecture
 
-Status: draft (brief 020, kg-architect, 2026-10-07); reviewed in review 025 (Phase 2 gate) and
-revised for its conditions in brief 026 (2026-10-08). This document describes the
-components of dexpi-kg-analyser, how data flows between them, where the system can be extended, and
-how it handles errors, determinism and performance. Decisions are recorded in ADRs; this document
-summarises them and links to them.
+Status: current for the release candidate of version 1.0.0 (Phase 7, brief 095, 2026-10-20). First
+written as a draft in brief 020 (kg-architect, 2026-10-07), reviewed in review 025 (Phase 2 gate) and
+revised for its conditions in brief 026 (2026-10-08); the components of Phase 7 (drawing view, XML source
+view, exact element lines, links between the views, local user interface) were added in brief 095. This
+document describes the components of dexpi-kg-analyser, how data flows between them, where the system can
+be extended, and how it handles errors, determinism and performance. Decisions are recorded in
+architecture decision records (ADRs, `docs/adr/`); this document summarises them and links to them.
 
 | ADR | Decision | Author |
 |---|---|---|
@@ -19,8 +21,24 @@ summarises them and links to them.
 | [0009](adr/0009-output-formats.md) | Hand-written deterministic writers for findings JSON, HTML, SARIF, Turtle, GraphML, Neo4j CSV; the finding object, reserved IDs and RDF metadata vocabulary | backend-developer |
 | [0010](adr/0010-visualisation-library.md) | Vendored Cytoscape.js in one self-contained HTML file, fed by a plain data structure with schema names | viz-developer |
 | [0011](adr/0011-rule-engine-design.md) | Catalogue-driven rule engine: four layers, isolated execution, deterministic findings, exit codes | rules-engineer |
+| [0012](adr/0012-drawing-view-and-local-user-interface.md) | Own renderer of the Proteus graphics (`drawing.html`), the side-by-side view (`view.html`), and a local user interface on a standard-library server bound to `127.0.0.1` (`dexpi-kg serve`) | project author, with user decisions |
 
-All ADRs are `proposed`; they are accepted after the re-check of review 025's conditions.
+Records 0001 to 0011 were accepted with the Phase 2 gate (user approval of 2026-10-08, reviews 025 and
+031). Record 0012 is accepted for the user decisions it records (2026-10-12, 2026-10-18); its design
+details are the author's proposal as built by briefs 083 to 093.
+
+Later decisions are amendments at the end of the record they change; where an amendment differs from the
+text above it, the amendment applies:
+
+| Record | Amendments |
+|---|---|
+| 0003 | 2026-10-08 the association lookup as built (briefs 037, 038); 2026-10-12 one version family, patch levels of a known `SchemaVersion` (brief 069) |
+| 0004 | 2026-10-08 input faults and the builder as built (brief 038); 2026-10-09 measured benchmark (brief 045); 2026-10-10 build and export speed-up (brief 051); 2026-10-10 cache lifetimes and a faster RDF view (brief 059) |
+| 0008 | 2026-10-08 Proteus schema compilation, the readers as built (brief 037); 2026-10-12 schema selection for a patch level (brief 069); 2026-10-19 element lines from the file's text (brief 090) |
+| 0009 | 2026-10-08 the `findingId` hashing input (brief 040); 2026-10-12 `files[].versionNote`, findings schema 1.1.0 (brief 069); 2026-10-12 the `findingId` of a per-file rule (brief 071); 2026-10-13 the `findingId` description, findings schema 1.2.0 (brief 074); 2026-10-19 drawing pages, side-by-side view and `--no-drawing` (brief 086); 2026-10-19 the XML source page and `--no-source` (brief 089); 2026-10-20 the link names of brief 091 (brief 095) |
+| 0010 | 1 (2026-10-11, brief 062) the dagre build; 2 (2026-10-11, brief 065) review 064 conditions; 3 (2026-10-12, brief 070) the clustered view and the fcose layout; 4 (2026-10-12, brief 072) the bars above the graph |
+| 0011 | 1 (2026-10-09, brief 047) open questions of handoff 046; 2 (2026-10-10, brief 055) one RDF view per graph; 3 (2026-10-11, brief 063) findings attached to nodes by the engine; 4 (2026-10-13, brief 076) references to unmapped elements; 5 (2026-10-13, brief 077) the drawn connection of a signal line |
+| 0012 | 2026-10-20 the link names of brief 091 (brief 095) |
 
 The KG schema is [`src/dexpi_kg/schema/kg_schema.yaml`](../src/dexpi_kg/schema/kg_schema.yaml);
 `docs/kg-schema.md` is generated from it in Phase 3 (FR-KG-007).
@@ -30,17 +48,28 @@ The KG schema is [`src/dexpi_kg/schema/kg_schema.yaml`](../src/dexpi_kg/schema/k
 ```
 src/dexpi_kg/
   api.py          analyse(path, config) -> AnalysisResult; the public library API (FR-API-001..003)
-  cli.py          dexpi-kg analyse | build-kg | rules list | --version (FR-CLI-001..006)
+  cli.py          dexpi-kg analyse | build-kg | rules list | serve | --version (FR-CLI-001..006)
   config/         load, merge (CLI > file > defaults), validate; effective-config hash (FR-CFG-*)
-  readers/        sniff.py, registry.py, base.py, xmlsafe.py, xsd.py, proteus/ (core, profile,
-                  v1_3, v1_4), dexpi_xml/ (2.x stub), common/ (with the 2.x reader)  ADR-0003, ADR-0008
+  readers/        sniff.py, registry.py, base.py, xmlsafe.py, xsd.py, coverage.py, proteus/ (core,
+                  profile, graphics, associations, v1_3, v1_4), dexpi_xml/ (2.x stub)  ADR-0003, ADR-0008
+                  elementlines.py: exact first and last line of every element (brief 090)
   spec/           DEXPI class, attribute, enumeration and unit tables per version (brief 018)
   model/          canonical model: frozen dataclasses, ElementKey, references, provenance records
-  schema/         kg_schema.yaml and (Phase 3) its loader and generators (docs, OWL, optional SHACL)
+  schema/         kg_schema.yaml, its loader, naming checks and the generator of docs/kg-schema.md
   kg/             builder, KnowledgeGraph wrapper, IRI minting, projections, statistics    ADR-0004/5/7
   rules/          rule engine and rule implementations; catalogue in rules/catalogue.yaml  ADR-0011
-  export/         jsonio, findings, html_report, sarif, turtle, graphml, neo4j, safe_write  ADR-0009
+                  (DEXPI-CONF-036 and -037 read the drawing model through RawXmlAccess.drawing() and
+                  draws_itself(); the import of drawing/ is deferred, and drawing/ in turn imports viz/
+                  and export/ for its page writer, so the rules layer depends on them at run time)
+  export/         jsonio, findings, html_report, turtle, graphml, neo4j, safe_write   ADR-0009
+                  (SARIF, FR-EXP-006, is a "should" and is not built in version 1)
   viz/            build_view_data() and the self-contained HTML graph with findings overlay ADR-0010
+                  navigation.py: the one link set Report, Graph, Drawing, Side by side, XML (brief 091)
+  drawing/        graphics reader, drawing model, SVG writer, drawing.html, view.html,
+                  element details (briefs 083, 086 to 088, 093)                        ADR-0012
+  source/         text decoding, element line ranges, source.html and the view.html XML panel
+                  (briefs 089, 090)                                                     ADR-0009 amendment
+  ui/             dexpi-kg serve: server, security checks, runs, pages (brief 084)      ADR-0012
 ```
 
 | Component | Input | Output | Must not |
@@ -53,8 +82,13 @@ src/dexpi_kg/
 | **KnowledgeGraph** | | read API: `nodes`, `edges`, `out_edges`, `in_edges`, `properties`, `provenance`, `projection`, `stats` | be mutated after the build |
 | **Rule engine** | catalogue, effective config, `KnowledgeGraph`, canonical model, and for category A the raw XML/XSD result | findings | let one rule's exception stop the others (FR-RUL-006); let non-A rules import readers (FR-RUL-007) |
 | **Exporters** (`export/`) | `GraphView` (sorted), schema, run metadata | `kg.ttl`, `kg.graphml`, Neo4j folder with manifest (names in ADR-0009); the `rdf_view()` triple iterator that the rule engine also reads | read the model, the XML or global state; write outside `--out` (FR-EXP-007) |
-| **Reporters** (`export/`) | findings, run metadata | `findings.json`, `report.html`, optional `findings.sarif` | reorder findings non-deterministically (FR-REP-004) |
+| **Reporters** (`export/`) | findings, run metadata | `findings.json`, `report.html` (a SARIF file was planned as optional and is not built in version 1) | reorder findings non-deterministically (FR-REP-004) |
 | **Viz** | `GraphView`, schema, findings report | `build_view_data()` gives the ADR-0010 data structure; rendered to `graph.html` (self-contained) | load anything from the network (FR-VIZ-003) |
+| **Element lines** (`readers/elementlines.py`) | the file's text and the parsed tree | the first line of the start tag and the last line of the end tag of every element; the reader's provenance lines, the schema validation lines and the source view use them (record 0008, amendment of 2026-10-19) | disagree with the parsed tree: when the scan does not match, the reader falls back to the parser's lines and says so in `versionNote` |
+| **Graphics reader and drawing writer** (`drawing/`) | the parsed XML tree (a second pass), the knowledge graph for titles and neighbours, the findings | a `DrawingModel` (sheet, primitives, element boxes); deterministic SVG; `drawing.html` and `view.html` per file (record 0012 decisions 5 to 9) | change the canonical model, the knowledge graph or any finding (presentation only); load anything from the network |
+| **XML source view** (`source/`) | the file's text, the element lines, the findings | `source.html` (virtual list of the text with line numbers, search, findings marked) and the excerpts of the XML panel of `view.html` (FR-VIZ-009) | interpret the text (it is only decoded and split); be written with `--no-source` |
+| **Navigation link set** (`viz/navigation.py`, `viz/templates/navigation.js`) | the pages written for a file and the switched-off views | the one ordered link set Report, Graph, Drawing, Side by side, XML on every page and panel, with `#node=` and `#finding=` fragments (brief 091) | offer a link to a view that was not written |
+| **Local server** (`ui/`) | uploads from the browser on the same machine | a run folder `runs/<date>-<time>-<random>/` with `input/`, `out/` (the `analyse` command run in-process) and `run.json`; the home screen and the run page (FR-UI-001, FR-UI-002) | listen on anything but `127.0.0.1`; serve files outside the runs' `out/` folders; add a dependency beyond the standard library |
 | **CLI / API** | arguments or a config object | files or an in-memory `AnalysisResult`; exit code | show a traceback (FR-CLI-006) |
 
 ## 2. Data flow
@@ -82,11 +116,28 @@ flowchart LR
     SCH -.-> EX
     EX --> TTL[/kg.ttl/] & GML[/kg.graphml/] & NEO[/Neo4j CSV + script + manifest/]
     F0 --> REP[Reporters]
-    REP --> JS[/findings.json/] & HT[/report.html/] & SA[/SARIF, optional/]
+    REP --> JS[/findings.json/] & HT[/report.html/]
     KG --> VZ[Viz]
     F0 --> VZ
     VZ --> GH[/graph.html/]
+    TXT[/"file text"/] --> EL[Element lines]
+    EL -.->|"exact lines"| R13 & R14
+    R13 & R14 -.->|"parsed tree<br/>(second pass)"| DR[Graphics reader<br/>drawing/]
+    KG -.->|"titles, neighbours"| DR
+    F0 --> DR
+    DR --> DH[/drawing.html/] & VH[/view.html/]
+    EL --> SV[XML source view<br/>source/]
+    F0 --> SV
+    SV --> SH[/source.html/]
+    NAV[["navigation link set<br/>Report, Graph, Drawing,<br/>Side by side, XML"]] -.-> HT & GH & DH & VH & SH
+    UI[Local server<br/>dexpi-kg serve] -->|"uploads, runs analyse"| IN
 ```
+
+`drawing.html`, `view.html` and `source.html` are written by `analyse` only (not by `build-kg`), once per
+input file that gives a knowledge graph, beside the file's `graph.html` (with `--combined` in
+`drawings/<file>/`); `--no-drawing` and `--no-source` leave them and their links out (record 0009,
+amendments of 2026-10-19). The local server is a front end only: it stores the uploaded files in a run
+folder and runs the same `analyse` command on them.
 
 Per input file, the pipeline runs sniff, read, build, rules; files are independent (one KG per file by
 default, requirements OQ-1). A combined graph (opt-in) is the union of per-file graphs, which share no
@@ -191,6 +242,10 @@ provisional), with linear scaling (NFR-PERF-002).
   33.4 s to 8.7 s and the export from 62.2 s to 36.4 s (100 000 items: 18.1 s and 79.5 s), by
   memoising schema lookups, caching prefix matching in the Turtle writer and sharing one property scan
   between GraphML and Neo4j; no output byte changed. Details: ADR-0004, amendment of 2026-10-10.
+- **Phase 7 (2026-10-19, briefs 086 to 090)**: with the drawing, side-by-side and XML source pages,
+  `make bench` gives 50 000 items in 92.66 s with a peak of 2.71 GB, and 100 000 items in 185.51 s and
+  4.63 GB, ratio 2.00 (handoff 090). The source page adds about 5 s per 50 000 items to the export stage
+  (handoff 089); a file without graphics keeps only what its notice shows in `drawing.html` (brief 087).
 - **Rules**: each rule should be linear or `O(E log E)` on the KG; rules work on schema projections
   (`projection(name)`, NetworkX views, no copies) and on indexes the engine builds once per file
   (ADR-0011 §8). Rules that cannot meet NFR-PERF-002 are listed here after the first `make bench`.

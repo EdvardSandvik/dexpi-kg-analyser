@@ -59,7 +59,7 @@ def test_finding_iris_resolve_to_nodes_and_the_report_links_to_them(tmp_path: Pa
             assert finding["location"]["iri"] in nodes
         highlighted = {n["iri"] for n in data["nodes"] if n["findingIds"]}
         assert highlighted == {f["location"]["iri"] for f in with_iri}
-        links = re.findall(r"href='graph\.html#node=([^']+)'", report)
+        links = re.findall(r'class="graph-link" href="graph\.html#node=([^"]+)"', report)
         assert sorted(unquote(link) for link in links) == sorted(
             f["location"]["iri"] for f in with_iri
         )
@@ -97,8 +97,8 @@ def test_the_report_stays_self_contained() -> None:
     page = render_report(result.report, {"complete-plant.xml": "graph.html"})
     assert not re.search(r"(?i)(src|href)=['\"]?https?:", page)
     assert "<script src" not in page
-    assert "node-link" in page
-    assert "node-link" not in render_report(result.report)
+    assert "graph-link" in page
+    assert "graph-link" not in render_report(result.report)
 
 
 def test_several_graphs_write_a_page_per_file_and_link_to_it(tmp_path: Path) -> None:
@@ -117,7 +117,7 @@ def test_several_graphs_write_a_page_per_file_and_link_to_it(tmp_path: Path) -> 
         == "../../report.html"
     )
     report = (out / "report.html").read_text(encoding="utf-8")
-    assert "href='graphs/sub/b.xml/graph.html#node=" in report
+    assert 'href="graphs/sub/b.xml/graph.html#node=' in report
     for file in ("a.xml", "sub/b.xml"):
         data = embedded(out / "graphs" / file / "graph.html")
         assert all(f["location"]["file"] == file for f in data["findings"])
@@ -148,7 +148,7 @@ def test_build_kg_writes_the_page_without_findings(tmp_path: Path) -> None:
 def test_without_graphs_there_is_no_page_and_no_link(tmp_path: Path) -> None:
     write_outputs(analyse(COMPLETE_14, OFF), tmp_path, graphs=False)
     assert not (tmp_path / "graph.html").exists()
-    assert "node-link" not in (tmp_path / "report.html").read_text(encoding="utf-8")
+    assert "graph-link" not in (tmp_path / "report.html").read_text(encoding="utf-8")
 
 
 def test_a_symbolic_link_at_graph_html_is_refused(tmp_path: Path) -> None:

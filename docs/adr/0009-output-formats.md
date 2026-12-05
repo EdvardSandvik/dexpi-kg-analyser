@@ -394,3 +394,93 @@ finding message for every other rule (amendment of 2026-10-12).
   rule in section 2 now names this case (MINOR also for a corrected definition in the schema text).
 - The schema snapshot test (`tests/export/findings/test_findings_report.py`) carries the new hash, and a test
   checks that the description names the per-file case.
+
+## Amendment 2026-10-19: drawing pages, side-by-side view and `--no-drawing` (brief 086)
+
+Architecture decision record 0012 (decisions 4, 8 and 9) adds two pages to the outputs of `dexpi-kg analyse`:
+`drawing.html` (the file's own drawing from its Proteus graphics, with the highlight read from `#node=`) and
+`view.html` (the drawing and the knowledge graph side by side). Requirements FR-VIZ-006 to FR-VIZ-008.
+
+- **Layout.** The pages are written once per input file that gave a knowledge graph, always with that file's own
+  graph (a Proteus `ID` is unique only within its file), next to the graph page that shows that file:
+
+  | Run | Graph page | Drawing pages |
+  |---|---|---|
+  | One graph (one file, or several of which only one gave a graph) | `graph.html` | `drawing.html`, `view.html` in the output folder |
+  | Several graphs | `graphs/<file>/graph.html` | `graphs/<file>/drawing.html`, `graphs/<file>/view.html` |
+  | `--combined` (any number of files, even one) | `graph.html` (combined) | `drawings/<file>/drawing.html`, `drawings/<file>/view.html` |
+
+  With `--combined` the drawing's graph link and the side-by-side view's graph pane lead to the combined
+  `graph.html` (`../../graph.html`, one level more per folder in the file's relative path); this works because the
+  combined graph keeps every file's node identifiers. A file that gave no graph gets no drawing pages; a file with
+  a graph but no Proteus graphics gets `drawing.html` with a notice. The folders and page names are checked with
+  the safe-path check before the first write, like every other output.
+- **Report links.** In `report.html` every finding with a node or edge identifier whose file has drawing pages
+  gets "show in drawing" and "show side by side" after "show in graph", with the same percent-encoded fragment
+  `#node=<identifier>`. Findings without an identifier, and run-wide findings, get neither.
+- **`graph.html` fragment.** `#node=<identifier>&hops=<n>` (n from 1 to 8) also applies the neighbourhood filter
+  around the node on load; a plain `#node=` is unchanged.
+- **`--no-drawing`** (option of `analyse`) and `drawing = false` in the `[output]` table of the configuration file
+  leave out both pages and the two report links. `build-kg` writes no drawing pages (it writes no findings). The
+  effective configuration in `findings.json` names `output.drawing` only when it is `false`, so the configuration
+  hash of a default run is unchanged.
+- **Determinism.** Both pages are deterministic (NFR-DET-001): two runs with `--no-timestamp` give byte-identical
+  output trees, per file and combined (`tests/cli/test_drawing_outputs.py`). `view.html` is self-contained like
+  `graph.html` and `report.html`: no network resource, one inline script allowed by its hash.
+- **Golden files.** `tests/cli/golden/complete_plant_tree.json` gains `drawing.html` and `view.html`; the hashes of
+  `graph.html` (viewer script) and `report.html` (the new links) changed; `findings.json` and every export are
+  unchanged.
+
+## Amendment 2026-10-19: the XML source page and `--no-source` (brief 089)
+
+User request of 2026-10-19: from an element or a finding, see the XML lines that define it, and read the whole
+file. Requirement FR-VIZ-009.
+
+- **Page.** `source.html` shows the input file's text with line numbers, opened at `#node=<identifier>` (the
+  lines of the node's element from its start tag to its end tag), `#line=<n>` or `#line=<n>-<m>`;
+  `#node=<identifier>&line=<n>-<m>` highlights the lines and keeps the node for the links to the other pages.
+  Only the lines in view are put into the document, so files of hundreds of thousands of lines open in well
+  under a second. Plain-text search, "go to line", findings marked in the line-number column, links to the
+  report and to the file's side-by-side, drawing and graph pages. Self-contained like the other pages: no
+  network resource, one inline script allowed by its hash, every text escaped.
+- **Layout.** `source.html` goes into the same folder as the file's drawing pages (amendment of brief 086): the
+  output folder for one graph, `graphs/<file>/` for several, `drawings/<file>/` with `--combined`. As for the
+  drawing, only files that gave a knowledge graph get one, and the page name is checked with the safe-path check
+  before the first write.
+- **Links.** `report.html`: every finding whose location has lines in its file (by XPath, element `ID` or line)
+  gets "show in XML" (`source.html#node=<identifier>&line=<n>-<m>`, or `#line=` alone without a node).
+  `drawing.html`: a header link "XML source" and "show in XML" for the element in focus. `graph.html`: "show in
+  XML" in the node panel (the page data names the source page of each file, `meta.sourcePages`). `view.html`:
+  an XML panel under the two panes (about a third of the height, collapsible) that follows the selection, with
+  the element's lines for the elements with findings and the line range and a link to `source.html` for any other
+  element, plus a header link "XML source". Inside `view.html` the pane links open in place of the view.
+- **Copy of the input.** The output now holds a full copy of each input file's text (about 1.3 times the file
+  size for a large file). `--no-source` (option of `analyse`) and `source = false` in the `[output]` table of the
+  configuration file leave the page and every link to it out. The effective configuration in `findings.json`
+  names `output.source` only when it is `false`, so the configuration hash of a default run is unchanged.
+  `build-kg` writes no source page. The local user interface already keeps the input file in its run folder.
+- **Reading once.** The file is read once per run for all of this, from the tree the reader already parsed.
+- **Determinism and golden files.** Two runs with `--no-timestamp` give byte-identical trees
+  (`tests/cli/test_source_outputs.py`). `tests/cli/golden/complete_plant_tree.json` gains `source.html`; the hashes
+  of `drawing.html`, `graph.html`, `report.html` and `view.html` changed; `findings.json` and every export are
+  unchanged. Finding line numbers are not changed (lines above 65 535 are handled in a later brief).
+
+## Amendment 2026-10-20: the link names (brief 095)
+
+Wording only; no decision changes. Since brief 091 every page that shows an element or a finding
+(`report.html`, `graph.html`, `drawing.html`, `view.html`, `source.html`) offers one link set, defined once in
+`src/dexpi_kg/viz/navigation.py`, with the words **Report, Graph, Drawing, Side by side, XML**, in that order. A
+view that was not written (`--no-drawing`, `--no-source`) is left out of the set. Read the link names in the
+amendments above as follows:
+
+| Earlier words in this record | Name on the pages since brief 091 |
+|---|---|
+| "show in graph" | Graph |
+| "show in drawing" | Drawing |
+| "show side by side" | Side by side |
+| "show in XML", and the header link "XML source" | XML |
+| the header links of `view.html` ("Findings report", "Drawing alone", "Knowledge graph alone", "XML source") | the link set: Report, Graph, Drawing, Side by side, XML |
+
+The fragments are those of the amendments above, plus `#finding=<finding identifier>` on the Report and XML links
+of a finding (brief 091): `report.html#finding=<id>&node=<id>` marks the finding's row, and
+`report.html#node=<id>` shows the findings of that element.

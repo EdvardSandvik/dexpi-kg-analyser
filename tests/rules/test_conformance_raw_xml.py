@@ -245,10 +245,31 @@ def test_conf_019_a_missing_units_uri_belongs_to_conf_015(tmp_path: Path) -> Non
     assert run("DEXPI-CONF-019", text, tmp_path) == []
 
 
+def test_finding_lines_are_exact_after_line_65535(tmp_path: Path) -> None:
+    """A finding on line 70 005 says 70 005 (libxml2 2.14 reports one more)."""
+    text = fixture_text("DEXPI-CONF-017", "positive")
+    head, tail = text.split("  </PlantInformation>\n", 1)
+    padding = "<!-- padding -->\n" * 69_996
+    padded = head + "  </PlantInformation>\n" + padding + tail
+    lines = {f.location.xpath: f.location.line for f in run("DEXPI-CONF-017", padded, tmp_path)}
+    shift = 69_996
+    assert lines["/PlantModel[1]/Equipment[1]"] == 7 + shift
+    assert lines["/PlantModel[1]/PipingComponent[1]"] == 11 + shift
+
+
 def test_conf_020_ignores_elements_that_are_not_classes_of_the_table(tmp_path: Path) -> None:
-    text = fixture_text("DEXPI-CONF-020", "positive").replace(
-        'ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674"',
-        'ComponentClass="NoSuchClass" ComponentClassURI="http://example.org/NoSuchClass"',
+    unknown = 'ComponentClass="NoSuchClass" ComponentClassURI="http://example.org/NoSuchClass"'
+    text = (
+        fixture_text("DEXPI-CONF-020", "positive")
+        .replace(
+            'ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674"',
+            unknown,
+        )
+        .replace(
+            'ComponentClass="PipingNetworkSegment" '
+            'ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704"',
+            unknown,
+        )
     )
     assert run("DEXPI-CONF-020", text, tmp_path) == []
 

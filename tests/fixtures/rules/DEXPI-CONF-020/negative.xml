@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DEXPI-CONF-020 negative: a defined attribute in the DexpiAttributes group; an unknown attribute in a custom group is not checked. Hand-written. -->
+<!-- DEXPI-CONF-020 negative: a defined attribute in the DexpiAttributes group; an unknown attribute in a custom group is not checked; a shape in the ShapeCatalogue carries SymbolRegistrationNumberAssignmentClass, the Proteus name of Shape.SymbolRegistrationNumber (SPEC14 13.75.4; as in the official examples); a defined attribute whose AttributeURI uses the short host form http://posccaesar.org/rdl/ of the reference data library address (the same address, brief 078; review 080 m5). Hand-written. -->
 <PlantModel>
   <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-09" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
     <UnitsOfMeasure/>
@@ -7,9 +7,17 @@
   <Equipment ID="Vessel-1" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
     <GenericAttributes Set="DexpiAttributes" Number="1">
       <GenericAttribute Name="TagNameAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" Format="string" Value="V-101"/>
+      <GenericAttribute Name="EquipmentDescriptionAssignmentClass" AttributeURI="http://posccaesar.org/rdl/RDS2181987301" Format="string" Value="Storage vessel"/>
     </GenericAttributes>
     <GenericAttributes Set="DexpiCustomAttributes" Number="1">
       <GenericAttribute Name="CustomThing" AttributeURI="http://example.org/CustomThing" Format="string" Value="x"/>
     </GenericAttributes>
   </Equipment>
+  <ShapeCatalogue Name="Catalogue">
+    <Equipment ComponentName="VesselShape" ComponentClass="Vessel" ComponentClassURI="http://data.posccaesar.org/rdl/RDS414674">
+      <GenericAttributes Set="DexpiAttributes" Number="1">
+        <GenericAttribute Name="SymbolRegistrationNumberAssignmentClass" AttributeURI="http://sandbox.dexpi.org/rdl/SymbolRegistrationNumberAssignmentClass" Format="string" Value="X01"/>
+      </GenericAttributes>
+    </Equipment>
+  </ShapeCatalogue>
 </PlantModel>

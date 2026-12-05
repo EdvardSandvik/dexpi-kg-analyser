@@ -456,6 +456,79 @@
       "withKnownDeviation": 0,
       "withoutKnownDeviation": 0
     },
+    "DEXPI-CONF-034": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-035": {
+      "byFile": {
+        "I06V01-VER.EX01.xml": 2,
+        "I07V01-VER.EX01.xml": 1
+      },
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 3
+      },
+      "enabledByDefault": true,
+      "files": 2,
+      "findings": 3,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 3
+    },
+    "DEXPI-CONF-036": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-037": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-038": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
     "KG-STRUCT-001": {
       "byFile": {},
       "bySeverity": {
@@ -525,22 +598,6 @@
       "kind": "best-practice",
       "withKnownDeviation": 0,
       "withoutKnownDeviation": 0
-    },
-    "KG-STRUCT-006": {
-      "byFile": {
-        "run:": 3
-      },
-      "bySeverity": {
-        "critical": 0,
-        "important": 0,
-        "minor": 3
-      },
-      "enabledByDefault": false,
-      "files": 1,
-      "findings": 3,
-      "kind": "best-practice",
-      "withKnownDeviation": 0,
-      "withoutKnownDeviation": 3
     },
     "KG-STRUCT-007": {
       "byFile": {},
@@ -1274,36 +1331,20 @@
     },
     "NAME-ID-019": {
       "byFile": {
-        "C01V04-VER.EX01.xml": 8,
         "C02V03-VER.EX02.xml": 3,
-        "C03V04-VER.EX02.xml": 1,
-        "I01V01-VER.EX01.xml": 2,
-        "I02V01-VER.EX01.xml": 2,
-        "I03V01-VER.EX01.xml": 2,
-        "I04V01-VER.EX01.xml": 2,
-        "I05V01-VER.EX01.xml": 5,
-        "I06V01-VER.EX01.xml": 6,
-        "I07V01-VER.EX01.xml": 6,
-        "I08V01-VER.EX01.xml": 8,
-        "I09V01-VER.EX01.xml": 2,
-        "I10V01-VER.EX01.xml": 2,
-        "I11V01-VER.EX01.xml": 2,
-        "I12V01-VER.EX01.xml": 2,
-        "I13V01-VER.EX01.xml": 3,
-        "I14V01-VER.EX01.xml": 3,
-        "I15V01-VER.EX01.xml": 2
+        "I05V01-VER.EX01.xml": 1
       },
       "bySeverity": {
         "critical": 0,
         "important": 0,
-        "minor": 61
+        "minor": 4
       },
       "enabledByDefault": false,
-      "files": 18,
-      "findings": 61,
+      "files": 2,
+      "findings": 4,
       "kind": "heuristic",
       "withKnownDeviation": 0,
-      "withoutKnownDeviation": 61
+      "withoutKnownDeviation": 4
     },
     "NAME-ID-020": {
       "byFile": {},

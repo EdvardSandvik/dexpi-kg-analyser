@@ -6,6 +6,19 @@
       "xpath": "/PlantModel[1]/Equipment[1]/Association[1]/@ItemID",
       "elementId": "Vessel-1",
       "messageContains": "matches no element ID"
+    },
+    {
+      "line": 12,
+      "xpath": "/PlantModel[1]/Equipment[1]/Association[2]/@ItemID",
+      "elementId": "Vessel-1",
+      "evidence": {
+        "attribute": "ItemID",
+        "value": "P-101-N1-DefaultNode",
+        "reason": "targetNotModelled",
+        "targetElement": "Node",
+        "targetKind": "connectionPoint"
+      },
+      "messageContains": "a connection point of an item, not a DEXPI object"
     }
   ]
 }

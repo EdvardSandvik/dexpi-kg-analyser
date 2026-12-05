@@ -1,0 +1,25 @@
+{
+  "ruleId": "DEXPI-CONF-034",
+  "findings": [
+    {
+      "line": 8,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[1]",
+      "evidence": {
+        "segment": "PNSeg-1",
+        "itemCount": 3,
+        "connectedToLinks": 2
+      },
+      "messageContains": "holds 3 piping items but has no CenterLine and no Connection end"
+    },
+    {
+      "line": 31,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[2]",
+      "evidence": {
+        "segment": "PNSeg-2",
+        "itemCount": 1,
+        "connectedToLinks": 0
+      },
+      "messageContains": "holds 1 piping item but has no CenterLine and no Connection end, so the item is not placed in any pipe"
+    }
+  ]
+}

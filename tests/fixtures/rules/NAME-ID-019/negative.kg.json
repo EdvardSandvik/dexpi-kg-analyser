@@ -1,5 +1,5 @@
 {
-  "comment": "valid instrument numbers; the equipment tag name is out of scope",
+  "comment": "valid whole tags: numbers that carry their letters, F + IC + 032, P + I + 4712.01 (a dotted number, spec14 9.23.11), T + IC + TIC-103 (the number already starts with the letter code); the instrumentation loop number and the equipment tag name are out of the default scope",
   "sourceFile": "NAME-ID-019/negative.kg.json",
   "dexpiVersion": "1.4",
   "nodes": [
@@ -8,7 +8,7 @@
       "label": "ProcessInstrumentationFunction",
       "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]",
       "line": 6,
-      "elementId": "F-1",
+      "elementId": "E-1",
       "properties": {
         "processInstrumentationFunctionNumber": "FT 101A"
       }
@@ -18,7 +18,7 @@
       "label": "ProcessInstrumentationFunction",
       "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[2]",
       "line": 7,
-      "elementId": "F-2",
+      "elementId": "E-2",
       "properties": {
         "processInstrumentationFunctionNumber": "10-PAH-5A"
       }
@@ -31,6 +31,52 @@
       "elementId": "E-3",
       "properties": {
         "tagName": "not a tag at all"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n4",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[4]",
+      "line": 9,
+      "elementId": "E-4",
+      "properties": {
+        "processInstrumentationFunctionCategory": "F",
+        "processInstrumentationFunctions": "IC",
+        "processInstrumentationFunctionNumber": "032"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n5",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[5]",
+      "line": 10,
+      "elementId": "E-5",
+      "properties": {
+        "processInstrumentationFunctionCategory": "P",
+        "processInstrumentationFunctions": "I",
+        "processInstrumentationFunctionNumber": "4712.01"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n6",
+      "label": "InstrumentationLoopFunction",
+      "xpath": "/PlantModel[1]/InstrumentationLoopFunction[6]",
+      "line": 11,
+      "elementId": "E-6",
+      "properties": {
+        "instrumentationLoopFunctionNumber": "4712"
+      }
+    },
+    {
+      "iri": "https://w3id.org/dexpi-kg/id/n7",
+      "label": "ProcessInstrumentationFunction",
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[7]",
+      "line": 12,
+      "elementId": "E-7",
+      "properties": {
+        "processInstrumentationFunctionCategory": "T",
+        "processInstrumentationFunctions": "IC",
+        "processInstrumentationFunctionNumber": "TIC-103"
       }
     }
   ]

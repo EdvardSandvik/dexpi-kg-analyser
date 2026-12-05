@@ -177,12 +177,14 @@ def test_cq13_unused_schema_terms() -> None:
         "PipeOffPageConnector",
         "PropertyBreak",
         "SignalNode",
+        "ActuatingElectricalFunction",
         "PipeOffPageConnectorReference",
         "SignalOffPageConnectorReference",
     )
     assert "ConnectionNode" not in classes  # abstract, used through PipingNode
     assert "HAS_CHAMBER" in relationships
-    assert len(relationships) == 8
+    assert "HAS_ACTUATING_ELECTRICAL_LOCATION" in relationships  # schema 0.3.0
+    assert len(relationships) == 10
 
 
 def test_cq14_lacking_provenance() -> None:

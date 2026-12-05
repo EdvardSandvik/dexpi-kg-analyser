@@ -1,0 +1,479 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dexpi-drawing" viewBox="0 0 420 297" width="420" height="297" data-scale="1">
+<rect class="sheet" x="0" y="0" width="420" height="297" fill="#ffffff"/>
+<g class="content" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Calibri, Carlito, &#39;Liberation Sans&#39;, Arial, sans-serif">
+<text class="primitive label" data-owner="ActuatingSystem-1" data-annotation="ActuatingSystemNumberLabel-1" x="319.5" y="99.5" transform="rotate(-90 319.5 98)" font-size="3" fill="#000000" text-anchor="middle">PV4712.02</text>
+<g class="symbol" data-owner="ControlledActuator-1" data-symbol="CONTROLLED_ACTUATOR_SHAPE" transform="matrix(0.45 0 0 -0.45 323.5 98)"><circle cx="13.5" cy="0" r="4.5" stroke="#808000" stroke-width="0.555556"/><polyline points="9,0 0,0" stroke="#808000" stroke-width="0.555556"/></g>
+<text class="primitive label" data-owner="ControlledActuator-1" data-annotation="FailActionLabel-1" x="327" y="101" transform="rotate(-90 327 99.5)" font-size="3" fill="#000000" text-anchor="middle">F.C.</text>
+<g class="symbol" data-owner="ControlledActuator-2" data-symbol="CONTROLLED_ACTUATOR_SHAPE" transform="matrix(-0.45 0 0 0.45 160 119)"><circle cx="13.5" cy="0" r="4.5" stroke="#808000" stroke-width="0.555556"/><polyline points="9,0 0,0" stroke="#808000" stroke-width="0.555556"/></g>
+<text class="primitive label" data-owner="ControlledActuator-2" data-annotation="FailActionLabel-2" x="157.5" y="122.5" transform="rotate(-90 157.5 121)" font-size="3" fill="#000000" text-anchor="middle">F.C.</text>
+<text class="primitive label" data-owner="ActuatingSystem-3" data-annotation="ActuatingSystemNumberLabel-2" x="340.5" y="117" font-size="3" fill="#000000" text-anchor="middle">TV4750.03</text>
+<g class="symbol" data-owner="ControlledActuator-3" data-symbol="CONTROLLED_ACTUATOR_SHAPE" transform="matrix(0 -0.45 -0.45 0 340.5 113)"><circle cx="13.5" cy="0" r="4.5" stroke="#808000" stroke-width="0.555556"/><polyline points="9,0 0,0" stroke="#808000" stroke-width="0.555556"/></g>
+<text class="primitive label" data-owner="ControlledActuator-3" data-annotation="FailActionLabel-3" x="337.5" y="111" font-size="3" fill="#000000" text-anchor="middle">F.O.</text>
+<text class="primitive label" data-owner="PipingNetworkSystem-1" data-annotation="PipingNetworkSystemLabel-1" x="56.375" y="152.5" font-size="3" fill="#000000" text-anchor="middle">MNb 47121 75HB13 80</text>
+<g class="symbol" data-owner="FlowInPipeOffPageConnector-1" data-symbol="ARROW_FOR_INLET_OF_ESSENTIAL_SUBSTANCES_SHAPE" transform="matrix(0.7 0 0 -0.7 38 154)"><polyline points="-10,-2.5 -10,2.5 -5,2.5 -5,5 0,0 -5,-5 -5,-2.5 -10,-2.5" stroke="#000000" stroke-width="0.285714"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-1" points="38,154 74.75,154" stroke="#808000" stroke-width="0.5"/>
+<text class="primitive label" data-owner="PipingNetworkSystem-2" data-annotation="PipingNetworkSystemLabel-2" x="112.625" y="152.5" font-size="3" fill="#000000" text-anchor="middle">MNb 47122 75HB13 80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-2" points="93.25,154 132,154" stroke="#808000" stroke-width="0.5"/>
+<text class="primitive label" data-owner="PipingNetworkSystem-3" data-annotation="PipingNetworkSystemLabel-3" x="157" y="92.320498" transform="rotate(-90 157 90.820498)" font-size="3" fill="#000000" text-anchor="middle">MNb 47123 75HB13 80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-3" points="148,133 160,133 160,121" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="GlobeValve-2" data-symbol="GLOBE_VALVE_SHAPE" transform="matrix(0 -0.4 -0.4 0 160 119)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="1.25" stroke="#808000" stroke-width="0.625" fill="#808000"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-3" points="160,117 160,61 181,61 181,72.640996" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="PipingNetworkSegment-3" data-annotation="PipeFlowArrow-1" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="matrix(0 0.7 0.7 0 181 65.640996)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.714286"/></g>
+<text class="primitive label" data-owner="PipingNetworkSystem-4" data-annotation="PipingNetworkSystemLabel-4" x="190" y="149.75" transform="rotate(-90 190 148.25)" font-size="3" fill="#000000" text-anchor="middle">MNc 47124 75HB13 80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-4" points="194,128.5 194,135" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="ButterflyValve-1" data-symbol="BUTTERFLY_VALVE_SHAPE" transform="matrix(0 -0.4 -0.4 0 194 137)"><polyline points="-5,2.5 5,-2.5 -5,-2.5 -5,2.5 5,2.5 5,-2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="1.25" stroke="#808000" stroke-width="0.625" fill="#808000"/></g>
+<text class="primitive label" data-owner="ButterflyValve-1" data-annotation="ValveLabel-1" x="198" y="137.5" transform="rotate(-90 198 136)" font-size="3" fill="#000000" text-anchor="middle">66KL21-80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-4" points="194,139 194,154 201,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="SwingCheckValve-1" data-symbol="SWING_CHECK_VALVE_SHAPE" transform="matrix(0.4 0 0 -0.4 203 154)"><polyline points="-5,2.5 -5,-2.5 5,-2.5 5,2.5 -5,2.5 5,-2.5" stroke="#808000" stroke-width="0.625"/><circle cx="-5" cy="2.5" r="1.25" stroke="#808000" stroke-width="0.625" fill="#808000"/></g>
+<text class="primitive label" data-owner="SwingCheckValve-1" data-annotation="ValveLabel-2" x="203" y="151.5" font-size="3" fill="#000000" text-anchor="middle">75SA21-80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-5" points="205,154 215,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="PipeReducer-1" data-symbol="REDUCER_GENERAL_SHAPE" transform="matrix(0.4 0 0 -0.4 217 154)"><polyline points="-5,2.5 5,0 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/></g>
+<text class="primitive label" data-owner="PipeReducer-1" data-annotation="ValveLabel-3" x="217" y="151.5" font-size="3" fill="#000000" text-anchor="middle">80/50</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-6" points="219,154 229,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="BallValve-1" data-symbol="BALL_VALVE_SHAPE" transform="matrix(0.4 0 0 -0.4 231 154)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="2.5" stroke="#ffffff" stroke-width="0.625" fill="#ffffff"/><circle cx="0" cy="0" r="2.5" stroke="#808000" stroke-width="0.625"/></g>
+<text class="primitive label" data-owner="BallValve-1" data-annotation="ValveLabel-4" x="231" y="151.5" font-size="3" fill="#000000" text-anchor="middle">73KH12-50</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-6" points="233,154 241.75,154" stroke="#808000" stroke-width="0.5"/>
+<text class="primitive label" data-owner="PipingNetworkSystem-5" data-annotation="PipingNetworkSystemLabel-5" x="272.3" y="118.4995" transform="rotate(-90 272.3 116.9995)" font-size="3" fill="#000000" text-anchor="middle">MNc 47125 73HG12 25</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-7" points="269,153.999 269,96" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="SpringLoadedGlobeSafetyValve-1" data-symbol="ANGLE_SAFETY_VALVE_SPRING_LOADED_SHAPE" transform="matrix(-0.4 0 0 -0.4 269 94)"><polyline points="0,0 5,2.5 5,-2.5 0,0 2.5,-5 -2.5,-5 0,0" stroke="#808000" stroke-width="0.625"/><polyline points="3.525,2.5 3.525,-2.5 3.775,-2.5 3.775,2.5 3.525,2.5" stroke="#808000" stroke-width="0.625"/><polyline points="0,0 0,2.5 -2.5,3.75 2.5,5.83333 -2.5,7.91666 2.5,10 0,11.25 0,12.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="1.25" stroke="#808000" stroke-width="0.625" fill="#808000"/></g>
+<text class="primitive label" data-owner="SpringLoadedGlobeSafetyValve-1" data-annotation="SafetyValveOrFittingLabel-1" x="274" y="94" font-size="3" fill="#000000" text-anchor="start">SV 104.01</text>
+<text class="primitive label" data-owner="SpringLoadedGlobeSafetyValve-1" data-annotation="SafetyValveOrFittingLabel-1" x="274" y="97" font-size="3" fill="#000000" text-anchor="start">P = 6 barg</text>
+<text class="primitive label" data-owner="SpringLoadedGlobeSafetyValve-1" data-annotation="SafetyValveOrFittingLabel-1" x="274" y="100" font-size="3" fill="#000000" text-anchor="start">DN = 25/50</text>
+<polyline class="primitive label" data-owner="SpringLoadedGlobeSafetyValve-1" data-annotation="SafetyValveOrFittingLabel-1" points="273,90.9 289,90.9 289,101 273,101 273,90.9" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PipingNetworkSegment-8" data-annotation="PipingNetworkSegmentLabel-1" x="236" y="93" font-size="3" fill="#000000" text-anchor="middle">MNc 47125 75HB13 50</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-8" points="267,94 213,94" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="PipingNetworkSegment-8" data-annotation="PipeFlowArrow-2" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_SECONDARY_SEGMENT" transform="matrix(-0.7 0 0 0.7 217 94)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.357143"/></g>
+<g class="symbol" data-owner="PipingNetworkSegment-8" data-annotation="PipeSlopeSymbol-1" data-symbol="SLOPE_SHAPE" transform="matrix(0.35 0 0 -0.35 257 92.8)"><polyline points="-5,-1.25 -5,1.25 5,-1.25 -5,-1.25" stroke="#000000" stroke-width="0.571429"/></g>
+<text class="primitive label" data-owner="PipingNetworkSystem-6" data-annotation="PipingNetworkSystemLabel-6" x="308.251" y="152.5" font-size="3" fill="#000000" text-anchor="middle">MNc 47126 75HB13 50</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-9" points="260.25,154 264.999,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="PipeTee-2" data-symbol="T_TYPE_CONNECTION_SHAPE" transform="matrix(-0.0001 0 0 0.0001 265 154)"><polyline points="0,10 0,0" stroke="#808000" stroke-width="2500"/><polyline points="-10,0 10,0" stroke="#808000" stroke-width="2500"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-10" points="265,154.001 265,158" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="BallValve-2" data-symbol="BALL_VALVE_SHAPE" transform="matrix(0 -0.4 -0.4 0 265 160)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="2.5" stroke="#ffffff" stroke-width="0.625" fill="#ffffff"/><circle cx="0" cy="0" r="2.5" stroke="#808000" stroke-width="0.625"/></g>
+<text class="primitive label" data-owner="BallValve-2" data-annotation="ValveLabel-5" x="268" y="165.5" font-size="3" fill="#000000" text-anchor="middle">73KH12-25</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-11" points="265.001,154 268.999,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="PipeTee-1" data-symbol="T_TYPE_CONNECTION_SHAPE" transform="matrix(0.0001 0 0 -0.0001 269 154)"><polyline points="0,10 0,0" stroke="#808000" stroke-width="2500"/><polyline points="-10,0 10,0" stroke="#808000" stroke-width="2500"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-12" points="269.001,154 280.999,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="PipeTee-3" data-symbol="T_TYPE_CONNECTION_SHAPE" transform="matrix(0.0001 0 0 -0.0001 281 154)"><polyline points="0,10 0,0" stroke="#808000" stroke-width="2500"/><polyline points="-10,0 10,0" stroke="#808000" stroke-width="2500"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-13" points="281,153.999 281,150" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="BallValve-3" data-symbol="BALL_VALVE_SHAPE" transform="matrix(0 -0.4 -0.4 0 281 148)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="2.5" stroke="#ffffff" stroke-width="0.625" fill="#ffffff"/><circle cx="0" cy="0" r="2.5" stroke="#808000" stroke-width="0.625"/></g>
+<text class="primitive label" data-owner="BallValve-3" data-annotation="ValveLabel-6" x="285" y="145.5" transform="rotate(-90 285 144)" font-size="3" fill="#000000" text-anchor="middle">73KH12-25</text>
+<g class="symbol" data-owner="BlindFlange-1" data-symbol="BLIND_COVER_SHAPE" transform="matrix(0 -0.4 -0.4 0 281 145.2)"><polyline points="0,2.5 0,-2.5" stroke="#808000" stroke-width="0.625"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-14" points="281.001,154 287,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="BallValve-4" data-symbol="BALL_VALVE_SHAPE" transform="matrix(0.4 0 0 -0.4 289 154)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="2.5" stroke="#ffffff" stroke-width="0.625" fill="#ffffff"/><circle cx="0" cy="0" r="2.5" stroke="#808000" stroke-width="0.625"/></g>
+<text class="primitive label" data-owner="BallValve-4" data-annotation="ValveLabel-7" x="289" y="159" font-size="3" fill="#000000" text-anchor="middle">73KH12-50</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-14" points="291,154 323.499,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="PipeTee-4" data-symbol="T_TYPE_CONNECTION_SHAPE" transform="matrix(0.0001 0 0 -0.0001 323.5 154)"><polyline points="0,10 0,0" stroke="#808000" stroke-width="2500"/><polyline points="-10,0 10,0" stroke="#808000" stroke-width="2500"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-15" points="323.5,153.999 323.5,137.5" stroke="#808000" stroke-width="0.25"/>
+<polyline class="primitive" data-owner="PipingNetworkSegment-16" points="323.501,154 364.999,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="PipeTee-5" data-symbol="T_TYPE_CONNECTION_SHAPE" transform="matrix(0.0001 0 0 -0.0001 365 154)"><polyline points="0,10 0,0" stroke="#808000" stroke-width="2500"/><polyline points="-10,0 10,0" stroke="#808000" stroke-width="2500"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-17" points="365,153.999 365,150" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="BallValve-5" data-symbol="BALL_VALVE_SHAPE" transform="matrix(0 -0.4 -0.4 0 365 148)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="2.5" stroke="#ffffff" stroke-width="0.625" fill="#ffffff"/><circle cx="0" cy="0" r="2.5" stroke="#808000" stroke-width="0.625"/></g>
+<text class="primitive label" data-owner="BallValve-5" data-annotation="ValveLabel-8" x="369" y="146.5" transform="rotate(-90 369 145)" font-size="3" fill="#000000" text-anchor="middle">73KH12-25</text>
+<g class="symbol" data-owner="BlindFlange-2" data-symbol="BLIND_COVER_SHAPE" transform="matrix(0 -0.4 -0.4 0 365 145.2)"><polyline points="0,2.5 0,-2.5" stroke="#808000" stroke-width="0.625"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-18" points="365.001,154 378,154" stroke="#808000" stroke-width="0.5"/>
+<g class="symbol" data-owner="FlowOutPipeOffPageConnector-1" data-symbol="ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE" transform="matrix(0.7 0 0 -0.7 378 154)"><polyline points="0,-2.5 0,2.5 5,2.5 5,5 10,0 5,-5 5,-2.5 0,-2.5" stroke="#000000" stroke-width="0.285714"/></g>
+<g class="symbol" data-owner="PipingNetworkSegment-18" data-annotation="PipeFlowArrow-3" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT" transform="matrix(0.7 0 0 -0.7 375 154)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.714286"/></g>
+<text class="primitive label" data-owner="PipingNetworkSystem-7" data-annotation="PipingNetworkSystemLabel-7" x="239.25" y="82.25" font-size="3" fill="#000000" text-anchor="middle">MNc 47127 75HB13 50 Q 80</text>
+<text class="primitive label" data-owner="PipingNetworkSegment-19" data-annotation="InsulationLabel-1" x="311.8" y="87" font-size="3" fill="#000000" text-anchor="middle">Q80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-19" points="323.5,122.5 323.5,100" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="GlobeValve-1" data-symbol="GLOBE_VALVE_SHAPE" transform="matrix(0 -0.4 -0.4 0 323.5 98)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="1.25" stroke="#808000" stroke-width="0.625" fill="#808000"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-19" points="323.5,96 323.5,83 213,83" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="PipingNetworkSegment-19" data-annotation="PipeFlowArrow-4" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_SECONDARY_SEGMENT" transform="matrix(-0.7 0 0 0.7 217 83)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.357143"/></g>
+<g class="symbol" data-owner="PipingNetworkSegment-19" data-annotation="InsulationSymbol-1" data-symbol="PIPING_INSULATED_SHAPE" transform="matrix(-0.28 0 0 0.28 311.8 83)"><polyline points="-15,2.5 15,2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="-15,-2.5 15,-2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="-15,0 -12.5,2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="-12.5,-2.5 -7.5,2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="-7.5,-2.5 -2.5,2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="-2.5,-2.5 2.5,2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="2.5,-2.5 7.5,2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="7.5,-2.5 12.5,2.5" stroke="#000000" stroke-width="0.714286"/><polyline points="12.5,-2.5 15,0" stroke="#000000" stroke-width="0.714286"/></g>
+<text class="primitive label" data-owner="PipingNetworkSystem-8" data-annotation="PipingNetworkSystemLabel-8" x="117.5" y="184.5" transform="rotate(-90 117.5 183)" font-size="3" fill="#000000" text-anchor="middle">WKa 47130 75HB13 50</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-20" points="120,202 120,133 132,133" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="PipingNetworkSegment-20" data-annotation="PipeFlowArrow-5" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_SECONDARY_SEGMENT" transform="matrix(0 -0.7 -0.7 0 120 161)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.357143"/></g>
+<text class="primitive label" data-owner="PipingNetworkSystem-9" data-annotation="PipingNetworkSystemLabel-9" x="150.5" y="184.5" transform="rotate(-90 150.5 183)" font-size="3" fill="#000000" text-anchor="middle">WKb 47131 75HB13 50</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-21" points="148,154 153,154 153,202" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="PipingNetworkSegment-21" data-annotation="PipeFlowArrow-6" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_SECONDARY_SEGMENT" transform="matrix(0 0.7 0.7 0 153 162.75)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.357143"/></g>
+<text class="primitive label" data-owner="PipingNetworkSystem-10" data-annotation="PipingNetworkSystemLabel-10" x="342.1" y="185" transform="rotate(-90 342.1 183.5)" font-size="3" fill="#000000" text-anchor="middle">QSa 47140 75HB13 50 Q 80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-22" points="344.5,202 344.5,137.5" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="PipingNetworkSegment-22" data-annotation="PipeFlowArrow-7" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_SECONDARY_SEGMENT" transform="matrix(0 -0.7 -0.7 0 344.5 161)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.357143"/></g>
+<text class="primitive label" data-owner="PipingNetworkSystem-11" data-annotation="PipingNetworkSystemLabel-11" x="350.7" y="184.9" transform="rotate(-90 350.7 183.4)" font-size="3" fill="#000000" text-anchor="middle">QSb 47141 75HB13 50 Q 80</text>
+<polyline class="primitive" data-owner="PipingNetworkSegment-23" points="328,122.5 328,113 338.5,113" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="GlobeValve-3" data-symbol="GLOBE_VALVE_SHAPE" transform="matrix(0.4 0 0 -0.4 340.5 113)"><polyline points="-5,2.5 5,-2.5 5,2.5 -5,-2.5 -5,2.5" stroke="#808000" stroke-width="0.625"/><circle cx="0" cy="0" r="1.25" stroke="#808000" stroke-width="0.625" fill="#808000"/></g>
+<polyline class="primitive" data-owner="PipingNetworkSegment-23" points="342.5,113 353,113 353,202" stroke="#808000" stroke-width="0.25"/>
+<g class="symbol" data-owner="PipingNetworkSegment-23" data-annotation="PipeFlowArrow-8" data-symbol="DIRECTION_OF_FLOW_SHAPE_FOR_SECONDARY_SEGMENT" transform="matrix(0 0.7 0.7 0 353 162.75)"><polyline points="-2.5,2.5 0,0 -2.5,-2.5" stroke="#808000" stroke-width="0.357143"/></g>
+<g class="symbol" data-owner="ProcessInstrumentationFunction-1" data-symbol="INSTRUMENTATION_BUBBLE_SHAPE_FIELD" transform="matrix(1 0 0 -1 281 132)"><polyline points="-3,3.75 3,3.75" stroke="#008000" stroke-width="0.2"/><path d="M -3 3.75 A 3.75 3.75 0 0 1 -3 -3.75" stroke="#008000" stroke-width="0.2"/><polyline points="-3,-3.75 3,-3.75" stroke="#008000" stroke-width="0.2"/><path d="M 3 -3.75 A 3.75 3.75 0 0 1 3 3.75" stroke="#008000" stroke-width="0.2"/></g>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-1" data-annotation="ProcessInstrumentationFunctionLabel-1" x="281" y="131.25" font-size="3" fill="#000000" text-anchor="middle">PI</text>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-1" data-annotation="ProcessInstrumentationFunctionLabel-1" x="281" y="134.7" font-size="3" fill="#000000" text-anchor="middle">4712.01</text>
+<polyline class="primitive" data-owner="MeasuringLineFunction-1" points="281,145.2 281,135.75" stroke="#008000" stroke-width="0.2"/>
+<g class="symbol" data-owner="ProcessInstrumentationFunction-2" data-symbol="INSTRUMENTATION_BUBBLE_SHAPE_CENTRAL" transform="matrix(1 0 0 -1 365 132)"><polyline points="-3,3.75 3,3.75" stroke="#008000" stroke-width="0.2"/><path d="M -3 3.75 A 3.75 3.75 0 0 1 -3 -3.75" stroke="#008000" stroke-width="0.2"/><polyline points="-3,-3.75 3,-3.75" stroke="#008000" stroke-width="0.2"/><path d="M 3 -3.75 A 3.75 3.75 0 0 1 3 3.75" stroke="#008000" stroke-width="0.2"/><polyline points="-6.75,0 6.75,0" stroke="#008000" stroke-width="0.2"/></g>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-2" data-annotation="ProcessInstrumentationFunctionLabel-2" x="365" y="131.25" font-size="3" fill="#000000" text-anchor="middle">PICSA</text>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-2" data-annotation="ProcessInstrumentationFunctionLabel-2" x="365" y="134.7" font-size="3" fill="#000000" text-anchor="middle">4712.02</text>
+<polyline class="primitive" data-owner="MeasuringLineFunction-2" points="365,145.2 365,135.75" stroke="#008000" stroke-width="0.2"/>
+<polyline class="primitive" data-owner="SignalConveyingFunction-1" points="365,128.25 365,98 331.6,98" stroke="#0000ff" stroke-width="0.2" stroke-dasharray="1 1.4"/>
+<g class="symbol" data-owner="ProcessInstrumentationFunction-3" data-symbol="INSTRUMENTATION_BUBBLE_SHAPE_CENTRAL" transform="matrix(1 0 0 -1 137 119)"><polyline points="-3,3.75 3,3.75" stroke="#008000" stroke-width="0.2"/><path d="M -3 3.75 A 3.75 3.75 0 0 1 -3 -3.75" stroke="#008000" stroke-width="0.2"/><polyline points="-3,-3.75 3,-3.75" stroke="#008000" stroke-width="0.2"/><path d="M 3 -3.75 A 3.75 3.75 0 0 1 3 3.75" stroke="#008000" stroke-width="0.2"/><polyline points="-6.75,0 6.75,0" stroke="#008000" stroke-width="0.2"/></g>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-3" data-annotation="ProcessInstrumentationFunctionLabel-3" x="137" y="118.25" font-size="3" fill="#000000" text-anchor="middle">HS</text>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-3" data-annotation="ProcessInstrumentationFunctionLabel-3" x="137" y="121.7" font-size="3" fill="#000000" text-anchor="middle">4750.01</text>
+<polyline class="primitive" data-owner="SignalConveyingFunction-2" points="143.75,119 151.9,119" stroke="#0000ff" stroke-width="0.2" stroke-dasharray="1 1.4"/>
+<g class="symbol" data-owner="ProcessInstrumentationFunction-4" data-symbol="INSTRUMENTATION_BUBBLE_SHAPE_CENTRAL" transform="matrix(1 0 0 -1 204 61)"><polyline points="-3,3.75 3,3.75" stroke="#008000" stroke-width="0.2"/><path d="M -3 3.75 A 3.75 3.75 0 0 1 -3 -3.75" stroke="#008000" stroke-width="0.2"/><polyline points="-3,-3.75 3,-3.75" stroke="#008000" stroke-width="0.2"/><path d="M 3 -3.75 A 3.75 3.75 0 0 1 3 3.75" stroke="#008000" stroke-width="0.2"/><polyline points="-6.75,0 6.75,0" stroke="#008000" stroke-width="0.2"/></g>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-4" data-annotation="ProcessInstrumentationFunctionLabel-4" x="204" y="60.25" font-size="3" fill="#000000" text-anchor="middle">TICSA</text>
+<text class="primitive label" data-owner="ProcessInstrumentationFunction-4" data-annotation="ProcessInstrumentationFunctionLabel-4" x="204" y="63.7" font-size="3" fill="#000000" text-anchor="middle">4750.03</text>
+<polyline class="primitive" data-owner="MeasuringLineFunction-3" points="204,71.323817 204,64.75" stroke="#008000" stroke-width="0.2"/>
+<polyline class="primitive" data-owner="SignalConveyingFunction-3" points="210.75,61 340.5,61 340.5,104.9" stroke="#0000ff" stroke-width="0.2" stroke-dasharray="1 1.4"/>
+<g class="symbol" data-owner="PlateHeatExchanger-1" data-symbol="PLATE_TYPE_HEAT_EXCHANGER_SHAPE" transform="matrix(0 -0.85 -0.8 0 140 143.5)"><polyline points="-15,5 15,5 15,-5 -15,-5 -15,5" stroke="#800000" stroke-width="0.363803"/><polyline points="-12.5,5 12.5,-5" stroke="#800000" stroke-width="0.363803"/><polyline points="-12.5,-5 12.5,5" stroke="#800000" stroke-width="0.363803"/><polyline points="-7.5,5 -7.5,-5" stroke="#800000" stroke-width="0.363803"/><polyline points="0,5 0,-5" stroke="#800000" stroke-width="0.363803"/><polyline points="7.5,5 7.5,-5" stroke="#800000" stroke-width="0.363803"/></g>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentTagNameLabel-1" x="140" y="163.985" font-size="4.5" fill="#000000" text-anchor="middle">H1007</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,236.5 96,236.5" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,262.5 6,236.5" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="96,262.5 96,236.5" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="66,262.5 66,236.5" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,239.75 96,239.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="238.95" font-size="2.5" fill="#000000" text-anchor="start">Ident</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="81" y="238.95" font-size="2.5" fill="#000000" text-anchor="middle">H1007</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,243 96,243" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="242.2" font-size="2.5" fill="#000000" text-anchor="start">Design Press. min. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="73.5" y="242.2" font-size="2.5" fill="#000000" text-anchor="middle">-1 barg</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="88.5" y="242.2" font-size="2.5" fill="#000000" text-anchor="middle">-1 barg</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,246.25 96,246.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="245.45" font-size="2.5" fill="#000000" text-anchor="start">Design Press. max. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="73.5" y="245.45" font-size="2.5" fill="#000000" text-anchor="middle">60 barg</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="88.5" y="245.45" font-size="2.5" fill="#000000" text-anchor="middle">30 barg</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,249.5 96,249.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="248.7" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. min. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="73.5" y="248.7" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="88.5" y="248.7" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,252.75 96,252.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="251.95" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. max. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="73.5" y="251.95" font-size="2.5" fill="#000000" text-anchor="middle">100 °C</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="88.5" y="251.95" font-size="2.5" fill="#000000" text-anchor="middle">100 °C</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,256 96,256" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="255.2" font-size="2.5" fill="#000000" text-anchor="start">Design Duty / Design Heat Transfer Area</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="73.5" y="255.2" font-size="2.5" fill="#000000" text-anchor="middle">313 kW</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="88.5" y="255.2" font-size="2.5" fill="#000000" text-anchor="middle">46.8 m²</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,259.25 96,259.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="258.45" font-size="2.5" fill="#000000" text-anchor="start">DesignPlate Height / Plate Width</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="73.5" y="258.45" font-size="2.5" fill="#000000" text-anchor="middle">850 mm</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="88.5" y="258.45" font-size="2.5" fill="#000000" text-anchor="middle">1100 mm</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="6,262.5 96,262.5" stroke="#000000" stroke-width="0.6"/>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="6.8" y="261.7" font-size="2.5" fill="#000000" text-anchor="start">MaterialPlates</text>
+<text class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" x="81" y="261.7" font-size="2.5" fill="#000000" text-anchor="middle">1.4306</text>
+<polyline class="primitive label" data-owner="PlateHeatExchanger-1" data-annotation="EquipmentBarLabel-1" points="81,239.75 81,259.25" stroke="#000000" stroke-width="0.3"/>
+<g class="symbol" data-owner="Nozzle-3" data-symbol="NOZZLE_SHAPE" transform="matrix(-0.8 0 0 0.4 136 154)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-3" data-annotation="NozzleStandardLabel-1" x="133.2" y="152.14" font-size="3" fill="#000000" text-anchor="middle">N1</text>
+<text class="primitive label" data-owner="Nozzle-3" data-annotation="NozzleStandardLabel-1" x="133.2" y="157.84" font-size="3" fill="#000000" text-anchor="middle">80</text>
+<g class="symbol" data-owner="Nozzle-4" data-symbol="NOZZLE_SHAPE" transform="matrix(0.8 0 0 -0.4 144 133)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-4" data-annotation="NozzleStandardLabel-2" x="146.8" y="131.14" font-size="3" fill="#000000" text-anchor="middle">N2</text>
+<text class="primitive label" data-owner="Nozzle-4" data-annotation="NozzleStandardLabel-2" x="146.8" y="136.84" font-size="3" fill="#000000" text-anchor="middle">80</text>
+<g class="symbol" data-owner="Nozzle-13" data-symbol="NOZZLE_SHAPE" transform="matrix(-0.8 0 0 0.4 136 133)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-13" data-annotation="NozzleStandardLabel-3" x="133.2" y="131.14" font-size="3" fill="#000000" text-anchor="middle">N3</text>
+<text class="primitive label" data-owner="Nozzle-13" data-annotation="NozzleStandardLabel-3" x="133.2" y="136.84" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Nozzle-14" data-symbol="NOZZLE_SHAPE" transform="matrix(0.8 0 0 -0.4 144 154)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-14" data-annotation="NozzleStandardLabel-4" x="146.8" y="152.14" font-size="3" fill="#000000" text-anchor="middle">N4</text>
+<text class="primitive label" data-owner="Nozzle-14" data-annotation="NozzleStandardLabel-4" x="146.8" y="157.84" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="TubularHeatExchanger-1" data-symbol="FLOATING_HEAD_TUBE_BUNDLE_HEAT_EXCHANGER_SHAPE" transform="matrix(0.7 0 0 -0.7 334 130)"><polyline points="-17.5,5 17.5,5 17.5,-5 -17.5,-5 -17.5,5" stroke="#800000" stroke-width="0.428571"/><polyline points="-12.5,5 -12.5,-5" stroke="#800000" stroke-width="0.428571"/><polyline points="-17.5,0 -12.5,0" stroke="#800000" stroke-width="0.428571"/><polyline points="-12.5,2.5 10,2.5" stroke="#800000" stroke-width="0.428571"/><polyline points="-12.5,0.833333 10,0.833333" stroke="#800000" stroke-width="0.428571"/><polyline points="-12.5,-0.833333 10,-0.833333" stroke="#800000" stroke-width="0.428571"/><polyline points="-12.5,-2.5 10,-2.5" stroke="#800000" stroke-width="0.428571"/><polyline points="10,3.75 12.5,3.75 12.5,-3.75 10,-3.75 10,3.75" stroke="#800000" stroke-width="0.428571"/></g>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentTagNameLabel-2" x="312" y="131.485" font-size="4.5" fill="#000000" text-anchor="middle">H1008</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,236.5 188,236.5" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,262.5 98,236.5" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="188,262.5 188,236.5" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="158,262.5 158,236.5" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,239.75 188,239.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="238.95" font-size="2.5" fill="#000000" text-anchor="start">Ident</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="173" y="238.95" font-size="2.5" fill="#000000" text-anchor="middle">H1008</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,243 188,243" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="242.2" font-size="2.5" fill="#000000" text-anchor="start">Design Press. min. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="165.5" y="242.2" font-size="2.5" fill="#000000" text-anchor="middle">-1 barg</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="180.5" y="242.2" font-size="2.5" fill="#000000" text-anchor="middle">-1 barg</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,246.25 188,246.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="245.45" font-size="2.5" fill="#000000" text-anchor="start">Design Press. max. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="165.5" y="245.45" font-size="2.5" fill="#000000" text-anchor="middle">60 barg</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="180.5" y="245.45" font-size="2.5" fill="#000000" text-anchor="middle">30 barg</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,249.5 188,249.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="248.7" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. min. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="165.5" y="248.7" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="180.5" y="248.7" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,252.75 188,252.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="251.95" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. max. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="165.5" y="251.95" font-size="2.5" fill="#000000" text-anchor="middle">100 °C</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="180.5" y="251.95" font-size="2.5" fill="#000000" text-anchor="middle">100 °C</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,256 188,256" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="255.2" font-size="2.5" fill="#000000" text-anchor="start">Design Duty / Design Heat Transfer Area</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="165.5" y="255.2" font-size="2.5" fill="#000000" text-anchor="middle">313 kW</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="180.5" y="255.2" font-size="2.5" fill="#000000" text-anchor="middle">46.8 m²</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,259.25 188,259.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="258.45" font-size="2.5" fill="#000000" text-anchor="start">Nominal Diameter / Tube Length</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="165.5" y="258.45" font-size="2.5" fill="#000000" text-anchor="middle">DN 800</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="180.5" y="258.45" font-size="2.5" fill="#000000" text-anchor="middle">2200 mm</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="98,262.5 188,262.5" stroke="#000000" stroke-width="0.6"/>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="98.8" y="261.7" font-size="2.5" fill="#000000" text-anchor="start">MaterialTubes / Material Shell</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="165.5" y="261.7" font-size="2.5" fill="#000000" text-anchor="middle">1.4306</text>
+<text class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" x="180.5" y="261.7" font-size="2.5" fill="#000000" text-anchor="middle">1.4308</text>
+<polyline class="primitive label" data-owner="TubularHeatExchanger-1" data-annotation="EquipmentBarLabel-2" points="173,239.75 173,262.5" stroke="#000000" stroke-width="0.3"/>
+<g class="symbol" data-owner="Nozzle-10" data-symbol="NOZZLE_SHAPE" transform="matrix(0 0.8 0.4 0 323.5 133.5)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-10" data-annotation="NozzleStandardLabel-5" x="327.5" y="136.99" font-size="3" fill="#000000" text-anchor="middle">N1</text>
+<text class="primitive label" data-owner="Nozzle-10" data-annotation="NozzleStandardLabel-5" x="327.5" y="139.99" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Nozzle-11" data-symbol="NOZZLE_SHAPE" transform="matrix(0 -0.8 -0.4 0 323.5 126.5)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-11" data-annotation="NozzleStandardLabel-6" x="319.5" y="121.99" font-size="3" fill="#000000" text-anchor="middle">N2</text>
+<text class="primitive label" data-owner="Nozzle-11" data-annotation="NozzleStandardLabel-6" x="319.5" y="124.99" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Nozzle-16" data-symbol="NOZZLE_SHAPE" transform="matrix(0 -0.8 -0.4 0 328 126.5)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-16" data-annotation="NozzleStandardLabel-7" x="332" y="121.99" font-size="3" fill="#000000" text-anchor="middle">N3</text>
+<text class="primitive label" data-owner="Nozzle-16" data-annotation="NozzleStandardLabel-7" x="332" y="124.99" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Nozzle-15" data-symbol="NOZZLE_SHAPE" transform="matrix(0 0.8 0.4 0 344.5 133.5)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-15" data-annotation="NozzleStandardLabel-8" x="340.5" y="136.99" font-size="3" fill="#000000" text-anchor="middle">N4</text>
+<text class="primitive label" data-owner="Nozzle-15" data-annotation="NozzleStandardLabel-8" x="340.5" y="139.99" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="CentrifugalPump-1" data-symbol="CENTRIFUGAL_PUMP_SHAPE" transform="matrix(0.7 0 0 -0.7 84 154)"><circle cx="0" cy="0" r="7.5" stroke="#800000" stroke-width="0.428571"/><polyline points="-7.5,0 7.5,0" stroke="#800000" stroke-width="0.428571"/><polyline points="0,-7.5 7.5,0 0,7.5" stroke="#800000" stroke-width="0.428571"/></g>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentTagNameLabel-3" x="84" y="146.485" font-size="4.5" fill="#000000" text-anchor="middle">P4711</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,265 96,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,291 6,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="96,291 96,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="66,291 66,265" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,268.25 96,268.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="267.45" font-size="2.5" fill="#000000" text-anchor="start">Ident</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="81" y="267.45" font-size="2.5" fill="#000000" text-anchor="middle">P4711</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,271.5 96,271.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="270.7" font-size="2.5" fill="#000000" text-anchor="start">Design Press. Casing min.</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="81" y="270.7" font-size="2.5" fill="#000000" text-anchor="middle">-0.5 barg</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,274.75 96,274.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="273.95" font-size="2.5" fill="#000000" text-anchor="start">Design Press. Casing max.</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="81" y="273.95" font-size="2.5" fill="#000000" text-anchor="middle">60 barg</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,278 96,278" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="277.2" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. Casing min.</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="81" y="277.2" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,281.25 96,281.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="280.45" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. Casing max.</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="81" y="280.45" font-size="2.5" fill="#000000" text-anchor="middle">80 °C</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,284.5 96,284.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="283.7" font-size="2.5" fill="#000000" text-anchor="start">Design Capacity / Design Press. Head</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="73.5" y="283.7" font-size="2.5" fill="#000000" text-anchor="middle">200 m³/h</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="88.5" y="283.7" font-size="2.5" fill="#000000" text-anchor="middle">10 m</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,287.75 96,287.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="286.95" font-size="2.5" fill="#000000" text-anchor="start">Design Speed / Design Power max. Diam. Wheel</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="73.5" y="286.95" font-size="2.5" fill="#000000" text-anchor="middle">600 1/min</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="88.5" y="286.95" font-size="2.5" fill="#000000" text-anchor="middle">60 kW</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="6,291 96,291" stroke="#000000" stroke-width="0.6"/>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="6.8" y="290.2" font-size="2.5" fill="#000000" text-anchor="start">Material Case Press. Side / Material Impeller</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="73.5" y="290.2" font-size="2.5" fill="#000000" text-anchor="middle">1.4306</text>
+<text class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" x="88.5" y="290.2" font-size="2.5" fill="#000000" text-anchor="middle">1.4308</text>
+<polyline class="primitive label" data-owner="CentrifugalPump-1" data-annotation="EquipmentBarLabel-3" points="81,281.25 81,291" stroke="#000000" stroke-width="0.3"/>
+<g class="symbol" data-owner="Nozzle-1" data-symbol="NOZZLE_SHAPE" transform="matrix(-0.8 0 0 0.4 78.75 154)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-1" data-annotation="NozzleStandardLabel-9" x="75.95" y="152.14" font-size="3" fill="#000000" text-anchor="middle">N1</text>
+<text class="primitive label" data-owner="Nozzle-1" data-annotation="NozzleStandardLabel-9" x="75.95" y="157.84" font-size="3" fill="#000000" text-anchor="middle">80</text>
+<g class="symbol" data-owner="Nozzle-2" data-symbol="NOZZLE_SHAPE" transform="matrix(0.8 0 0 -0.4 89.25 154)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-2" data-annotation="NozzleStandardLabel-10" x="92.05" y="152.14" font-size="3" fill="#000000" text-anchor="middle">N2</text>
+<text class="primitive label" data-owner="Nozzle-2" data-annotation="NozzleStandardLabel-10" x="92.05" y="157.84" font-size="3" fill="#000000" text-anchor="middle">80</text>
+<g class="symbol" data-owner="ReciprocatingPump-1" data-symbol="RECIPROCATING_PUMP_SHAPE" transform="matrix(0.7 0 0 -0.7 251 154)"><circle cx="0" cy="0" r="7.5" stroke="#800000" stroke-width="0.428571"/><polyline points="0,7.5 7.5,0" stroke="#800000" stroke-width="0.428571"/><polyline points="0,-7.5 7.5,0" stroke="#800000" stroke-width="0.428571"/><polyline points="-2.5,0 2.5,0" stroke="#800000" stroke-width="0.428571"/><polyline points="2.5,2.5 2.5,-2.5" stroke="#800000" stroke-width="0.428571"/></g>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentTagNameLabel-4" x="251" y="146.485" font-size="4.5" fill="#000000" text-anchor="middle">P4712</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,265 188,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,291 98,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="188,291 188,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="158,291 158,265" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,268.25 188,268.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="267.45" font-size="2.5" fill="#000000" text-anchor="start">Ident</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="173" y="267.45" font-size="2.5" fill="#000000" text-anchor="middle">P4712</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,271.5 188,271.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="270.7" font-size="2.5" fill="#000000" text-anchor="start">Design Press. Casing min.</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="173" y="270.7" font-size="2.5" fill="#000000" text-anchor="middle">-1 barg</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,274.75 188,274.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="273.95" font-size="2.5" fill="#000000" text-anchor="start">Design Press. Casing max.</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="173" y="273.95" font-size="2.5" fill="#000000" text-anchor="middle">60 barg</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,278 188,278" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="277.2" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. Casing min.</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="173" y="277.2" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,281.25 188,281.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="280.45" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. Casing max.</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="173" y="280.45" font-size="2.5" fill="#000000" text-anchor="middle">100 °C</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,284.5 188,284.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="283.7" font-size="2.5" fill="#000000" text-anchor="start">Design Capacity / Design Press. Head</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="165.5" y="283.7" font-size="2.5" fill="#000000" text-anchor="middle">420 m³/h</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="180.5" y="283.7" font-size="2.5" fill="#000000" text-anchor="middle">40 m</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,287.75 188,287.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="286.95" font-size="2.5" fill="#000000" text-anchor="start">Design Speed / Design Power max. Diam. Wheel</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="165.5" y="286.95" font-size="2.5" fill="#000000" text-anchor="middle">1400 1/min</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="180.5" y="286.95" font-size="2.5" fill="#000000" text-anchor="middle">84 kW</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="98,291 188,291" stroke="#000000" stroke-width="0.6"/>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="98.8" y="290.2" font-size="2.5" fill="#000000" text-anchor="start">Material Case Press. Side / Material Impeller</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="165.5" y="290.2" font-size="2.5" fill="#000000" text-anchor="middle">1.4306</text>
+<text class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" x="180.5" y="290.2" font-size="2.5" fill="#000000" text-anchor="middle">1.4305</text>
+<polyline class="primitive label" data-owner="ReciprocatingPump-1" data-annotation="EquipmentBarLabel-4" points="173,281.25 173,291" stroke="#000000" stroke-width="0.3"/>
+<g class="symbol" data-owner="Nozzle-7" data-symbol="NOZZLE_SHAPE" transform="matrix(-0.8 0 0 0.4 245.75 154)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-7" data-annotation="NozzleStandardLabel-11" x="242.95" y="152.14" font-size="3" fill="#000000" text-anchor="middle">N1</text>
+<text class="primitive label" data-owner="Nozzle-7" data-annotation="NozzleStandardLabel-11" x="242.95" y="157.84" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Nozzle-9" data-symbol="NOZZLE_SHAPE" transform="matrix(0.8 0 0 -0.4 256.25 154)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-9" data-annotation="NozzleStandardLabel-12" x="259.05" y="152.14" font-size="3" fill="#000000" text-anchor="middle">N2</text>
+<text class="primitive label" data-owner="Nozzle-9" data-annotation="NozzleStandardLabel-12" x="259.05" y="157.84" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Tank-1" data-symbol="VESSEL_WITH_DISHED_HEADS_SHAPE" transform="matrix(1.5 0 0 -1.7 194 99)"><polyline points="10,-12.5 10,12.5" stroke="#800000" stroke-width="0.187867"/><path d="M 10 12.5 A 21.25 21.25 0 0 1 -10 12.5" stroke="#800000" stroke-width="0.187867"/><polyline points="-10,12.5 -10,-12.5" stroke="#800000" stroke-width="0.187867"/><path d="M -10 -12.5 A 21.25 21.25 0 0 1 10 -12.5" stroke="#800000" stroke-width="0.187867"/></g>
+<polyline class="primitive" data-owner="Tank-1" points="204,75.323817 204,117.323817" stroke="#800000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentTagNameLabel-5" x="194" y="100.485" font-size="4.5" fill="#000000" text-anchor="middle">T4750</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,265 280,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,291 190,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="280,291 280,265" stroke="#000000" stroke-width="0.6"/>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="250,291 250,265" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,268.25 280,268.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="267.45" font-size="2.5" fill="#000000" text-anchor="start">Ident</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="265" y="267.45" font-size="2.5" fill="#000000" text-anchor="middle">T4750</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,271.5 280,271.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="270.7" font-size="2.5" fill="#000000" text-anchor="start">Design Press. min. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="257.5" y="270.7" font-size="2.5" fill="#000000" text-anchor="middle">-0.1 barg</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="272.5" y="270.7" font-size="2.5" fill="#000000" text-anchor="middle">-0.1 barg</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,274.75 280,274.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="273.95" font-size="2.5" fill="#000000" text-anchor="start">Design Press. max. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="257.5" y="273.95" font-size="2.5" fill="#000000" text-anchor="middle">0.1 barg</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="272.5" y="273.95" font-size="2.5" fill="#000000" text-anchor="middle">0.05 barg</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,278 280,278" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="277.2" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. min. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="257.5" y="277.2" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="272.5" y="277.2" font-size="2.5" fill="#000000" text-anchor="middle">-45 °C</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,281.25 280,281.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="280.45" font-size="2.5" fill="#000000" text-anchor="start">Design Temp. max. Chamber 1 / 2</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="257.5" y="280.45" font-size="2.5" fill="#000000" text-anchor="middle">100 °C</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="272.5" y="280.45" font-size="2.5" fill="#000000" text-anchor="middle">100 °C</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,284.5 280,284.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="283.7" font-size="2.5" fill="#000000" text-anchor="start">Nominal Diameter / Overall Height/Length</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="257.5" y="283.7" font-size="2.5" fill="#000000" text-anchor="middle">DN 20000</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="272.5" y="283.7" font-size="2.5" fill="#000000" text-anchor="middle">4 m</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,287.75 280,287.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="286.95" font-size="2.5" fill="#000000" text-anchor="start">Nominal Capacity</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="265" y="286.95" font-size="2.5" fill="#000000" text-anchor="middle">26 m³</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="265,268.25 265,284.5" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="190,291 280,291" stroke="#000000" stroke-width="0.6"/>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="190.8" y="290.2" font-size="2.5" fill="#000000" text-anchor="start">Material Chamber 1 / 2</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="257.5" y="290.2" font-size="2.5" fill="#000000" text-anchor="middle">1.4306</text>
+<text class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" x="272.5" y="290.2" font-size="2.5" fill="#000000" text-anchor="middle">1.4305</text>
+<polyline class="primitive label" data-owner="Tank-1" data-annotation="EquipmentBarLabel-5" points="265,287.75 265,291" stroke="#000000" stroke-width="0.3"/>
+<g class="symbol" data-owner="Nozzle-5" data-symbol="NOZZLE_SHAPE" transform="matrix(0 -0.8 -0.4 0 181 76.640996)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-5" data-annotation="NozzleStandardLabel-13" x="177" y="72.130996" font-size="3" fill="#000000" text-anchor="middle">N1</text>
+<text class="primitive label" data-owner="Nozzle-5" data-annotation="NozzleStandardLabel-13" x="177" y="75.130996" font-size="3" fill="#000000" text-anchor="middle">80</text>
+<g class="symbol" data-owner="Nozzle-6" data-symbol="NOZZLE_SHAPE" transform="matrix(0 0.8 0.4 0 194 124.5)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-6" data-annotation="NozzleStandardLabel-14" x="190" y="127.99" font-size="3" fill="#000000" text-anchor="middle">N2</text>
+<text class="primitive label" data-owner="Nozzle-6" data-annotation="NozzleStandardLabel-14" x="190" y="130.99" font-size="3" fill="#000000" text-anchor="middle">80</text>
+<g class="symbol" data-owner="Nozzle-18" data-symbol="NOZZLE_SHAPE" transform="matrix(-0.8 0 0 0.4 179 111)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-18" data-annotation="NozzleStandardLabel-15" x="176.2" y="109.14" font-size="3" fill="#000000" text-anchor="middle">N3</text>
+<text class="primitive label" data-owner="Nozzle-18" data-annotation="NozzleStandardLabel-15" x="176.2" y="114.84" font-size="3" fill="#000000" text-anchor="middle">80</text>
+<g class="symbol" data-owner="Nozzle-8" data-symbol="NOZZLE_SHAPE" transform="matrix(0.8 0 0 -0.4 209 94)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-8" data-annotation="NozzleStandardLabel-16" x="211.8" y="92.14" font-size="3" fill="#000000" text-anchor="middle">N5</text>
+<text class="primitive label" data-owner="Nozzle-8" data-annotation="NozzleStandardLabel-16" x="211.8" y="97.84" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Nozzle-12" data-symbol="NOZZLE_SHAPE" transform="matrix(0.8 0 0 -0.4 209 83)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-12" data-annotation="NozzleStandardLabel-17" x="211.8" y="81.14" font-size="3" fill="#000000" text-anchor="middle">N6</text>
+<text class="primitive label" data-owner="Nozzle-12" data-annotation="NozzleStandardLabel-17" x="211.8" y="86.84" font-size="3" fill="#000000" text-anchor="middle">50</text>
+<g class="symbol" data-owner="Nozzle-17" data-symbol="NOZZLE_SHAPE" transform="matrix(0 -0.8 -0.4 0 204 75.323817)"><polyline points="5,2.5 5,-2.5" stroke="#800000" stroke-width="0.707107"/><polyline points="5,0 0,0" stroke="#800000" stroke-width="0.707107"/></g>
+<text class="primitive label" data-owner="Nozzle-17" data-annotation="NozzleStandardLabel-18" x="208" y="70.813817" font-size="3" fill="#000000" text-anchor="middle">N7</text>
+<text class="primitive label" data-owner="Nozzle-17" data-annotation="NozzleStandardLabel-18" x="208" y="73.813817" font-size="3" fill="#000000" text-anchor="middle">25</text>
+<g class="symbol" data-owner="Nozzle-19" data-symbol="MANHOLE_SHAPE" transform="matrix(-0.3 0 0 0.7 179 94)"><polyline points="0,5 10,5 10,7.5" stroke="#800000" stroke-width="0.872872"/><polyline points="0,-5 10,-5 10,-7.5" stroke="#800000" stroke-width="0.872872"/><polyline points="13.5,7.5 13.5,-7.5" stroke="#800000" stroke-width="0.872872"/></g>
+<text class="primitive label" data-owner="Nozzle-19" data-annotation="NozzleStandardLabel-19" x="171" y="93.49" font-size="3" fill="#000000" text-anchor="middle">N8</text>
+<text class="primitive label" data-owner="Nozzle-19" data-annotation="NozzleStandardLabel-19" x="171" y="96.49" font-size="3" fill="#000000" text-anchor="middle">800</text>
+<polyline class="primitive" points="1,296 419,296 419,1 1,1 1,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="4,293 416,293 416,4 4,4 4,293" stroke="#000000" stroke-width="0.6"/>
+<text class="primitive" x="21.166667" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">1</text>
+<text class="primitive" x="21.166667" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">1</text>
+<polyline class="primitive" points="38.333333,293 38.333333,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="38.333333,4 38.333333,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="55.5" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">2</text>
+<text class="primitive" x="55.5" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">2</text>
+<polyline class="primitive" points="72.666667,293 72.666667,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="72.666667,4 72.666667,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="89.833333" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">3</text>
+<text class="primitive" x="89.833333" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">3</text>
+<polyline class="primitive" points="107,293 107,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="107,4 107,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="124.166667" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">4</text>
+<text class="primitive" x="124.166667" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">4</text>
+<polyline class="primitive" points="141.333333,293 141.333333,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="141.333333,4 141.333333,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="158.5" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">5</text>
+<text class="primitive" x="158.5" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">5</text>
+<polyline class="primitive" points="175.666667,293 175.666667,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="175.666667,4 175.666667,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="192.833333" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">6</text>
+<text class="primitive" x="192.833333" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">6</text>
+<polyline class="primitive" points="210,293 210,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="210,4 210,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="227.166667" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">7</text>
+<text class="primitive" x="227.166667" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">7</text>
+<polyline class="primitive" points="244.333333,293 244.333333,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="244.333333,4 244.333333,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="261.5" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">8</text>
+<text class="primitive" x="261.5" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">8</text>
+<polyline class="primitive" points="278.666667,293 278.666667,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="278.666667,4 278.666667,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="295.833333" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">9</text>
+<text class="primitive" x="295.833333" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">9</text>
+<polyline class="primitive" points="313,293 313,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="313,4 313,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="330.166667" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">10</text>
+<text class="primitive" x="330.166667" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">10</text>
+<polyline class="primitive" points="347.333333,293 347.333333,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="347.333333,4 347.333333,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="364.5" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">11</text>
+<text class="primitive" x="364.5" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">11</text>
+<polyline class="primitive" points="381.666667,293 381.666667,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="381.666667,4 381.666667,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="398.833333" y="3.3655" font-size="2.85" fill="#000000" text-anchor="middle">12</text>
+<text class="primitive" x="398.833333" y="295.5155" font-size="2.85" fill="#000000" text-anchor="middle">12</text>
+<polyline class="primitive" points="208.5,296 210,293 211.5,296" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="208.5,1 210,4 211.5,1" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="275.878" font-size="2.85" fill="#000000" text-anchor="middle">H</text>
+<text class="primitive" x="417.575" y="275.878" font-size="2.85" fill="#000000" text-anchor="middle">H</text>
+<polyline class="primitive" points="1,256.875 4,256.875" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="416,256.875 419,256.875" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="239.753" font-size="2.85" fill="#000000" text-anchor="middle">G</text>
+<text class="primitive" x="417.575" y="239.753" font-size="2.85" fill="#000000" text-anchor="middle">G</text>
+<polyline class="primitive" points="1,220.75 4,220.75" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="416,220.75 419,220.75" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="203.628" font-size="2.85" fill="#000000" text-anchor="middle">F</text>
+<text class="primitive" x="417.575" y="203.628" font-size="2.85" fill="#000000" text-anchor="middle">F</text>
+<polyline class="primitive" points="1,184.625 4,184.625" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="416,184.625 419,184.625" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="167.503" font-size="2.85" fill="#000000" text-anchor="middle">E</text>
+<text class="primitive" x="417.575" y="167.503" font-size="2.85" fill="#000000" text-anchor="middle">E</text>
+<polyline class="primitive" points="1,148.5 4,148.5" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="416,148.5 419,148.5" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="131.378" font-size="2.85" fill="#000000" text-anchor="middle">D</text>
+<text class="primitive" x="417.575" y="131.378" font-size="2.85" fill="#000000" text-anchor="middle">D</text>
+<polyline class="primitive" points="1,112.375 4,112.375" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="416,112.375 419,112.375" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="95.253" font-size="2.85" fill="#000000" text-anchor="middle">C</text>
+<text class="primitive" x="417.575" y="95.253" font-size="2.85" fill="#000000" text-anchor="middle">C</text>
+<polyline class="primitive" points="1,76.25 4,76.25" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="416,76.25 419,76.25" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="59.128" font-size="2.85" fill="#000000" text-anchor="middle">B</text>
+<text class="primitive" x="417.575" y="59.128" font-size="2.85" fill="#000000" text-anchor="middle">B</text>
+<polyline class="primitive" points="1,40.125 4,40.125" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="416,40.125 419,40.125" stroke="#000000" stroke-width="0.3"/>
+<text class="primitive" x="2.425" y="23.003" font-size="2.85" fill="#000000" text-anchor="middle">A</text>
+<text class="primitive" x="417.575" y="23.003" font-size="2.85" fill="#000000" text-anchor="middle">A</text>
+<polyline class="primitive" points="1,150 4,148.5 1,147" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive" points="419,150 416,148.5 419,147" stroke="#000000" stroke-width="0.3"/>
+<polyline class="primitive label" data-annotation="Label-1" points="296,293 296,263 416,263 416,293 296,293" stroke="#000000" stroke-width="0.58"/>
+<polyline class="primitive label" data-annotation="Label-1" points="296,293 296,288 314,288 314,293 296,293" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="297.2" y="291.25" font-size="2.5" fill="#000000" text-anchor="start">APPROVED BY</text>
+<polyline class="primitive label" data-annotation="Label-1" points="314,293 314,288 344,288 344,293 314,293" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="315.2" y="291.25" font-size="2.5" fill="#000000" text-anchor="start">A. P. Prover</text>
+<polyline class="primitive label" data-annotation="Label-1" points="344,293 344,288 358.4,288 358.4,293 344,293" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="345.2" y="291.25" font-size="2.5" fill="#000000" text-anchor="start">2016-04-01</text>
+<polyline class="primitive label" data-annotation="Label-1" points="358.4,293 358.4,288 380,288 380,293 358.4,293" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="359.6" y="291.25" font-size="2.5" fill="#000000" text-anchor="start">DRAWING NO</text>
+<polyline class="primitive label" data-annotation="Label-1" points="380,293 380,288 416,288 416,293 380,293" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="381.2" y="291.25" font-size="2.5" fill="#000000" text-anchor="start">123/A93</text>
+<polyline class="primitive label" data-annotation="Label-1" points="296,288 296,283 314,283 314,288 296,288" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="297.2" y="286.25" font-size="2.5" fill="#000000" text-anchor="start">CHECKED BY</text>
+<polyline class="primitive label" data-annotation="Label-1" points="314,288 314,283 344,283 344,288 314,288" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="315.2" y="286.25" font-size="2.5" fill="#000000" text-anchor="start">C. Hecker</text>
+<polyline class="primitive label" data-annotation="Label-1" points="344,288 344,283 358.4,283 358.4,288 344,288" stroke="#000000" stroke-width="0.28"/>
+<polyline class="primitive label" data-annotation="Label-1" points="358.4,288 358.4,283 380,283 380,288 358.4,288" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="359.6" y="286.25" font-size="2.5" fill="#000000" text-anchor="start">PROJECT</text>
+<polyline class="primitive label" data-annotation="Label-1" points="380,288 380,283 416,283 416,288 380,288" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="381.2" y="286.25" font-size="2.5" fill="#000000" text-anchor="start">P3.1415</text>
+<polyline class="primitive label" data-annotation="Label-1" points="296,283 296,278 314,278 314,283 296,283" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="297.2" y="281.25" font-size="2.5" fill="#000000" text-anchor="start">CREATED BY</text>
+<polyline class="primitive label" data-annotation="Label-1" points="314,283 314,278 344,278 344,283 314,283" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="315.2" y="281.25" font-size="2.5" fill="#000000" text-anchor="start">A. Creator</text>
+<polyline class="primitive label" data-annotation="Label-1" points="344,283 344,278 358.4,278 358.4,283 344,283" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="345.2" y="281.25" font-size="2.5" fill="#000000" text-anchor="start">2016-04-01</text>
+<polyline class="primitive label" data-annotation="Label-1" points="314,278 314,273 344,273 344,278 314,278" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="315.2" y="276.25" font-size="2.5" fill="#000000" text-anchor="start">NAME</text>
+<polyline class="primitive label" data-annotation="Label-1" points="344,278 344,273 358.4,273 358.4,278 344,278" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="345.2" y="276.25" font-size="2.5" fill="#000000" text-anchor="start">DATE</text>
+<polyline class="primitive label" data-annotation="Label-1" points="358.4,283 358.4,273 416,273 416,283 358.4,283" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="359.6" y="279.2" font-size="4" fill="#000000" text-anchor="start">DEXPI example PID</text>
+<polyline class="primitive label" data-annotation="Label-1" points="358.4,273 358.4,268 380,268 380,273 358.4,273" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="359.6" y="271.25" font-size="2.5" fill="#000000" text-anchor="start">PLANT SECTION</text>
+<polyline class="primitive label" data-annotation="Label-1" points="380,273 380,268 416,268 416,273 380,273" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="381.2" y="271.25" font-size="2.5" fill="#000000" text-anchor="start">Utilities</text>
+<polyline class="primitive label" data-annotation="Label-1" points="296,273 296,263 358.4,263 358.4,273 296,273" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="297.2" y="269.2" font-size="4" fill="#000000" text-anchor="start">Oil &amp; Gas, Inc.</text>
+<polyline class="primitive label" data-annotation="Label-1" points="358.4,268 358.4,263 380,263 380,268 358.4,268" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="359.6" y="266.25" font-size="2.5" fill="#000000" text-anchor="start">SITE</text>
+<polyline class="primitive label" data-annotation="Label-1" points="380,268 380,263 416,263 416,268 380,268" stroke="#000000" stroke-width="0.28"/>
+<text class="primitive label" data-annotation="Label-1" x="381.2" y="266.25" font-size="2.5" fill="#000000" text-anchor="start">Dexpi City</text>
+</g>
+</svg>

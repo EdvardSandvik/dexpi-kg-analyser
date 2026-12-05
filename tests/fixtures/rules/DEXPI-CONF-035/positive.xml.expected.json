@@ -1,0 +1,15 @@
+{
+  "ruleId": "DEXPI-CONF-035",
+  "findings": [
+    {
+      "line": 8,
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[1]",
+      "messageContains": "has no logical end association."
+    },
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/ProcessInstrumentationFunction[1]/InformationFlow[2]",
+      "messageContains": "has no logical start and no logical end association; its drawn Connection does not count as an end."
+    }
+  ]
+}

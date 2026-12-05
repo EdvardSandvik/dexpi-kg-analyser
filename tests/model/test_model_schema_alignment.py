@@ -15,7 +15,12 @@ from conftest import build_model
 from dexpi_kg.model import ENTITY_TYPES, composition_relationship, schema_class_name
 from dexpi_kg.model.entities import FlowRole
 from dexpi_kg.model.provenance import PROVENANCE_PROPERTY_FIELDS, DexpiVersion, FileFormat
-from dexpi_kg.model.references import ReferenceAttribute, ReferenceForm, UnresolvedReason
+from dexpi_kg.model.references import (
+    ReferenceAttribute,
+    ReferenceForm,
+    TargetKind,
+    UnresolvedReason,
+)
 from dexpi_kg.schema import load_schema
 
 # Schema property -> model field where the mechanical snake-case rule does not apply.
@@ -61,6 +66,7 @@ def test_value_sets_equal_schema_enumerations() -> None:
         "referenceAttribute": ReferenceAttribute,
         "referenceForm": ReferenceForm,
         "unresolvedReason": UnresolvedReason,
+        "targetKind": TargetKind,
         "flowRole": FlowRole,
     }
     for name, literal in pairs.items():

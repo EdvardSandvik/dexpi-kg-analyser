@@ -13,6 +13,8 @@ from typing import Any
 import pytest
 import yaml
 
+from dexpi_kg.spec.tables import canonical_rdl_address, same_rdl_address
+
 SPEC_DIR = Path(__file__).resolve().parent.parent / "src" / "dexpi_kg" / "spec"
 VERSIONS = ["1_3", "1_4"]
 URI_RE = re.compile(r"^https?://[^ ]+$")
@@ -130,3 +132,48 @@ def test_the_reader_and_the_rules_share_one_parse_of_the_tables(version: str) ->
     data = load_spec_data(version)
     assert load_spec_tables(version).classes is data["classes"]
     assert class_tables(version).classes is data["classes"]
+
+
+# --- The reference data library host forms ---------------
+
+DATA_HOST_ADDRESS = "http://data.posccaesar.org/rdl/RDS414674"
+
+
+@pytest.mark.parametrize(
+    ("uri", "expected"),
+    [
+        ("http://posccaesar.org/rdl/RDS414674", "http://data.posccaesar.org/rdl/RDS414674"),
+        ("http://data.posccaesar.org/rdl/RDS414674", "http://data.posccaesar.org/rdl/RDS414674"),
+        # Everything else is returned unchanged.
+        ("https://posccaesar.org/rdl/RDS414674", "https://posccaesar.org/rdl/RDS414674"),
+        ("http://posccaesar.org/other/RDS414674", "http://posccaesar.org/other/RDS414674"),
+        ("http://sandbox.dexpi.org/rdl/Tank", "http://sandbox.dexpi.org/rdl/Tank"),
+        ("", ""),
+    ],
+)
+def test_canonical_rdl_address(uri: str, expected: str) -> None:
+    assert canonical_rdl_address(uri) == expected
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "same"),
+    [
+        # The short host and the data host with the same path are one address.
+        ("http://posccaesar.org/rdl/RDS414674", "http://data.posccaesar.org/rdl/RDS414674", True),
+        ("http://data.posccaesar.org/rdl/RDS414674", "http://posccaesar.org/rdl/RDS414674", True),
+        ("http://posccaesar.org/rdl/RDS414674", "http://posccaesar.org/rdl/RDS414674", True),
+        # https is a different address.
+        ("https://posccaesar.org/rdl/RDS414674", DATA_HOST_ADDRESS, False),
+        ("https://data.posccaesar.org/rdl/RDS414674", DATA_HOST_ADDRESS, False),
+        # Another path is a different address.
+        ("http://posccaesar.org/other/RDS414674", DATA_HOST_ADDRESS, False),
+        # Another identifier is a different address.
+        ("http://posccaesar.org/rdl/RDS414675", DATA_HOST_ADDRESS, False),
+        # A missing address equals only a missing address.
+        (None, None, True),
+        (None, DATA_HOST_ADDRESS, False),
+        ("http://posccaesar.org/rdl/RDS414674", None, False),
+    ],
+)
+def test_same_rdl_address(first: str | None, second: str | None, same: bool) -> None:
+    assert same_rdl_address(first, second) is same

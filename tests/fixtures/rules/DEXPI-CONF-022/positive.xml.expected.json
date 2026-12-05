@@ -19,6 +19,18 @@
         "reason": "ambiguousTag"
       },
       "messageContains": "tag of more than one element"
+    },
+    {
+      "line": 95,
+      "xpath": "/PlantModel[1]/PipingNetworkSystem[1]/PipingNetworkSegment[2]/Connection[1]/@FromID",
+      "evidence": {
+        "attribute": "FromID",
+        "value": "V-101-N1-DefaultNode",
+        "reason": "targetNotModelled",
+        "targetElement": "Node",
+        "targetKind": "connectionPoint"
+      },
+      "messageContains": "gives the node in FromNode"
     }
   ]
 }

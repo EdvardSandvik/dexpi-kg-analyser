@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXPI-CONF-036 negative: S-1 touches nozzle N-1 and valve V-9 but has a Connection with both ends; S-5 has no Connection and its drawn ends touch nothing (an open end); S-6 has no Connection and its end touches only its own off-page connector OPC-1; S-7 has no Connection and its end stops 2 units short of valve V-10 (outside the tolerance of about 1 unit); S-9 has no Connection and its end lies on the end of a signal line (InformationFlow IF-1), which is not a piping segment; S-10 has no Connection and no drawn centre line (its CenterLine has no points). Hand-written (brief 092). -->
+<PlantModel>
+  <PlantInformation Application="Dexpi" ApplicationVersion="1.4" Date="2026-10-20" Discipline="PID" Is3D="no" OriginatingSystem="Hand-written synthetic fixture" OriginatingSystemVendor="dexpi-kg-analyser tests" OriginatingSystemVersion="1.0" SchemaVersion="4.2.0" Time="12:00:00" Units="mm">
+    <UnitsOfMeasure/>
+  </PlantInformation>
+  <Drawing Name="Synthetic" Type="PID">
+    <Presentation R="1" G="1" B="1"/>
+    <Extent><Min X="0" Y="0"/><Max X="420" Y="297"/></Extent>
+  </Drawing>
+  <ShapeCatalogue Name="Synthetic catalogue">
+    <Equipment ComponentName="TANK_SHAPE">
+      <PolyLine NumPoints="5"><Presentation R="0" G="0" B="0"/><Coordinate X="-20" Y="-20"/><Coordinate X="20" Y="-20"/><Coordinate X="20" Y="20"/><Coordinate X="-20" Y="20"/><Coordinate X="-20" Y="-20"/></PolyLine>
+    </Equipment>
+    <Nozzle ComponentName="NOZZLE_SHAPE">
+      <PolyLine NumPoints="5"><Presentation R="0" G="0" B="0"/><Coordinate X="0" Y="-2"/><Coordinate X="4" Y="-2"/><Coordinate X="4" Y="2"/><Coordinate X="0" Y="2"/><Coordinate X="0" Y="-2"/></PolyLine>
+    </Nozzle>
+    <PipingComponent ComponentName="VALVE_SHAPE">
+      <PolyLine NumPoints="5"><Presentation R="0" G="0" B="0"/><Coordinate X="-5" Y="-3"/><Coordinate X="5" Y="-3"/><Coordinate X="5" Y="3"/><Coordinate X="-5" Y="3"/><Coordinate X="-5" Y="-3"/></PolyLine>
+    </PipingComponent>
+    <PipeOffPageConnector ComponentName="CONNECTOR_SHAPE">
+      <PolyLine NumPoints="4"><Presentation R="0" G="0" B="0"/><Coordinate X="-5" Y="-4"/><Coordinate X="5" Y="0"/><Coordinate X="-5" Y="4"/><Coordinate X="-5" Y="-4"/></PolyLine>
+    </PipeOffPageConnector>
+  </ShapeCatalogue>
+  <Equipment ID="T-1" ComponentClass="Tank" ComponentClassURI="http://data.posccaesar.org/rdl/RDS445139" ComponentName="TANK_SHAPE">
+    <Position><Location X="60" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+    <Nozzle ID="N-1" ComponentClass="Nozzle" ComponentClassURI="http://data.posccaesar.org/rdl/RDS415214" ComponentName="NOZZLE_SHAPE">
+      <Position><Location X="80" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+    </Nozzle>
+  </Equipment>
+  <PipingNetworkSystem ID="PNS-1" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://data.posccaesar.org/rdl/RDS270359">
+    <PipingNetworkSegment ID="S-1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="84" Y="150"/><Coordinate X="150" Y="150"/></CenterLine>
+      <Connection FromID="N-1" ToID="V-9"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="S-2" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <PipingComponent ID="V-9" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204" ComponentName="VALVE_SHAPE">
+        <Position><Location X="155" Y="150" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+      </PipingComponent>
+      <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="160" Y="150"/><Coordinate X="250" Y="150"/></CenterLine>
+      <Connection FromID="V-9" ToID="T-1"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="S-5" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="300" Y="250"/><Coordinate X="350" Y="250"/></CenterLine>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="S-6" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="360" Y="100"/><Coordinate X="395" Y="100"/></CenterLine>
+      <PipeOffPageConnector ID="OPC-1" ComponentClass="FlowOutPipeOffPageConnector" ComponentClassURI="http://sandbox.dexpi.org/rdl/FlowOutPipeOffPageConnector" ComponentName="CONNECTOR_SHAPE">
+        <Position><Location X="400" Y="100" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+      </PipeOffPageConnector>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="S-7" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="100" Y="100"/><Coordinate X="148" Y="100"/></CenterLine>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="S-8" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <PipingComponent ID="V-10" ComponentClass="GlobeValve" ComponentClassURI="http://data.posccaesar.org/rdl/RDS416204" ComponentName="VALVE_SHAPE">
+        <Position><Location X="155" Y="100" Z="0"/><Axis X="0" Y="0" Z="1"/><Reference X="1" Y="0" Z="0"/></Position>
+      </PipingComponent>
+      <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="160" Y="100"/><Coordinate X="200" Y="100"/></CenterLine>
+      <Connection FromID="V-10" ToID="T-1"/>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="S-9" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="150" Y="250"/><Coordinate X="200" Y="250"/></CenterLine>
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="S-10" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://data.posccaesar.org/rdl/RDS267704">
+      <CenterLine NumPoints="0"/>
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+  <InformationFlow ID="IF-1" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+    <CenterLine NumPoints="2"><Presentation R="0" G="0" B="0"/><Coordinate X="200" Y="250"/><Coordinate X="200" Y="280"/></CenterLine>
+  </InformationFlow>
+</PlantModel>

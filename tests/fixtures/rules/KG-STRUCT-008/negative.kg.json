@@ -1,5 +1,5 @@
 {
-  "comment": "Rule fixture KG-STRUCT-008, negative: the same graph as the positive, under a minimum ratio of 0.03125 that it just meets (1 of 32 relationship types); a near miss.",
+  "comment": "Rule fixture KG-STRUCT-008, negative: the same graph as the positive, under a minimum ratio of 0.029 that it just meets (1 of 34 relationship types, schema 0.3.0); a near miss.",
   "sourceFile": "KG-STRUCT-008/negative.kg.json",
   "dexpiVersion": "1.4",
   "nodes": [

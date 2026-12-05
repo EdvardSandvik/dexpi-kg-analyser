@@ -20,13 +20,17 @@ import weakref
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
 from datetime import date
-from typing import Any
+from math import hypot
+from typing import TYPE_CHECKING, Any
 
 from dexpi_kg.rules.base import EvidenceInput, Location, Violation
 from dexpi_kg.rules.context import RawXmlAccess, RuleContext
 from dexpi_kg.rules.registry import register
-from dexpi_kg.spec.tables import ClassTables, class_tables
+from dexpi_kg.spec.tables import ClassTables, class_tables, same_rdl_address
 from dexpi_kg.spec.version_family import known_version_for, same_version_family
+
+if TYPE_CHECKING:
+    from dexpi_kg.drawing.model import Box, DrawingModel
 
 #: An XML element of the parsed tree (the type of the XML library is deliberately not imported).
 XmlElement = Any
@@ -498,6 +502,55 @@ def class_mapped_elements_have_component_class(ctx: RuleContext) -> Iterator[Vio
             )
 
 
+def _check_name_only(
+    raw: RawXmlAccess,
+    element: XmlElement,
+    component_class: str,
+    tables: ClassTables,
+    other: ClassTables,
+) -> Violation | None:
+    """DEXPI-CONF-017 for an element with a ComponentClass and no ComponentClassURI.
+
+    The name is looked up alone in both tables; it is reported when it names no class whose tag is
+    the element's tag in either table (an exporting tool's own name, an abstract class name such as
+    PipingComponent, or a misspelling).
+    """
+    tag = element.tag
+    named: list[tuple[ClassTables, frozenset[str]]] = [
+        (table, table.candidates(component_class, None)) for table in (tables, other)
+    ]
+    for table, candidates in named:
+        if any(tag in table.accepted_tags.get(name, ()) for name in candidates):
+            return None
+    if any(candidates for _, candidates in named):
+        expected = sorted(
+            {t for table, names in named for n in names for t in table.accepted_tags.get(n, ())}
+        )
+        problem = (
+            "names a class that the class tables map to the tag "
+            + " or ".join(f"<{t}>" for t in expected)
+            if expected
+            else "names a class that has no element of its own in the class tables"
+        )
+    else:
+        problem = "names no class of either table"
+    return Violation(
+        message=(
+            f"The element <{tag}> has ComponentClass '{component_class}' and no "
+            "ComponentClassURI; only the name was checked, and it "
+            + problem
+            + f" (DEXPI {tables.version} and {other.version} class tables)."
+        ),
+        location=_location(raw, element),
+        evidence={
+            "tag": tag,
+            "componentClass": component_class,
+            "componentClassURI": "",
+            "checked": "componentClassOnly",
+        },
+    )
+
+
 @register("DEXPI-CONF-017")
 def component_class_resolves(ctx: RuleContext) -> Iterator[Violation]:
     """The pair (ComponentClass, ComponentClassURI) names a class with this tag.
@@ -516,22 +569,28 @@ def component_class_resolves(ctx: RuleContext) -> Iterator[Violation]:
         tag = element.tag
         component_class = element.get("ComponentClass")
         uri = element.get("ComponentClassURI")
-        if tag not in tables.mapped_tags or component_class is None or uri is None:
-            continue  # not class-mapped, or incomplete (DEXPI-CONF-016)
+        if tag not in tables.mapped_tags or component_class is None:
+            continue  # not class-mapped, or no ComponentClass (DEXPI-CONF-016)
         if _in_shape_catalogue(element):
             continue  # graphics shape
+        if uri is None:
+            # Only the name can be checked; the missing address is DEXPI-CONF-016.
+            violation = _check_name_only(raw, element, component_class, tables, other)
+            if violation is not None:
+                yield violation
+            continue
         if (
             ctx.dexpi_version == "1.4"
             and tag == "Nozzle"
             and component_class == "ProcessNozzle"
-            and uri == instrument_nozzle.get("component_class_uri")
+            and same_rdl_address(uri, instrument_nozzle.get("component_class_uri"))
         ):
             continue  # unconfirmed table row of InstrumentNozzle (catalogue note)
         found_in = tables
-        candidates = tables.by_pair.get((component_class, uri))
+        candidates = tables.pair(component_class, uri)
         if not candidates:
             found_in = other
-            candidates = other.by_pair.get((component_class, uri))
+            candidates = other.pair(component_class, uri)
         if not candidates:
             yield Violation(
                 message=(
@@ -590,7 +649,7 @@ def enumeration_value_and_uri(ctx: RuleContext) -> Iterator[Violation]:
                 problem = f"'{value}' is not a literal of the enumeration {enumeration}"
             elif value_uri is None:
                 problem = f"has no ValueURI (the literal '{value}' has the URI '{literals[value]}')"
-            elif value_uri != literals[value]:
+            elif not same_rdl_address(value_uri, literals[value]):
                 problem = (
                     f"has ValueURI '{value_uri}' but the literal '{value}' of {enumeration} "
                     f"has the URI '{literals[value]}'"
@@ -647,7 +706,7 @@ def units_belong_to_quantity(ctx: RuleContext) -> Iterator[Violation]:
             }
             if units not in literals:
                 problem = f"Units '{units}' is not a literal of {enumeration}"
-            elif units_uri is not None and units_uri != literals[units]:
+            elif units_uri is not None and not same_rdl_address(units_uri, literals[units]):
                 problem = (
                     f"UnitsURI '{units_uri}' is not the URI of the unit '{units}' of "
                     f"{enumeration} ('{literals[units]}')"
@@ -696,6 +755,44 @@ def dexpi_attributes_defined_for_class(ctx: RuleContext) -> Iterator[Violation]:
             if other_owners and other.class_attribute(other_owners, name, uri):
                 continue
             shown = owners or other_owners
+            graphics = tables.graphics_attribute(name, uri) or other.graphics_attribute(name, uri)
+            if graphics:
+                if _in_shape_catalogue(attribute):
+                    continue  # an attribute of the graphics class Shape on a shape
+                yield Violation(
+                    message=(
+                        f"The attribute '{name}' (AttributeURI '{uri}') belongs to the graphics "
+                        f"class {graphics[0]} (the symbol in the shape "
+                        "catalogue), not to the class " + " or ".join(sorted(shown)) + "; a DEXPI "
+                        "reader looks for it on the shape in the ShapeCatalogue."
+                    ),
+                    location=_location(raw, attribute),
+                    evidence={"name": name, "attributeURI": uri, "class": sorted(shown)[0]},
+                )
+                continue
+            renamed = (tables.attribute_by_model_name(owners, name) if owners else ()) or (
+                other.attribute_by_model_name(other_owners, name) if other_owners else ()
+            )
+            if renamed:
+                proteus = renamed[0]
+                yield Violation(
+                    message=(
+                        f"The class {' or '.join(sorted(shown))} has the attribute '{name}', but "
+                        "the file writes it under its information-model name. Its Proteus name is "
+                        f"'{proteus.get('xml_name')}' (AttributeURI "
+                        f"'{proteus.get('attribute_uri')}'); a DEXPI reader looks for that name "
+                        "and will not find the value."
+                    ),
+                    location=_location(raw, attribute),
+                    evidence={
+                        "name": name,
+                        "attributeURI": uri,
+                        "class": sorted(shown)[0],
+                        "proteusName": str(proteus.get("xml_name")),
+                        "proteusAttributeURI": str(proteus.get("attribute_uri")),
+                    },
+                )
+                continue
             yield Violation(
                 message=(
                     f"The attribute '{name}' (AttributeURI '{uri}') is not defined for the class "
@@ -739,14 +836,302 @@ def centerlines_separated_by_item(ctx: RuleContext) -> Iterator[Violation]:
                 previous_is_center_line = False
 
 
+@register("DEXPI-CONF-034")
+def segment_without_pipe_and_ends(ctx: RuleContext) -> Iterator[Violation]:
+    """A segment holds items but has no CenterLine and no Connection end (a catch-all container).
+
+    Heuristic observation. By spec13 8.19 two successive items of a segment are directly
+    connected, so the knowledge graph links the items of such a segment in document order; the
+    finding warns that these links are only what the file states (user decision of 2026-10-17). A
+    segment with one item is reported too, with its own message: it still describes no piping
+    (spec13 8.54.1 and 8.54.3), but no document-order link exists.
+    """
+    raw = ctx.raw_xml
+    for segment in raw.xpath("//PipingNetworkSegment"):
+        if _in_shape_catalogue(segment):
+            continue
+        items = [child for child in segment if child.tag in _SEGMENT_ITEM_TAGS]
+        if not items or any(child.tag == "CenterLine" for child in segment):
+            continue
+        if any(
+            (connection.get("FromID") or connection.get("ToID"))
+            for connection in segment
+            if connection.tag == "Connection"
+        ):
+            continue
+        links = len(items) - 1
+        if len(items) == 1:
+            # One item: no document-order link exists, so there is no link to distrust; the
+            # segment still describes no piping (spec13 8.54.1 and 8.54.3) and the item is in no
+            # pipe.
+            message = (
+                "The PipingNetworkSegment holds 1 piping item but has no CenterLine and no "
+                "Connection end, so the item is not placed in any pipe. With no other item in the "
+                "segment, the knowledge graph has no connected-to link for it from this segment; "
+                "the file does not say where the item sits in the piping."
+            )
+        else:
+            message = (
+                f"The PipingNetworkSegment holds {len(items)} piping items but has no "
+                "CenterLine and no Connection end, so its items are not placed in any pipe. The "
+                f"knowledge graph links them in document order ({links} connected-to link(s)), "
+                "as the specification reads successive items of a segment (spec13 8.19); these "
+                "links should not be trusted."
+            )
+        yield Violation(
+            message=message,
+            location=_location(raw, segment),
+            evidence={
+                "segment": segment.get("ID") or "",
+                "itemCount": len(items),
+                "connectedToLinks": links,
+            },
+        )
+
+
+#: The elements on which a drawn segment end counts as attached: their own drawn box.
+_ATTACHMENT_TAGS: tuple[str, ...] = (
+    "Equipment",
+    "Nozzle",
+    "PipingComponent",
+    "PipeOffPageConnector",
+)
+
+Point = tuple[float, float]
+
+
+def _has_connection_end(segment: XmlElement) -> bool:
+    """Whether a segment has a Connection child with a non-empty FromID or ToID."""
+    return any(
+        (child.get("FromID") or child.get("ToID")) for child in segment if child.tag == "Connection"
+    )
+
+
+def _inside(point: Point, box: Box, tolerance: float) -> bool:
+    x, y = point
+    return (
+        box.min_x - tolerance <= x <= box.max_x + tolerance
+        and box.min_y - tolerance <= y <= box.max_y + tolerance
+    )
+
+
+class _DrawnEnds:
+    """What a drawn segment end can touch in one drawing, read once per file (DEXPI-CONF-036)."""
+
+    def __init__(self, drawing: DrawingModel) -> None:
+        tags = {located.element_id: located.tag for located in drawing.elements}
+        #: The centre lines of each element, as point lists in document order.
+        self.center_lines: dict[str, list[tuple[Point, ...]]] = defaultdict(list)
+        for item in drawing.items:
+            primitive = item.primitive
+            if primitive is not None and primitive.source == "CenterLine" and item.owner:
+                self.center_lines[item.owner].append(primitive.points)
+        #: The own boxes of the elements a segment end may be attached to, in document order.
+        self.boxes: list[tuple[str, str, Box]] = [
+            (located.element_id, located.tag, located.box)
+            for located in drawing.elements
+            if located.tag in _ATTACHMENT_TAGS and located.how == "own" and located.box is not None
+        ]
+        #: The ends of every centre line of every piping network segment.
+        self.segment_ends: list[tuple[str, Point]] = [
+            (owner, end)
+            for owner, lines in self.center_lines.items()
+            if tags.get(owner) == "PipingNetworkSegment"
+            for line in lines
+            for end in (line[0], line[-1])
+        ]
+
+    def touched(self, point: Point, own_ids: set[str], tolerance: float) -> tuple[str, str] | None:
+        """The element (identifier, class) that ``point`` lies on, other than the segment's own.
+
+        Of several boxes the smallest wins (a nozzle on the edge of its equipment), the first in
+        document order on a tie; a segment end counts only when no box is touched.
+        """
+        best: tuple[float, str, str] | None = None
+        for element_id, tag, box in self.boxes:
+            if element_id in own_ids or not _inside(point, box, tolerance):
+                continue
+            area = box.width * box.height
+            if best is None or area < best[0]:
+                best = (area, element_id, tag)
+        if best is not None:
+            return best[1], best[2]
+        for owner, end in self.segment_ends:
+            if owner not in own_ids and hypot(point[0] - end[0], point[1] - end[1]) <= tolerance:
+                return owner, "PipingNetworkSegment"
+        return None
+
+
+@register("DEXPI-CONF-036")
+def segment_drawn_attached_without_connection(ctx: RuleContext) -> Iterator[Violation]:
+    """A drawn segment without any Connection end has a drawn end that lies on another element.
+
+    Heuristic observation (user decision of 2026-10-20). FromID and ToID are 0..1
+    (spec13 8.54.26 to 8.54.29), so a segment may name no end; but when the drawing shows an end
+    of its centre line on a nozzle, a piping component, an equipment, an off-page connector or the
+    end of another segment, the file has the attachment in its graphics and not in its model.
+    The drawing is read by the drawing view's own reader (``RawXmlAccess.drawing``), so the boxes
+    are the ones the drawing view shows. Without graphics, or when no end touches anything, the
+    rule is silent.
+    """
+    raw = ctx.raw_xml
+    candidates = [
+        segment
+        for segment in raw.xpath("//PipingNetworkSegment")
+        if segment.get("ID")
+        and not _in_shape_catalogue(segment)
+        and any(child.tag == "CenterLine" for child in segment)
+        and not _has_connection_end(segment)
+    ]
+    if not candidates:
+        return
+    drawing = raw.drawing()
+    if not drawing.has_graphics:
+        return
+    sheet = drawing.sheet.box
+    share = ctx.params["tolerance_share"]
+    if isinstance(share, bool) or not isinstance(share, int | float):
+        raise TypeError(f"expected a number, got {share!r}")
+    tolerance = float(share) * hypot(sheet.width, sheet.height)
+    ends = _DrawnEnds(drawing)
+    for segment in candidates:
+        segment_id: str = segment.get("ID") or ""
+        lines = ends.center_lines.get(segment_id)
+        if not lines:
+            continue  # no centre line with at least two points: nothing is drawn
+        own_ids: set[str] = {
+            element_id
+            for element in segment.iter()
+            if isinstance(element.tag, str) and (element_id := element.get("ID"))
+        }
+        evidence: Evidence = {"segment": segment_id}
+        touched: list[str] = []
+        for name, point in (("start", lines[0][0]), ("end", lines[-1][-1])):
+            found = ends.touched(point, own_ids, tolerance)
+            evidence[f"{name}Touches"] = found[0] if found else ""
+            evidence[f"{name}TouchesClass"] = found[1] if found else ""
+            if found:
+                touched.append(f"its drawn {name} lies on {found[1]} '{found[0]}'")
+        if not touched:
+            continue
+        yield Violation(
+            message=(
+                "The PipingNetworkSegment has a drawn centre line but no Connection with a FromID "
+                f"or ToID, although {' and '.join(touched)}. The drawing shows the segment "
+                "attached; the model does not say what it is connected to."
+            ),
+            location=_location(raw, segment),
+            evidence=evidence,
+        )
+
+
+# ------------------------------------------------------------------------------ graphics
+
+
+#: The drawing primitives of the Proteus graphics; a catalogue entry with none of them below it
+#: draws nothing.
+_PRIMITIVE_TAGS: frozenset[str] = frozenset(
+    {
+        "PolyLine",
+        "Line",
+        "Circle",
+        "Ellipse",
+        "TrimmedCurve",
+        "Shape",
+        "Text",
+        "BsplineCurve",
+        "CompositeCurve",
+    }
+)
+
+
+@register("DEXPI-CONF-037")
+def catalogue_entry_without_geometry(ctx: RuleContext) -> Iterator[Violation]:
+    """A shape-catalogue entry that placed elements use has no drawing primitive.
+
+    Heuristic observation (user decision of 2026-10-20). A placed element is drawn by
+    the primitives of the catalogue entry its ``ComponentName`` names (research note
+    ``docs/research/proteus-graphics.md`` section 2.4); an entry without any primitive makes every
+    element that uses it invisible. A name resolves to the first entry with that name, as in the
+    drawing view, so only that entry is judged.
+
+    Only a placed element without a drawing primitive of its own is invisible: an
+    element that carries its own lines or texts is drawn by them. The test is the drawing view's
+    (``RawXmlAccess.draws_itself``). An entry is reported only when at least one placed
+    element using it draws nothing; the evidence counts both kinds of user.
+    """
+    raw = ctx.raw_xml
+    first: dict[str, XmlElement] = {}
+    for catalogue in raw.xpath("//ShapeCatalogue"):
+        for entry in catalogue:
+            name = entry.get("ComponentName") if isinstance(entry.tag, str) else None
+            if name and name not in first:
+                first[name] = entry
+    empty = {
+        name: entry
+        for name, entry in first.items()
+        if not any(
+            isinstance(below.tag, str) and below.tag in _PRIMITIVE_TAGS for below in entry.iter()
+        )
+    }
+    if not empty:
+        return
+    invisible: dict[str, int] = defaultdict(int)
+    self_drawn: dict[str, int] = defaultdict(int)
+    for element in raw.with_attribute("ComponentName"):
+        name = element.get("ComponentName")
+        if (
+            name in empty
+            and any(child.tag == "Position" for child in element)
+            and not _in_shape_catalogue(element)
+        ):
+            if raw.draws_itself(element):
+                self_drawn[name] += 1
+            else:
+                invisible[name] += 1
+    for name, entry in empty.items():
+        count = invisible.get(name, 0)
+        if not count:
+            continue
+        drawn = self_drawn.get(name, 0)
+        also = (
+            f" ({drawn} other placed element(s) using it draw their own lines or texts)"
+            if drawn
+            else ""
+        )
+        yield Violation(
+            message=(
+                f"The shape-catalogue entry '{name}' ({entry.tag}) has no drawing primitive, and "
+                f"{count} placed element(s) use it by ComponentName without a drawing primitive "
+                f"of their own; they are invisible on the drawing{also}."
+            ),
+            location=_location(raw, entry),
+            evidence={
+                "componentName": name,
+                "entryClass": entry.tag,
+                "invisibleElements": count,
+                "selfDrawnElements": drawn,
+            },
+        )
+
+
 @register("DEXPI-CONF-027")
 def node_omitted_with_several_process_nodes(ctx: RuleContext) -> Iterator[Violation]:
-    """FromNode or ToNode is given when the item has more than one process node."""
+    """FromNode or ToNode is given when the item has more than one process node.
+
+    Only the Connection of a piping network segment is checked: the specification defines
+    FromNode and ToNode there (spec13 8.54.26 to 8.54.29); a signal line's ends are its logical
+    start and end (9.26 to 9.28), so its drawn Connection is skipped (user decision of
+    2026-10-17).
+    """
     raw = ctx.raw_xml
     items: dict[str, XmlElement] = {}
     for element in raw.with_attribute("ID"):
         items.setdefault(element.get("ID") or "", element)
     for connection in raw.xpath("//Connection"):
+        parent = connection.getparent()
+        if parent is None or parent.tag != "PipingNetworkSegment":
+            continue  # a signal line's drawn Connection, or a Connection elsewhere
         for id_name, node_name in (("FromID", "FromNode"), ("ToID", "ToNode")):
             item_id = connection.get(id_name)
             if item_id is None or connection.get(node_name) is not None:

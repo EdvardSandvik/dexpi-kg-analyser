@@ -190,6 +190,7 @@ def test_help_uses_full_names(capsys: pytest.CaptureFixture[str]) -> None:
         ["analyse", "--help"],
         ["build-kg", "--help"],
         ["rules", "list", "--help"],
+        ["serve", "--help"],
     ):
         with pytest.raises(SystemExit):
             main(argv)
@@ -208,12 +209,12 @@ def test_rules_list_count_equals_the_catalogue(capsys: pytest.CaptureFixture[str
     assert code == 0
     lines = out.strip().splitlines()
     rule_lines = lines[1:-1]
-    assert len(rule_lines) == len(catalogue_rules()) == 87
-    assert lines[-1].startswith("87 rule(s)")
+    assert len(rule_lines) == len(catalogue_rules()) == 91
+    assert lines[-1].startswith("91 rule(s)")
     assert rule_lines[0].split("\t")[0] == "DEXPI-CONF-001"
     code, out, _ = run(["rules", "list", "--rules", "conformance"], capsys)
     assert code == 0
-    assert out.strip().splitlines()[-1].startswith("87 rule(s), ")
+    assert out.strip().splitlines()[-1].startswith("91 rule(s), ")
 
 
 def test_analyse_writes_the_documented_outputs(

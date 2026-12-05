@@ -14,6 +14,11 @@
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var statusBox = document.getElementById('status');
+  // In a pane of view.html (frame names "dexpi-kg-view-..."): the graph fills the pane, the controls
+  // start collapsed, the large-graph hint is one short line and the neighbourhood named in the address
+  // fragment is fitted to the pane. The stand-alone graph.html is not affected.
+  var IN_PANE = /^dexpi-kg-view-/.test(window.name);
+  var PANE_MARGIN = 40;
 
   function fail(message) {
     statusBox.textContent = 'Error: ' + message;
@@ -53,6 +58,11 @@
   var MARK_SHARE_OF_SPACING = 0.45;
   var HALO_SHARE = 0.75;
   var LABEL_SPACING_SCREEN = 70;
+  // The two ends of the path finder are marked by an outline and a small label: bluish
+  // green for the start and reddish purple for the end (Okabe-Ito colours, apart from the red ramp
+  // of the severities and the blue of the selection).
+  var PATH_COLOURS = { pathFrom: '#009E73', pathTo: '#CC79A7' };
+  var PATH_WORDS = { pathFrom: 'start', pathTo: 'end' };
 
   // ------------------------------------------------------------------------------ small helpers
 
@@ -175,6 +185,8 @@
     findingsOnly: false,
     connectedOnly: false,
     neighbourhood: null,
+    neighbourhoodKey: null,
+    quiet: false,
     pathFrom: null,
     pathTo: null,
     selected: null
@@ -228,7 +240,11 @@
       { selector: '.onpath', style: { 'opacity': 1, 'z-index': 99 } },
       { selector: 'edge.onpath', style: { 'line-color': '#000000', 'target-arrow-color': '#000000', 'width': 4 } },
       { selector: 'node.onpath', style: { 'overlay-color': '#000000', 'overlay-opacity': 0.18, 'overlay-padding': 6 } },
-      { selector: ':selected', style: { 'overlay-color': '#0072b2', 'overlay-opacity': 0.3, 'overlay-padding': 9 } }
+      { selector: ':selected', style: { 'overlay-color': '#0072b2', 'overlay-opacity': 0.3, 'overlay-padding': 9 } },
+      { selector: 'node.pathstart', style: { 'outline-width': 5, 'outline-color': PATH_COLOURS.pathFrom,
+        'outline-offset': 3, 'outline-opacity': 1, 'z-index': 100 } },
+      { selector: 'node.pathend', style: { 'outline-width': 5, 'outline-color': PATH_COLOURS.pathTo,
+        'outline-offset': 3, 'outline-opacity': 1, 'z-index': 100 } }
     ].concat(SEVERITIES.map(function (severity) {
       return { selector: 'node[sev = "' + severity + '"]', style: {
         'shape': SHAPES[severity], 'border-width': 5, 'border-color': SEVERITY_COLOURS[severity],
@@ -314,6 +330,34 @@
     });
     Object.keys(markLabels).forEach(function (id) {
       if (!keep[id]) { markLabelBox.removeChild(markLabels[id]); delete markLabels[id]; }
+    });
+    updatePathLabels();
+  }
+
+  // The labels "start" and "end" above the two ends of the path finder.
+  var pathLabels = {};
+  function updatePathLabels() {
+    ['pathFrom', 'pathTo'].forEach(function (which) {
+      var id = state[which];
+      var node = id ? cy.getElementById(id) : null;
+      var label = pathLabels[which];
+      if (!node || !node.length || node.hasClass('hidden')) {
+        if (label) { label.hidden = true; }
+        return;
+      }
+      if (!label) {
+        label = el('span', { 'class': 'path-label', text: PATH_WORDS[which] });
+        label.style.background = PATH_COLOURS[which];
+        markLabelBox.appendChild(label);
+        pathLabels[which] = label;
+      }
+      label.hidden = false;
+      var position = node.renderedPosition();
+      var above = node.renderedOuterHeight() / 2 + 20;
+      // both ends on one node: the end label sits a little lower, so both can be read
+      var shift = which === 'pathTo' && state.pathFrom === state.pathTo ? 16 : 0;
+      label.style.left = Math.round(position.x) + 'px';
+      label.style.top = Math.round(position.y - above + shift) + 'px';
     });
   }
 
@@ -829,16 +873,18 @@
     return [record.displayName, tag, record.label, record.iri].join('\n').toLowerCase();
   }
 
-  function focusNode(id) {
+  // keepView: select without moving the view (the pane fits the neighbourhood instead)
+  function focusNode(id, keepView) {
     var node = cy.getElementById(id);
     if (!node.length) { return; }
     if (node.hasClass('hidden')) {
       statusBox.textContent = 'That node is hidden by a filter';
       return;
     }
+    if (statusBox.textContent === 'That node is hidden by a filter') { statusBox.textContent = ''; }
     cy.elements().unselect();
     node.select();
-    cy.animate({ center: { eles: node }, zoom: Math.max(cy.zoom(), 1) }, { duration: 0 });
+    if (!keepView) { cy.animate({ center: { eles: node }, zoom: Math.max(cy.zoom(), 1) }, { duration: 0 }); }
     showSelection(node);
   }
 
@@ -872,6 +918,30 @@
 
   // ------------------------------------------------------------------------------ details panel
 
+  // The pages of a file, relative to this page, for the links between the views (navigation.js): this graph
+  // page, the report, and the file's drawing, side-by-side and XML pages
+  // when they are written.
+  function own(object, key) {
+    return object && typeof key === 'string' && Object.prototype.hasOwnProperty.call(object, key);
+  }
+
+  function pagesFor(file) {
+    var pages = { graph: 'graph.html' };
+    if (meta.reportHref) { pages.report = meta.reportHref; }
+    if (own(meta.drawingPages, file)) {
+      pages.drawing = meta.drawingPages[file][0];
+      pages.view = meta.drawingPages[file][1];
+    }
+    if (own(meta.sourcePages, file)) { pages.source = meta.sourcePages[file]; }
+    return pages;
+  }
+
+  function viewLinks(file, node, finding) {
+    var box = el('div', { 'class': 'nav' });
+    dexpiNavigation.fill(box, pagesFor(file), node, finding, 'graph');
+    return box.querySelector('a') ? box : null;   // nothing but this page: no links
+  }
+
   function findingBlock(finding) {
     var heuristic = finding.kind === 'heuristic';
     var head = el('div', { 'class': 'head' }, [
@@ -886,6 +956,8 @@
     }
     var where = finding.location.file + (finding.location.line ? ':' + finding.location.line : '');
     block.appendChild(el('div', { 'class': 'muted', text: where }));
+    var links = viewLinks(finding.location.file, finding.location.iri, finding.findingId);
+    if (links) { block.appendChild(links); }
     return block;
   }
 
@@ -896,7 +968,19 @@
     to.addEventListener('click', function () { setPathEnd('pathTo', node.id()); });
     var around = el('button', { type: 'button', text: 'Show neighbourhood' });
     around.addEventListener('click', function () { showNeighbourhood(); });
-    return el('div', {}, [from, to, around]);
+    var note = el('p', { id: 'path-note', 'class': 'path-note', 'aria-live': 'polite', text: pathNote() });
+    note.hidden = !note.textContent;
+    return el('div', {}, [from, to, around, note]);
+  }
+
+  // Inside the side-by-side page (view.html) a selection made here is sent to that page, which
+  // updates the drawing beside it; a selection read from the address fragment is not sent back.
+  // The message holds only the identifier; the target origin is "*" because a page opened from
+  // the file system has no origin to name. view.html checks the sending frame.
+  function announce(id) {
+    if (!state.quiet && window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'dexpi-kg-select', node: id }, '*');
+    }
   }
 
   function showSelection(item) {
@@ -905,10 +989,16 @@
     state.selected = item.id();
     var isNode = item.isNode();
     var record = isNode ? nodeById[item.id()] : edgeById[item.id()];
+    // the drawing knows every node but only the edges with findings, so other edges are not sent
+    if (isNode || (record.findingIds || []).length) { announce(item.id()); }
     document.getElementById('neighbourhood').disabled = !isNode;
     if (isNode) {
       var tag = record.properties && record.properties.tagName;
       panel.appendChild(el('h2', { text: record.displayName }));
+      // the same element in the other views; inside view.html they replace the
+      // side-by-side page, as the report link does
+      var links = viewLinks(record.provenance && record.provenance.sourceFile, record.iri, null);
+      if (links) { panel.appendChild(links); }
       var rows = [['Class', record.label]];
       if (record.dexpiClass) { rows.push(['DEXPI class', record.dexpiClass]); }
       if (record.dexpiClassUri) { rows.push(['DEXPI class address', record.dexpiClassUri]); }
@@ -997,35 +1087,113 @@
 
   // ------------------------------------------------------------------------ neighbourhood, path
 
+  // Restricts the view to the nodes within depth steps of the node id; the layout is not rerun.
+  function setNeighbourhood(id, depth) {
+    state.neighbourhood = neighbourhoodOf(id, depth);
+    state.neighbourhoodKey = id + '\n' + depth;
+    document.getElementById('neighbourhood-reset').disabled = false;
+    document.getElementById('neighbourhood-status').textContent = 'Showing nodes within ' + depth +
+      ' step(s) of ' + nodeById[id].displayName + '.';
+    applyVisibility();
+  }
+
   function showNeighbourhood() {
     if (!state.selected || !nodeById[state.selected]) { return; }
     var depth = Math.max(1, Math.min(8, parseInt(document.getElementById('depth').value, 10) || 1));
-    state.neighbourhood = neighbourhoodOf(state.selected, depth);
-    document.getElementById('neighbourhood-reset').disabled = false;
-    document.getElementById('neighbourhood-status').textContent = 'Showing nodes within ' + depth +
-      ' step(s) of ' + nodeById[state.selected].displayName + '.';
-    applyVisibility();
+    setNeighbourhood(state.selected, depth);
     runLayout();
   }
 
   function resetNeighbourhood() {
     state.neighbourhood = null;
+    state.neighbourhoodKey = null;
     document.getElementById('neighbourhood-reset').disabled = true;
     document.getElementById('neighbourhood-status').textContent = '';
     applyVisibility();
     runLayout();
   }
 
+  // What the node panel says about the path finder: what is set and what to do next.
+  function pathNote() {
+    var from = state.pathFrom ? nodeById[state.pathFrom].displayName : '';
+    var to = state.pathTo ? nodeById[state.pathTo].displayName : '';
+    if (from && to) {
+      var result = document.getElementById('path-result').textContent;
+      return 'Path from ' + from + ' to ' + to + '. ' + result +
+        ' "Clear" in the path finder removes it.';
+    }
+    if (from) { return 'Path start: ' + from + '. Now select another node and press "Path ends here".'; }
+    if (to) { return 'Path end: ' + to + '. Now select another node and press "Path starts here".'; }
+    return '';
+  }
+
+  function showPathNote() {
+    var note = document.getElementById('path-note');
+    if (!note) { return; }
+    note.textContent = pathNote();
+    note.hidden = !note.textContent;
+  }
+
+  // The start and end marks on the graph (an outline and a label) follow the state.
+  function markPathEnds() {
+    cy.batch(function () {
+      cy.nodes('.pathstart').removeClass('pathstart');
+      cy.nodes('.pathend').removeClass('pathend');
+      if (state.pathFrom) { cy.getElementById(state.pathFrom).addClass('pathstart'); }
+      if (state.pathTo) { cy.getElementById(state.pathTo).addClass('pathend'); }
+    });
+    updatePathLabels();
+  }
+
+  // Pressing "Path starts here" or "Path ends here" shows at once what happened: the node is
+  // marked on the graph, the path finder opens and names both ends, the node panel says what to do
+  // next, and when both ends are set the shortest path is found and shown.
   function setPathEnd(which, id) {
+    if (!nodeById[id]) { return; }
     state[which] = id;
-    document.getElementById(which === 'pathFrom' ? 'path-from' : 'path-to').textContent = nodeById[id].displayName;
+    var field = document.getElementById(which === 'pathFrom' ? 'path-from' : 'path-to');
+    field.textContent = nodeById[id].displayName;
+    field.className = '';
     document.getElementById('path-find').disabled = !(state.pathFrom && state.pathTo);
+    document.getElementById('path-section').open = true;
+    markPathEnds();
+    if (state.pathFrom && state.pathTo) {
+      findPath();
+    } else {
+      clearPath();
+      statusBox.textContent = 'Path ' + PATH_WORDS[which] + ': ' + nodeById[id].displayName;
+    }
+    showPathNote();
+  }
+
+  // Inside view.html the nodes of the path are sent to the side-by-side page, which passes them
+  // on to the drawing (an empty list clears the path there).
+  function announcePath(nodeIds) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'dexpi-kg-path', nodes: nodeIds }, '*');
+    }
   }
 
   function clearPath() {
+    var shown = cy.elements('.onpath').length > 0;
     cy.elements().removeClass('dim').removeClass('onpath');
     clear(document.getElementById('path-steps'));
     document.getElementById('path-result').textContent = '';
+    if (shown) { announcePath([]); }
+  }
+
+  function clearPathEnds() {
+    clearPath();
+    state.pathFrom = null; state.pathTo = null;
+    ['path-from', 'path-to'].forEach(function (id) {
+      var field = document.getElementById(id);
+      field.textContent = 'not set';
+      field.className = 'muted';
+    });
+    document.getElementById('path-find').disabled = true;
+    markPathEnds();
+    showPathNote();
+    statusBox.textContent = 'Path cleared';
   }
 
   function findPath() {
@@ -1041,6 +1209,9 @@
       var current = cy.getElementById(queue[cursor]);
       cursor += 1;
       current.connectedEdges().not('.hidden').forEach(function (edge) {
+        // the header relationships (has model, has metadata, has drawing, has plant item) are left
+        // out: through the model node they would make almost every shortest path
+        if (headerType[edge.data('type')]) { return; }
         var forward = edge.source().id() === current.id();
         if (follow && edge.data('directed') && !forward) { return; }
         var other = forward ? edge.target() : edge.source();
@@ -1052,7 +1223,11 @@
     var result = document.getElementById('path-result');
     if (!(goal in previous)) {
       result.textContent = 'No path between these nodes in the visible graph' +
-        (follow ? ' when directions are followed.' : '.');
+        (follow ? ' when directions are followed' : '') +
+        ' (the header relationships, such as has model, are not followed).' +
+        (state.neighbourhood ? ' Only a neighbourhood is shown; "Show everything" under Focus searches the whole graph.' : '');
+      statusBox.textContent = 'No path found';
+      showPathNote();
       return;
     }
     var nodeIds = [goal];
@@ -1068,32 +1243,35 @@
     edgeIds.forEach(function (id) { onPath = onPath.union(cy.getElementById(id)); });
     onPath.removeClass('dim').addClass('onpath');
     result.textContent = 'Shortest path: ' + plural(nodeIds.length, 'node', 'nodes') + ', ' + plural(edgeIds.length, 'edge', 'edges') + '.';
+    statusBox.textContent = result.textContent;
     var steps = document.getElementById('path-steps');
     nodeIds.forEach(function (id) {
       var button = el('button', { type: 'button', text: nodeById[id].displayName });
       button.addEventListener('click', function () { focusNode(id); });
       steps.appendChild(el('li', {}, [button]));
     });
+    cy.stop(true);        // a pending centring on the selected node must not undo the fit
     cy.fit(onPath, 60);
+    queueMarkLabels();
+    showPathNote();
+    announcePath(nodeIds);
   }
 
   function buildFocus() {
     document.getElementById('neighbourhood').addEventListener('click', showNeighbourhood);
     document.getElementById('neighbourhood-reset').addEventListener('click', resetNeighbourhood);
     document.getElementById('path-find').addEventListener('click', findPath);
-    document.getElementById('path-clear').addEventListener('click', function () {
-      clearPath();
-      state.pathFrom = null; state.pathTo = null;
-      document.getElementById('path-from').textContent = 'not set';
-      document.getElementById('path-to').textContent = 'not set';
-      document.getElementById('path-find').disabled = true;
-    });
+    document.getElementById('path-clear').addEventListener('click', clearPathEnds);
   }
 
   // ---------------------------------------------------------------------------------- start up
 
   // The address fragment holds key=value pairs joined by "&": node=<node identifier> (as written by
-  // report.html, percent-encoded) and layout=dagre or layout=force.
+  // report.html, percent-encoded), layout=dagre or layout=force, and hops=<n> (1 to 8; larger
+  // numbers count as 8). With hops, the neighbourhood filter is applied around the node on load:
+  // only the nodes within n steps are shown, arranged anew, and the node is centred, as the button
+  // "Show neighbourhood of selected node" does with that depth. Without hops, node= only selects
+  // and centres the node, as before (the side-by-side page view.html uses hops=2).
   function hashValue(key) {
     var parts = window.location.hash.replace(/^#/, '').split('&');
     for (var i = 0; i < parts.length; i += 1) {
@@ -1107,22 +1285,82 @@
 
   function hashTarget() { return hashValue('node'); }
 
+  function hashHops() {
+    var text = hashValue('hops');
+    if (text === null || !/^[0-9]{1,6}$/.test(text)) { return 0; }
+    return Math.min(8, parseInt(text, 10));
+  }
+
+  // Applies the neighbourhood named by node= and hops=; true when the visible nodes changed.
+  function neighbourhoodFromHash() {
+    var id = hashTarget();
+    var hops = hashHops();
+    if (!id || !hops || !nodeById[id] || !cy.getElementById(id).length) { return false; }
+    if (state.neighbourhoodKey === id + '\n' + hops) { return false; }
+    document.getElementById('depth').value = String(hops);
+    setNeighbourhood(id, hops);
+    return true;
+  }
+
   function layoutFromHash() {
     var wanted = hashValue('layout');
     if (wanted === 'force' || wanted === 'dagre') { document.getElementById('layout').value = wanted; }
   }
 
-  function selectFromHash() {
-    var id = hashTarget();
-    if (id && cy.getElementById(id).length) { focusNode(id); }
+  // In a pane showing a neighbourhood the whole neighbourhood is fitted with a margin, so no node is
+  // cut off; zooming in on the selected node would push its neighbours out of the small pane.
+  function paneFitsNeighbourhood() { return IN_PANE && state.neighbourhood !== null; }
+
+  function fitPane() {
+    var shown = visibleElements();
+    if (!shown.length) { return; }
+    cy.fit(shown, PANE_MARGIN);
+    refreshMarks();       // the marks follow the zoom, so fit once more with them in place
+    cy.fit(shown, PANE_MARGIN);
+    refreshMarks();
   }
 
+  function selectFromHash() {
+    var id = hashTarget();
+    if (id && cy.getElementById(id).length) {
+      var keepView = paneFitsNeighbourhood();
+      state.quiet = true;
+      try { focusNode(id, keepView); } finally { state.quiet = false; }
+      if (keepView) { fitPane(); }
+    }
+  }
+
+  // The pane is small: the controls start collapsed, and the large-graph hint becomes one short line,
+  // or is left out when the pane shows a neighbourhood (the advice is for the whole graph).
+  function setUpPane() {
+    document.body.classList.add('in-pane');   // viewer.css: the graph fills the pane, above the controls
+    Array.prototype.forEach.call(document.querySelectorAll('#controls details'), function (part) {
+      part.open = false;
+    });
+    var notice = document.getElementById('notice');
+    if (notice) { notice.title = notice.textContent; }
+    var hint = document.getElementById('hint');
+    if (hint && !hint.hidden) {
+      document.getElementById('hint-text').textContent = 'Large graph: ' +
+        plural(data.nodes.length, 'node', 'nodes') + '. Search and filters are in the controls.';
+      document.getElementById('hint-findings').hidden = true;
+    }
+  }
+
+  function hidePaneHintForNeighbourhood() {
+    var hint = document.getElementById('hint');
+    if (IN_PANE && hint && state.neighbourhood !== null) { hint.hidden = true; }
+  }
+
+  if (IN_PANE) { setUpPane(); }
   document.getElementById('graph-title').textContent = meta.title;
   document.title = 'Graph: ' + meta.title;
   if (meta.reportHref) {
     var link = document.getElementById('report-link');
     link.setAttribute('href', meta.reportHref);
     link.hidden = false;
+    // in the graph pane of view.html the report replaces the side-by-side page, not the pane
+    if (/^dexpi-kg-view-/.test(window.name)) { link.setAttribute('target', '_parent'); }
   }
   buildFilters();
   buildSearch();
@@ -1137,7 +1375,9 @@
   window.addEventListener('hashchange', function () {
     var before = document.getElementById('layout').value;
     layoutFromHash();
-    if (document.getElementById('layout').value !== before) { runLayoutThenSelect(); } else { selectFromHash(); }
+    var regrouped = neighbourhoodFromHash();
+    hidePaneHintForNeighbourhood();
+    if (regrouped || document.getElementById('layout').value !== before) { runLayoutThenSelect(); } else { selectFromHash(); }
   });
   cy.on('zoom', queueMarks);
   cy.on('pan zoom resize position', queueMarkLabels);
@@ -1157,6 +1397,8 @@
   applyAll();
   selectTab('selection');
   layoutFromHash();
+  neighbourhoodFromHash();
+  hidePaneHintForNeighbourhood();
   runLayoutThenSelect();
 
   function runLayoutThenSelect() {

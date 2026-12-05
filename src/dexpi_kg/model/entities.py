@@ -33,8 +33,9 @@ Fields and the relationship types they become:
 - ``PipeOffPageConnector.connector_references``, ``SignalOffPageConnector.connector_references``:
   ``HAS_CONNECTOR_REFERENCE``;
 - ``ProcessInstrumentationFunction.actuating_functions``, ``signal_generating_functions``,
-  ``signal_conveying_functions``, ``signal_connectors``: ``HAS_ACTUATING_FUNCTION``,
-  ``HAS_SIGNAL_GENERATING_FUNCTION``, ``HAS_SIGNAL_CONVEYING_FUNCTION``, ``HAS_SIGNAL_CONNECTOR``;
+  ``signal_conveying_functions``, ``signal_connectors``, ``actuating_electrical_functions``:
+  ``HAS_ACTUATING_FUNCTION``, ``HAS_SIGNAL_GENERATING_FUNCTION``, ``HAS_SIGNAL_CONVEYING_FUNCTION``,
+  ``HAS_SIGNAL_CONNECTOR``, ``HAS_ACTUATING_ELECTRICAL_FUNCTION``;
 - ``associations``: the relationship whose schema ``dexpi.attributes`` lists the association's
   ``dexpi_attribute``, else ``ASSOCIATED_WITH``;
 - any :class:`UnresolvedReference` held by an entity: ``HAS_UNRESOLVED_REFERENCE``.
@@ -382,6 +383,7 @@ class ProcessInstrumentationFunction(NodeOwnerBase):
     signal_generating_functions: tuple[ElementKey, ...] = ()
     signal_conveying_functions: tuple[ElementKey, ...] = ()
     signal_connectors: tuple[ElementKey, ...] = ()
+    actuating_electrical_functions: tuple[ElementKey, ...] = ()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -403,6 +405,13 @@ class ActuatingFunction(ConceptualObjectBase):
     """An actuating function."""
 
     actuating_function_number: str | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ActuatingElectricalFunction(ConceptualObjectBase):
+    """An actuating electrical function, such as a motor or heater (DEXPI 1.3 and 1.4, 9.1)."""
+
+    actuating_electrical_function_number: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -515,6 +524,7 @@ ConceptualObject: TypeAlias = (
     | InstrumentationLoopFunction
     | ProcessSignalGeneratingFunction
     | ActuatingFunction
+    | ActuatingElectricalFunction
     | SignalConveyingFunction
     | SignalOffPageConnector
     | SignalOffPageConnectorReference
@@ -548,6 +558,7 @@ ENTITY_TYPES: Mapping[str, type[Any]] = {
     "InstrumentationLoopFunction": InstrumentationLoopFunction,
     "ProcessSignalGeneratingFunction": ProcessSignalGeneratingFunction,
     "ActuatingFunction": ActuatingFunction,
+    "ActuatingElectricalFunction": ActuatingElectricalFunction,
     "SignalConveyingFunction": SignalConveyingFunction,
     "SignalOffPageConnector": SignalOffPageConnector,
     "ActuatingSystem": ActuatingSystem,
@@ -575,6 +586,9 @@ COMPOSITION_FIELDS: Mapping[tuple[type[Any], str], str] = {
         "HAS_SIGNAL_CONVEYING_FUNCTION"
     ),
     (ProcessInstrumentationFunction, "signal_connectors"): "HAS_SIGNAL_CONNECTOR",
+    (ProcessInstrumentationFunction, "actuating_electrical_functions"): (
+        "HAS_ACTUATING_ELECTRICAL_FUNCTION"
+    ),
     (ActuatingSystem, "components"): "HAS_SYSTEM_COMPONENT",
     (MeasuringSystem, "components"): "HAS_SYSTEM_COMPONENT",
     (PipeOffPageConnector, "connector_references"): "HAS_CONNECTOR_REFERENCE",

@@ -47,6 +47,33 @@ GRAPHICS_TAGS: frozenset[str] = frozenset(
 )
 
 
+#: The two host forms of one address of the reference data library (RDL) of POSC Caesar: the short
+#: host ``posccaesar.org`` and the host ``data.posccaesar.org`` with the same path (user decision of
+#: 2026-10-17). Only these two prefixes are treated as one; ``https``, another path or
+#: another identifier is still a different address.
+_RDL_SHORT_HOST = "http://posccaesar.org/rdl/"
+_RDL_DATA_HOST = "http://data.posccaesar.org/rdl/"
+
+
+def canonical_rdl_address(uri: str) -> str:
+    """The address with the short host form of the reference data library written as the data host.
+
+    ``http://posccaesar.org/rdl/RDS…`` becomes ``http://data.posccaesar.org/rdl/RDS…``; every other
+    string is returned unchanged. The one shared comparison of class, attribute, value and unit
+    addresses (DEXPI-CONF-017, -018, -019 and -020, through :class:`ClassTables`).
+    """
+    if uri.startswith(_RDL_SHORT_HOST):
+        return _RDL_DATA_HOST + uri[len(_RDL_SHORT_HOST) :]
+    return uri
+
+
+def same_rdl_address(first: str | None, second: str | None) -> bool:
+    """Whether two addresses are equal once the reference data library host forms are made one."""
+    if first is None or second is None:
+        return first is second
+    return canonical_rdl_address(first) == canonical_rdl_address(second)
+
+
 @cache
 def load_spec_data(version: str) -> Mapping[str, Any]:
     """The whole table file of ``version`` (``1.3`` or ``1.4``) as plain data; cached."""
@@ -74,7 +101,7 @@ class ClassTables:
             if component_class:
                 names[component_class].add(class_name)
                 if uri:
-                    pairs[(component_class, uri)].add(class_name)
+                    pairs[(component_class, canonical_rdl_address(uri))].add(class_name)
             tag = entry.get("xml_tag")
             if not tag or entry.get("component_class_uri_requirement") == "not_applicable":
                 continue
@@ -116,8 +143,13 @@ class ClassTables:
         if not component_class:
             return frozenset()
         if uri:
-            return self.by_pair.get((component_class, uri), frozenset())
+            return self.pair(component_class, uri)
         return self.by_component_class.get(component_class, frozenset())
+
+    def pair(self, component_class: str, uri: str) -> frozenset[str]:
+        """The classes of a (ComponentClass, ComponentClassURI) pair; the address compared by
+        :func:`canonical_rdl_address`."""
+        return self.by_pair.get((component_class, canonical_rdl_address(uri)), frozenset())
 
     def attributes_of(self, class_name: str) -> list[Mapping[str, Any]]:
         """The attributes of a class and of its ancestors (own first)."""
@@ -132,12 +164,42 @@ class ClassTables:
         if index is None:
             grouped: dict[tuple[Any, Any], list[Mapping[str, Any]]] = defaultdict(list)
             for attribute in self.attributes_of(class_name):
-                grouped[(attribute.get("xml_name"), attribute.get("attribute_uri"))].append(
-                    attribute
-                )
+                address = attribute.get("attribute_uri")
+                if isinstance(address, str):
+                    address = canonical_rdl_address(address)
+                grouped[(attribute.get("xml_name"), address)].append(attribute)
             index = {key: tuple(value) for key, value in grouped.items()}
             self._attribute_index[class_name] = index
         return index
+
+    def attribute_by_model_name(
+        self, class_names: frozenset[str], name: str
+    ) -> tuple[Mapping[str, Any], ...]:
+        """The attributes of the classes (and their ancestors) whose information-model name is
+        ``name`` and that have a Proteus name (``xml_name``) different from it."""
+        found: list[Mapping[str, Any]] = []
+        for class_name in sorted(class_names):
+            entry = self.classes.get(class_name, {})
+            for owner in [class_name, *entry.get("ancestors", ())]:
+                attribute = self.classes.get(owner, {}).get("attributes", {}).get(name)
+                if attribute and attribute.get("xml_name") and attribute["xml_name"] != name:
+                    found.append(attribute)
+        return tuple(found)
+
+    def graphics_attribute(self, name: str, uri: str) -> tuple[str, ...]:
+        """The graphics classes (``graphics`` block) with an attribute of this Proteus name and URI.
+
+        Only the few graphics attributes for which the tables record a Proteus name (``xml_name``)
+        can match; today that is ``Shape.SymbolRegistrationNumber`` of DEXPI 1.4.
+        """
+        address = canonical_rdl_address(uri)
+        return tuple(
+            class_name
+            for class_name, entry in sorted(self.data.get("graphics", {}).items())
+            for attribute in entry.get("attributes", {}).values()
+            if attribute.get("xml_name") == name
+            and canonical_rdl_address(str(attribute.get("attribute_uri", ""))) == address
+        )
 
     def class_attribute(
         self, class_names: frozenset[str], name: str, uri: str
@@ -147,12 +209,12 @@ class ClassTables:
         Searches each class and its ancestors (classes in sorted order, own attributes first). The
         answer is remembered, so that a plant with many equal attributes asks the tables once.
         """
-        key = (class_names, name, uri)
+        key = (class_names, name, canonical_rdl_address(uri))
         found = self._lookups.get(key)
         if found is None:
             collected: list[Mapping[str, Any]] = []
             for class_name in sorted(class_names):
-                collected.extend(self._index_of(class_name).get((name, uri), ()))
+                collected.extend(self._index_of(class_name).get(key[1:], ()))
             found = tuple(collected)
             self._lookups[key] = found
         return found

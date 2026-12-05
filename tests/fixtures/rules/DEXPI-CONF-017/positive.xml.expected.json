@@ -10,6 +10,21 @@
       "line": 8,
       "xpath": "/PlantModel[1]/Nozzle[1]",
       "messageContains": "The element <Nozzle> names the class Pump, which the DEXPI 1"
+    },
+    {
+      "line": 9,
+      "xpath": "/PlantModel[1]/Equipment[2]",
+      "messageContains": "The pair ComponentClass 'Vessel' and ComponentClassURI 'https:/"
+    },
+    {
+      "line": 10,
+      "xpath": "/PlantModel[1]/Equipment[3]",
+      "messageContains": "has ComponentClass 'ToolContainer' and no ComponentClassURI; only the name was checked"
+    },
+    {
+      "line": 11,
+      "xpath": "/PlantModel[1]/PipingComponent[1]",
+      "messageContains": "has ComponentClass 'PipingComponent' and no ComponentClassURI; only the name was checked"
     }
   ]
 }
