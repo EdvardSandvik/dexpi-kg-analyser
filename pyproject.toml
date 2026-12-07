@@ -1,7 +1,7 @@
 [project]
 name = "dexpi-kg-analyser"
 version = "1.1.0"
-description = "Builds a knowledge graph from DEXPI P&ID files and analyses it for conformance, knowledge graph quality, naming and identifiers, and metadata problems. It does not check topology."
+description = "Builds a knowledge graph from DEXPI piping and instrumentation diagram files and analyses the file and the graph for conformance, knowledge graph quality, naming and identifiers, and metadata problems. It does not check topology."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"

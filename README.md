@@ -9,7 +9,7 @@ The analysis reports:
 
 - DEXPI and XML conformance problems (schema validity, class names and addresses, references that do not
   resolve, connections with a missing end, and so on),
-- piping and instrumentation topology and connectivity problems,
+- naming and identifier problems (missing, duplicate or badly formed tags and identifiers),
 - knowledge graph quality pitfalls (orphans, dangling references, naming violations, and so on),
 - gaps in metadata, provenance and FAIR-readiness (findable, accessible, interoperable, reusable).
 
