@@ -10,9 +10,12 @@
  * equipment item, flow unknown). A nozzle of an equipment item that is not an end is entered only
  * to pass through its equipment item, or left only after passing through it. A route never passes
  * through an off page connector (a route covers one file; a connector may be an end). The route
- * with the fewest passes through equipment is found, then the one with the fewest steps; among
- * routes alike in both the one with the lowest identifiers. So a route that stays in the piping
- * is always preferred when one exists.
+ * follows the flow: the route with the fewest steps against the flow the file states is found
+ * first, then the one with the fewest passes through equipment, then the one with the fewest
+ * steps; among routes alike in all three the one with the lowest identifiers. So a route from an
+ * equipment item leaves it by a nozzle the flow leaves it by, and a route that stays in the piping
+ * is preferred when one exists. A step of unknown, dual or contradictory flow counts as along the
+ * flow; a route against the flow is shown only when no route along it joins the two ends.
  * Every text is written with textContent; no eval, no event handler attributes. */
 var dexpiRoutes = (function () {
   'use strict';
@@ -33,6 +36,9 @@ var dexpiRoutes = (function () {
   var ABOUT = 'About this route';
   // a pass through an equipment item outweighs any number of steps: fewest passes first
   var PASS = 1000000;
+  // a step against the stated flow outweighs any number of passes and steps: flow first
+  var AGAINST = 1000000000;
+  var AGAINST_NOTE = 'No route along the flow joins the two ends, so this route takes the fewest steps against the flow the file states.';
 
   function create(data) {
     var model = { available: false, nodes: [], index: {}, links: [], segments: [], adj: [],
@@ -221,7 +227,7 @@ var dexpiRoutes = (function () {
         model.adj[x].forEach(function (edge) {
           var y = edge.to, kind = model.nodes[y].kind;
           if (kind === 'e' || ctx.start[y] || (kind === 'o' && y !== ctx.from && y !== ctx.to)) { return; }
-          list.push({ next: y, to: y, mode: 0, cost: 1, link: edge.link });
+          list.push({ next: y, to: y, mode: 0, cost: flowFrom(edge.link, x) === 2 ? AGAINST + 1 : 1, link: edge.link });
         });
       }
       var owner = has(model.owner, x) ? model.owner[x] : -1;
@@ -240,7 +246,8 @@ var dexpiRoutes = (function () {
       });
     }
 
-    // the cost of the cheapest route from every state to an end node (passes, then steps), and the
+    // the cost of the cheapest route from every state to an end node (steps against the flow,
+    // then passes, then steps), and the
     // number of cheapest routes (at most 2); a state is node * 2 + mode
     function costsToEnd(ctx, goals) {
       var back = {};
@@ -553,6 +560,7 @@ var dexpiRoutes = (function () {
       details.appendChild(node('p', result.several
         ? 'This is the shortest of several routes with the same number of steps (the one with the lowest identifiers is shown); longer routes may exist.'
         : 'This is the shortest route found; longer routes may exist.', 'route-text'));
+      if (result.flowCounts[2]) { details.appendChild(node('p', AGAINST_NOTE, 'route-text')); }
       if (result.passes.length) {
         details.appendChild(node('p', 'The route passes through ' + plural(result.passes.length, 'equipment item', 'equipment items') +
           ', in by one nozzle and out by another, because no route with fewer passes through equipment joins the two ends. ' +

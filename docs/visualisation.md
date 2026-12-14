@@ -415,12 +415,17 @@ on the other." without a search. A nozzle end is named with its equipment item (
 route header, in the "From … to …" line, in the "Start:" and "End:" entries and in the "no route" sentences, because
 many nozzles share the name "Nozzle N1"; other elements keep their class and tag, or "(untagged)".
 
-**Which route.** The route with the fewest passes through equipment is taken, then among those the one with the
-fewest steps (a step is one `CONNECTED_TO` link, or the step into or out of an equipment item); among routes alike in
-both, the one with the lowest identifiers. So a route that stays in the piping is always preferred when one exists,
-even when a route through an equipment item would be shorter, and the routes that stay in the piping are the same as
-before brief 107 (checked on all 1 266 ordered pairs of route ends of public example C01V04 that have such a route).
-The search is a shortest-path search (Dijkstra) on the cost "passes, then steps", from the end side, followed by a
+**Which route.** The route follows the flow: the route with the fewest steps against the flow the file states
+(`FLOWS_TO`) is taken first, then among those the one with the fewest passes through equipment, then the one with
+the fewest steps (a step is one `CONNECTED_TO` link, or the step into or out of an equipment item); among routes
+alike in all three, the one with the lowest identifiers. A step whose flow is unknown, both ways (dual flow) or
+contradictory counts as along the flow. So a route from an equipment item leaves it by a nozzle the flow leaves it
+by (from tank T4750 of public example C01V04 only by Nozzle N2, into segment S1 towards ButterflyValve C1), and a
+route against the flow is shown only when no route along it joins the two ends; the comments then say "No route
+along the flow joins the two ends, so this route takes the fewest steps against the flow the file states." Among
+routes alike in flow, a route that stays in the piping is preferred, even when a route through an equipment item
+would be shorter.
+The search is a shortest-path search (Dijkstra) on the cost "steps against the flow, then passes, then steps", from the end side, followed by a
 walk from the start side that takes the move to the lowest identifier at each step. The comments (see below) say
 "This is the shortest route found; longer routes may exist." or, when another route alike in passes and steps
 exists, "This is the shortest of several routes with the same number of steps (the one with the lowest identifiers

@@ -1090,3 +1090,46 @@ def test_the_failure_for_a_route_through_equipment_is_gone() -> None:
     assert "throughEquipment" not in SCRIPT
     assert "would have to pass through" not in SCRIPT
     assert "EVIDENCE_SENTENCES" not in SCRIPT
+
+
+@needs_node
+def test_a_route_from_an_equipment_item_follows_the_flow_out_of_it() -> None:
+    """Tank T4750 of C01V04: only nozzle N2 has flow out of the tank (segment S1, to C1); N1, N5
+    and N6 have flow into it. A route from the tank leaves it by N2 and keeps to the flow, and a
+    route to an item upstream of the tank goes against the flow only because no other route
+    exists, and says so."""
+    from dexpi_kg.api import analyse
+
+    graph = (
+        analyse(
+            ROOT / "tests" / "fixtures" / "public" / "dexpi-1.3" / "C01V04-VER.EX01.xml", environ={}
+        )
+        .files[0]
+        .graph
+    )
+    assert graph is not None
+    data = build_route_data(graph.view(), graph.schema)
+    body = (
+        with_tags(data)
+        + r"""
+var out = [];
+[['T4750', 'P4712'], ['P4712', 'T4750'], ['T4750', 'H1008'], ['T4750', 'H1007']].forEach(function (p) {
+  var r = routes.find(iri(p[0]), iri(p[1]));
+  var box = make('div'); routes.render(r, box);
+  out.push({ names: routes.iris(r).map(function (i) { return routes.name(i); }), flows: r.flowCounts, text: text(box) });
+});
+process.stdout.write(JSON.stringify(out));
+"""
+    )
+    out = run(data, body)
+    down, up, through, upstream = out
+    assert down["names"][:2] == ["Tank T4750", "Nozzle N2"]
+    assert "ButterflyValve C1" in down["names"]
+    assert down["flows"][2] == 0 and down["flows"][1] == 10
+    assert up["flows"][2] == 0
+    assert through["names"][1] == "Nozzle N2" and through["flows"][2] == 0
+    assert "ReciprocatingPump P4712" in through["names"]
+    assert "No route along the flow joins the two ends" not in down["text"]
+    # H1007 only feeds the tank: no route along the flow exists, so the route goes against it
+    assert upstream["flows"][1] == 0 and upstream["flows"][2] > 0
+    assert "No route along the flow joins the two ends" in upstream["text"]

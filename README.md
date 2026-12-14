@@ -308,7 +308,13 @@ every node typed, full provenance and an origin on every edge.
   order of the items inside a piping network segment explicitly: the connection of a segment names only its two
   ends, so the order of items between them is the order of the elements in the file. Each segment in the list
   says how far its order is stated (`orderEvidence`: `stated`, `fileOrder`, `unknown`, `contradicted`); check a
-  `fileOrder` segment on the drawing. The route is the one with the fewest steps, and longer routes may exist.
+  `fileOrder` segment on the drawing. The route follows the flow the file states (it goes against the flow only
+  when no route along it joins the two ends, and then says so); among such routes it is the one with the fewest
+  steps, and longer routes may exist.
+- **A piping network segment cannot be a route start or end.** The route finder runs between the elements on a
+  piping connection (equipment, nozzle, component, pipe or off page connector). A segment only holds such elements,
+  so its panel offers no "Route starts here" or "Route ends here" and says "No route possible: this element is not on
+  a piping connection in this file." To route from or to a segment, pick a pipe or a component in it.
 - **Few public files have graphics.** Only 3 of the 35 public DEXPI 1.3 examples (C01V04, C02V03, C03V04)
   carry drawing information; the other 32 get a notice instead of a drawing
   (`docs/research/proteus-graphics.md`). No public DEXPI 1.4 file was available, so the drawing of 1.4 files

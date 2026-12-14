@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Piping route finder: a route follows the flow the file states. The route with the fewest steps against the
+  stated flow (`FLOWS_TO`) is taken first, then the one with the fewest passes through equipment, then the one with
+  the fewest steps; a step whose flow is unknown, both ways or contradictory counts as along the flow. A route from an
+  equipment item therefore leaves it by a nozzle the flow leaves it by. A route against the flow is shown only when no
+  route along it joins the two ends, and the route's notes then say so. Test:
+  `tests/viz/test_route_search.py` (tank T4750 of public example C01V04).
+
 ## [1.1.0] - 2026-12-05
 
 The version used for the results of the project thesis. Rule catalogue 1.11.0 (unchanged from 1.0.0);
