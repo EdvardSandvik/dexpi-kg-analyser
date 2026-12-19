@@ -366,10 +366,41 @@ def test_category_b_is_dropped(catalogue: dict[str, Any], rules: list[dict[str, 
 
 
 def test_version_labels_are_family_strings(rules: list[dict[str, Any]]) -> None:
-    # A version value is exactly '1.3' or '1.4'.
+    # A version value is exactly '1.3', '1.4' or '2.0'.
     for rule in rules:
         for version in rule["applies_to_versions"]:
-            assert version in {"1.3", "1.4"}, f"{rule['id']}: {version!r}"
+            assert version in {"1.3", "1.4", "2.0"}, f"{rule['id']}: {version!r}"
+
+
+def test_the_proteus_layers_never_apply_to_dexpi_xml(rules: list[dict[str, Any]]) -> None:
+    # The xsd and raw-xml rules read the Proteus serialisation; DEXPI 2.0 files are DEXPI XML.
+    for rule in rules:
+        if rule["detection"]["layer"] in {"xsd", "raw-xml"}:
+            assert "2.0" not in rule["applies_to_versions"], rule["id"]
+
+
+def test_every_active_rule_applies_to_both_proteus_versions(rules: list[dict[str, Any]]) -> None:
+    for rule in rules:
+        assert {"1.3", "1.4"} <= set(rule["applies_to_versions"]), rule["id"]
+
+
+def test_the_dexpi_2_rule_set_is_the_audited_one(rules: list[dict[str, Any]]) -> None:
+    # rules/README.md, "DEXPI 2.0": the rules that apply to a 2.0 file. A change needs the audit.
+    model_rules = {"025", "028", "029", "031", "032", "035", "038"}
+    expected = {f"DEXPI-CONF-{n}" for n in model_rules} | {
+        r["id"]
+        for r in rules
+        if r["category"] in {"C", "D", "E"}
+        and r.get("status", "active") == "active"
+        and r["id"] not in {"META-FAIR-003", "META-FAIR-004"}
+    }
+    found = {
+        r["id"]
+        for r in rules
+        if "2.0" in r["applies_to_versions"] and r.get("status", "active") == "active"
+    }
+    assert found == expected
+    assert len(found) == 59
 
 
 # -------------------- kinds and sources

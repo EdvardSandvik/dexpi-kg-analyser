@@ -37,10 +37,16 @@ from dexpi_kg.rules.mapping import (
 from dexpi_kg.rules.parameters import resolve_parameters, validate_rule_settings
 from dexpi_kg.rules.registry import RuleSet, default_rule_set
 from dexpi_kg.rules.suppression import SuppressedFinding, apply_overlaps
+from dexpi_kg.spec.profiles import version_profile
 
 __all__ = ["AnalysedFile", "RuleRun", "run_rule_engine", "run_rules"]
 
 _LOG = logging.getLogger(__name__)
+
+#: The layers whose rules read the Proteus serialisation itself (the parsed tree or the result of
+#: the Proteus schema validation). The catalogue keeps them off a file that is not Proteus (DEXPI
+#: XML); this is the second guard, which holds whatever the catalogue says.
+_PROTEUS_LAYERS = frozenset({"xsd", "raw-xml"})
 
 
 class AnalysedFile(Protocol):
@@ -246,9 +252,12 @@ def _run_file(
     if document is None:
         return []  # the version is unknown; the reader's own findings explain why
     version = document.dexpi_version
+    proteus = version_profile(version).proteus
     findings: list[Finding] = []
     skipped: list[SkippedLayer] = []
     for layer in LAYER_ORDER:
+        if layer in _PROTEUS_LAYERS and not proteus:
+            continue
         layer_rules = [
             r for r in rules if r.layer == layer and not r.run_scoped and version in r.versions
         ]

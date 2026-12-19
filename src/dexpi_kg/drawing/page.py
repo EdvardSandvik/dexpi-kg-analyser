@@ -55,6 +55,12 @@ NO_FINDING_COLOUR = "#0072B2"
 NO_GRAPHICS_NOTICE = (
     "This file contains no drawing information (no Proteus graphics). Nothing to show."
 )
+#: The notice of a file whose graphics the view does not read (DEXPI XML, the 2.0 Diagram package).
+NOT_READ_NOTICE = (
+    "This file is DEXPI XML (DEXPI 2.0). The drawing view reads Proteus graphics only, so the "
+    "graphics of this file (its Diagram) are not shown. The knowledge graph, the findings and the "
+    "graph page do not depend on them."
+)
 #: How many element names the "shown at the position of" note and the lists name at most.
 NAMES_SHOWN = 5
 #: A sheet darker than this relative luminance gets the "Light sheet" switch (practice).
@@ -374,6 +380,8 @@ def notice_text(model: DrawingModel) -> str:
     """The notice above the drawing: unreadable file, no graphics (with counts), or nothing."""
     if model.problem:
         return f"The file could not be read, so there is no drawing to show: {model.problem}"
+    if model.not_read:
+        return NOT_READ_NOTICE
     if model.has_graphics:
         return ""
     counts = Counter(element.tag for element in model.elements)
@@ -417,6 +425,10 @@ def _not_drawn_section(model: DrawingModel) -> str:
     if not model.not_drawn:
         if model.problem:
             return "<p class='muted'>The file could not be read, so nothing is drawn.</p>"
+        if model.not_read:
+            return (
+                "<p class='muted'>The graphics of this file are not read, so nothing is drawn.</p>"
+            )
         if not model.has_graphics:
             return "<p class='muted'>The file has no graphics, so nothing is drawn.</p>"
         return "<p class='muted'>Everything in the file's graphics is drawn.</p>"
@@ -574,7 +586,13 @@ def render_drawing_page(
             ""
             if model.has_graphics
             else '<div id="empty-message">'
-            + ("The file could not be read" if model.problem else "No drawing in this file")
+            + (
+                "The file could not be read"
+                if model.problem
+                else "The drawing of this file is not read"
+                if model.not_read
+                else "No drawing in this file"
+            )
             + "</div>"
         ),
         "DATA": embed_json(data),

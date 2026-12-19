@@ -6,7 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- DEXPI 2.0 and 2.0.1 reader (`dexpi-xml-2`, FR-ING-014). It replaces the stub that returned `unsupported-version`. DEXPI XML files (root `Model`) are now read into the version-neutral canonical model: equipment, nozzles, chambers, piping systems, segments, pipes and nodes with their connectivity, instrumentation functions, actuating and measuring systems, off-page connectors, metadata and the drawing. The modules are `src/dexpi_kg/readers/dexpi_xml/` and `src/dexpi_kg/readers/common/`; no 1.x reader module changed.
+  - The version family is `2.0`, and the exact release from `Import@source` is `DexpiModel.schema_version`.
+  - Files are validated against the vendored 2.0.1 schema, using an entity-expanded copy.
+  - Classes are mapped through the 2.0.1 class model, a table derived from the specification's `Core.xml` and `Plant.xml` by `scripts/derive_dexpi_xml_tables.py` (CC BY 4.0, `vendor/dexpi/SOURCE.md`).
+  - Graphics and the shape catalogue are counted but not mapped.
+  - Decisions and assumptions R-01 to R-16 are in the amendment of 2026-12-19 to decision record 0003.
+  - On the official DEXPI 2.0.1 reference P&ID the reader reports status ok with no findings, 213 entities and 56 `CONNECTED_TO` edges. Every edge of its graph is an edge of the graph of its 1.3 counterpart C01V04. The only differences are the 1.3 signal nodes and their connections, and the 1.3 chamber-to-nozzle back references.
+  - Tests: `tests/readers/test_dexpi_xml_*.py`; fixtures in `tests/fixtures/synthetic-dexpi-2.0/`.
+  - Extension models imported as a sibling file (`<Import prefix="P13" source="<stem>.ext.xml"/>`) are read (R-17). Their classes take the kind of their nearest known supertype, and their class-extension properties become generic attributes in the extension's set. An import that is missing, remote or outside the input folder gives a `parse` finding (`importNotRead`) and is never fetched. A segment without a source end now starts its chain at the pipe whose source is open (R-07).
+  - Effect on the 17 Huldra 2.0.1 conversions:
+    - Nothing is unmapped any more, against 149 extension-class objects unmapped before.
+    - Piping connectivity (`CONNECTED_TO`, `FLOWS_TO`) is identical to the 1.3 reading in 17 of 17 sheets (3 of 17 before).
+
 ### Changed
+- Rules, schemas and outputs accept the DEXPI version label `2.0`.
+  - 59 of the 91 rules apply to DEXPI 2.0 files. The Proteus raw-XML and XSD rules are kept off them by the catalogue (`applies_to_versions`) and by the engine. The audit is in `rules/README.md`.
+  - Version bumps: KG schema 0.5.0, findings schema 1.3.0, catalogue 1.12.0.
+  - The drawing page of a DEXPI XML file says that its graphics are not read.
 - Piping route finder: a route follows the flow the file states. The route with the fewest steps against the
   stated flow (`FLOWS_TO`) is taken first, then the one with the fewest passes through equipment, then the one with
   the fewest steps; a step whose flow is unknown, both ways or contradictory counts as along the flow. A route from an

@@ -15,7 +15,7 @@ from dexpi_kg.drawing.page import (
     render_drawing_page,
     write_drawing_page,
 )
-from dexpi_kg.drawing.reader import read_drawing, read_drawing_file
+from dexpi_kg.drawing.reader import drawing_not_read, read_drawing, read_drawing_file
 from dexpi_kg.drawing.svg import Frame, render_svg
 from dexpi_kg.drawing.view import VIEW_FILE, ViewOptions, render_view_page, write_view_page
 
@@ -27,6 +27,7 @@ __all__ = [
     "Located",
     "PageOptions",
     "ViewOptions",
+    "drawing_not_read",
     "read_drawing",
     "read_drawing_file",
     "render_drawing_page",

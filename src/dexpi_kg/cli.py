@@ -43,8 +43,8 @@ from dexpi_kg.ui.settings import (
 
 DESCRIPTION = (
     "Build and analyse knowledge graphs from piping and instrumentation diagram files in the "
-    "Data Exchange in the Process Industry (DEXPI) format, versions 1.3 and 1.4 "
-    "(Proteus Extensible Markup Language serialisation)."
+    "Data Exchange in the Process Industry (DEXPI) format: versions 1.3 and 1.4 in the Proteus "
+    "Extensible Markup Language serialisation, and version 2.0 (2.0 and 2.0.1) in DEXPI XML."
 )
 EXIT_CODES_HELP = (
     "exit codes: 0 success; 1 findings at or above the --fail-on severity; "
@@ -66,7 +66,8 @@ LAYOUT_HELP = (
     f"{DEFAULT_GRAPH_NODE_LIMIT} nodes (the setting graph_node_limit in the [output] table of "
     "the configuration file) the page shows only the nodes with findings and their neighbours, "
     "and says so. In analyse, every input file that gives a graph also gets drawing.html, its "
-    "drawing as Proteus describes it, with the element of a finding highlighted, and view.html, "
+    "drawing as Proteus describes it (a DEXPI XML file gets a page that says its graphics are "
+    "not read), with the element of a finding highlighted, and view.html, "
     "the drawing and the graph page side by side; both are written beside the file's graph.html, "
     "and "
     "with --combined into drawings/<file>/ (one pair per file, linked to the one combined "

@@ -180,6 +180,9 @@ class DrawingModel:
     ``catalogue`` maps each ``ComponentName`` of the shape catalogue to its primitives in symbol
     coordinates. ``elements`` lists every element with an ``ID`` outside the catalogue, in
     document order. ``problem`` holds a reason when the file could not be read at all.
+    ``not_read`` names the serialisation when the file has graphics of a kind that this view does
+    not read (``dexpiXml``: the Diagram package of DEXPI 2.0); the page then says so instead of
+    saying that the file has no graphics.
     """
 
     has_graphics: bool
@@ -190,3 +193,4 @@ class DrawingModel:
     not_drawn: tuple[tuple[str, int], ...] = ()
     problem: str = ""
     drawing_name: str = ""
+    not_read: str = ""

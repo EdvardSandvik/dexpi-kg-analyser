@@ -681,6 +681,20 @@ def read_drawing(tree: etree._ElementTree | etree._Element) -> DrawingModel:
     )
 
 
+def drawing_not_read(file_format: str) -> DrawingModel:
+    """The drawing model of a file whose graphics this view does not read (DEXPI XML).
+
+    The graphics reader knows the Proteus graphics only; a DEXPI XML file (DEXPI 2.0) keeps its
+    drawing in the Diagram package, which is not read in this version. The page shows an empty
+    sheet and says why.
+    """
+    return DrawingModel(
+        has_graphics=False,
+        sheet=Sheet(DEFAULT_SHEET, "#ffffff", False),
+        not_read=file_format,
+    )
+
+
 def read_drawing_file(path: Path) -> DrawingModel:
     """Parse a file with the safe parser and read its drawing; a failure is in ``problem``."""
     try:

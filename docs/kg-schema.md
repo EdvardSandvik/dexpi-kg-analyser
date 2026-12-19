@@ -31,8 +31,8 @@ Abbreviations used in the schema text:
 |---|---|
 | Identifier | dexpi-kg |
 | Title | DEXPI knowledge-graph schema |
-| Version | 0.4.0 |
-| Status | draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); order evidence of piping network segments, brief 098 (0.4.0); see the change list at the end of this file |
+| Version | 0.5.0 |
+| Status | draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); order evidence of piping network segments, brief 098 (0.4.0); the DEXPI 2.0 version label (0.5.0); see the change list at the end of this file |
 | Base namespace | https://w3id.org/dexpi-kg/ |
 | Term namespace | https://w3id.org/dexpi-kg/def/ |
 | Instance namespace | https://w3id.org/dexpi-kg/id/ |
@@ -2319,7 +2319,7 @@ A source element type property is a provenance property that gives the XML eleme
 
 ### DEXPI version (`dexpiVersion`)
 
-A DEXPI version property is a provenance property that gives the DEXPI version family that the reader detected for the source file, as the label 1.3 or 1.4.
+A DEXPI version property is a provenance property that gives the DEXPI version family that the reader detected for the source file, as the label 1.3, 1.4 or 2.0.
 
 | Field | Value |
 |---|---|
@@ -3363,7 +3363,7 @@ A direction evidence property is an edge property that names the source construc
 
 | Name | Values | Source | Note |
 |---|---|---|---|
-| `dexpiVersion` | `1.3`, `1.4` | ADR-0003 (registry and version labels) | DEXPI version-family labels, exactly these strings wherever a version is a value (review 025 M2). 1.3 covers DEXPI 1.3 and 1.3.1; a future 2.x reader adds its label (minor schema change). |
+| `dexpiVersion` | `1.3`, `1.4`, `2.0` | ADR-0003 (registry and version labels) | DEXPI version-family labels, exactly these strings wherever a version is a value (review 025 M2). 1.3 covers DEXPI 1.3 and 1.3.1, 2.0 covers DEXPI 2.0 and 2.0.1 (DEXPI XML, the 2.0 reader; added in schema 0.5.0, a minor schema change). |
 | `origin` | `declared`, `inferred` | FR-MOD-007, FR-KG-011 | - |
 | `fileFormat` | `proteusXml`, `dexpiXml`, `unknown` | ADR-0003 (root PlantModel is Proteus XML, root Model is DEXPI XML; digest 1.5) | - |
 | `nodeType` | `process`, `signal`, `unspecified` | Proteus-4.1.1rc1 Node@Type, L1222 (digest 2.6) | - |
@@ -3415,6 +3415,10 @@ Source elements that are not part of the knowledge graph. Readers skip them, tog
 | `shapeCatalogue` | shape catalogue | `ShapeCatalogue` | A Proteus &lt;ShapeCatalogue> holds symbol definitions for the graphics, not plant items. Its &lt;Equipment>, &lt;Nozzle>, &lt;PipingComponent> and other children look like plant items but are templates; mapping them would add phantom elements to the graph. In the public examples C01, C02 and C03 it holds 7 Equipment, 4 Nozzle, 19 PipingComponent, 4 ProcessInstrumentationFunction and other elements (public-examples inventory; counted in brief 035). | Proteus-4.1.1rc1 PlantModel sequence (ShapeCatalogue); spec13 chapter 13 graphics (tables, uncovered area) |
 
 ## Change list
+
+### 0.5.0 (2026-12-19, brief dexpi-xml-2-reader)
+
+- Enumeration dexpiVersion gains 2.0, the label of the DEXPI 2.0 family (DEXPI 2.0 and 2.0.1, serialised as DEXPI XML, file format dexpiXml), as decision record 0003 foresees. No class, relationship type or property is added or removed; a 1.3 or 1.4 graph is unchanged apart from the schema version.
 
 ### 0.4.0 (2026-11-06, brief 098)
 
