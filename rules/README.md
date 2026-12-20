@@ -89,4 +89,3 @@ What the reader must give for these rules to work on 2.0: the export date and ti
 `SegmentConnection` (with the Proteus attribute names `FromID`, `ToID`, `FromNode`, `ToNode`, which the model
 requires); and a signal line's `Source` and `Target` as associations whose `dexpi_attribute` is
 `SignalConveyingFunction.Source` or `.Target` with side `forward`.
-

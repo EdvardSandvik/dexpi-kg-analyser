@@ -2,11 +2,12 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
-      # Third-party fixtures and vendored schemas must stay byte-identical to upstream.
+      # Third-party fixtures and vendored schemas must stay byte-identical to upstream, and the
+      # deliberately broken fixtures must stay broken (not-well-formed.xml ends mid-element).
       - id: trailing-whitespace
-        exclude: (^tests/fixtures/(public|broken)/|(^|/)vendor/|^tests/.*/golden/)
+        exclude: (^tests/fixtures/(public|broken|synthetic-dexpi-2\.0/broken)/|(^|/)vendor/|^tests/.*/golden/)
       - id: end-of-file-fixer
-        exclude: (^tests/fixtures/(public|broken)/|(^|/)vendor/|^tests/.*/golden/)
+        exclude: (^tests/fixtures/(public|broken|synthetic-dexpi-2\.0/broken)/|(^|/)vendor/|^tests/.*/golden/)
       - id: check-yaml
       - id: check-toml
       - id: check-added-large-files
