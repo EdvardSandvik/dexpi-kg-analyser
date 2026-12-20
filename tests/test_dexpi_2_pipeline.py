@@ -59,7 +59,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FINDINGS_SCHEMA = json.loads(
     (ROOT / "src" / "dexpi_kg" / "schemas" / "findings.schema.json").read_text(encoding="utf-8")
 )
-FILE = "plant/huldra-like.xml"
+FILE = "plant/converted.xml"
 #: A few lines of DEXPI XML, so that the file the pipeline sees exists (the reader is replaced).
 DEXPI_XML = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'

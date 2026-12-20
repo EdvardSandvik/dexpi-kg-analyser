@@ -285,9 +285,7 @@ every node typed, full provenance and an origin on every edge.
   - 32 of the 91 rules do not apply to 2.0 files, because they check Proteus constructs
     (`rules/README.md`);
   - no rule yet reports DEXPI XML schema violations or dangling `#id` references, although the reader
-    records both;
-  - an extension model that another input imports is also reported as an input file of its own
-    (`unsupported-version`, a class model).
+    records both.
 - **Not everything is mapped.** These are counted as unmapped in the mapping coverage of the run, never
   silently lost:
   - the plant-data elements of `PlantItem`, such as `NominalDiameter`, `Description`, `Weight` and

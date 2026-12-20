@@ -29,7 +29,7 @@ from dexpi_kg.model.read_result import ReaderContext, ReaderStatus, ReadResult, 
 from dexpi_kg.readers import xsd
 from dexpi_kg.readers.coverage import RawXmlView
 from dexpi_kg.readers.dexpi_xml.classes import load_class_model
-from dexpi_kg.readers.dexpi_xml.imports import load_imports
+from dexpi_kg.readers.dexpi_xml.imports import is_model_file, load_imports
 from dexpi_kg.readers.dexpi_xml.mapper import DexpiXmlMapper
 from dexpi_kg.readers.diagnostics import (
     parse_finding,
@@ -55,9 +55,6 @@ KNOWN_RELEASES = ("2.0", "2.0.1")
 SCHEMA_RELEASE = "2.0.1"
 SCHEMA_FILE = "DEXPI_XML_Schema_2_0_1.xsd"
 _IMPORT = re.compile(r"/models/([0-9][0-9.]*)/(?:Core|Plant)\.xml$")
-_MODEL_ELEMENTS = frozenset(
-    {"Package", "ConcreteClass", "AbstractClass", "ClassExtension", "Enumeration"}
-)
 
 
 def declared_releases(signature: SourceSignature) -> tuple[str, ...]:
@@ -127,7 +124,7 @@ class DexpiXmlReader:
                 reader_id=READER_ID, status="failed", document=document, findings=(finding,)
             )
         root = tree.getroot()
-        if _is_model_file(root):
+        if is_model_file(root):
             finding = unsupported_version_finding(
                 file=file,
                 message=(
@@ -263,12 +260,6 @@ class DexpiXmlReader:
                 )
             )
             return XsdResult(status="unavailable", schema_version=declared)
-
-
-def _is_model_file(root: etree._Element) -> bool:
-    """Whether a ``Model`` declares classes and holds no object (a DEXPI XML model file)."""
-    tags = {child.tag for child in root if isinstance(child.tag, str)}
-    return bool(tags & _MODEL_ELEMENTS) and "Object" not in tags
 
 
 def _join_notes(*notes: str | None) -> str | None:

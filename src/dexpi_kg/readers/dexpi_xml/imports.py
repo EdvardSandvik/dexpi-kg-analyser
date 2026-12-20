@@ -14,12 +14,16 @@ import's prefix (``P13/CustomEquipment``); its own imports of the 2.0.x Core and
 the prefixes of its supertypes and base types. Imports of the extension model itself are not
 followed. Every extension import that cannot be read gives one ``parse`` finding naming it, and
 the file is read without it (R-14 then applies to its classes).
+
+An extension model that is itself one of the input files is not analysed on its own: the
+orchestration asks :func:`imported_model_files` for such files and records them as ``skipped``
+with a note naming the files that import them (R-18).
 """
 
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -32,6 +36,7 @@ from dexpi_kg.model.read_result import ReaderContext
 from dexpi_kg.readers.dexpi_xml.classes import ClassModel, Property
 from dexpi_kg.readers.diagnostics import parse_finding
 from dexpi_kg.readers.elementlines import ElementLines
+from dexpi_kg.readers.sniff import sniff
 from dexpi_kg.readers.xmlsafe import classify_error, parse_document
 
 #: ``source`` of the known models: the Core and Plant models of a DEXPI release and the Builtin
@@ -41,6 +46,10 @@ _KNOWN_SOURCE = re.compile(
     r"|meta/[0-9][0-9.]*/(?P<meta>Builtin)(?:\.xml)?)$"
 )
 _CLASS_TAGS = {"ConcreteClass": False, "AbstractClass": True}
+#: Element names that only a DEXPI XML model file (a class model, no objects) holds.
+MODEL_ELEMENTS = frozenset(
+    {"Package", "ConcreteClass", "AbstractClass", "ClassExtension", "Enumeration"}
+)
 _PROPERTY_KINDS = {
     "CompositionProperty": "composition",
     "DataProperty": "data",
@@ -255,3 +264,49 @@ def _read_one(
     classes.update(found_classes)
     extensions.update(found_extensions)
     return None, ""
+
+
+def is_model_file(root: etree._Element) -> bool:
+    """Whether a ``Model`` declares classes and holds no object (a DEXPI XML model file)."""
+    tags = {child.tag for child in root if isinstance(child.tag, str)}
+    return bool(tags & MODEL_ELEMENTS) and "Object" not in tags
+
+
+def imported_model_files(
+    paths: Sequence[Path], *, max_file_bytes: int
+) -> dict[Path, tuple[Path, ...]]:
+    """The input files that are extension models imported by another input file (R-18).
+
+    Maps each such model file to the input files that import it, in input order. A file counts
+    only if another input's ``Import@source`` names it under the rules of :func:`local_target`,
+    and its root ``Model`` declares classes and holds no object. Files are sniffed, and only a
+    named candidate is parsed, with the safe parser and the size limit; nothing is opened over
+    the network, and a file that cannot be read is simply not counted (its own reading reports
+    the problem).
+    """
+    inputs = {path.resolve(): path for path in paths}
+    importers: dict[Path, list[Path]] = {}
+    for path in paths:
+        signature = sniff(path)
+        if signature.root != "Model":
+            continue
+        for source in signature.import_sources:
+            if known_model(source) is not None:
+                continue
+            target, _ = local_target(source, path.parent)
+            if target is None or target == path.resolve() or target not in inputs:
+                continue
+            listed = importers.setdefault(inputs[target], [])
+            if path not in listed:
+                listed.append(path)
+    found: dict[Path, tuple[Path, ...]] = {}
+    for model_path, by in importers.items():
+        try:
+            if model_path.stat().st_size > max_file_bytes:
+                continue
+            root = parse_document(model_path).getroot()
+        except (etree.LxmlError, OSError, UnicodeError, MemoryError):
+            continue
+        if root.tag == "Model" and is_model_file(root):
+            found[model_path] = tuple(by)
+    return found

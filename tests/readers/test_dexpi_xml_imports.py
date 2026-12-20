@@ -169,3 +169,94 @@ def test_known_models_and_targets(tmp_path: Path) -> None:
     target, refused = local_target("a/b.xml", tmp_path)
     assert (target, refused) == ((tmp_path / "a" / "b.xml").resolve(), None)
     assert local_target("", tmp_path) == (None, "outsideFolder")
+
+
+# ------------------------------------------------------------ R-18: imported models as inputs
+
+
+def _folder_with(tmp_path: Path, plant_text: str = PLANT_TEXT) -> Path:
+    folder = tmp_path / "in"
+    folder.mkdir()
+    (folder / "plant.xml").write_text(plant_text, encoding="utf-8")
+    shutil.copy(EXTENSION, folder / "plant.ext.xml")
+    return folder
+
+
+def test_an_imported_model_file_is_found_with_its_importer(tmp_path: Path) -> None:
+    from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
+
+    folder = _folder_with(tmp_path)
+    paths = [folder / "plant.ext.xml", folder / "plant.xml"]
+    found = imported_model_files(paths, max_file_bytes=10_000_000)
+    assert found == {folder / "plant.ext.xml": (folder / "plant.xml",)}
+
+
+def test_a_model_file_that_no_input_imports_is_not_skipped(tmp_path: Path) -> None:
+    from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
+
+    folder = _folder_with(tmp_path, PLANT_TEXT.replace(IMPORT, ""))
+    paths = [folder / "plant.ext.xml", folder / "plant.xml"]
+    assert imported_model_files(paths, max_file_bytes=10_000_000) == {}
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "https://example.org/plant.ext.xml",
+        "../in/plant.ext.xml/../../plant.ext.xml",
+        "/plant.ext.xml",
+    ],
+)
+def test_only_a_local_import_inside_the_folder_counts(tmp_path: Path, source: str) -> None:
+    from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
+
+    other = f'<Import prefix="X" source="{source}"/>'
+    folder = _folder_with(tmp_path, PLANT_TEXT.replace(IMPORT, other))
+    paths = [folder / "plant.ext.xml", folder / "plant.xml"]
+    assert imported_model_files(paths, max_file_bytes=10_000_000) == {}
+
+
+def test_an_imported_plant_file_is_not_taken_for_a_model(tmp_path: Path) -> None:
+    from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
+
+    folder = _folder_with(tmp_path)
+    (folder / "plant.ext.xml").write_text(PLANT_TEXT.replace(IMPORT, ""), encoding="utf-8")
+    paths = [folder / "plant.ext.xml", folder / "plant.xml"]
+    assert imported_model_files(paths, max_file_bytes=10_000_000) == {}
+
+
+def test_a_model_file_over_the_size_limit_is_not_skipped(tmp_path: Path) -> None:
+    from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
+
+    folder = _folder_with(tmp_path)
+    paths = [folder / "plant.ext.xml", folder / "plant.xml"]
+    assert imported_model_files(paths, max_file_bytes=10) == {}
+
+
+def test_analyse_skips_the_imported_model_without_a_finding(tmp_path: Path) -> None:
+    from dexpi_kg.api import analyse
+
+    folder = _folder_with(tmp_path)
+    result = analyse(folder)
+    records = {a.path: a for a in result.files}
+    skipped = records["plant.ext.xml"]
+    assert skipped.record.reader_status == "skipped"
+    assert skipped.read.reader_id is None
+    assert skipped.findings == ()
+    assert skipped.graph is None
+    assert skipped.read.version_note is not None
+    assert "'plant.xml'" in skipped.read.version_note
+    assert records["plant.xml"].read.status == "ok"
+    assert not [f for f in result.findings if f.location.file == "plant.ext.xml"]
+    files = {f["path"]: f for f in result.report["files"]}
+    assert files["plant.ext.xml"]["readerStatus"] == "skipped"
+    assert "versionNote" in files["plant.ext.xml"]
+
+
+def test_analyse_still_refuses_a_model_file_given_alone() -> None:
+    from dexpi_kg.api import analyse
+
+    result = analyse(EXTENSION)
+    (only,) = result.files
+    assert only.read.status == "unsupported-version"
+    assert only.findings[0].evidence["reason"] == "dexpiXmlModelFile"
