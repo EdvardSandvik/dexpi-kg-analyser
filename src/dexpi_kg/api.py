@@ -33,6 +33,7 @@ from dexpi_kg.config import (
 from dexpi_kg.config.model import SEVERITY_ORDER
 from dexpi_kg.drawing import (
     DRAWING_FILE,
+    DRAWN_FORMATS,
     VIEW_FILE,
     DrawingModel,
     PageOptions,
@@ -526,11 +527,11 @@ def _drawing_folders(result: AnalysisResult) -> dict[str, str]:
 def _drawing_model(result: AnalysisResult, analysis: FileAnalysis) -> DrawingModel:
     """The file's drawing, read from the tree the reader kept, or from the file again.
 
-    Only Proteus graphics are read: a file of another serialisation (DEXPI XML) gets an empty
-    drawing that says its graphics are not read.
+    Proteus graphics and the Diagram of a DEXPI XML file (DEXPI 2.0) are read; a file of any other
+    serialisation gets an empty drawing that says its graphics are not read.
     """
     document = analysis.read.document
-    if document is not None and document.file_format != "proteusXml":
+    if document is not None and document.file_format not in DRAWN_FORMATS:
         return drawing_not_read(document.file_format)
     raw = analysis.read.raw_xml
     if isinstance(raw, RawXmlView):

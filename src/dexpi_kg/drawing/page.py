@@ -55,11 +55,17 @@ NO_FINDING_COLOUR = "#0072B2"
 NO_GRAPHICS_NOTICE = (
     "This file contains no drawing information (no Proteus graphics). Nothing to show."
 )
-#: The notice of a file whose graphics the view does not read (DEXPI XML, the 2.0 Diagram package).
+#: The notice of a DEXPI XML file (DEXPI 2.0) without a Diagram.
+NO_DIAGRAM_NOTICE = (
+    "This file contains no drawing information (no Diagram in this DEXPI XML file). Nothing to "
+    "show."
+)
+#: The notice of a file whose graphics the view does not read (``{file_format}``: its
+#: serialisation). The view reads Proteus graphics and the Diagram of DEXPI XML files.
 NOT_READ_NOTICE = (
-    "This file is DEXPI XML (DEXPI 2.0). The drawing view reads Proteus graphics only, so the "
-    "graphics of this file (its Diagram) are not shown. The knowledge graph, the findings and the "
-    "graph page do not depend on them."
+    "The drawing view reads Proteus graphics and DEXPI XML diagrams only, so the graphics of this "
+    "file ({file_format}) are not shown. The knowledge graph, the findings and the graph page do "
+    "not depend on them."
 )
 #: How many element names the "shown at the position of" note and the lists name at most.
 NAMES_SHOWN = 5
@@ -381,17 +387,18 @@ def notice_text(model: DrawingModel) -> str:
     if model.problem:
         return f"The file could not be read, so there is no drawing to show: {model.problem}"
     if model.not_read:
-        return NOT_READ_NOTICE
+        return NOT_READ_NOTICE.format(file_format=model.not_read)
     if model.has_graphics:
         return ""
+    no_graphics = NO_DIAGRAM_NOTICE if model.source_format == "dexpiXml" else NO_GRAPHICS_NOTICE
     counts = Counter(element.tag for element in model.elements)
     if not counts:
-        return f"{NO_GRAPHICS_NOTICE} The file lists no element with an identifier."
+        return f"{no_graphics} The file lists no element with an identifier."
     listed = ", ".join(
         f"{n} {tag}" for tag, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
     )
     return (
-        f"{NO_GRAPHICS_NOTICE} The file lists {len(model.elements)} elements with an identifier "
+        f"{no_graphics} The file lists {len(model.elements)} elements with an identifier "
         f"({listed}); none of them can be shown on a drawing."
     )
 
@@ -544,6 +551,26 @@ def _route_data(model: DrawingModel, graph: KnowledgeGraph | None) -> dict[str, 
     return build_route_data(graph.view(), graph.schema)
 
 
+#: The identifier row of the element panel, as the page script writes it for a Proteus file.
+PROTEUS_ID_ROW = "rows.push(['Proteus ID', t.id || 'none']);"
+#: The same row for a DEXPI XML file, whose identifiers are the ids of its objects.
+DEXPI_XML_ID_ROW = "rows.push(['DEXPI XML id', t.id || 'none']);"
+
+
+def page_script(model: DrawingModel) -> str:
+    """The page script; for a DEXPI XML file the panel names the identifier "DEXPI XML id".
+
+    The label is replaced in the script text rather than passed in the page data, so that the page
+    of a Proteus file stays byte-identical (record 0012, amendment of 2026-12-20).
+    """
+    script = _asset("drawing.js")
+    if model.source_format != "dexpiXml":
+        return script
+    if PROTEUS_ID_ROW not in script:  # pragma: no cover - guarded by the tests
+        raise ValueError("drawing.js no longer writes the Proteus ID row")
+    return script.replace(PROTEUS_ID_ROW, DEXPI_XML_ID_ROW)
+
+
 def render_drawing_page(
     model: DrawingModel,
     graph: KnowledgeGraph | None,
@@ -597,7 +624,7 @@ def render_drawing_page(
         ),
         "DATA": embed_json(data),
         "ROUTES": embed_json(_route_data(model, graph)),
-        "SCRIPT": navigation_script() + route_script() + _asset("drawing.js"),
+        "SCRIPT": navigation_script() + route_script() + page_script(model),
     }
     return _MARKER.sub(lambda match: values[match.group(1)], _asset("drawing.html"))
 

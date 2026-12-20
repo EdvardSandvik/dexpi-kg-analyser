@@ -20,11 +20,19 @@ All notable changes to this project are documented here. The format follows
     - Nothing is unmapped any more, against 149 extension-class objects unmapped before.
     - Piping connectivity (`CONNECTED_TO`, `FLOWS_TO`) is identical to the 1.3 reading in 17 of 17 sheets (3 of 17 before).
 
+- DEXPI 2.0 graphics: the drawing page, "show in drawing" highlighting and the side-by-side view now work for DEXPI XML files. A second graphics reader, `src/dexpi_kg/drawing/dexpi_xml.py`, reads the file's `Diagram` (specification 2.0.1, section 3.1.4) into the same drawing model as the Proteus reader; `read_drawing` chooses it by the root element `Model`. Proteus output is unchanged (golden SVGs byte-identical).
+  - Drawn: the sheet from `MinX`..`MaxY` and `BackgroundColor`; `PolyLine`, `Polygon`, `Ellipse`, `EllipseArc` (angles on the unit circle), `Text` with alignment and rotation, `ConnectorLine` between node positions, `ShapeUsage` of catalogue shapes with mirror, scale and rotation; colours, widths and the eight `DashStyle` patterns of the specification. Y-down coordinates and clockwise angles are flipped into the drawing model.
+  - Each primitive belongs to the object its nearest `RepresentationGroup` represents, keyed by the object's id as the plant reader records it, so a finding's element is highlighted; label groups and `TextTemplate` references locate objects without geometry, and piping nodes are located at their `PipingNodePosition`.
+  - What cannot be drawn is counted on the page by reason, never guessed. Decisions G-01 to G-14 are in the amendment of 2026-12-20 to decision record 0012.
+  - The reference P&ID draws the same 474 entries as C01V04, 468 of them identical (the other six are label texts that the 2.0.1 file places 1 to 2.5 mm apart); 136 of 136 owner boxes agree. On the 17 Huldra 2.0.1 conversions every one of the 23,811 drawn entries coincides with an entry of the 1.3 original (to 0.01 mm), nothing is counted as not drawn, and 7 of 12,970 elements cannot be located (1.3: 11 of 20,927).
+  - Tests: `tests/drawing/test_dexpi_xml_drawing*.py`, golden `tests/drawing/golden/reference_pid.svg`, fixture `tests/fixtures/synthetic-dexpi-2.0/graphics/small-pid.xml`.
+
 ### Changed
 - Rules, schemas and outputs accept the DEXPI version label `2.0`.
   - 59 of the 91 rules apply to DEXPI 2.0 files. The Proteus raw-XML and XSD rules are kept off them by the catalogue (`applies_to_versions`) and by the engine. The audit is in `rules/README.md`.
   - Version bumps: KG schema 0.5.0, findings schema 1.3.0, catalogue 1.12.0.
-  - The drawing page of a DEXPI XML file says that its graphics are not read.
+  - The drawing page of a DEXPI XML file draws its `Diagram` (see Added); a file of any other
+    serialisation would get a page that says its graphics are not read.
 - Piping route finder: a route follows the flow the file states. The route with the fewest steps against the
   stated flow (`FLOWS_TO`) is taken first, then the one with the fewest passes through equipment, then the one with
   the fewest steps; a step whose flow is unknown, both ways or contradictory counts as along the flow. A route from an

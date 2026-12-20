@@ -20,8 +20,8 @@ from lxml import etree
 
 from dexpi_kg import api
 from dexpi_kg.config import Configuration, catalogue_rules
-from dexpi_kg.drawing import drawing_not_read, render_drawing_page
-from dexpi_kg.drawing.page import NOT_READ_NOTICE, notice_text
+from dexpi_kg.drawing import DRAWN_FORMATS, drawing_not_read, render_drawing_page
+from dexpi_kg.drawing.page import NO_DIAGRAM_NOTICE, NOT_READ_NOTICE, notice_text
 from dexpi_kg.export import GRAPH_EXPORTERS
 from dexpi_kg.kg import build_from_read_result, make_build_info
 from dexpi_kg.model import (
@@ -396,17 +396,20 @@ def test_every_output_of_a_2_0_file_is_written(
     report_html = (out / "report.html").read_text(encoding="utf-8")
     assert "DEXPI versions found: 2.0." in report_html
     drawing_html = (out / "drawing.html").read_text(encoding="utf-8")
-    assert "The drawing view reads Proteus graphics only" in drawing_html
-    assert "The drawing of this file is not read" in drawing_html
+    # the file has no Diagram: its drawing is read (record 0012, amendment 2026-12-20) and empty
+    assert NO_DIAGRAM_NOTICE in drawing_html
+    assert "No drawing in this file" in drawing_html
     manifest = json.loads((out / "neo4j" / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["dexpiVersions"] == ["2.0"]
 
 
-def test_the_drawing_of_a_dexpi_xml_file_is_not_read() -> None:
-    model = drawing_not_read("dexpiXml")
+def test_the_drawing_of_a_file_of_another_serialisation_is_not_read() -> None:
+    """Both serialisations of the pipeline are drawn; any other one would get this page."""
+    assert {"proteusXml", "dexpiXml"} == DRAWN_FORMATS
+    model = drawing_not_read("otherXml")
     assert not model.has_graphics
-    assert model.not_read == "dexpiXml"
-    assert notice_text(model) == NOT_READ_NOTICE
+    assert model.not_read == "otherXml"
+    assert notice_text(model) == NOT_READ_NOTICE.format(file_format="otherXml")
     graph = _File(read_result_2_0()).graph
     page = render_drawing_page(model, graph, {"findings": []})
     assert "The graphics of this file are not read, so nothing is drawn." in page

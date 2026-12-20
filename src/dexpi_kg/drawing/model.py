@@ -2,9 +2,11 @@
 
 All coordinates are drawing coordinates of the file (Proteus: y axis up, angles anti-clockwise,
 research note ``docs/research/proteus-graphics.md`` section 2.2), in the file's own units; the
-declared unit is ignored (section 2.1). Primitives of a placed catalogue symbol stay in the
-symbol's own coordinates and carry the placement (:class:`Placement`); every other primitive is
-absolute (section 2.5). The writers convert to SVG coordinates.
+declared unit is ignored (section 2.1). The DEXPI 2.0 graphics reader converts its y-down
+coordinates into this convention (record 0012, amendment of 2026-12-20, G-01). Primitives of a
+placed catalogue symbol stay in the symbol's own coordinates and carry the placement
+(:class:`Placement`); every other primitive is absolute (section 2.5). The writers convert to
+SVG coordinates.
 
 The model is plain, frozen data in document order, so the same file always gives the same model.
 """
@@ -181,8 +183,10 @@ class DrawingModel:
     coordinates. ``elements`` lists every element with an ``ID`` outside the catalogue, in
     document order. ``problem`` holds a reason when the file could not be read at all.
     ``not_read`` names the serialisation when the file has graphics of a kind that this view does
-    not read (``dexpiXml``: the Diagram package of DEXPI 2.0); the page then says so instead of
-    saying that the file has no graphics.
+    not read; the page then says so instead of saying that the file has no graphics.
+    ``source_format`` is the serialisation the graphics were read from: ``proteusXml``, or
+    ``dexpiXml`` for the Diagram of a DEXPI 2.0 file (:mod:`dexpi_kg.drawing.dexpi_xml`, whose
+    coordinates are y down: the model holds them flipped, as Proteus coordinates).
     """
 
     has_graphics: bool
@@ -194,3 +198,4 @@ class DrawingModel:
     problem: str = ""
     drawing_name: str = ""
     not_read: str = ""
+    source_format: str = "proteusXml"
