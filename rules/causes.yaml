@@ -1,0 +1,109 @@
+# DEXPI KG analyser cause declarations: which evidence fields of a rule's findings form the signature of
+# the cause the finding belongs to (decision record 0013). Validated by rules/causes.schema.json and
+# tests/causes/test_declarations.py; every rule named here is a catalogue rule or a reserved finding ID.
+#
+# A finding's cause signature is: its rule, the originating system of its file (name, vendor and version
+# from the DEXPI model header), the evidence fields listed under `signature` (after `normalise`), and what
+# a listed recogniser found. A rule that is not listed here uses all of its evidence fields. A field is
+# left out when it names one element (an identifier, an IRI, a tag, a free text), so that findings of one
+# pattern share one cause; and when its value depends on the serialisation (Proteus XML or DEXPI XML)
+# rather than on the model, so that a DEXPI 1.3 file and its DEXPI 2.0 conversion give the same cause.
+# `normalise` maps serialisation-specific values to one version-neutral value.
+#
+# This file is kept apart from rules/catalogue.yaml on purpose (decision record 0013, decision 3): it
+# describes the report, not what a rule checks, and changing it changes no finding.
+declarations_version: 1.0.0
+recognisers:
+  instrument-supply:
+    title: Open signal end at an instrument supply
+    classification: expected
+    reason: >-
+      The open end of the signal line lies next to an instrument supply text. ISA-5.1 draws the supply of an
+      instrument (air, gas, nitrogen, electric or hydraulic power) as a line that ends at the instrument,
+      marked with the supply's abbreviation, and has no source element on the P&ID, so the line has no
+      logical start or end.
+    source: isa-51-2009, Table 5.3.2 rows 1 to 3, p. 46, and clause 5.3.3 note (1)
+declarations:
+- rule: DEXPI-CONF-001
+  signature: [validatorErrorType]
+- rule: DEXPI-CONF-008
+  signature: [attribute]
+- rule: DEXPI-CONF-011
+  signature: []
+- rule: DEXPI-CONF-012
+  signature: []
+- rule: DEXPI-CONF-013
+  signature: []
+- rule: DEXPI-CONF-015
+  signature: [missing, name]
+- rule: DEXPI-CONF-016
+  signature: [missing, tag]
+- rule: DEXPI-CONF-017
+  signature: [checked, componentClass, tag]
+- rule: DEXPI-CONF-018
+  signature: [enumeration, name]
+- rule: DEXPI-CONF-019
+  signature: [name, unitEnumeration, units]
+- rule: DEXPI-CONF-020
+  signature: [class, name]
+- rule: DEXPI-CONF-021
+  signature: [attribute, reason, targetElement, targetKind]
+- rule: DEXPI-CONF-022
+  signature: [attribute, reason, targetDexpiClass, targetElement, targetKind]
+  normalise:
+    attribute: {FromID: start, ToID: end}
+- rule: DEXPI-CONF-023
+  signature: [attribute]
+  normalise:
+    attribute: {FromID: start, ToID: end}
+- rule: DEXPI-CONF-024
+  signature: [attribute, reason]
+- rule: DEXPI-CONF-026
+  signature: []
+- rule: DEXPI-CONF-027
+  signature: [attribute]
+- rule: DEXPI-CONF-028
+  signature: [class, endpoint, relationship]
+- rule: DEXPI-CONF-029
+  signature: [direction, relationship]
+- rule: DEXPI-CONF-030
+  signature: [reason, referenceAttribute]
+- rule: DEXPI-CONF-031
+  signature: [missingEnd, presentEnd]
+  normalise:
+    missingEnd: {FromID: start, SourceItem: start, ToID: end, TargetItem: end}
+    presentEnd: {FromID: start, SourceItem: start, ToID: end, TargetItem: end}
+- rule: DEXPI-CONF-032
+  signature: []
+- rule: DEXPI-CONF-033
+  signature: [associationType, attribute]
+- rule: DEXPI-CONF-034
+  signature: [connectedToLinks]
+- rule: DEXPI-CONF-035
+  # drawnConnection is left out: a drawn Connection exists only in the Proteus serialisation.
+  signature: [missingEnds]
+  recognisers: [instrument-supply]
+- rule: DEXPI-CONF-036
+  signature: [endTouchesClass, startTouchesClass]
+- rule: DEXPI-CONF-037
+  signature: [componentName, entryClass]
+- rule: DEXPI-CONF-038
+  signature: [plantItems]
+- rule: META-FAIR-001
+  signature: []
+- rule: META-FAIR-007
+  signature: []
+- rule: META-FAIR-013
+  signature: [missingItems]
+- rule: NAME-ID-019
+  signature: [property]
+- rule: parse
+  signature: [reason]
+- rule: unsupported-version
+  signature: [reason, root]
+- rule: xsd-unavailable
+  signature: [reason, schemaVersion]
+- rule: layer-skipped
+  signature: [layers]
+- rule: internal-error
+  signature: [exception, rule, stage]
