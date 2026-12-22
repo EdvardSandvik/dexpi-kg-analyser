@@ -134,3 +134,222 @@ def test_names_and_kinds() -> None:
     assert dexpi_xml.model_of("Pipe") == ""
     assert dexpi_xml.short("Plant/Piping.GateValve") == "GateValve"
     assert dexpi_xml.short("Plant/PlantModel") == "PlantModel"
+
+
+# ------------------------------------------------------------------------------ edge cases
+
+#: The negative fixture of DEXPI-CONF-039 is a clean plant; each case below changes it.
+BASE = (ROOT / "tests/fixtures/rules/DEXPI-CONF-039/negative.xml").read_text(encoding="utf-8")
+TANK = '<Object id="Tank1" type="Plant/ProcessEquipment.Tank">'
+TAG = """            <Data property="TagName">
+              <String>T-1</String>
+            </Data>"""
+CHAMBER = '<References objects="#Chamber1" property="Chamber"/>'
+END = "  </Object>\n</Model>"
+#: A comment, and a reference written for a data property, inside the tank.
+COMMENT_AND_WRONG_KIND = (
+    '\n            <!-- a comment -->\n            <References property="TagName" objects=""/>'
+)
+#: The quantity of NominalCapacityVolume, with its aggregated data type left open.
+VOLUME = (
+    '<AggregatedDataValue type="Core/PhysicalQuantities.{}">\n'
+    '                <Data property="Unit">\n'
+    '                  <DataReference data="Core/PhysicalQuantities.VolumeUnit'
+)
+IMPORTS = '  <Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>'
+#: A piping network segment of its own, appended to the system's segments.
+SEGMENTS_END = """            </Components>
+          </Object>
+        </Components>
+      </Object>
+    </Components>
+    <Data property="ExportDateTime">"""
+
+
+def _variant(*changes: tuple[str, str]) -> str:
+    text = BASE
+    for old, new in changes:
+        assert text.count(old) == 1, old
+        text = text.replace(old, new)
+    return text
+
+
+EDGE_CASES = [
+    pytest.param(
+        "DEXPI-CONF-039",
+        [(TANK, '<Object id="Tank1" type="Equipment/ProcessEquipment.Tank">')],
+        [("unknownClass", "is not imported")],
+        id="039-prefix-not-imported",
+    ),
+    pytest.param(
+        "DEXPI-CONF-039",
+        [(TANK, '<Object id="Tank1" type="Core/PhysicalQuantities.PhysicalQuantity">')],
+        [("unknownClass", "a data type, not a class")],
+        id="039-data-type",
+    ),
+    pytest.param(
+        "DEXPI-CONF-039",
+        [
+            (IMPORTS, IMPORTS + '\n  <Import prefix="X" source="missing.ext.xml"/>'),
+            (TANK, '<Object id="Tank1" type="X/Tank">'),
+        ],
+        [],
+        id="039-unread-extension-not-judged",
+    ),
+    pytest.param(
+        "DEXPI-CONF-040",
+        [
+            (IMPORTS, IMPORTS + '\n  <Import prefix="X" source="missing.ext.xml"/>'),
+            (TAG, TAG + '\n            <Data property="X/Tank_X.part1"><String>a</String></Data>'),
+        ],
+        [],
+        id="040-unread-extension-property-not-judged",
+    ),
+    pytest.param(
+        "DEXPI-CONF-040",
+        [(TAG, TAG + "\n            <!-- a comment is no property -->")],
+        [],
+        id="040-comment",
+    ),
+    pytest.param(
+        "DEXPI-CONF-041",
+        [
+            (
+                END,
+                """  </Object>
+  <Object id="PolyLine1" type="Core/Diagram.PolyLine">
+    <Data property="Points">
+      <AggregatedDataValue type="Core/Diagram.Point">
+        <Data property="X"><Double>0</Double></Data>
+      </AggregatedDataValue>
+    </Data>
+  </Object>
+</Model>""",
+            )
+        ],
+        [("missing", "'Stroke'"), ("tooFew", "1 value(s) for 'Points'"), ("missing", "'Y'")],
+        id="041-too-few-and-nested",
+    ),
+    pytest.param(
+        "DEXPI-CONF-042",
+        [
+            (
+                "<String>T-1</String>",
+                '<AggregatedDataValue type="Core/PhysicalQuantities.PhysicalQuantity">'
+                "</AggregatedDataValue>",
+            )
+        ],
+        [(None, "an aggregated value of type PhysicalQuantity")],
+        id="042-aggregated-value-of-a-string",
+    ),
+    pytest.param(
+        "DEXPI-CONF-042",
+        [("<String>T-1</String>", '<DataReference data="Plant/Enumerations.X.Y"/>')],
+        [(None, "holds the data reference 'Plant/Enumerations.X.Y'")],
+        id="042-data-reference-for-a-string",
+    ),
+    pytest.param(
+        "DEXPI-CONF-041",
+        [
+            (
+                END,
+                """  </Object>
+  <Object id="Stream1" type="Process/Process.Stream">
+    <Data property="Anything"><String>not judged</String></Data>
+  </Object>
+</Model>""",
+            ),
+            (TAG, TAG + COMMENT_AND_WRONG_KIND),
+            (VOLUME.format("PhysicalQuantity"), VOLUME.format("Unknown")),
+        ],
+        [],
+        id="041-not-judged-values-and-elements",
+    ),
+    pytest.param(
+        "DEXPI-CONF-043",
+        [
+            (
+                "Plant/Enumerations.OnHoldClassification.NotOnHold",
+                "Process/Enumerations.OnHoldClassification.NotOnHold",
+            ),
+            ("<String>T-1</String>", '<DataReference data="Plant/Enumerations.X.Y"/>'),
+        ],
+        [],
+        id="043-process-literal-and-string-property-not-judged",
+    ),
+    pytest.param(
+        "DEXPI-CONF-045",
+        [
+            (
+                '<Object id="Chamber1" type="Plant/ProcessEquipment.Chamber"/>',
+                '<ObjectReference object="#Chamber9"/>',
+            ),
+            (CHAMBER, ""),
+        ],
+        [(None, "Components 'Chambers' refers to '#Chamber9'")],
+        id="045-object-reference",
+    ),
+    pytest.param(
+        "DEXPI-CONF-046",
+        [
+            (
+                '<Object id="Chamber1" type="Plant/ProcessEquipment.Chamber"/>',
+                '<Object id="Chamber1" type="Plant/ProcessEquipment.Chamber"/>'
+                '\n              <ObjectReference object="#PipingNode1"/>'
+                '\n              <ObjectReference object="#Chamber9"/>',
+            )
+        ],
+        [(None, "refers to 'PipingNode1' (PipingNode), which is not a Chamber")],
+        id="046-object-reference",
+    ),
+    pytest.param(
+        "DEXPI-CONF-046",
+        [
+            (
+                '<Object id="Chamber1" type="Plant/ProcessEquipment.Chamber"/>',
+                '<Object id="Chamber1" type="Plant/Equipment.Chamber"/>',
+            )
+        ],
+        [],
+        id="046-target-of-unknown-class-not-judged",
+    ),
+    pytest.param(
+        "DEXPI-CONF-047",
+        [
+            (
+                SEGMENTS_END,
+                '              <Object id="PipingNetworkSegment2" '
+                'type="Plant/Piping.PipingNetworkSegment">\n'
+                """                <Components property="Items">
+                  <Object id="GlobeValve1" type="Plant/Piping.GlobeValve"/>
+                </Components>
+                <References objects="#Nozzle2" property="TargetItem"/>
+              </Object>
+""" + SEGMENTS_END,
+            )
+        ],
+        [],
+        id="047-segment-with-an-end",
+    ),
+]
+
+
+@pytest.mark.parametrize(("rule", "changes", "expected"), EDGE_CASES)
+def test_edge_cases(
+    tmp_path: Path,
+    rule: str,
+    changes: list[tuple[str, str]],
+    expected: list[tuple[str | None, str]],
+) -> None:
+    path = tmp_path / "plant.xml"
+    path.write_text(_variant(*changes), encoding="utf-8")
+    findings = [
+        f
+        for f in run_rules([load_fixture_at(path, tmp_path)], configuration_for(rule))
+        if f.rule_id == rule
+    ]
+    assert len(findings) == len(expected), [f.message for f in findings]
+    for finding, (reason, fragment) in zip(findings, expected, strict=True):
+        assert fragment in finding.message
+        if reason is not None:
+            assert finding.evidence["reason"] == reason
