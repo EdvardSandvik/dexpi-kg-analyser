@@ -47,7 +47,7 @@
         <Components property="TaggedPlantItems">
           <Object id="Tank1" type="Plant/ProcessEquipment.Tank">
             <Components property="Nozzles">
-              <Object id="Nozzle1" type="Plant/Equipment.ProcessNozzle">
+              <Object id="Nozzle1" type="Plant/ProcessEquipment.ProcessNozzle">
                 <Components property="Nodes">
                   <Object id="PipingNode1" type="Plant/Piping.PipingNode"/>
                 </Components>

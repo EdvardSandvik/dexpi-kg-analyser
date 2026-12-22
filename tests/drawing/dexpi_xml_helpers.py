@@ -250,7 +250,7 @@ DEFAULT_PLANT = obj(
     + components(
         "Nozzles",
         obj(
-            "Plant/Equipment.ProcessNozzle",
+            "Plant/ProcessEquipment.ProcessNozzle",
             components("Nodes", obj("Plant/Piping.PipingNode", "", "PipingNode1"))
             + data("SubTagName", string("N1")),
             "Nozzle1",
