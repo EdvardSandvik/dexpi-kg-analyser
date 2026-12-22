@@ -908,6 +908,8 @@ the same finding where the view can show one:
 | XML (`source.html`) | `#node=`: its lines | `#finding=` (and `line=` from the report): the finding's lines, its element in focus |
 
 A finding without an element opens only in the report and, when its lines are known, in the XML view.
+`report.html#cause=<cause identifier>` opens that cause in the report's Causes section (record 0013); each
+finding listed under a cause has the same links as in the list of findings.
 
 **Where they are.** `report.html`: after each finding's location (the "Report" link marks the finding on the page
 itself; a report written without any other view has no links). `graph.html`: under the node's name in the node
