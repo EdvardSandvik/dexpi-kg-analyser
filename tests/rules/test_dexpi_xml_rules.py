@@ -92,9 +92,8 @@ def test_the_reference_pid_gives_no_finding_of_the_new_and_adapted_rules() -> No
         ("broken/missing-reference-target.xml", {"DEXPI-CONF-045": 2, "META-FAIR-003": 1}),
         ("broken/unknown-type.xml", {"DEXPI-CONF-039": 1, "META-FAIR-003": 1}),
         ("broken/duplicate-id.xml", {"DEXPI-CONF-001": 1, "META-FAIR-003": 1}),
-        # The fixture of PR #1's drawing tests names its nozzles 'Plant/Equipment.ProcessNozzle';
-        # the 2.0.1 class is 'Plant/ProcessEquipment.ProcessNozzle'.
-        ("graphics/small-pid.xml", {"DEXPI-CONF-039": 1}),
+        # The drawing fixture is clean against the 2.0.1 class model.
+        ("graphics/small-pid.xml", {}),
     ],
 )
 def test_the_reader_fixtures_give_the_documented_findings(
