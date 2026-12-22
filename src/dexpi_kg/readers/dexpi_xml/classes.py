@@ -11,7 +11,10 @@ the reader decides from data, not from names written in code:
   Proteus tag, then the nearest supertype that has a kind; otherwise none;
 - the **declaring class** of a reference property, which gives the ``dexpi_attribute`` of an
   association (``SignalConveyingFunction.Source``) in the form the knowledge graph schema lists;
-- the address (``rdl_uri``) of a class, a property and an enumeration literal.
+- the address (``rdl_uri``) of a class, a property and an enumeration literal;
+- the data types (primitive, enumeration, aggregated and abstract, with their supertypes), so that
+  the conformance rules of DEXPI XML can judge a ``Data`` value against the type of its property
+  (decision record 0003, amendment of 2026-12-22). The reader itself does not use them.
 
 A file can import an extension model (R-17): its classes and class extensions are added to a copy
 of the model for that file only (:meth:`ClassModel.extended`), so that an extension class takes
@@ -110,6 +113,9 @@ class Property:
     #: ``True`` for a property of a ``ClassExtension`` of an imported extension model (R-17);
     #: ``declaring_class`` is then the qualified name of the extension.
     extension: bool = False
+    #: The type parameters that the property's bound data type binds, as pairs of parameter and
+    #: types (``CylinderLength``: the ``UnitType`` of ``PhysicalQuantity`` is ``LengthUnit``).
+    bindings: tuple[tuple[str, tuple[str, ...]], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -129,6 +135,10 @@ class ClassModel:
     release: str
     classes: Mapping[str, Mapping[str, Any]]
     enumerations: Mapping[str, Mapping[str, str | None]]
+    #: Qualified data type -> ``kind`` (``string``, ``integer``, ``double``, ``boolean``,
+    #: ``dateTime``, ``undefined``, ``enumeration``, ``aggregated``, ``abstract``, ``singleton``),
+    #: ``supers`` and, for an aggregated type, ``properties`` and ``parameters``.
+    datatypes: Mapping[str, Mapping[str, Any]] = field(default_factory=lambda: MappingProxyType({}))
     #: Qualified extension property (``P13/AngleValve_P13.part1``) -> (base class, property).
     extension_properties: Mapping[str, tuple[str, Property]] = field(
         default_factory=lambda: MappingProxyType({})
@@ -174,18 +184,43 @@ class ClassModel:
                 for name, entry in self.classes.get(owner, {}).get("properties", {}).items():
                     if name in result:
                         continue
-                    result[name] = Property(
-                        name=name,
-                        kind=str(entry["kind"]),
-                        types=tuple(entry.get("types", ())),
-                        lower=int(entry.get("lower", 0)),
-                        upper=entry.get("upper"),
-                        rdl_uri=entry.get("rdl_uri"),
-                        declaring_class=owner,
-                    )
+                    result[name] = _property(name, entry, owner)
             found = MappingProxyType(result)
             self._properties[qualified] = found
         return found
+
+    def datatype_kind(self, qualified: str) -> str | None:
+        """The kind of a known data type (``string``, ``enumeration``, ...), else ``None``."""
+        entry = self.datatypes.get(qualified)
+        return None if entry is None else str(entry["kind"])
+
+    def datatype_ancestors(self, qualified: str) -> tuple[str, ...]:
+        """The data type and its supertypes, breadth first, each once."""
+        order: list[str] = []
+        pending = [qualified]
+        while pending:
+            current = pending.pop(0)
+            if current in order:
+                continue
+            order.append(current)
+            pending.extend(self.datatypes.get(current, {}).get("supers", ()))
+        return tuple(order)
+
+    def datatype_is_a(self, qualified: str, other: str) -> bool:
+        """Whether the data type ``qualified`` is ``other`` or one of its subtypes."""
+        return other in self.datatype_ancestors(qualified)
+
+    def datatype_properties(self, qualified: str) -> Mapping[str, Property]:
+        """The properties of an aggregated data type (none for any other type)."""
+        entries = self.datatypes.get(qualified, {}).get("properties", {})
+        return MappingProxyType(
+            {name: _property(name, entry, qualified) for name, entry in entries.items()}
+        )
+
+    def datatype_parameters(self, qualified: str) -> Mapping[str, tuple[str, ...]]:
+        """The type parameters of an aggregated data type and the types each admits."""
+        entries = self.datatypes.get(qualified, {}).get("parameters", {})
+        return MappingProxyType({name: tuple(types) for name, types in entries.items()})
 
     def extension_property(self, qualified: str, name: str) -> Property | None:
         """The extension property ``name`` (written qualified, as in ``Data@property``) if it
@@ -210,6 +245,7 @@ class ClassModel:
             release=self.release,
             classes=MappingProxyType(merged),
             enumerations=self.enumerations,
+            datatypes=self.datatypes,
             extension_properties=MappingProxyType(properties),
         )
 
@@ -257,6 +293,21 @@ class ClassModel:
         return None
 
 
+def _property(name: str, entry: Mapping[str, Any], owner: str) -> Property:
+    return Property(
+        name=name,
+        kind=str(entry["kind"]),
+        types=tuple(entry.get("types", ())),
+        lower=int(entry.get("lower", 0)),
+        upper=entry.get("upper"),
+        rdl_uri=entry.get("rdl_uri"),
+        declaring_class=owner,
+        bindings=tuple(
+            (key, tuple(value)) for key, value in sorted(entry.get("bindings", {}).items())
+        ),
+    )
+
+
 @cache
 def load_class_model() -> ClassModel:
     """The class model of the data file; read once per process."""
@@ -268,4 +319,5 @@ def load_class_model() -> ClassModel:
         release=str(data["meta"]["dexpi_version"]),
         classes=data["classes"],
         enumerations=data["enumerations"],
+        datatypes=data.get("datatypes", {}),
     )

@@ -8,8 +8,11 @@ hash-pinned files (decision record 0003, amendment of 2026-12-19):
 
 - ``src/dexpi_kg/readers/dexpi_xml/data/classes_2_0_1.json``: every class of the Core and Plant
   models with its abstractness, direct supertypes, address in the reference data library
-  (``MetaData/rdl_uri``) and properties (kind, types, multiplicity), and every enumeration with its
-  literals and their addresses. Descriptions and examples are left out.
+  (``MetaData/rdl_uri``) and properties (kind, types, multiplicity, and the bound type parameters
+  of a bound data type such as the unit type of a physical quantity), every enumeration with its
+  literals and their addresses, and every data type (its kind, supertypes and, for an aggregated
+  data type, its properties and type parameters) with the primitive types of the Builtin model.
+  Descriptions and examples are left out.
 - ``src/dexpi_kg/readers/dexpi_xml/data/DEXPI_XML_Schema_2_0_1.xsd``: the vendored schema
   ``vendor/dexpi/dexpi-2.0.1/DEXPI_XML_Schema.xsd`` with its internal entities expanded and the
   document type declaration removed. The published file builds its patterns from internal entities;
@@ -66,6 +69,31 @@ _PROPERTY_KINDS = {
     "ReferenceProperty": "reference",
 }
 _CLASS_TAGS = ("ConcreteClass", "AbstractClass")
+#: Data type elements of a model file -> the kind of data type they declare (spec 2.0.1 2.1.2).
+_DATATYPE_TAGS: Mapping[str, str] = {
+    "AbstractDataType": "abstract",
+    "AggregatedDataType": "aggregated",
+    "Enumeration": "enumeration",
+    "SingletonType": "singleton",
+    "BooleanType": "boolean",
+    "DateTimeType": "dateTime",
+    "DoubleType": "double",
+    "IntegerType": "integer",
+    "StringType": "string",
+    "UndefinedType": "undefined",
+}
+#: The primitive types of the Builtin model (spec 2.0.1 section 2.2.10, "Data Types"); the model
+#: file itself is not an input, so its eight types are written here.
+BUILTIN_TYPES: Mapping[str, str] = {
+    "Builtin/AnyURI": "string",
+    "Builtin/Boolean": "boolean",
+    "Builtin/DateTime": "dateTime",
+    "Builtin/Double": "double",
+    "Builtin/Integer": "integer",
+    "Builtin/String": "string",
+    "Builtin/Undefined": "undefined",
+    "Builtin/UnsignedByte": "integer",
+}
 _ENTITY = re.compile(r'<!ENTITY\s+([A-Za-z_][\w.-]*)\s+"([^"]*)"\s*>')
 _DOCTYPE = re.compile(r"<!DOCTYPE[^\[>]*\[.*?\]\s*>\s*", re.DOTALL)
 _REFERENCE = re.compile(r"&([A-Za-z_][\w.-]*);")
@@ -116,6 +144,22 @@ def _types(element: etree._Element, model: str) -> list[str]:
     return found
 
 
+def _bindings(element: etree._Element, model: str) -> dict[str, list[str]]:
+    """The type parameters bound by the bound data types of a property: parameter -> types.
+
+    ``CylinderLength`` is a ``PhysicalQuantity`` whose parameter ``UnitType`` is bound to
+    ``LengthUnit``: ``{"Core/PhysicalQuantities.PhysicalQuantity.UnitType":
+    ["Core/PhysicalQuantities.LengthUnit"]}``.
+    """
+    found: dict[str, list[str]] = {}
+    for bound in element.iter("BoundDataType"):
+        for binding in bound.findall("DataTypeBinding"):
+            parameter = binding.get("parameter")
+            if parameter:
+                found[_qualify(parameter, model)] = _types(binding, model)
+    return found
+
+
 def _properties(element: etree._Element, model: str) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for child in element:
@@ -132,14 +176,38 @@ def _properties(element: etree._Element, model: str) -> dict[str, Any]:
         uri = _rdl_uri(child)
         if uri is not None:
             entry["rdl_uri"] = uri
+        bindings = _bindings(child, model)
+        if bindings:
+            entry["bindings"] = bindings
         result[str(child.get("name"))] = entry
     return result
+
+
+def _datatype(child: etree._Element, model: str, qualified: str) -> dict[str, Any]:
+    """The entry of one data type: kind, direct supertypes and, if aggregated, its properties
+    and type parameters (parameter -> the types it admits)."""
+    entry: dict[str, Any] = {
+        "kind": _DATATYPE_TAGS[str(child.tag)],
+        "supers": [_qualify(item, model) for item in (child.get("superTypes") or "").split()],
+    }
+    if child.tag == "AggregatedDataType":
+        entry["properties"] = _properties(child, model)
+        parameters = {
+            f"{qualified}.{parameter.get('name')}": _types(parameter, model)
+            for parameter in child.findall("DataTypeParameter")
+        }
+        if parameters:
+            entry["parameters"] = parameters
+    return entry
 
 
 def derive_classes(model_files: Sequence[Path]) -> dict[str, Any]:
     """The class and enumeration table of the model files, in a stable order."""
     classes: dict[str, Any] = {}
     enumerations: dict[str, Any] = {}
+    datatypes: dict[str, Any] = {
+        name: {"kind": kind, "supers": []} for name, kind in BUILTIN_TYPES.items()
+    }
     models: dict[str, str] = {}
     for path in model_files:
         root = etree.parse(str(path)).getroot()
@@ -169,11 +237,13 @@ def derive_classes(model_files: Sequence[Path]) -> dict[str, Any]:
                     if uri is not None:
                         entry["rdl_uri"] = uri
                     classes[qualified] = entry
-                elif child.tag == "Enumeration":
+                if child.tag == "Enumeration":
                     enumerations[qualified] = {
                         str(literal.get("name")): _rdl_uri(literal)
                         for literal in child.findall("EnumerationLiteral")
                     }
+                if child.tag in _DATATYPE_TAGS:
+                    datatypes[qualified] = _datatype(child, model, qualified)
     return {
         "meta": {
             "dexpi_version": "2.0.1",
@@ -187,12 +257,14 @@ def derive_classes(model_files: Sequence[Path]) -> dict[str, Any]:
             "generator": "scripts/derive_dexpi_xml_tables.py",
             "content": (
                 "classes: qualified name -> abstract, direct supertypes, rdl_uri, properties "
-                "(kind, types, lower, upper, rdl_uri); enumerations: qualified name -> literal "
-                "-> rdl_uri"
+                "(kind, types, lower, upper, rdl_uri, bindings); enumerations: qualified name "
+                "-> literal -> rdl_uri; datatypes: qualified name -> kind, direct supertypes "
+                "and, for an aggregated data type, properties and parameters"
             ),
         },
         "classes": dict(sorted(classes.items())),
         "enumerations": dict(sorted(enumerations.items())),
+        "datatypes": dict(sorted(datatypes.items())),
     }
 
 
