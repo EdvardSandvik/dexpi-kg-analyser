@@ -125,8 +125,13 @@ class _Index:
     imported: set[str] = field(default_factory=set)
     #: Prefixes of extension imports of which the class model holds no class (not read, R-17).
     unread: set[str] = field(default_factory=set)
+    #: Keyed by ``id()`` of the element; the ``_Object`` keeps the element (and so its id) alive.
     by_element: dict[int, _Object] = field(default_factory=dict)
-    paths: dict[int, dict[int, int]] = field(default_factory=dict)
+    #: Sibling positions per parent, keyed by ``id()``. An lxml element is a proxy that may be
+    #: freed and its id reused, so each entry keeps the parent and its children alive.
+    paths: dict[int, tuple[XmlElement, list[XmlElement], dict[int, int]]] = field(
+        default_factory=dict
+    )
 
     def unjudged_model(self, qualified: str) -> bool:
         """Whether names of ``qualified``'s model are beyond the class model: the Process model
@@ -184,16 +189,17 @@ def _xpath(index: _Index, element: XmlElement) -> str:
         if parent is None:
             position = 1
         else:
-            positions = index.paths.get(id(parent))
-            if positions is None:
+            entry = index.paths.get(id(parent))
+            if entry is None:
                 counts: dict[str, int] = {}
-                positions = {}
-                for sibling in parent:
-                    if isinstance(sibling.tag, str):
-                        counts[sibling.tag] = counts.get(sibling.tag, 0) + 1
-                        positions[id(sibling)] = counts[sibling.tag]
-                index.paths[id(parent)] = positions
-            position = positions[id(node)]
+                siblings = [child for child in parent if isinstance(child.tag, str)]
+                positions: dict[int, int] = {}
+                for sibling in siblings:
+                    counts[sibling.tag] = counts.get(sibling.tag, 0) + 1
+                    positions[id(sibling)] = counts[sibling.tag]
+                entry = (parent, siblings, positions)
+                index.paths[id(parent)] = entry
+            position = entry[2][id(node)]
         steps.append(f"{local_name(node)}[{position}]")
         node = parent
     return "/" + "/".join(reversed(steps))
