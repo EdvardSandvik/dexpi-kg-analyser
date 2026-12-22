@@ -155,10 +155,11 @@
       "message": "MetaData has no CreationDateRepresentation.",
       "rationale": "Dates in a recognised form can be compared and queried; the spec leaves the format open.",
       "ruleId": "META-FAIR-003",
-      "ruleVersion": "1.0.0",
+      "ruleVersion": "1.1.0",
       "severity": "minor",
       "sources": [
-        "spec13"
+        "spec13",
+        "spec201"
       ],
       "title": "MetaData creation date is missing or not an ISO 8601 date"
     },
@@ -216,7 +217,7 @@
   },
   "suppressed": [],
   "tool": {
-    "catalogueVersion": "1.12.0",
+    "catalogueVersion": "1.13.0",
     "name": "dexpi-kg-analyser",
     "version": "1.1.0"
   }

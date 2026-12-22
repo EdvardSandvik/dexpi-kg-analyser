@@ -174,7 +174,11 @@ class DexpiXmlReader:
             )
         status: ReaderStatus = "partial" if any(f.rule_id == "parse" for f in findings) else "ok"
         view = RawXmlView(
-            tree=tree, id_index=outcome.id_index, coverage=outcome.coverage, lines=lines
+            tree=tree,
+            id_index=outcome.id_index,
+            coverage=outcome.coverage,
+            lines=lines,
+            class_model=imports.model,
         )
         return ReadResult(
             reader_id=READER_ID,

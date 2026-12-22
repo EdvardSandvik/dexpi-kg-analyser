@@ -1,0 +1,15 @@
+{
+  "ruleId": "META-FAIR-003",
+  "findings": [
+    {
+      "line": 10,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[1]/Object[1]",
+      "elementId": "PlantMetaData1",
+      "evidence": {
+        "reason": "not-iso-8601",
+        "value": "30.06.2025"
+      },
+      "messageContains": "The MetaData creation date '30.06.2025' is not an ISO 8601 date or"
+    }
+  ]
+}

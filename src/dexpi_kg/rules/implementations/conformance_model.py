@@ -385,10 +385,18 @@ def _node_count(ctx: RuleContext, item: Reference | None) -> int | None:
 
 @register("DEXPI-CONF-030")
 def association_not_resolved(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``model``: an Association that the analyser could not resolve (not a dangling ID)."""
-    for holder, record in _unresolved(
-        ctx, tuple(_ALL_REFERENCE_ATTRIBUTES), ("unsupportedForm", "noReference")
-    ):
+    """Layer ``model``: an Association that the analyser could not resolve (not a dangling ID).
+
+    In a DEXPI XML file (version profile not Proteus) the records are ``References`` tokens in the
+    name form, on any reference property including the four ends of a segment or a piping
+    connection, and the message names the property.
+    """
+    proteus = version_profile(ctx.dexpi_version).proteus
+    attributes = _ALL_REFERENCE_ATTRIBUTES if proteus else _DEXPI_XML_REFERENCE_ATTRIBUTES
+    for holder, record in _unresolved(ctx, attributes, ("unsupportedForm", "noReference")):
+        if not proteus:
+            yield _dexpi_xml_unresolved(holder, record)
+            continue
         evidence: dict[str, EvidenceInput] = {"reason": record.reason}
         if record.reason == "unsupportedForm":
             evidence["referenceAttribute"] = record.attribute
@@ -406,6 +414,38 @@ def association_not_resolved(ctx: RuleContext) -> Iterator[Violation]:
 
 
 _ALL_REFERENCE_ATTRIBUTES = ("ItemID", "TagName", "Name", "ItemURI", "PersistentIDIdentifier")
+#: The attributes under which the DEXPI XML reader keeps a reference (R-08): ``Name`` for a name
+#: form token of a reference property, the 1.x connection attributes for the ends of a connection.
+_DEXPI_XML_REFERENCE_ATTRIBUTES = ("ItemID", "Name", "FromID", "ToID", "FromNode", "ToNode")
+_DEXPI_XML_END_NAMES = {
+    "FromID": "SourceItem",
+    "ToID": "TargetItem",
+    "FromNode": "SourceNode",
+    "ToNode": "TargetNode",
+}
+
+
+def _dexpi_xml_unresolved(holder: Entity, record: UnresolvedReference) -> Violation:
+    """The DEXPI-CONF-030 violation of a DEXPI XML reference: a token in the name form, or an
+    empty ``objects``."""
+    prop = _DEXPI_XML_END_NAMES.get(record.attribute)
+    if prop is None:
+        associations: tuple[Association, ...] = getattr(holder, "associations", ())
+        prop = next((a.association_type for a in associations if a.target is record), None)
+    named = f"The References '{prop}'" if prop else "A References"
+    evidence: dict[str, EvidenceInput] = {"reason": record.reason}
+    if prop:
+        evidence["property"] = prop
+    if record.reason == "unsupportedForm":
+        evidence["referenceValue"] = record.value
+        message = (
+            f"{named} of {_describe(holder)} names its target in the name form "
+            f"'{record.value}', not by an identifier ('#id'); this analyser resolves only "
+            "identifiers."
+        )
+    else:
+        message = f"{named} of {_describe(holder)} names no object."
+    return Violation(message=message, location=_location(holder, record), evidence=evidence)
 
 
 # ------------------------------------------------------------------------------ DEXPI-CONF-031

@@ -10,11 +10,15 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType
+from typing import TYPE_CHECKING
 
 from lxml import etree
 
 from dexpi_kg.model.read_result import ReadResult
 from dexpi_kg.readers.elementlines import ElementLines
+
+if TYPE_CHECKING:
+    from dexpi_kg.readers.dexpi_xml.classes import ClassModel
 
 
 def _frozen(counts: Mapping[str, int]) -> Mapping[str, int]:
@@ -68,12 +72,16 @@ class RawXmlView:
     ``id_index`` maps each ``ID`` value of a mapped or structural element to its elements in
     document order, so that duplicates are visible. ``lines`` gives the exact line of every
     element (the first line of its start tag); ``None`` means the parser's lines.
+    ``class_model`` is the DEXPI XML class model of the file, with the classes of the extension
+    models it imports (decision record 0003, amendments R-17 and of 2026-12-22); ``None`` for a
+    Proteus file, whose rules read the 1.x class tables.
     """
 
     tree: etree._ElementTree
     id_index: Mapping[str, tuple[etree._Element, ...]]
     coverage: MappingCoverage
     lines: ElementLines | None = None
+    class_model: ClassModel | None = None
 
 
 def coverage_of(result: ReadResult) -> MappingCoverage | None:

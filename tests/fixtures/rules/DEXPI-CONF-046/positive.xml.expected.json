@@ -1,0 +1,26 @@
+{
+  "ruleId": "DEXPI-CONF-046",
+  "findings": [
+    {
+      "line": 29,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Components[1]/Object[2]",
+      "elementId": "PipingNode3",
+      "evidence": {
+        "property": "Chambers",
+        "targetClass": "Plant/Piping.PipingNode"
+      },
+      "messageContains": "'Tank1' (Tank): Components 'Chambers' holds 'PipingNode3'"
+    },
+    {
+      "line": 36,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Components[2]/Object[1]/References[1]",
+      "elementId": "Nozzle1",
+      "evidence": {
+        "property": "Chamber",
+        "targetClass": "Plant/ProcessEquipment.Tank",
+        "value": "#Tank1"
+      },
+      "messageContains": "'Nozzle1' (ProcessNozzle): References 'Chamber' refers to 'Tank1'"
+    }
+  ]
+}
