@@ -43,42 +43,64 @@ whose values are tested; its default covers the instrumentation function and loo
 
 ## DEXPI 2.0 (version label `2.0`)
 
-Audit of catalogue version 1.12.0 for files read by the DEXPI 2.0 reader (DEXPI XML, `fileFormat` `dexpiXml`).
-59 of the 91 active rules apply to `2.0`, 32 do not. Two guards keep the Proteus rules off a DEXPI XML file: the
-catalogue (`applies_to_versions`) and the engine, which never runs an `xsd` or `raw-xml` rule on a file whose
-version profile is not Proteus (`dexpi_kg.spec.profiles`), whatever the catalogue says.
-`tests/test_rule_catalogue.py` holds the set; changing it needs this table to change.
+Audit of catalogue version 1.13.0 for files read by the DEXPI 2.0 reader (DEXPI XML, `fileFormat` `dexpiXml`).
+71 of the 100 active rules apply to `2.0`, 29 do not. Nine of the 71 read DEXPI XML only (DEXPI-CONF-039 to -047,
+`applies_to_versions` `['2.0']`). Two guards keep each `raw-xml` rule on its own serialisation: the catalogue
+(`applies_to_versions`) and the engine, which runs a `raw-xml` rule that names a Proteus version (1.3, 1.4) only on
+a Proteus file, and one that names no Proteus version only on a DEXPI XML file, whatever else the catalogue says.
+The `xsd` layer runs on every file: the DEXPI 2.0 reader validates against the DEXPI XML schema of 2.0.1, so
+DEXPI-CONF-001 reports its violations. `tests/test_rule_catalogue.py` holds the set; changing it needs this table
+to change.
 
-Version-dependent rules read the version profile (`dexpi_kg.spec.profiles.version_profile`), never the file.
-DEXPI 2.0 has no class tables of its own here. Its P&ID content is that of the P&ID Specification 1.4
-(dexpiorg-specs: 2.0 "includes P&ID Specification 1.4 and Process Specification"), so a rule that looks a class up
-reads the 1.4 tables first and the 1.3 tables second. `ProcessSafetyFunction`, the one P&ID class that 2.0.1 adds,
-is looked up as the `ProcessInstrumentationFunction` it specialises (spec201 changelog, digest section 4 item 5).
-No other class needs a mapping: the 1.4 tables already hold `MeasuringSystem` and the refined nozzles
-(`ProcessNozzle`, `AccessNozzle`, `InstrumentNozzle`). The 2.0 equivalents of `Custom*` classes do not exist (2.0.1
-has no custom classes), so they never reach a rule.
+Version-dependent model rules read the version profile (`dexpi_kg.spec.profiles.version_profile`), never the file.
+For the knowledge-graph rules DEXPI 2.0 has no class tables of its own here. Its P&ID content is that of the P&ID
+Specification 1.4 (dexpiorg-specs: 2.0 "includes P&ID Specification 1.4 and Process Specification"), so a model
+rule that looks a class up reads the 1.4 tables first and the 1.3 tables second. `ProcessSafetyFunction`, the one
+P&ID class that 2.0.1 adds, is looked up as the `ProcessInstrumentationFunction` it specialises (spec201
+changelog, digest section 4 item 5). No other class needs a mapping: the 1.4 tables already hold `MeasuringSystem`
+and the refined nozzles (`ProcessNozzle`, `AccessNozzle`, `InstrumentNozzle`). The 2.0 equivalents of `Custom*`
+classes do not exist (2.0.1 has no custom classes), so they never reach a rule.
+
+The DEXPI XML rules read the raw XML with the file's 2.0.1 class model (`RawXmlAccess.class_model`: the classes,
+properties, multiplicities, data types, enumerations and unit bindings of `Core.xml` and `Plant.xml`, source key
+`spec201-models`, with the classes of the extension models the file imports; decision record 0003, amendment of
+2026-12-22). They do not judge what the class model does not know: objects of the `Process` model (out of scope),
+objects and properties of an extension model the reader could not read, and properties whose type the model does
+not define. They are siblings of the Proteus rules, not new versions of them, because a catalogue entry has one
+detection layer and one serialisation, and because a 2.0 reference that the model does not map (in the drawing, or
+to an unmapped object) never reaches the model layer of the Proteus rules.
 
 | Rule | 2.0 | Reason |
 |---|---|---|
-| DEXPI-CONF-001 | no | Validity against the Proteus XSD of a `SchemaVersion`. A DEXPI XML file has neither; validating it against the DEXPI XML schema is the reader's job, and no rule reports that result yet. |
-| DEXPI-CONF-002 to -005, -007 to -010 | no | `PlantInformation` header and `Drawing` attributes of Proteus, with the values that the 1.x specifications fix. 2.0 has no such header: the data are on the `EngineeringModel`. |
-| DEXPI-CONF-011, -012 | no | Read the Proteus `ID` attributes in the raw XML. DEXPI XML has `id` attributes with its own pattern. |
-| DEXPI-CONF-013 to -015, -018 to -020 | no | Proteus `GenericAttributes` groups, `Value`/`ValueURI`, `Units`/`UnitsURI`. 2.0 writes typed `Data` elements. |
-| DEXPI-CONF-016, -017 | no | Proteus `ComponentClass` and `ComponentClassURI` against the element tag. 2.0 names the class in `Object@type` and has no class URI in the instance. |
-| DEXPI-CONF-026, -027, -034, -036, -037 | no | Proteus `CenterLine` order, `FromNode`/`ToNode` omission, segment children, drawn geometry and the `ShapeCatalogue`, all in the raw XML. |
-| DEXPI-CONF-021, -022, -023, -030 | no | `Association@ItemID`, `Connection@FromID`/`@ToID`, tag-form references and the Proteus by-name reference forms. 2.0 references are `#id` values; a 2.0 rule for a dangling reference is open work. |
-| DEXPI-CONF-024 | no | Node indices. 2.0 references nodes by identifier, so an index cannot be out of range. |
-| DEXPI-CONF-033 | no | Paired associations. 2.0 writes a reference on the owning side only, so a missing inverse is the norm. |
+| DEXPI-CONF-001 | yes (adapted) | Rule 1.2.0. Validity against the XML schema of the file's version: for DEXPI XML the DEXPI XML schema of 2.0.1 (gl-spec-src), which the reader validates against. That schema types `Object@id` as `xsd:ID` (so a duplicate or malformed id is reported here) and `DateTime` as `xsd:dateTime`. |
+| DEXPI-CONF-002, -010 | no (covered) | Required `PlantInformation` and `Drawing` attributes of Proteus. In 2.0 the same data are properties of `EngineeringModel` (`ExportDateTime`, `OriginatingSystemName`, `-VendorName`, `-Version`, multiplicity 1) and `Diagram`, whose required properties DEXPI-CONF-041 checks for every class. A missing `EngineeringModel` is the reader's parse finding `noEngineeringModel`. |
+| DEXPI-CONF-003, -004, -005, -007, -009 | no | Proteus header values with no 2.0 counterpart: `Application`, `Discipline`, `Is3D`, `ApplicationVersion`, `SchemaVersion` and `UnitsOfMeasure`. A DEXPI XML file states its release only through the URIs of its `Import`s, which the reader checks (a release it does not know is `unsupported-version`, a further patch level a version note). Units are per value in 2.0 (DEXPI-CONF-044). |
+| DEXPI-CONF-008 | no (covered) | Proteus `Date` and `Time` as `xsd:date` and `xsd:time` without a time zone. 2.0 has one `ExportDateTime` of type `DateTime`, which the XML schema types as `xsd:dateTime` (DEXPI-CONF-001); 2.0.1 says nothing about a time zone, so there is no basis for the time-zone part. |
+| DEXPI-CONF-011, -012 | no (covered) | Unique and valid Proteus `ID`s. The DEXPI XML schema types `Object@id` as `xsd:ID`, so the schema validation reports both (DEXPI-CONF-001). |
+| DEXPI-CONF-013 | no | `GenericAttributes@Number`. DEXPI XML has no count attribute. |
+| DEXPI-CONF-014, -015 | no (sibling) | One `DexpiAttributes` group per parent; a number with units. In 2.0 the counterparts are DEXPI-CONF-041 (multiplicity, which covers a property written twice and a `PhysicalQuantity` without its `Unit`) and DEXPI-CONF-042 (a value of the wrong type, such as a number as a `String`). |
+| DEXPI-CONF-016, -017 | no (sibling) | `ComponentClass` and `ComponentClassURI` against the tag. In 2.0 the class is `Object@type`: DEXPI-CONF-039 (the class exists and is concrete). 2.0 has no class URI in the instance. |
+| DEXPI-CONF-018, -019 | no (sibling) | Enumeration and unit literals of Proteus. In 2.0: DEXPI-CONF-043 (the `DataReference` names a literal of the property's enumeration) and DEXPI-CONF-044 (the unit is a unit of the quantity the property binds, for example `LengthUnit` for `CylinderLength`). |
+| DEXPI-CONF-020 | no (sibling) | Attributes defined for the class. In 2.0: DEXPI-CONF-040 (every `Data`, `Components` and `References` names a property of the class, of that kind, including class extension properties). |
+| DEXPI-CONF-021, -022, -024 | no (sibling) | `Association@ItemID`, `Connection@FromID`/`@ToID` and node indices. In 2.0 every such reference is a `#id` token of a `References` (or an `ObjectReference`): DEXPI-CONF-045 reports a token that names no object of the file, anywhere in the file (2.0.1 2.1.2: "An IDREF is a reference to an ID in the same file"; the imported models hold classes, not objects). DEXPI-CONF-046 reports a target, or a composed object, of a class the property does not take. Nodes are referenced by id, so an index cannot be out of range. |
+| DEXPI-CONF-023 | no | Tag-form `FromID`/`ToID`. DEXPI XML has no tag form; a name-form reference is DEXPI-CONF-030. |
+| DEXPI-CONF-026 | no | Two adjacent `CenterLine`s. 2.0 has no `CenterLine`; the pipes of a segment are its `Connections`, which are not ordered. |
+| DEXPI-CONF-027 | no | `FromNode`/`ToNode` omitted although the item has several nodes. The Proteus rule is a heuristic on the 1.3 text "omit the FromNode attribute when it is clear from the context"; 2.0.1 has no such text (`SourceNode` and `TargetNode` are simply 0..1). A 2.0 sibling would be a heuristic without a 2.0 source; not added. |
+| DEXPI-CONF-033 | no | Paired associations. 2.0 writes a reference on the holding side only; the other side has an "opposite multiplicity" in the class tables but no property of its own, so there is no inverse to be missing. |
+| DEXPI-CONF-034 | no (sibling) | A segment with items but no pipe and no end. In 2.0: DEXPI-CONF-047 (items, no `Connections` and no `SourceItem` or `TargetItem`), the same heuristic. |
+| DEXPI-CONF-036, -037 | no | Drawn geometry of a segment and the Proteus `ShapeCatalogue`. 2.0 draws through `Diagram` objects that `Represent` the plant objects; the drawing view reads them, but no 2.0 rule judges the drawing yet. |
 | DEXPI-CONF-025 | yes (adapted) | Rule 1.2.0. The ownership check (the node at a segment end belongs to the item at that end) applies. The `Type` check does not: every 2.0 node is a piping node and has no `Type` (profile `connection_node_types`). |
-| DEXPI-CONF-028 | yes (mapped) | Rule 2.3.0. Endpoint classes come from the 1.4 tables, then 1.3, with `ProcessSafetyFunction` read as `ProcessInstrumentationFunction`; the schema lists are version-neutral. |
+| DEXPI-CONF-028 | yes (mapped) | Rule 2.3.0. Endpoint classes come from the 1.4 tables, then 1.3, with `ProcessSafetyFunction` read as `ProcessInstrumentationFunction`; the schema lists are version-neutral. A 2.0 reference to an object of the wrong class becomes no typed edge, so DEXPI-CONF-046 reports it. |
 | DEXPI-CONF-029 | yes | Reads the KG schema's cardinalities, not a 1.x table. |
+| DEXPI-CONF-030 | yes (adapted) | Rule 1.1.0. A `References` token in the name form (`Prefix/Name`), which the reader does not resolve, on any reference property including the four ends of a segment or connection; the message names the property. |
 | DEXPI-CONF-031 | yes (adapted) | Rule 1.1.0. A segment with one end; the message names the 2.0 terms `SourceItem` and `TargetItem`. |
 | DEXPI-CONF-032, -038 | yes | Model facts that do not depend on the serialisation (tag names, presence of plant items). |
 | DEXPI-CONF-035 | yes (adapted) | Rule 1.1.0. An end is present when the line owns an association resolved to `SignalConveyingFunction.Source` or `.Target`, the form a 2.0 reference takes in the model. |
+| DEXPI-CONF-039 to -047 | yes (2.0 only) | The DEXPI XML rules above: class (039), property (040), multiplicity (041), value type (042), enumeration literal (043), unit (044), dangling identifier (045), class of a target (046), segment without connection and end (047, heuristic). Silent on the DEXPI 2.0.1 reference P&ID. |
 | KG-STRUCT-001 to -019 | yes | Read the KG, its schema or the RDF view, which are the same for every version. |
 | NAME-ID-001 to -023 | yes | Read the KG, its schema or the RDF view. |
 | META-FAIR-001, -002 | yes | 2.0 has `PlantModel.MetaData` (`PlantMetaData`) with `DrawingNumber`, `DrawingName` and `RevisionNumber`. |
-| META-FAIR-003 | no | Whether 2.0.1 `PlantMetaData` has a creation date is not verified; without it the rule would fire on every 2.0 file. |
+| META-FAIR-003 | yes (adapted) | Rule 1.1.0. 2.0.1 `PlantMetaData` inherits `CreationDateRepresentation` (Undefined or String, 0..1) from `Core/Diagram.MetaData` (spec201 3.1.4; `Core.xml`); the reader maps it to the creation date. This settles the open item of catalogue 1.12.0. |
 | META-FAIR-004 | no | The Proteus `Drawing@Revision`. 2.0 states the revision as `PlantMetaData.RevisionNumber`, which META-FAIR-002 checks. |
 | META-FAIR-005 | yes (adapted) | Rule 1.2.0. The message names the 2.0 data `OriginatingSystemVendorName` and `OriginatingSystemVersion` of the `EngineeringModel`. |
 | META-FAIR-006 to -013 | yes | Export date and time, persistent identifiers, provenance, licence and run metadata of the KG and its export. |

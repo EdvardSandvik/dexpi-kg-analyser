@@ -282,10 +282,10 @@ every node typed, full provenance and an origin on every edge.
   described in the amendment of 2026-12-19 to architecture decision record 0003, and the 2.0 graphics in the
   amendment of 2026-12-20 to record 0012. These are left out:
   - the Process package (PFD/BFD content) is counted but not mapped;
-  - 32 of the 91 rules do not apply to 2.0 files, because they check Proteus constructs
-    (`rules/README.md`);
-  - no rule yet reports DEXPI XML schema violations or dangling `#id` references, although the reader
-    records both.
+  - 29 of the 100 rules do not apply to 2.0 files, because they check Proteus constructs that 2.0 does
+    not have or that another rule covers there (`rules/README.md`, "DEXPI 2.0"); nine rules check 2.0
+    files against the 2.0.1 class model instead (DEXPI-CONF-039 to -047);
+  - no rule judges the 2.0 drawing (`Diagram`) yet.
 - **Not everything is mapped.** These are counted as unmapped in the mapping coverage of the run, never
   silently lost:
   - the plant-data elements of `PlantItem`, such as `NominalDiameter`, `Description`, `Weight` and
