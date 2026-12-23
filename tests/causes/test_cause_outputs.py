@@ -20,7 +20,7 @@ from cause_sheets import FIXTURES, write_all
 from dexpi_kg.api import analyse, write_outputs
 from dexpi_kg.cli import main
 from dexpi_kg.config import Configuration, ConfigurationError, load_configuration
-from dexpi_kg.config.model import CausesConfig, OutputConfig
+from dexpi_kg.config.model import SEVERITY_ORDER, CausesConfig, OutputConfig
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = json.loads(
@@ -125,8 +125,14 @@ def test_causes_are_ranked_defect_unclassified_expected() -> None:
     order = [c["classification"] for c in report["causes"]]
     ranks = [("defect", "unclassified", "expected").index(item) for item in order]
     assert ranks == sorted(ranks)
-    counts = [c["count"] for c in report["causes"] if c["classification"] == "unclassified"]
-    assert counts == sorted(counts, reverse=True)
+    # Within one classification the causes follow severity, then count (most first).
+    for classification in ("defect", "unclassified", "expected"):
+        keys = [
+            (SEVERITY_ORDER.index(c["severity"]), -c["count"])
+            for c in report["causes"]
+            if c["classification"] == classification
+        ]
+        assert keys == sorted(keys)
 
 
 def test_the_causes_do_not_depend_on_the_file_order(tmp_path: Path) -> None:
