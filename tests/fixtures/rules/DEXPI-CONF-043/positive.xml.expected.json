@@ -1,0 +1,38 @@
+{
+  "ruleId": "DEXPI-CONF-043",
+  "findings": [
+    {
+      "line": 81,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[1]/Data[1]/DataReference[1]",
+      "elementId": "PipingNetworkSegment1",
+      "evidence": {
+        "property": "JacketedPipe",
+        "reason": "otherEnumeration",
+        "value": "Plant/Enumerations.OnHoldClassification.OnHold"
+      },
+      "messageContains": "'PipingNetworkSegment1' (PipingNetworkSegment): the Data"
+    },
+    {
+      "line": 84,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[1]/Data[2]/DataReference[1]",
+      "elementId": "PipingNetworkSegment1",
+      "evidence": {
+        "property": "NominalDiameterStandard",
+        "reason": "unknownLiteral",
+        "value": "Plant/Enumerations.NominalDiameterStandardClassification.Iso6708ObjectDn55"
+      },
+      "messageContains": "'PipingNetworkSegment1' (PipingNetworkSegment): the Data"
+    },
+    {
+      "line": 87,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[1]/Data[3]/DataReference[1]",
+      "elementId": "PipingNetworkSegment1",
+      "evidence": {
+        "property": "OnHold",
+        "reason": "unknownEnumeration",
+        "value": "Plant/Enumerations.HoldClassification.NotOnHold"
+      },
+      "messageContains": "'PipingNetworkSegment1' (PipingNetworkSegment): the Data 'OnHold'"
+    }
+  ]
+}

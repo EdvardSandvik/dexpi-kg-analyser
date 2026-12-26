@@ -152,6 +152,9 @@ class _Builder:
         self.document_iri = self.node(DOCUMENT_KEY)
         self.associations: dict[tuple[str, ElementKey, ElementKey], _AssociationEdge] = {}
         self.accessor = accessor_properties(schema)
+        self._chain_positions: dict[
+            ElementKey, tuple[dict[ElementKey, int], dict[ElementKey, int]]
+        ] = {}
 
     # -------------------------------------------------------------------------- helpers
 
@@ -370,17 +373,29 @@ class _Builder:
             relationship = composition_relationship(owner, name, child)
             properties: dict[str, PropertyValue] = {}
             if relationship in ("HAS_ITEM", "HAS_PIPE") and isinstance(owner, PipingNetworkSegment):
-                same_kind = [
-                    k
-                    for k in owner.chain
-                    if isinstance(self.model.get(k), Pipe) == (relationship == "HAS_PIPE")
-                ]
-                properties["order"] = same_kind.index(key) + 1
+                properties["order"] = self.chain_positions(owner)[relationship == "HAS_PIPE"][key]
             if relationship == "HAS_NODE" and isinstance(owner, NodeOwnerBase):
                 role = self.flow_role(owner, key)
                 if role is not None:
                     properties["flowRole"] = role
             self.add_edge(relationship, owner.key, key, child.provenance, properties)
+
+    def chain_positions(
+        self, segment: PipingNetworkSegment
+    ) -> tuple[dict[ElementKey, int], dict[ElementKey, int]]:
+        """The 1-based place of each chain member among the items (``[False]``) and among the
+        pipes (``[True]``) of the segment; the first place of a member listed twice. Computed once
+        per segment, so that numbering the chain is linear in its length."""
+        found = self._chain_positions.get(segment.key)
+        if found is None:
+            items: dict[ElementKey, int] = {}
+            pipes: dict[ElementKey, int] = {}
+            for member in segment.chain:
+                same_kind = pipes if isinstance(self.model.get(member), Pipe) else items
+                same_kind.setdefault(member, len(same_kind) + 1)
+            found = (items, pipes)
+            self._chain_positions[segment.key] = found
+        return found
 
     @staticmethod
     def flow_role(owner: NodeOwnerBase, node: ElementKey) -> str | None:

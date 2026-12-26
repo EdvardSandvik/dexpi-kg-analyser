@@ -1,0 +1,25 @@
+{
+  "ruleId": "DEXPI-CONF-045",
+  "findings": [
+    {
+      "line": 35,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Components[2]/Object[1]/References[1]",
+      "elementId": "Nozzle1",
+      "evidence": {
+        "property": "Chamber",
+        "value": "#Chamber9"
+      },
+      "messageContains": "'Nozzle1' (ProcessNozzle): References 'Chamber' refers to"
+    },
+    {
+      "line": 77,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[1]/Components[1]/Object[1]/References[4]",
+      "elementId": "Pipe1",
+      "evidence": {
+        "property": "TargetNode",
+        "value": "#PipingNode9"
+      },
+      "messageContains": "'Pipe1' (Pipe): References 'TargetNode' refers to '#PipingNode9', but"
+    }
+  ]
+}

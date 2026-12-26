@@ -64,8 +64,15 @@ def _json_value(value: ParameterValue) -> object:
     return list(value) if isinstance(value, tuple) else value
 
 
-def effective_configuration(config: Configuration, input_root: Path) -> dict[str, Any]:
-    """The effective configuration as JSON data with camel-case keys and redacted paths."""
+def effective_configuration(
+    config: Configuration, input_root: Path, *, known_causes_sha256: str | None = None
+) -> dict[str, Any]:
+    """The effective configuration as JSON data with camel-case keys and redacted paths.
+
+    The ``causes`` table is written only when a known-causes file is set, with its redacted path
+    and ``known_causes_sha256``, the SHA-256 of its bytes, so that the default hash stays the same
+    and a changed file changes the hash.
+    """
     resolved: dict[str, dict[str, object]] = {}
     for rule in catalogue_rules():
         if not rule.get("parameters") or not rule_enabled(rule, config):
@@ -122,7 +129,21 @@ def effective_configuration(config: Configuration, input_root: Path) -> dict[str
     }
     if config.limits.max_depth is not None:
         limits["maxDepth"] = config.limits.max_depth
-    return {"export": export, "limits": limits, "output": output, "rules": rules, "xsd": xsd}
+    result: dict[str, Any] = {
+        "export": export,
+        "limits": limits,
+        "output": output,
+        "rules": rules,
+        "xsd": xsd,
+    }
+    if config.causes.known_causes is not None:
+        causes: dict[str, Any] = {
+            "knownCauses": redact_path(config.causes.known_causes, input_root)
+        }
+        if known_causes_sha256 is not None:
+            causes["knownCausesSha256"] = known_causes_sha256
+        result["causes"] = causes
+    return result
 
 
 def configuration_hash(effective: Mapping[str, Any]) -> str:

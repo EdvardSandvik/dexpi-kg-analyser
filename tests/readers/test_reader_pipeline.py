@@ -34,7 +34,7 @@ from dexpi_kg.readers import (
     xmlsafe,
     xsd,
 )
-from dexpi_kg.readers.dexpi_xml.stub import DexpiXmlStub
+from dexpi_kg.readers.dexpi_xml.reader import DexpiXmlReader
 from dexpi_kg.readers.sniff import SourceSignature
 
 SRC = ROOT / "src" / "dexpi_kg"
@@ -260,18 +260,21 @@ def test_selection_by_root() -> None:
     assert select(SourceSignature(root=None)) is None
 
 
-def test_the_2x_stub_reports_unsupported_version() -> None:
+def test_the_2x_reader_reads_the_reference_pid() -> None:
+    """The registered DEXPI XML reader replaces the v1 stub (FR-ING-014)."""
     result = read_file(REFERENCE_2, context_for(REFERENCE_2))
-    assert result.status == "unsupported-version" and result.model is None
-    (finding,) = result.findings
-    assert finding.rule_id == "unsupported-version"
-    assert finding.evidence["reason"] == "dexpiXml2NotImplemented"
+    assert result.status == "ok" and result.model is not None
     assert result.reader_id == "dexpi-xml-2"
+    assert result.document is not None and result.document.dexpi_version == "2.0"
 
 
 def test_a_test_only_reader_registers_without_changing_the_1x_code(tmp_path: Path) -> None:
     """FR-ING-006 and FR-ING-014: pass an extended tuple; no module changes."""
-    modules = [*sorted((SRC / "readers" / "proteus").glob("*.py")), SRC / "readers" / "registry.py"]
+    modules = [
+        *sorted((SRC / "readers" / "proteus").glob("*.py")),
+        *sorted((SRC / "readers" / "dexpi_xml").glob("*.py")),
+        SRC / "readers" / "registry.py",
+    ]
     before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in modules}
 
     class TestReader:
@@ -295,7 +298,7 @@ def test_a_test_only_reader_registers_without_changing_the_1x_code(tmp_path: Pat
     assert (old.reader_id, new.reader_id) == ("proteus-1.3", "proteus-1.4")
     after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in modules}
     assert before == after
-    assert isinstance(DexpiXmlStub(), DexpiXmlStub)
+    assert isinstance(registry[-1].factory(), DexpiXmlReader)
 
 
 # --------------------------------------------------------------------------- entry point

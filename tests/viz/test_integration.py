@@ -59,7 +59,9 @@ def test_finding_iris_resolve_to_nodes_and_the_report_links_to_them(tmp_path: Pa
             assert finding["location"]["iri"] in nodes
         highlighted = {n["iri"] for n in data["nodes"] if n["findingIds"]}
         assert highlighted == {f["location"]["iri"] for f in with_iri}
-        links = re.findall(r'class="graph-link" href="graph\.html#node=([^"]+)"', report)
+        # the flat list only: the Causes view shows each finding a second time, under its cause
+        flat = report[report.index("<table id='findings'>") :]
+        links = re.findall(r'class="graph-link" href="graph\.html#node=([^"]+)"', flat)
         assert sorted(unquote(link) for link in links) == sorted(
             f["location"]["iri"] for f in with_iri
         )

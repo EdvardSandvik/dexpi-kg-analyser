@@ -1,0 +1,35 @@
+{
+  "ruleId": "DEXPI-CONF-042",
+  "findings": [
+    {
+      "line": 44,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[1]/String[1]",
+      "elementId": "Tank1",
+      "evidence": {
+        "property": "CylinderLength",
+        "valueElement": "String"
+      },
+      "messageContains": "'Tank1' (Tank): the Data 'CylinderLength' holds a String value; the"
+    },
+    {
+      "line": 52,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[2]/AggregatedDataValue[1]/Data[2]/Integer[1]",
+      "elementId": "Tank1",
+      "evidence": {
+        "property": "Value",
+        "valueElement": "Integer"
+      },
+      "messageContains": "'Tank1' (Tank): the Data 'Value' holds an Integer value; the"
+    },
+    {
+      "line": 77,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[1]/Data[2]/Undefined[1]",
+      "elementId": "PipingNetworkSegment1",
+      "evidence": {
+        "property": "NominalDiameterStandard",
+        "valueElement": "Undefined"
+      },
+      "messageContains": "'PipingNetworkSegment1' (PipingNetworkSegment): the Data"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ruleId": "DEXPI-CONF-030",
+  "findings": [
+    {
+      "line": 35,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Components[2]/Object[1]/References[1]/@objects",
+      "elementId": "Nozzle1",
+      "evidence": {
+        "property": "Chamber",
+        "reason": "unsupportedForm"
+      },
+      "messageContains": "The References 'Chamber' of 'Nozzle1' names its target in the name"
+    },
+    {
+      "line": 76,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[1]/Components[1]/Object[1]/References[3]/@objects",
+      "elementId": "Pipe1",
+      "evidence": {
+        "property": "TargetItem",
+        "reason": "unsupportedForm"
+      },
+      "messageContains": "The References 'TargetItem' of 'Pipe1' names its target in the name"
+    }
+  ]
+}

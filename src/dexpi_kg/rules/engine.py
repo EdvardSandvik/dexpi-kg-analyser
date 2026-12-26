@@ -37,10 +37,20 @@ from dexpi_kg.rules.mapping import (
 from dexpi_kg.rules.parameters import resolve_parameters, validate_rule_settings
 from dexpi_kg.rules.registry import RuleSet, default_rule_set
 from dexpi_kg.rules.suppression import SuppressedFinding, apply_overlaps
+from dexpi_kg.spec.profiles import PROTEUS_VERSIONS, version_profile
 
 __all__ = ["AnalysedFile", "RuleRun", "run_rule_engine", "run_rules"]
 
 _LOG = logging.getLogger(__name__)
+
+#: The layer whose rules read the serialisation itself: the parsed tree. A raw-XML rule is written
+#: for one serialisation. One that applies to a Proteus version (1.3 or 1.4) reads Proteus XML and
+#: never runs on a DEXPI XML file; one that applies to no Proteus version reads DEXPI XML and never
+#: runs on a Proteus file. The catalogue says which versions a rule applies to; this is the second
+#: guard, which holds whatever the catalogue says (decision record 0003, amendment of 2026-12-22).
+#: The XML schema validation result (layer ``xsd``) is the same for both serialisations: a list of
+#: violations of the file's own schema, so its rules need no such guard.
+_SERIALISATION_LAYERS = frozenset({"raw-xml"})
 
 
 class AnalysedFile(Protocol):
@@ -230,6 +240,11 @@ def _file_layer(
     return {"_kg": kg}, None
 
 
+def _reads_proteus(rule: _Prepared) -> bool:
+    """Whether a raw-XML rule reads Proteus XML: it applies to a Proteus version."""
+    return not rule.versions.isdisjoint(PROTEUS_VERSIONS)
+
+
 def _rdf_override(analysed: AnalysedFile) -> tuple[Triple, ...] | None:
     triples = getattr(analysed, "rdf_triples", None)
     return None if triples is None else tuple(triples)
@@ -246,11 +261,17 @@ def _run_file(
     if document is None:
         return []  # the version is unknown; the reader's own findings explain why
     version = document.dexpi_version
+    proteus = version_profile(version).proteus
     findings: list[Finding] = []
     skipped: list[SkippedLayer] = []
     for layer in LAYER_ORDER:
         layer_rules = [
-            r for r in rules if r.layer == layer and not r.run_scoped and version in r.versions
+            r
+            for r in rules
+            if r.layer == layer
+            and not r.run_scoped
+            and version in r.versions
+            and (layer not in _SERIALISATION_LAYERS or _reads_proteus(r) == proteus)
         ]
         if not layer_rules:
             continue

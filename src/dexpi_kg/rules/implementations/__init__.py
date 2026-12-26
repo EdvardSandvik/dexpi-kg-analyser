@@ -7,6 +7,7 @@ result only for category A rules (requirement FR-RUL-007).
 
 from dexpi_kg.rules.implementations import (
     conformance,
+    conformance_dexpi_xml,
     conformance_model,
     conformance_raw_xml,
     metadata,
@@ -16,6 +17,7 @@ from dexpi_kg.rules.implementations import (
 
 __all__ = [
     "conformance",
+    "conformance_dexpi_xml",
     "conformance_model",
     "conformance_raw_xml",
     "metadata",

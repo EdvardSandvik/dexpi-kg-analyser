@@ -983,6 +983,9 @@
     }
     var where = finding.location.file + (finding.location.line ? ':' + finding.location.line : '');
     block.appendChild(el('div', { 'class': 'muted', text: where }));
+    if (finding.causeId) {
+      block.appendChild(el('div', { 'class': 'muted cause', text: 'Cause ' + finding.causeId }));
+    }
     var links = viewLinks(finding.location.file, finding.location.iri, finding.findingId);
     if (links) { block.appendChild(links); }
     return block;

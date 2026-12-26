@@ -20,7 +20,8 @@ import re
 import secrets
 import shutil
 import threading
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -253,11 +254,19 @@ def _counts(out_dir: Path) -> dict[str, int] | None:
 
 
 class Analyst:
-    """Runs one analysis at a time, each in its own worker thread."""
+    """Runs one analysis at a time, each in its own worker thread.
+
+    Two locks: ``_busy`` is the single analysis slot, held from the upload until the end of the
+    analysis; ``_state`` guards ``active``, and is held by the worker while it writes the final
+    run record and frees the slot, and by :meth:`unless_active` while a run is deleted. So a run
+    whose record says ``finished`` is never seen as active by a deletion, and a deletion never
+    removes a folder the worker still writes to.
+    """
 
     def __init__(self, store: RunStore) -> None:
         self.store = store
         self._busy = threading.Lock()
+        self._state = threading.Lock()
         self.active: str | None = None
         self._thread: threading.Thread | None = None
 
@@ -270,15 +279,41 @@ class Analyst:
         """Mark ``run_id`` as the run of the reserved slot, from its creation until the end of
         its analysis (or until :meth:`release`); :meth:`is_active` is then true for it.
         """
-        self.active = run_id
+        with self._state:
+            self.active = run_id
 
     def is_active(self, run_id: str) -> bool:
         """Whether ``run_id`` is being uploaded or analysed, so must not be deleted."""
         return self.active is not None and self.active == run_id
 
+    @contextmanager
+    def unless_active(self, run_id: str) -> Iterator[bool]:
+        """Whether ``run_id`` is active, held steady for the body of the ``with`` statement.
+
+        The server deletes a run inside this block. A worker that has written the final record
+        of ``run_id`` but not yet freed the slot ends first, so the block sees the run as not
+        active (and its folder no longer written to) as soon as its record says ``finished``.
+        """
+        with self._state:
+            yield self.is_active(run_id)
+
     def release(self) -> None:
+        with self._state:
+            self._free()
+
+    def _free(self) -> None:
         self.active = None
         self._busy.release()
+
+    @contextmanager
+    def _ending(self, run_id: str) -> Iterator[None]:
+        """The final record of ``run_id`` is written in this block; the slot is freed with it."""
+        with self._state:
+            try:
+                yield
+            finally:
+                if self.active == run_id:
+                    self._free()
 
     def start(self, run_id: str, on_done: Callable[[str], None] | None = None) -> None:
         """Run the analysis of ``run_id`` in a worker thread; the slot must be reserved."""
@@ -295,15 +330,27 @@ class Analyst:
 
     def _work(self, run_id: str, on_done: Callable[[str], None] | None) -> None:
         try:
-            analyse_run(self.store, run_id)
+            analyse_run(self.store, run_id, ending=lambda: self._ending(run_id))
         finally:
-            self.release()
+            with self._state:
+                if self.active == run_id:  # the analysis ended before its final record
+                    self._free()
             if on_done is not None:
                 on_done(run_id)
 
 
-def analyse_run(store: RunStore, run_id: str) -> dict[str, Any]:
-    """Run the ``analyse`` command on the run's input and record the outcome in ``run.json``."""
+def analyse_run(
+    store: RunStore,
+    run_id: str,
+    *,
+    ending: Callable[[], AbstractContextManager[object]] | None = None,
+) -> dict[str, Any]:
+    """Run the ``analyse`` command on the run's input and record the outcome in ``run.json``.
+
+    The final record is written, and read back, inside ``ending()``: the worker passes a block
+    that frees the analysis slot together with that write, so that no request sees the record
+    ``finished`` while the run still counts as active.
+    """
     from dexpi_kg.cli import main  # the command-line module imports this package
 
     folder = store.run_dir(run_id)
@@ -333,5 +380,6 @@ def analyse_run(store: RunStore, run_id: str) -> dict[str, Any]:
         errors=err.getvalue(),
         counts=_counts(folder / "out"),
     )
-    store.write(run_id, record)
-    return store.read(run_id)
+    with ending() if ending is not None else nullcontext():
+        store.write(run_id, record)
+        return store.read(run_id)

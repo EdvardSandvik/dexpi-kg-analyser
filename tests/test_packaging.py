@@ -18,12 +18,14 @@ EXPECTED = [
     "dexpi_kg/schema/kg_schema.yaml",
     "dexpi_kg/rules/catalogue.yaml",
     "dexpi_kg/rules/catalogue.schema.json",
+    "dexpi_kg/rules/causes.yaml",
+    "dexpi_kg/rules/causes.schema.json",
 ]
 LOAD_SNIPPET = """
 import importlib.resources as r, json, yaml
 base = r.files("dexpi_kg")
 for name in ("spec/dexpi_1_3.yaml", "spec/dexpi_1_4.yaml", "schema/kg_schema.yaml",
-             "rules/catalogue.yaml"):
+             "rules/catalogue.yaml", "rules/causes.yaml"):
     assert isinstance(yaml.safe_load((base / name).read_text(encoding="utf-8")), dict), name
 assert isinstance(json.loads((base / "rules/catalogue.schema.json").read_text("utf-8")), dict)
 print("loaded")
@@ -35,6 +37,8 @@ def test_build_configuration_includes_catalogue_files() -> None:
     include = config["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
     assert include["rules/catalogue.yaml"] == "dexpi_kg/rules/catalogue.yaml"
     assert include["rules/catalogue.schema.json"] == "dexpi_kg/rules/catalogue.schema.json"
+    assert include["rules/causes.yaml"] == "dexpi_kg/rules/causes.yaml"
+    assert include["rules/causes.schema.json"] == "dexpi_kg/rules/causes.schema.json"
 
 
 def test_description_names_the_checked_areas_and_excludes_topology() -> None:

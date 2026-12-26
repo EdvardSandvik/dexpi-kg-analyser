@@ -64,3 +64,5 @@ source = ["dexpi_kg", "scripts"]
 [tool.hatch.build.targets.wheel.force-include]
 "rules/catalogue.yaml" = "dexpi_kg/rules/catalogue.yaml"
 "rules/catalogue.schema.json" = "dexpi_kg/rules/catalogue.schema.json"
+"rules/causes.yaml" = "dexpi_kg/rules/causes.yaml"
+"rules/causes.schema.json" = "dexpi_kg/rules/causes.schema.json"

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/dexpi-kg/schemas/known-causes.schema.json",
+  "title": "Known-causes file of the DEXPI knowledge graph analyser",
+  "description": "Version 1. A YAML file given with --known-causes FILE or known_causes in the [causes] table of the configuration file (decision record 0013). Each entry classifies the causes it matches: an entry matches a cause when every member it gives agrees with the cause (cause_id with causeId, rule with signature.ruleId, and each member of evidence, origin and recognised with the member of the same name in the signature; exact values, a list compared as a list). The first matching entry in file order wins, also over a built-in recogniser. An entry explains and ranks findings; it never removes one. supply_texts adds texts that the recogniser instrument-supply takes for an instrument supply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "causes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "supply_texts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "reason"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "cause_id"
+          ]
+        },
+        {
+          "required": [
+            "rule"
+          ]
+        }
+      ],
+      "properties": {
+        "cause_id": {
+          "type": "string",
+          "pattern": "^C-[0-9a-f]{16}$"
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": [
+                  "string",
+                  "integer",
+                  "boolean"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "system": {
+              "type": "string"
+            },
+            "vendor": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "recognised": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "openEnd": {
+              "type": "string"
+            }
+          }
+        },
+        "classification": {
+          "enum": [
+            "defect",
+            "expected",
+            "unclassified"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "expected"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source"
+        ]
+      }
+    }
+  }
+}

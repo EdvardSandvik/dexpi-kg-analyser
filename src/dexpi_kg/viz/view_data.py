@@ -30,8 +30,18 @@ from dexpi_kg.viz.routes import build_route_data
 #: The default node limit of requirement FR-VIZ-004 (a project choice, provisional).
 DEFAULT_NODE_LIMIT = DEFAULT_GRAPH_NODE_LIMIT
 
-#: Finding fields that go into the view data (decision record 0010, decision 3).
-FINDING_FIELDS = ("findingId", "ruleId", "category", "severity", "kind", "title", "message")
+#: Finding fields that go into the view data (decision record 0010, decision 3); ``causeId``
+#: since decision record 0013.
+FINDING_FIELDS = (
+    "findingId",
+    "ruleId",
+    "category",
+    "severity",
+    "kind",
+    "title",
+    "message",
+    "causeId",
+)
 
 #: Node properties that are lifted to their own key of the node object, so not repeated.
 _PROMOTED_NODE_PROPERTIES = frozenset({"displayName", "dexpiClass", "dexpiClassUri", "iri"})

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic extension model imported by plant.xml (prefix X). See ../README.md. -->
+<Model name="SyntheticExtension" uri="plant.ext.xml">
+  <Import prefix="Builtin" source="https://data.dexpi.org/meta/1.0.0/Builtin"/>
+  <Import prefix="C" source="https://data.dexpi.org/models/2.0.1/Core.xml"/>
+  <Import prefix="P" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>
+  <ConcreteClass name="CustomEquipment" superTypes="P/ProcessEquipment.ProcessEquipment"/>
+  <Package name="Piping">
+    <ConcreteClass name="CustomFitting" superTypes="/Piping.FittingBase"/>
+    <AbstractClass name="FittingBase" superTypes="P/Piping.PipeFitting">
+      <DataProperty name="FittingCode" lower="0" upper="1">
+        <DataTypeReference type="Builtin/String"/>
+      </DataProperty>
+    </AbstractClass>
+  </Package>
+  <ClassExtension name="GlobeValve_X" baseType="P/Piping.GlobeValve">
+    <DataProperty name="part1" lower="0" upper="1">
+      <DataTypeReference type="Builtin/String"/>
+    </DataProperty>
+    <ReferenceProperty name="Neighbour" lower="0">
+      <ClassReference type="C/ConceptualObject"/>
+    </ReferenceProperty>
+  </ClassExtension>
+</Model>

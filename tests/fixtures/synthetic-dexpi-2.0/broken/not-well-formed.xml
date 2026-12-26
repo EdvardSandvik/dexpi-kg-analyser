@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Broken: the file ends inside an element. See README.md. -->
+<Model name="syntheticPlant" uri="http://example.org/synthetic-plant">
+  <Import prefix="Core" source="https://data.dexpi.org/models/2.0.1/Core.xml"/>
+  <Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>
+  <Object type="Core/EngineeringModel">
+    <Components property="ConceptualModel">
+      <Object id="PlantModel1" type="Plant/PlantModel">
+        <Components property="MetaData">
+          <Object id="PlantMetaData1" type="Plant/Diagram.PlantMetaData">
+            <Data property="ApprovalDescription">
+              <AggregatedDataValue type="Core/DataTypes.MultiLanguageString">
+                <Data property="SingleLanguageStrings">
+                  <AggregatedDataValue type="Core/DataTypes.SingleLanguageString">
+                    <Data property="Language">
+                      <String>en</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>approved</String>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/DataTypes.SingleLanguageString">
+                    <Data property="Language">
+                      <String>de</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>genehmigt</String>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </AggregatedDataValue>
+            </Data>
+            <Data property="DrawingName">
+              <String>Synthetic plant</String>
+            </Data>
+            <Data property="DrawingNumber">
+              <String>SYN-001</String>
+            </Data>
+            <Data property="RevisionNumber">
+              <Undefined/>
+            </Data>
+            <Data property="TotalNumberOfSheets">
+              <Integer>1</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Components property="PlantStructureItems">
+          <Object id="PlantSection1" type="Plant/PlantStructure.PlantSection"/>
+        </Components>
+        <Components property="Notes">
+          <Object id="Note1" type="Core/Note"/>
+        </Components>
+        <Components property="TaggedPlantItems">
+          <Object id="Tank1" type="Plant/ProcessEquipment.Tank">
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>urn:example:plant</String>
+                </Data>
+                <Data property="Value">
+                  <String>T-0001</String>
+                </Data>
+              </Object>
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>urn:example:other</String>
+                </Data>
+                <Data property="Value">
+                  <String>second</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="Chambers">
+              <Object id="Chamber1" type="Plant/ProcessEquipment.Chamber"/>
+            </Components>
+            <Data property="NominalCapacityVolume">
+              <AggregatedDataValue type="Core/PhysicalQuantities.PhysicalQuantity">
+                <Data property="Unit">
+                  <DataReference data="Core/PhysicalQuantities.VolumeUnit.MetreCubed"/>
+                </Data>
+                <Data property="Value">
+                  <Double>26.0</Double>
+                </Data>
+              </AggregatedDataValue>
+            </Data>
+            <Components property="Nozzles">
+              <Object id="Nozzle1" type="Plant/ProcessEquipment.ProcessNozzle">
+                <Components property="Nodes">
+                  <Object id="PipingNode1" type="Plant/Piping.PipingNode"/>
+                </Components>
+                <Data proper

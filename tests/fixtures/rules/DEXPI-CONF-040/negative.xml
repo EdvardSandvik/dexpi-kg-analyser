@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DEXPI 2.0.1 file (DEXPI XML), negative fixture of DEXPI-CONF-040: every Data, Components and References names a property of the class, of its kind -->
+<Model name="ruleFixture" uri="http://example.org/rule-fixture">
+  <Import prefix="Core" source="https://data.dexpi.org/models/2.0.1/Core.xml"/>
+  <Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>
+  <Object type="Core/EngineeringModel">
+    <Components property="ConceptualModel">
+      <Object id="PlantModel1" type="Plant/PlantModel">
+        <Components property="MetaData">
+          <Object id="PlantMetaData1" type="Plant/Diagram.PlantMetaData">
+            <Data property="CreationDateRepresentation">
+              <String>2025-06-30</String>
+            </Data>
+            <Data property="DrawingName">
+              <String>Rule fixture</String>
+            </Data>
+            <Data property="DrawingNumber">
+              <String>RF-001</String>
+            </Data>
+            <Data property="RevisionNumber">
+              <String>1</String>
+            </Data>
+          </Object>
+        </Components>
+        <Components property="TaggedPlantItems">
+          <Object id="Tank1" type="Plant/ProcessEquipment.Tank">
+            <Components property="Chambers">
+              <Object id="Chamber1" type="Plant/ProcessEquipment.Chamber"/>
+            </Components>
+            <Components property="Nozzles">
+              <Object id="Nozzle1" type="Plant/ProcessEquipment.ProcessNozzle">
+                <Components property="Nodes">
+                  <Object id="PipingNode1" type="Plant/Piping.PipingNode"/>
+                </Components>
+                <References objects="#Chamber1" property="Chamber"/>
+              </Object>
+              <Object id="Nozzle2" type="Plant/ProcessEquipment.ProcessNozzle">
+                <Components property="Nodes">
+                  <Object id="PipingNode2" type="Plant/Piping.PipingNode"/>
+                </Components>
+              </Object>
+            </Components>
+            <Data property="CylinderLength">
+              <AggregatedDataValue type="Core/PhysicalQuantities.PhysicalQuantity">
+                <Data property="Unit">
+                  <DataReference data="Core/PhysicalQuantities.LengthUnit.Metre"/>
+                </Data>
+                <Data property="Value">
+                  <Double>4.5</Double>
+                </Data>
+              </AggregatedDataValue>
+            </Data>
+            <Data property="NominalCapacityVolume">
+              <AggregatedDataValue type="Core/PhysicalQuantities.PhysicalQuantity">
+                <Data property="Unit">
+                  <DataReference data="Core/PhysicalQuantities.VolumeUnit.MetreCubed"/>
+                </Data>
+                <Data property="Value">
+                  <Double>26.0</Double>
+                </Data>
+              </AggregatedDataValue>
+            </Data>
+            <Data property="TagName">
+              <String>T-1</String>
+            </Data>
+          </Object>
+        </Components>
+        <Components property="PipingNetworkSystems">
+          <Object id="PipingNetworkSystem1" type="Plant/Piping.PipingNetworkSystem">
+            <Components property="Segments">
+              <Object id="PipingNetworkSegment1" type="Plant/Piping.PipingNetworkSegment">
+                <Components property="Connections">
+                  <Object id="Pipe1" type="Plant/Piping.Pipe">
+                    <References objects="#Nozzle1" property="SourceItem"/>
+                    <References objects="#PipingNode1" property="SourceNode"/>
+                    <References objects="#Nozzle2" property="TargetItem"/>
+                    <References objects="#PipingNode2" property="TargetNode"/>
+                  </Object>
+                </Components>
+                <Data property="JacketedPipe">
+                  <DataReference data="Plant/Enumerations.JacketedPipeClassification.UnjacketedPipe"/>
+                </Data>
+                <Data property="NominalDiameterStandard">
+                  <DataReference data="Plant/Enumerations.NominalDiameterStandardClassification.Iso6708ObjectDn50"/>
+                </Data>
+                <Data property="OnHold">
+                  <DataReference data="Plant/Enumerations.OnHoldClassification.NotOnHold"/>
+                </Data>
+                <References objects="#Nozzle1" property="SourceItem"/>
+                <References objects="#PipingNode1" property="SourceNode"/>
+                <References objects="#Nozzle2" property="TargetItem"/>
+                <References objects="#PipingNode2" property="TargetNode"/>
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+      </Object>
+    </Components>
+    <Data property="ExportDateTime">
+      <DateTime>2025-06-30T10:00:00</DateTime>
+    </Data>
+    <Data property="OriginatingSystemName">
+      <String>Hand-written rule fixture</String>
+    </Data>
+    <Data property="OriginatingSystemVendorName">
+      <String>Example</String>
+    </Data>
+    <Data property="OriginatingSystemVersion">
+      <String>1.0</String>
+    </Data>
+  </Object>
+</Model>

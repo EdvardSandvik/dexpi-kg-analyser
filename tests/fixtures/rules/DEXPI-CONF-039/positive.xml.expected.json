@@ -1,0 +1,25 @@
+{
+  "ruleId": "DEXPI-CONF-039",
+  "findings": [
+    {
+      "line": 26,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]",
+      "elementId": "Tank1",
+      "evidence": {
+        "reason": "unknownClass",
+        "type": "Plant/Equipment.Tank"
+      },
+      "messageContains": "The Object type 'Plant/Equipment.Tank' is not a class of the DEXPI"
+    },
+    {
+      "line": 73,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[1]/Components[1]/Object[1]",
+      "elementId": "Pipe1",
+      "evidence": {
+        "reason": "abstractClass",
+        "type": "Plant/Piping.PipingConnection"
+      },
+      "messageContains": "The Object type 'Plant/Piping.PipingConnection' is an abstract class,"
+    }
+  ]
+}

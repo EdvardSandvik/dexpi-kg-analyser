@@ -37,6 +37,12 @@ from dexpi_kg.rules.context import RuleContext
 from dexpi_kg.rules.registry import register
 from dexpi_kg.schema import load_schema
 from dexpi_kg.schema.types import RelationshipDef
+from dexpi_kg.spec.profiles import (
+    TABLE_VERSIONS,
+    has_class_tables,
+    table_versions,
+    version_profile,
+)
 from dexpi_kg.spec.tables import class_tables
 
 # ------------------------------------------------------------------------------ shared helpers
@@ -122,10 +128,10 @@ def _dexpi_candidates(version: str | None, record: UnresolvedReference) -> froze
     second (as DEXPI-CONF-028 does).
     """
     found: set[str] = set()
-    for table_version in _versions_to_try(version):
+    for table_version in table_versions(version):
         tables = class_tables(table_version)
         if record.target_dexpi_class is not None:
-            names = [record.target_dexpi_class]
+            names = [version_profile(version).table_class_name(record.target_dexpi_class)]
         else:
             names = [
                 name for name, tags in tables.accepted_tags.items() if record.target_element in tags
@@ -379,10 +385,18 @@ def _node_count(ctx: RuleContext, item: Reference | None) -> int | None:
 
 @register("DEXPI-CONF-030")
 def association_not_resolved(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``model``: an Association that the analyser could not resolve (not a dangling ID)."""
-    for holder, record in _unresolved(
-        ctx, tuple(_ALL_REFERENCE_ATTRIBUTES), ("unsupportedForm", "noReference")
-    ):
+    """Layer ``model``: an Association that the analyser could not resolve (not a dangling ID).
+
+    In a DEXPI XML file (version profile not Proteus) the records are ``References`` tokens in the
+    name form, on any reference property including the four ends of a segment or a piping
+    connection, and the message names the property.
+    """
+    proteus = version_profile(ctx.dexpi_version).proteus
+    attributes = _ALL_REFERENCE_ATTRIBUTES if proteus else _DEXPI_XML_REFERENCE_ATTRIBUTES
+    for holder, record in _unresolved(ctx, attributes, ("unsupportedForm", "noReference")):
+        if not proteus:
+            yield _dexpi_xml_unresolved(holder, record)
+            continue
         evidence: dict[str, EvidenceInput] = {"reason": record.reason}
         if record.reason == "unsupportedForm":
             evidence["referenceAttribute"] = record.attribute
@@ -400,6 +414,38 @@ def association_not_resolved(ctx: RuleContext) -> Iterator[Violation]:
 
 
 _ALL_REFERENCE_ATTRIBUTES = ("ItemID", "TagName", "Name", "ItemURI", "PersistentIDIdentifier")
+#: The attributes under which the DEXPI XML reader keeps a reference (R-08): ``Name`` for a name
+#: form token of a reference property, the 1.x connection attributes for the ends of a connection.
+_DEXPI_XML_REFERENCE_ATTRIBUTES = ("ItemID", "Name", "FromID", "ToID", "FromNode", "ToNode")
+_DEXPI_XML_END_NAMES = {
+    "FromID": "SourceItem",
+    "ToID": "TargetItem",
+    "FromNode": "SourceNode",
+    "ToNode": "TargetNode",
+}
+
+
+def _dexpi_xml_unresolved(holder: Entity, record: UnresolvedReference) -> Violation:
+    """The DEXPI-CONF-030 violation of a DEXPI XML reference: a token in the name form, or an
+    empty ``objects``."""
+    prop = _DEXPI_XML_END_NAMES.get(record.attribute)
+    if prop is None:
+        associations: tuple[Association, ...] = getattr(holder, "associations", ())
+        prop = next((a.association_type for a in associations if a.target is record), None)
+    named = f"The References '{prop}'" if prop else "A References"
+    evidence: dict[str, EvidenceInput] = {"reason": record.reason}
+    if prop:
+        evidence["property"] = prop
+    if record.reason == "unsupportedForm":
+        evidence["referenceValue"] = record.value
+        message = (
+            f"{named} of {_describe(holder)} names its target in the name form "
+            f"'{record.value}', not by an identifier ('#id'); this analyser resolves only "
+            "identifiers."
+        )
+    else:
+        message = f"{named} of {_describe(holder)} names no object."
+    return Violation(message=message, location=_location(holder, record), evidence=evidence)
 
 
 # ------------------------------------------------------------------------------ DEXPI-CONF-031
@@ -409,8 +455,13 @@ _ALL_REFERENCE_ATTRIBUTES = ("ItemID", "TagName", "Name", "ItemURI", "Persistent
 def connection_with_one_end(ctx: RuleContext) -> Iterator[Violation]:
     """Layer ``model``: a segment Connection with a FromID but no ToID, or the reverse.
 
-    Heuristic observation (the specification allows the case).
+    Heuristic observation (the specification allows the case). The message names the ends as the
+    file does: ``FromID`` and ``ToID`` in Proteus, ``SourceItem`` and ``TargetItem`` in DEXPI XML
+    (the version profile).
     """
+    profile = version_profile(ctx.dexpi_version)
+    source_term, target_term = profile.connection_end_terms
+    holder = "The Connection of segment" if profile.proteus else "The segment"
     for segment in ctx.model.of_type(PipingNetworkSegment):
         connection = segment.connection
         if connection is None:
@@ -419,12 +470,12 @@ def connection_with_one_end(ctx: RuleContext) -> Iterator[Violation]:
         has_target = connection.target_item is not None
         if has_source == has_target:
             continue
-        present, missing = ("FromID", "ToID") if has_source else ("ToID", "FromID")
+        present, missing = (source_term, target_term) if has_source else (target_term, source_term)
         present_ref = connection.source_item if has_source else connection.target_item
         assert present_ref is not None
         yield Violation(
             message=(
-                f"The Connection of segment {_describe(segment)} has {present} "
+                f"{holder} {_describe(segment)} has {present} "
                 f"'{present_ref.value}' but no {missing}."
             ),
             location=Location(
@@ -438,7 +489,15 @@ def connection_with_one_end(ctx: RuleContext) -> Iterator[Violation]:
 
 # ------------------------------------------------------------------------------ DEXPI-CONF-035
 
-_LOGICAL_ENDS = (("has logical start", "logical start"), ("has logical end", "logical end"))
+_LOGICAL_ENDS = (
+    ("has logical start", "SignalConveyingFunction.Source", "logical start"),
+    ("has logical end", "SignalConveyingFunction.Target", "logical end"),
+)
+#: The DEXPI XML property of each logical end, and the reasons of an unresolved reference that
+#: another rule reports: a ``#id`` that names no object (DEXPI-CONF-045) and a name-form reference
+#: (DEXPI-CONF-030).
+_DEXPI_XML_ENDS = {"logical start": "Source", "logical end": "Target"}
+_REPORTED_ELSEWHERE = frozenset({"notFound", "unsupportedForm"})
 
 
 @register("DEXPI-CONF-035")
@@ -447,11 +506,39 @@ def signal_line_with_open_end(ctx: RuleContext) -> Iterator[Violation]:
 
     Heuristic observation: Source and Target have multiplicity 0..1 (spec13 9.26.6, 9.26.7). The
     drawn Connection does not count as an end, because the specification gives a signal line its
-    ends only as associations (9.26 to 9.28; user decision of 2026-10-13).
+    ends only as associations (9.26 to 9.28; user decision of 2026-10-13). An end is present when
+    the line holds an association of the end's type or one that the reader resolved to the
+    reference attribute ``Source`` or ``Target`` with the line as its owner (the form of a DEXPI 2.0
+    reference, which has no association type of its own).
+
+    In a DEXPI 2.0 file an end whose ``Source`` or ``Target`` reference is written but names no
+    object of the file (``#id``, DEXPI-CONF-045) or is in the name form (DEXPI-CONF-030) is
+    present: those rules report the reference, so this rule does not report it a second time.
     """
     for line in ctx.model.of_type(SignalConveyingFunction):
         types = {association.association_type for association in line.associations}
-        missing = [name for kind, name in _LOGICAL_ENDS if kind not in types]
+        owned = {
+            association.dexpi_attribute
+            for association in line.associations
+            if association.side == "forward"
+        }
+        dangling = (
+            {
+                association.association_type
+                for association in line.associations
+                if isinstance(association.target, UnresolvedReference)
+                and association.target.reason in _REPORTED_ELSEWHERE
+            }
+            if ctx.dexpi_version == "2.0"
+            else set()
+        )
+        missing = [
+            name
+            for kind, attribute, name in _LOGICAL_ENDS
+            if kind not in types
+            and attribute not in owned
+            and _DEXPI_XML_ENDS[name] not in dangling
+        ]
         if not missing:
             continue
         drawn = line.connection is not None and (
@@ -570,8 +657,9 @@ def association_has_inverse(ctx: RuleContext) -> Iterator[Violation]:
     attribute has no opposite type, is not checked.
     """
     version = ctx.dexpi_version
-    if version is None:
-        return
+    if not has_class_tables(version):
+        return  # no tables of this family; DEXPI 2.0 writes a reference on one side only
+    assert version is not None
     for holder in ctx.model.all_entities():
         for association in getattr(holder, "associations", ()):
             violation = _missing_inverse(ctx, version, holder, association)
@@ -655,11 +743,14 @@ def connection_node_is_process(ctx: RuleContext) -> Iterator[Violation]:
 
     Applies to the ``HAS_SOURCE_NODE`` and ``HAS_TARGET_NODE`` edges of a ``PipingNetworkSegment``
     (the signal lines that the schema also allows end on signal nodes by design). Also reports a
-    node that the segment's source or target item does not own (``HAS_NODE``).
+    node that the segment's source or target item does not own (``HAS_NODE``). A family whose nodes
+    carry no ``Type`` (DEXPI 2.0 has piping nodes only, so the version profile says so) is checked
+    for the ownership only.
     """
     graph = ctx.kg.graph
     if graph is None:
         return
+    node_types = version_profile(ctx.dexpi_version).connection_node_types
     for node_type, item_type in (
         ("HAS_SOURCE_NODE", "HAS_SOURCE_ITEM"),
         ("HAS_TARGET_NODE", "HAS_TARGET_ITEM"),
@@ -670,7 +761,7 @@ def connection_node_is_process(ctx: RuleContext) -> Iterator[Violation]:
                 continue
             properties = graph.properties(edge.target)
             node_kind = properties.get("nodeType")
-            if node_kind != "process":
+            if node_types and node_kind != "process":
                 shown = f"'{node_kind}'" if node_kind is not None else "no Type"
                 yield Violation(
                     message=(
@@ -715,7 +806,9 @@ def _endpoint_classes(
     together with the label's ancestors. The table of the file's version is tried first and the
     table of the other DEXPI version second, so that a class of the neighbouring version (for
     example ``Mount``, which exists from 1.4) is still understood in a file of the other version, as
-    DEXPI-CONF-017 and -020 accept (user decision of 2026-10-10). The label is needed because the
+    DEXPI-CONF-017 and -020 accept (user decision of 2026-10-10). A family without tables of its
+    own (DEXPI 2.0) reads the tables its version profile names, a class the tables lack under the
+    class it specialises (``dexpi_kg.spec.profiles``). The label is needed because the
     schema lists name schema classes that the class tables lack (``ActuatingSystemComponent``,
     ``PipingNode``). The answer depends only on the pair (label, DEXPI class), so it is remembered
     in ``cache`` for the run of the rule.
@@ -729,21 +822,16 @@ def _endpoint_classes(
     if classes is None:
         found = {label, *ctx.kg.schema.ancestors(label)}
         if isinstance(dexpi_class, str):
-            for version in _versions_to_try(ctx.dexpi_version):
-                table = class_tables(version).classes.get(dexpi_class)
+            profile = version_profile(ctx.dexpi_version)
+            table_class = profile.table_class_name(dexpi_class)
+            for version in profile.class_tables:
+                table = class_tables(version).classes.get(table_class)
                 if table is not None:
-                    found.update((dexpi_class, *table.get("ancestors", ())))
+                    found.update((dexpi_class, table_class, *table.get("ancestors", ())))
                     break
         classes = frozenset(found)
         cache[key] = classes
     return classes
-
-
-def _versions_to_try(dexpi_version: str | None) -> tuple[str, ...]:
-    """The declared version first, then the other one; both when the version is unknown."""
-    if dexpi_version == "1.4":
-        return ("1.4", "1.3")
-    return ("1.3", "1.4")
 
 
 def _table_classes_of(relationship: RelationshipDef) -> tuple[frozenset[str], frozenset[str]]:
@@ -763,7 +851,7 @@ def _table_classes_of(relationship: RelationshipDef) -> tuple[frozenset[str], fr
     for attribute in attributes:
         owner, _, name = attribute.partition(".")
         owners.add(owner)
-        for version in ("1.3", "1.4"):
+        for version in TABLE_VERSIONS:
             entry = class_tables(version).classes.get(owner, {}).get("attributes", {}).get(name)
             if entry is not None and isinstance(entry.get("type"), str):
                 types.add(entry["type"])
@@ -811,10 +899,14 @@ def logical_end_classes(
     that class's class-table ancestors.
     """
     shown: set[str] = set()
-    for version in ("1.3", "1.4") if dexpi_version is None else (dexpi_version,):
+    # The file's own tables, or the closest ones for a family without tables (2.0).
+    listed = TABLE_VERSIONS if dexpi_version is None else table_versions(dexpi_version)[:1]
+    for version in listed:
         shown.update(_logical_end_classes_of(relationship, version))
     accepted = frozenset(
-        _logical_end_classes_of(relationship, "1.3") + _logical_end_classes_of(relationship, "1.4")
+        name
+        for version in TABLE_VERSIONS
+        for name in _logical_end_classes_of(relationship, version)
     )
     return tuple(sorted(shown)), accepted
 

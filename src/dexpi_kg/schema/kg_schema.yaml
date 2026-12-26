@@ -33,8 +33,8 @@
 schema:
   id: dexpi-kg
   title: DEXPI knowledge-graph schema
-  version: 0.4.0
-  status: draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); order evidence of piping network segments, brief 098 (0.4.0); see the change list at the end of this file
+  version: 0.5.0
+  status: draft (brief 020, 2026-10-07); reviewed in review 025, conditions applied in brief 026 (2026-10-08); defects fixed in brief 034 (0.1.1); fidelity gaps closed in brief 035 (0.2.0); references to unmapped elements and ActuatingElectricalFunction after the rule freeze, brief 076 (0.3.0); connection ends documented per owner after the rule freeze, brief 077 (0.3.1); order evidence of piping network segments, brief 098 (0.4.0); the DEXPI 2.0 version label (0.5.0); see the change list at the end of this file
   base_namespace: https://w3id.org/dexpi-kg/
   term_namespace: https://w3id.org/dexpi-kg/def/
   instance_namespace: https://w3id.org/dexpi-kg/id/
@@ -98,10 +98,11 @@ datatypes:
 
 enumerations:
   - name: dexpiVersion
-    values: ['1.3', '1.4']
+    values: ['1.3', '1.4', '2.0']
     note: >-
       DEXPI version-family labels, exactly these strings wherever a version is a value (review 025 M2).
-      1.3 covers DEXPI 1.3 and 1.3.1; a future 2.x reader adds its label (minor schema change).
+      1.3 covers DEXPI 1.3 and 1.3.1, 2.0 covers DEXPI 2.0 and 2.0.1 (DEXPI XML, the 2.0 reader; added in
+      schema 0.5.0, a minor schema change).
     source: ADR-0003 (registry and version labels)
   - name: origin
     values: [declared, inferred]
@@ -154,13 +155,14 @@ enumerations:
       the XSD in the Phase 3 reader brief.
     source: digest 2.3, 2.6, 2.7, 2.10; review 025 m10 (Proteus-4.1.1rc1 ItemReferenceGroup, L542-549); ConnectionPoints@FlowIn and @FlowOut, Proteus-4.1.1rc1 L930
   - name: unresolvedReason
-    values: [notFound, indexOutOfRange, noConnectionPoints, ambiguousTag, unsupportedForm, noReference, targetNotModelled]
+    values: [notFound, indexOutOfRange, noConnectionPoints, ambiguousTag, unsupportedForm, noReference, targetNotModelled, notANode]
     note: >-
       unsupportedForm - an Association that references by a by-name form, which v1 does not resolve;
       noReference - an Association with no reference attribute at all (ADR-0008 stage 4);
       targetNotModelled - the value is the XML ID of an element of the file that the reader does not map
-      (added in schema 0.3.0, brief 076); notFound is kept for a value that matches no XML ID of the file
-      and, for FromID and ToID, no tag-form reference.
+      (added in schema 0.3.0, brief 076); notANode - a FromNode or ToNode end of a DEXPI XML file names a
+      mapped object that is not a piping node (added in schema 0.5.0); notFound is kept for a value that
+      matches no XML ID of the file and, for FromID and ToID, no tag-form reference.
     source: FR-ING-007, FR-MOD-006; ADR-0008 stage 4; spec13 3.5 (references by XML ID; digest 2.10)
   - name: targetKind
     values: [dexpiClass, connectionPoint, graphics, outOfScope, proteus]
@@ -248,7 +250,7 @@ properties:
     label: DEXPI version
     definition: >-
       A DEXPI version property is a provenance property that gives the DEXPI version family that the
-      reader detected for the source file, as the label 1.3 or 1.4.
+      reader detected for the source file, as the label 1.3, 1.4 or 2.0.
     datatype: string
     enumeration: dexpiVersion
     applies_to: [allNodes, allEdges]
@@ -2349,6 +2351,12 @@ out_of_scope:
 # Change list of the schema, newest first. Every change of a class, relationship type, property or
 # enumeration is listed here and in schema.status (brief 035 constraint).
 changes:
+  - version: 0.5.0
+    date: '2026-12-19'
+    brief: 'dexpi-xml-2-reader'
+    items:
+      - 'Enumeration dexpiVersion gains 2.0, the label of the DEXPI 2.0 family (DEXPI 2.0 and 2.0.1, serialised as DEXPI XML, file format dexpiXml), as decision record 0003 foresees. No class, relationship type or property is added or removed; a 1.3 or 1.4 graph is unchanged apart from the schema version.'
+      - 'Enumeration unresolvedReason gains notANode: a SourceNode or TargetNode end of a DEXPI XML file that names a mapped object which is not a piping node. The 1.x readers never give it.'
   - version: 0.4.0
     date: '2026-11-06'
     brief: '098'

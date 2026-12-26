@@ -43,8 +43,8 @@ from dexpi_kg.ui.settings import (
 
 DESCRIPTION = (
     "Build and analyse knowledge graphs from piping and instrumentation diagram files in the "
-    "Data Exchange in the Process Industry (DEXPI) format, versions 1.3 and 1.4 "
-    "(Proteus Extensible Markup Language serialisation)."
+    "Data Exchange in the Process Industry (DEXPI) format: versions 1.3 and 1.4 in the Proteus "
+    "Extensible Markup Language serialisation, and version 2.0 (2.0 and 2.0.1) in DEXPI XML."
 )
 EXIT_CODES_HELP = (
     "exit codes: 0 success; 1 findings at or above the --fail-on severity; "
@@ -66,7 +66,8 @@ LAYOUT_HELP = (
     f"{DEFAULT_GRAPH_NODE_LIMIT} nodes (the setting graph_node_limit in the [output] table of "
     "the configuration file) the page shows only the nodes with findings and their neighbours, "
     "and says so. In analyse, every input file that gives a graph also gets drawing.html, its "
-    "drawing as Proteus describes it, with the element of a finding highlighted, and view.html, "
+    "drawing as its Proteus graphics or, for a DEXPI XML file (DEXPI 2.0), its Diagram describe "
+    "it, with the element of a finding highlighted, and view.html, "
     "the drawing and the graph page side by side; both are written beside the file's graph.html, "
     "and "
     "with --combined into drawings/<file>/ (one pair per file, linked to the one combined "
@@ -139,6 +140,15 @@ def _add_common(parser: argparse.ArgumentParser, *, with_rules: bool) -> None:
             choices=PACKS,
             metavar="PACK",
             help=f"rule pack, one of: {', '.join(PACKS)} (default: default)",
+        )
+        parser.add_argument(
+            "--known-causes",
+            type=Path,
+            metavar="FILE",
+            help="YAML file that classifies causes of findings as defect, expected or "
+            "unclassified, with a reason (and a source for expected); it explains and ranks "
+            "findings in the report and never removes one (known_causes in the [causes] table "
+            "of the configuration file)",
         )
         parser.add_argument(
             "--fail-on",
@@ -288,6 +298,7 @@ def _configuration(args: argparse.Namespace, *, with_rules: bool) -> Configurati
         combined=True if getattr(args, "combined", False) else None,
         drawing=False if getattr(args, "no_drawing", False) else None,
         source=False if getattr(args, "no_source", False) else None,
+        known_causes=getattr(args, "known_causes", None),
     )
     return load_configuration(args.config, overrides)
 
@@ -310,6 +321,17 @@ def _run_analysis(args: argparse.Namespace, *, full: bool, stdout: TextIO, stder
         f"{len(written)} output file(s) written to {args.out}.",
         file=stdout,
     )
+    causes = result.report.get("causes", [])
+    if full and causes:
+        counts = dict.fromkeys(("defect", "unclassified", "expected"), 0)
+        for cause in causes:
+            counts[cause["classification"]] += 1
+        print(
+            f"The findings have {len(causes)} cause(s): defect {counts['defect']}, "
+            f"unclassified {counts['unclassified']}, expected {counts['expected']} "
+            "(see Causes in report.html).",
+            file=stdout,
+        )
     if not full:
         unread = sum(1 for f in result.files if f.graph is None)
         if unread:

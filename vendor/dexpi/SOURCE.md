@@ -20,3 +20,11 @@ https://github.com/ProteusXML/proteusxml) is **not** vendored: the repository ha
 (GitHub reports no license; `LICENSE*` returns 404) and the XSD has no license header. It was
 read and used for validation in a scratch area only. See `docs/research/dexpi-spec-digest.md`
 section 1.4 for how to obtain it.
+
+## Derived: the data files of the DEXPI XML 2.x reader
+
+`scripts/derive_dexpi_xml_tables.py` derives two package data files from DEXPI 2.0.1 files (decision record 0003, amendment of 2026-12-19). Both are committed. The script checks the SHA-256 of every input and `--check` compares the committed files with a new derivation.
+
+- `src/dexpi_kg/readers/dexpi_xml/data/DEXPI_XML_Schema_2_0_1.xsd`: `dexpi-2.0.1/DEXPI_XML_Schema.xsd` above, with its internal entities expanded and the document type declaration removed. Otherwise it is unchanged. The analyser's safe parser neither expands entities nor accepts a schema with a document type declaration.
+- `src/dexpi_kg/readers/dexpi_xml/data/classes_2_0_1.json`: the classes (abstractness, supertypes, `rdl_uri`, properties) and the enumerations of the model files `Core.xml` and `Plant.xml` of the DEXPI Specification 2.0.1. These are published at `https://dexpi.org/specification/2.0.1/html/_static/`, with SHA-256 `7136f8440c08c8bf7759c4e9eb614b046cc3196f2f45695122629a2020e61e4a` (Core) and `0a5175535c1263464fee653c7b99f38eb810c15824f84155748eac165f50edbf` (Plant). Descriptions and examples are left out. The model files themselves are not vendored. Place them in `.cache/dexpi-2.0.1/` (git-ignored) to run the script.
+- Licence: CC BY 4.0, © DEXPI e.V., as stated in the DEXPI Specification 2.0.1. The derived files keep it, and the JSON file names its source in `meta`.

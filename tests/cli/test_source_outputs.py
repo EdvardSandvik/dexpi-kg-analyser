@@ -66,7 +66,8 @@ def json_block(page: str, block: str) -> dict[str, Any]:
 
 def source_links(out: Path) -> list[str]:
     report = (out / "report.html").read_text(encoding="utf-8")
-    return [html.unescape(href) for href in _SOURCE_LINK.findall(report)]
+    flat = report[report.index("<table id='findings'>") :]  # not the Causes section (record 0013)
+    return [html.unescape(href) for href in _SOURCE_LINK.findall(flat)]
 
 
 def assert_source_links(out: Path, folder_of: dict[str, str], inputs: Path) -> None:

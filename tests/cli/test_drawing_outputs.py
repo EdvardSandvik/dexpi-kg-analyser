@@ -71,9 +71,13 @@ def json_block(page: str, block: str) -> dict[str, Any]:
 
 
 def links(out: Path) -> dict[str, list[str]]:
-    """The finding links of report.html by class, in order."""
+    """The finding links of report.html's list of findings by class, in order.
+
+    The Causes section above the list shows each finding a second time (record 0013).
+    """
     found: dict[str, list[str]] = {"graph-link": [], "drawing-link": [], "view-link": []}
-    for css_class, href in _LINK.findall((out / "report.html").read_text(encoding="utf-8")):
+    page = (out / "report.html").read_text(encoding="utf-8")
+    for css_class, href in _LINK.findall(page[page.index("<table id='findings'>") :]):
         found[css_class].append(html.unescape(href))
     return found
 

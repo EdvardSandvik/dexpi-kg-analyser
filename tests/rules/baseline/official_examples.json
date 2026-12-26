@@ -529,6 +529,132 @@
       "withKnownDeviation": 0,
       "withoutKnownDeviation": 0
     },
+    "DEXPI-CONF-039": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-040": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-041": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-042": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-043": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-044": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-045": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-046": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "standard",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
+    "DEXPI-CONF-047": {
+      "byFile": {},
+      "bySeverity": {
+        "critical": 0,
+        "important": 0,
+        "minor": 0
+      },
+      "enabledByDefault": true,
+      "files": 0,
+      "findings": 0,
+      "kind": "heuristic",
+      "withKnownDeviation": 0,
+      "withoutKnownDeviation": 0
+    },
     "KG-STRUCT-001": {
       "byFile": {},
       "bySeverity": {

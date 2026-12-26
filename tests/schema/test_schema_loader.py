@@ -33,7 +33,7 @@ def entry(data: dict[str, Any], section: str, name: str) -> dict[str, Any]:
 def test_packaged_schema_loads() -> None:
     schema = load_schema()
     assert schema is load_schema()
-    assert schema.version == "0.4.0"
+    assert schema.version == "0.5.0"
     assert len(schema.classes) == 34  # schema 0.3.0: ActuatingElectricalFunction
     assert sum(c.abstract for c in schema.classes) == 4
     assert len(schema.relationships) == 35
@@ -54,6 +54,7 @@ def test_lookups_and_hierarchy() -> None:
     assert not schema.is_a("DexpiModel", "ConceptualObject")
     assert schema.subclasses("ConnectionNode") == ("PipingNode", "SignalNode")
     assert [c.version for c in schema.changes] == [
+        "0.5.0",
         "0.4.0",
         "0.3.1",
         "0.3.0",
@@ -275,7 +276,7 @@ def test_change_list_must_lead_with_the_schema_version() -> None:
     def mutate(data: dict[str, Any]) -> None:
         data["changes"][0]["version"] = "9.9.9"
 
-    assert "is not the schema version 0.4.0" in _problems(mutate)
+    assert "is not the schema version 0.5.0" in _problems(mutate)
 
 
 def test_change_and_out_of_scope_structure() -> None:

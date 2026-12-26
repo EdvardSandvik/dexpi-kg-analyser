@@ -62,6 +62,9 @@ NORMATIVE_KEYS = {
     "proteus-41-xsd",
     "proteus-42-xsd",
     "rdf11-concepts",
+    "spec201",
+    "spec201-models",
+    "gl-spec-src",
 }
 
 # test list for the default tag pattern of NAME-ID-019 (FR-CFG-004).
@@ -366,10 +369,57 @@ def test_category_b_is_dropped(catalogue: dict[str, Any], rules: list[dict[str, 
 
 
 def test_version_labels_are_family_strings(rules: list[dict[str, Any]]) -> None:
-    # A version value is exactly '1.3' or '1.4'.
+    # A version value is exactly '1.3', '1.4' or '2.0'.
     for rule in rules:
         for version in rule["applies_to_versions"]:
-            assert version in {"1.3", "1.4"}, f"{rule['id']}: {version!r}"
+            assert version in {"1.3", "1.4", "2.0"}, f"{rule['id']}: {version!r}"
+
+
+def test_the_raw_xml_rules_read_one_serialisation(rules: list[dict[str, Any]]) -> None:
+    # A raw-xml rule reads either Proteus XML (1.3, 1.4) or DEXPI XML (2.0), never both: the engine
+    # runs it only on files of its serialisation (decision record 0003, amendment of 2026-12-22).
+    for rule in rules:
+        if rule["detection"]["layer"] == "raw-xml":
+            versions = set(rule["applies_to_versions"])
+            assert versions in ({"1.3", "1.4"}, {"2.0"}), rule["id"]
+
+
+def test_every_active_rule_applies_to_both_proteus_versions(rules: list[dict[str, Any]]) -> None:
+    # Except the rules for DEXPI XML only, which read the 2.0 serialisation.
+    for rule in rules:
+        if set(rule["applies_to_versions"]) == {"2.0"}:
+            assert rule["detection"]["layer"] == "raw-xml", rule["id"]
+            continue
+        assert {"1.3", "1.4"} <= set(rule["applies_to_versions"]), rule["id"]
+
+
+#: The rules for DEXPI XML only (catalogue 1.13.0, rules/README.md "DEXPI 2.0").
+DEXPI_XML_RULES = {f"DEXPI-CONF-{n:03d}" for n in range(39, 48)}
+
+
+def test_the_dexpi_2_rule_set_is_the_audited_one(rules: list[dict[str, Any]]) -> None:
+    # rules/README.md, "DEXPI 2.0": the rules that apply to a 2.0 file. A change needs the audit.
+    model_rules = {"001", "025", "028", "029", "030", "031", "032", "035", "038"}
+    expected = (
+        {f"DEXPI-CONF-{n}" for n in model_rules}
+        | DEXPI_XML_RULES
+        | {
+            r["id"]
+            for r in rules
+            if r["category"] in {"C", "D", "E"}
+            and r.get("status", "active") == "active"
+            and r["id"] != "META-FAIR-004"
+        }
+    )
+    found = {
+        r["id"]
+        for r in rules
+        if "2.0" in r["applies_to_versions"] and r.get("status", "active") == "active"
+    }
+    assert found == expected
+    assert len(found) == 71
+    only_2 = {r["id"] for r in rules if set(r["applies_to_versions"]) == {"2.0"}}
+    assert only_2 == DEXPI_XML_RULES
 
 
 # -------------------- kinds and sources
@@ -578,9 +628,9 @@ def test_measured_expectations_have_a_basis(rules: list[dict[str, Any]]) -> None
         # Every rule was measured: none is "unmeasured", and the basis gives the count.
         assert expectation["expectation"] in {"fires", "silent"}, rule["id"]
         assert re.search(
-            r"measured by brief "
+            r"measured by (brief "
             r"(056 on 2026-10-10|067 on 2026-10-11|071 on 2026-10-12|078 on 2026-10-17"
-            r"|079 on 2026-10-18|092 on 2026-10-20): "
+            r"|079 on 2026-10-18|092 on 2026-10-20)|catalogue 1\.13\.0 on 2026-12-22): "
             r"\d+ findings in \d+ of 35 files",
             expectation["basis"],
         ), rule["id"]

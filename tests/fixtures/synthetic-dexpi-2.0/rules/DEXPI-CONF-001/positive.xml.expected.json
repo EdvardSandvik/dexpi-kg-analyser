@@ -1,0 +1,21 @@
+{
+  "ruleId": "DEXPI-CONF-001",
+  "findings": [
+    {
+      "line": 18,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[1]/Object[1]/Data[3]/Text[1]",
+      "evidence": {
+        "schemaVersion": "2.0.1"
+      },
+      "messageContains": "Element 'Text': This element is not expected. Expected is one of ("
+    },
+    {
+      "line": 26,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]",
+      "evidence": {
+        "schemaVersion": "2.0.1"
+      },
+      "messageContains": "Element 'Object', attribute 'id': '1Tank' is not a valid value of the"
+    }
+  ]
+}

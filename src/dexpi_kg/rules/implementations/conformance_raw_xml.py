@@ -26,6 +26,7 @@ from typing import TYPE_CHECKING, Any
 from dexpi_kg.rules.base import EvidenceInput, Location, Violation
 from dexpi_kg.rules.context import RawXmlAccess, RuleContext
 from dexpi_kg.rules.registry import register
+from dexpi_kg.spec.profiles import PROTEUS_VERSIONS, has_class_tables, version_profile
 from dexpi_kg.spec.tables import ClassTables, class_tables, same_rdl_address
 from dexpi_kg.spec.version_family import known_version_for, same_version_family
 
@@ -40,7 +41,11 @@ PLANT_INFORMATION = "/PlantModel/PlantInformation"
 
 
 def _tables_of(ctx: RuleContext) -> ClassTables | None:
-    return class_tables(ctx.dexpi_version) if ctx.dexpi_version in ("1.3", "1.4") else None
+    """The tables of the file's version; ``None`` for a family that is not Proteus or has none."""
+    version = ctx.dexpi_version
+    if version not in PROTEUS_VERSIONS or not has_class_tables(version):
+        return None
+    return class_tables(version)
 
 
 def _other_tables_of(ctx: RuleContext) -> ClassTables | None:
@@ -50,9 +55,10 @@ def _other_tables_of(ctx: RuleContext) -> ClassTables | None:
     the official 1.3.1 examples use the 1.4 spellings, and the 1.3 specification itself writes the
     hyphen-free ones.
     """
-    if ctx.dexpi_version not in ("1.3", "1.4"):
+    version = ctx.dexpi_version
+    if version not in PROTEUS_VERSIONS or not has_class_tables(version):
         return None
-    return class_tables("1.4" if ctx.dexpi_version == "1.3" else "1.3")
+    return class_tables(version_profile(version).class_tables[1])
 
 
 # ------------------------------------------------------------------------------ helpers
@@ -257,7 +263,7 @@ def _schema_version_family(value: str) -> str | None:
 
 
 def _application_version_family(value: str) -> str | None:
-    for family in ("1.3", "1.4"):
+    for family in PROTEUS_VERSIONS:
         if same_version_family(value, family):
             return family
     return None

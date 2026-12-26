@@ -35,6 +35,6 @@ def test_the_rule_has_the_fixture_with_status_present_and_a_file_on_disk(
     )
 
 
-def test_the_catalogue_has_91_active_rules_and_2_withdrawn() -> None:
-    assert len(CATALOGUE) == 91
+def test_the_catalogue_has_100_active_rules_and_2_withdrawn() -> None:
+    assert len(CATALOGUE) == 100
     assert len(ALL_ENTRIES) - len(CATALOGUE) == 2

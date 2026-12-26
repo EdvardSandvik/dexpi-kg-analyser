@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from dexpi_kg.model.provenance import FileFormat
 from dexpi_kg.readers.base import Reader
-from dexpi_kg.readers.dexpi_xml import stub
+from dexpi_kg.readers.dexpi_xml import reader as dexpi_xml
 from dexpi_kg.readers.proteus import v1_3, v1_4
 from dexpi_kg.readers.proteus.profile import ProteusProfile
 from dexpi_kg.readers.sniff import DEXPI_XML_ROOT, PROTEUS_ROOT, SourceSignature
@@ -58,10 +58,10 @@ READERS: tuple[ReaderSpec, ...] = (
         factory=v1_4.make_reader,
     ),
     ReaderSpec(
-        id=stub.READER_ID,
+        id=dexpi_xml.READER_ID,
         file_format="dexpiXml",
         accepts=_dexpi_xml_accepts,
-        factory=stub.make_reader,
+        factory=dexpi_xml.make_reader,
     ),
 )
 
