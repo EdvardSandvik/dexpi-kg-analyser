@@ -176,6 +176,55 @@ def test_only_the_missing_end_is_explained_by_a_supply(
     assert cause.classification == ("expected" if recognised else "unclassified")
 
 
+def _with_objects(model: DrawingModel, **boxes: Box) -> DrawingModel:
+    located = tuple(
+        Located(name, "ProcessInstrumentationFunction", "own", box) for name, box in boxes.items()
+    )
+    return replace(model, elements=located)
+
+
+@pytest.mark.parametrize("backwards", [False, True])
+@pytest.mark.parametrize("missing", ["logical end", "logical start"])
+@pytest.mark.parametrize("text_at_instrument", [False, True])
+def test_the_connected_instrument_tells_the_missing_end_whichever_way_the_line_is_drawn(
+    backwards: bool, missing: str, text_at_instrument: bool
+) -> None:
+    points = ((50.0, 0.0), (70.0, 0.0), (90.0, 0.0))
+    model = _with_objects(
+        drawing(
+            line("SL-1", *(reversed(points) if backwards else points)),
+            label("IA", 45 if text_at_instrument else 91, 0),
+        ),
+        PIF=Box(40, -5, 50, 5),
+    )
+    asked = []
+
+    def signal_ends_of(file: str, element: str, side: supply.Side) -> tuple[str, ...]:
+        asked.append((file, element, side))
+        return ("PIF",)
+
+    finding = _signal_finding("SL-1", (missing,))
+    context = CauseContext(drawing_of=lambda _file: model, signal_ends_of=signal_ends_of)
+    assignment = assign_causes([finding], context)
+    cause = assignment.causes[assignment.cause_of(finding)]
+    assert cause.classification == ("unclassified" if text_at_instrument else "expected")
+    assert asked == [("a.xml", "SL-1", "start" if missing == "logical end" else "end")]
+
+
+def test_the_drawing_order_decides_when_the_instrument_does_not_tell_the_ends_apart() -> None:
+    items = (line("SL-1", (50, 0), (90, 0)), label("IA", 91, 0))
+    keys = SupplyKeys(words=KEYS)
+    for elements in (
+        (),  # the instrument has no geometry
+        (Located("PIF", "ActuatingFunction", "parent", Box(88, -5, 92, 5)),),  # a borrowed place
+        (Located("PIF", "ProcessInstrumentationFunction", "own", Box(40, -5, 95, 5)),),  # both
+        (Located("PIF", "ProcessInstrumentationFunction", "own", Box(72, 9, 75, 12)),),  # neither
+    ):
+        index = SupplyIndex(replace(drawing(*items), elements=elements), keys)
+        assert index.texts_at_open_ends("SL-1", "end", ("PIF",)) == ("IA",)
+        assert index.texts_at_open_ends("SL-1", "start", ("PIF",)) == ()
+
+
 def test_another_element_line_and_a_missing_line_find_nothing() -> None:
     model = drawing(line("SL-2", (0, 0), (20, 0)), label("A/S", 21, 0))
     assert supply_texts_at_open_ends(model, "SL-1", KEYS) == ()

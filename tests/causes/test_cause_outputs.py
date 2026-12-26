@@ -215,6 +215,28 @@ def test_an_open_line_next_to_a_tag_or_a_note_is_not_expected(
     ]
 
 
+@pytest.mark.parametrize("backwards", [False, True])
+def test_a_supply_line_is_recognised_whichever_way_it_is_drawn(
+    tmp_path: Path, backwards: bool
+) -> None:
+    text = (V13 / "sheet-1.xml").read_text(encoding="utf-8")
+    drawn = '<Coordinate X="40.0" Y="60.0" Z="0"/><Coordinate X="60.0" Y="60.0" Z="0"/>'
+    assert text.count(drawn) == 1
+    if backwards:
+        points = drawn.replace("/><", "/>|<").split("|")
+        text = text.replace(drawn, "".join(reversed(points)))
+    bubble = (
+        '<Circle Radius="5"><Presentation LineType="0" LineWeight="0.25" R="0" G="0" B="0"/>'
+        '<Extent><Min X="30" Y="55" Z="0"/><Max X="40" Y="65" Z="0"/></Extent>'
+        '<Position><Location X="35" Y="60" Z="0"/><Axis X="0" Y="0" Z="1"/>'
+        '<Reference X="1" Y="0" Z="0"/></Position></Circle>'
+    )
+    start = text.index(">", text.index('<ProcessInstrumentationFunction ID="PIF_1"')) + 1
+    (tmp_path / "sheet-1.xml").write_text(text[:start] + bubble + text[start:], encoding="utf-8")
+    causes = by_rule(analyse(tmp_path, CONFIG).report, "DEXPI-CONF-035")
+    assert {c["classification"]: c["count"] for c in causes} == {"expected": 2, "unclassified": 1}
+
+
 def test_user_supply_texts_extend_the_recogniser(tmp_path: Path) -> None:
     folder = tmp_path / "in"
     folder.mkdir()
