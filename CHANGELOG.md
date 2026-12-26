@@ -45,6 +45,7 @@ All notable changes to this project are documented here. The format follows
   - The audit table in `rules/README.md` gives the status and reason of every rule for 2.0; the rules that stay off 2.0 have no counterpart there or are covered by another rule.
   - Tests: `tests/rules/test_dexpi_xml_rules.py`; fixtures in `tests/fixtures/rules/DEXPI-CONF-039/` to `-047/` and `tests/fixtures/synthetic-dexpi-2.0/rules/`.
   - Review of 2026-12-26: the 2.0 rules read types and literals with the file's own `Import` prefixes, as the reader does, so a file that imports Core and Plant under other prefixes gives the same findings (`RawXmlAccess.prefixes`). DEXPI-CONF-045 (1.1.0) reports a token repeated in one element once, with a count, and at most `max_findings` (1000) findings per file plus one that counts the rest. DEXPI-CONF-035 (1.2.0) no longer reports a 2.0 signal-line end whose reference is written but dangling; DEXPI-CONF-045 or -030 reports it.
+  - Also in the review of 2026-12-26 (R-23, R-24 of decision record 0003): a DEXPI 2.0.0 file is no longer told that `PercentageUnit.Percent` is no valid unit (DEXPI-CONF-044 1.1.0; 2.0.1 renamed the enumeration to `RatioUnit`), and a class that inherits from a model which only the extension model imports no longer gives false findings (DEXPI-CONF-040 and -046 1.1.0).
 
 ### Changed
 - Rules, schemas and outputs accept the DEXPI version label `2.0`.

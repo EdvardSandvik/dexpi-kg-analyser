@@ -24,8 +24,8 @@ the kind of its nearest known supertype and an extension property is known as su
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from functools import cache
 from importlib import resources
 from types import MappingProxyType
@@ -35,6 +35,12 @@ from dexpi_kg.spec.tables import load_spec_data
 
 #: The DEXPI release whose class model the data file holds.
 MODEL_RELEASE = "2.0.1"
+#: How an instance file names the first 2.0 release in its imports.
+FIRST_RELEASES = frozenset({"2.0", "2.0.0"})
+#: The unit enumeration that release 2.0.1 renamed (R-23): 2.0.0 has ``PercentageUnit`` with the
+#: one literal ``Percent``, where 2.0.1 has ``RatioUnit`` with ``Percent`` and further literals.
+PERCENTAGE_UNIT = "Core/PhysicalQuantities.PercentageUnit"
+RATIO_UNIT = "Core/PhysicalQuantities.RatioUnit"
 DATA_FILE = "classes_2_0_1.json"
 #: The qualified type of the root object of an instance file (spec 2.0.1 section 3.1.1).
 ENGINEERING_MODEL = "Core/EngineeringModel"
@@ -151,6 +157,12 @@ class ClassModel:
         """Whether ``qualified`` is a class of the model."""
         return qualified is not None and qualified in self.classes
 
+    def is_complete(self, qualified: str) -> bool:
+        """Whether the model holds the class and all its supertypes. An extension class can
+        inherit from a model that only the extension imports, which is not read (R-17); what such
+        a class inherits is unknown."""
+        return all(name in self.classes for name in self.ancestors(qualified))
+
     def is_abstract(self, qualified: str) -> bool:
         """Whether a known class is abstract."""
         return bool(self.classes[qualified].get("abstract"))
@@ -247,6 +259,28 @@ class ClassModel:
             enumerations=self.enumerations,
             datatypes=self.datatypes,
             extension_properties=MappingProxyType(properties),
+        )
+
+    def for_releases(self, releases: Iterable[str]) -> ClassModel:
+        """The model for a file that imports these releases: for the first 2.0 release a copy that
+        also holds the unit enumeration under its 2.0.0 name, as a subtype of its 2.0.1 successor,
+        so that a 2.0.0 percentage is a value of the properties that take one (R-23)."""
+        if PERCENTAGE_UNIT in self.enumerations or FIRST_RELEASES.isdisjoint(releases):
+            return self
+        percent = self.enumerations[RATIO_UNIT]["Percent"]
+        return replace(
+            self,
+            enumerations=MappingProxyType(
+                {**self.enumerations, PERCENTAGE_UNIT: MappingProxyType({"Percent": percent})}
+            ),
+            datatypes=MappingProxyType(
+                {
+                    **self.datatypes,
+                    PERCENTAGE_UNIT: MappingProxyType(
+                        {"kind": "enumeration", "supers": [RATIO_UNIT]}
+                    ),
+                }
+            ),
         )
 
     def class_uri(self, qualified: str) -> str | None:
