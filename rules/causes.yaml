@@ -1,0 +1,180 @@
+# DEXPI KG analyser cause declarations: which evidence fields of a rule's findings form the signature of
+# the cause the finding belongs to (decision record 0013). Validated by rules/causes.schema.json and
+# tests/causes/test_declarations.py; every rule named here is a catalogue rule or a reserved finding ID.
+#
+# A finding's cause signature is: its rule, the originating system of its file (name, vendor and version
+# from the DEXPI model header), the evidence fields listed under `signature` (after `normalise`), and what
+# a listed recogniser found. A rule that is not listed here uses all of its evidence fields. A field is
+# left out when it names one element (an identifier, an IRI, a tag, a free text), so that findings of one
+# pattern share one cause; and when its value depends on the serialisation (Proteus XML or DEXPI XML)
+# rather than on the model, so that a DEXPI 1.3 file and its DEXPI 2.0 conversion give the same cause.
+# `normalise` maps serialisation-specific values to one version-neutral value, and `rename` gives an
+# evidence field that has another name in the other serialisation one signature field (applied before
+# `normalise` and `signature`, which use the new name). Counts and sizes of one element or one file
+# (a degree, a component count, a ratio) are left out as well; a count is kept only where it is the
+# pattern itself (0 or more, tests/causes/test_declarations.py lists those).
+#
+# This file is kept apart from rules/catalogue.yaml on purpose (decision record 0013, decision 3): it
+# describes the report, not what a rule checks, and changing it changes no finding.
+declarations_version: 1.0.0
+recognisers:
+  instrument-supply:
+    title: Open signal end at an instrument supply
+    classification: expected
+    reason: >-
+      The open end of the signal line lies next to an instrument supply text. ISA-5.1 draws the supply of an
+      instrument (air, gas, nitrogen, steam, water, electric or hydraulic power) as a line that ends at the
+      instrument, marked with the supply's abbreviation, and has no source element on the P&ID, so the line
+      has no logical start or end.
+    source: >-
+      isa-51-2009, Table 5.3.2 rows 1 to 3, p. 46, and clause 5.3.3 note (1), for IA, PA, NS, GS, ES and HS;
+      isa-51-1984, section 6.2, p. 28, for AS, SS and WS
+declarations:
+- rule: DEXPI-CONF-001
+  # violationsOmitted keeps the one 'violations omitted' finding apart from the violations.
+  signature: [validatorErrorType, violationsOmitted]
+- rule: DEXPI-CONF-008
+  signature: [attribute]
+- rule: DEXPI-CONF-011
+  signature: []
+- rule: DEXPI-CONF-012
+  signature: []
+- rule: DEXPI-CONF-013
+  signature: []
+- rule: DEXPI-CONF-015
+  signature: [missing, name]
+- rule: DEXPI-CONF-016
+  signature: [missing, tag]
+- rule: DEXPI-CONF-017
+  signature: [checked, componentClass, tag]
+- rule: DEXPI-CONF-018
+  signature: [enumeration, name]
+- rule: DEXPI-CONF-019
+  signature: [name, unitEnumeration, units]
+- rule: DEXPI-CONF-020
+  signature: [class, name]
+- rule: DEXPI-CONF-021
+  signature: [attribute, reason, targetElement, targetKind]
+- rule: DEXPI-CONF-022
+  signature: [attribute, reason, targetDexpiClass, targetElement, targetKind]
+  normalise:
+    attribute: {FromID: start, ToID: end}
+- rule: DEXPI-CONF-023
+  signature: [attribute]
+  normalise:
+    attribute: {FromID: start, ToID: end}
+- rule: DEXPI-CONF-024
+  signature: [attribute, reason]
+- rule: DEXPI-CONF-025
+  signature: [nodeType, relationship]
+- rule: DEXPI-CONF-026
+  signature: []
+- rule: DEXPI-CONF-027
+  signature: [attribute]
+- rule: DEXPI-CONF-028
+  signature: [class, endpoint, relationship]
+- rule: DEXPI-CONF-029
+  signature: [direction, relationship]
+- rule: DEXPI-CONF-030
+  # The reference is named by its attribute in Proteus (referenceAttribute) and by its property in
+  # DEXPI XML (property): one signature field, reference, in both.
+  signature: [reason, reference]
+  rename: {property: reference, referenceAttribute: reference}
+- rule: DEXPI-CONF-031
+  signature: [missingEnd, presentEnd]
+  normalise:
+    missingEnd: {FromID: start, SourceItem: start, ToID: end, TargetItem: end}
+    presentEnd: {FromID: start, SourceItem: start, ToID: end, TargetItem: end}
+- rule: DEXPI-CONF-032
+  signature: []
+- rule: DEXPI-CONF-033
+  signature: [associationType, attribute]
+- rule: DEXPI-CONF-034
+  signature: [connectedToLinks]
+- rule: DEXPI-CONF-035
+  # drawnConnection is left out: a drawn Connection exists only in the Proteus serialisation.
+  signature: [missingEnds]
+  recognisers: [instrument-supply]
+- rule: DEXPI-CONF-036
+  signature: [endTouchesClass, startTouchesClass]
+- rule: DEXPI-CONF-037
+  signature: [componentName, entryClass]
+- rule: DEXPI-CONF-038
+  signature: [plantItems]
+- rule: DEXPI-CONF-039
+  signature: [reason, type]
+- rule: DEXPI-CONF-040
+  signature: [class, dataType, declaredKind, element, property, reason]
+- rule: DEXPI-CONF-041
+  # count, lower and upper are left out: the count is the element's, the bounds are the multiplicity.
+  signature: [multiplicity, property, reason]
+- rule: DEXPI-CONF-042
+  signature: [admittedTypes, property, valueElement, valueType]
+- rule: DEXPI-CONF-043
+  # value is left out, as for DEXPI-CONF-018: one cause per property and enumeration.
+  signature: [admittedTypes, enumeration, property, reason]
+- rule: DEXPI-CONF-044
+  signature: [admittedTypes, enumeration, property, quantityProperty, reason]
+- rule: DEXPI-CONF-045
+  # value is the dangling #id and count its repetitions in one element; findingsOmitted keeps the
+  # finding that counts the findings past the limit apart.
+  signature: [element, findingsOmitted, property]
+- rule: DEXPI-CONF-046
+  signature: [admittedTypes, class, property, targetClass]
+- rule: DEXPI-CONF-047
+  signature: []
+- rule: KG-STRUCT-007
+  signature: [minRatio]
+- rule: KG-STRUCT-008
+  signature: [minRatio]
+- rule: KG-STRUCT-010
+  signature: [type]
+- rule: KG-STRUCT-014
+  signature: [datatype, property]
+- rule: KG-STRUCT-015
+  signature: []
+- rule: KG-STRUCT-016
+  signature: [maxParents]
+- rule: KG-STRUCT-017
+  signature: []
+- rule: KG-STRUCT-018
+  signature: [label, maxDegree]
+- rule: KG-STRUCT-019
+  signature: [kind, reason]
+- rule: META-FAIR-001
+  signature: []
+- rule: META-FAIR-003
+  signature: [reason]
+- rule: META-FAIR-007
+  signature: []
+- rule: META-FAIR-009
+  signature: []
+- rule: META-FAIR-013
+  signature: [missingItems]
+- rule: NAME-ID-005
+  # labelCount is the pattern: no label (0) or more than one.
+  signature: [kind, labelCount]
+- rule: NAME-ID-012
+  signature: []
+- rule: NAME-ID-013
+  signature: []
+- rule: NAME-ID-016
+  signature: [maxLength]
+- rule: NAME-ID-017
+  signature: []
+- rule: NAME-ID-018
+  signature: [source]
+- rule: NAME-ID-019
+  signature: [property]
+- rule: NAME-ID-020
+  signature: [missing]
+- rule: parse
+  signature: [reason]
+- rule: unsupported-version
+  signature: [reason, root]
+- rule: xsd-unavailable
+  signature: [reason, schemaVersion]
+- rule: layer-skipped
+  signature: [layers]
+- rule: internal-error
+  signature: [exception, rule, stage]

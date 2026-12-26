@@ -485,14 +485,35 @@ The fragments are those of the amendments above, plus `#finding=<finding identif
 of a finding (brief 091): `report.html#finding=<id>&node=<id>` marks the finding's row, and
 `report.html#node=<id>` shows the findings of that element.
 
+## Amendment 2026-12-22: causes, findings schema 1.4.0 (record 0013)
+
+Record 0013 groups the findings into causes after the rules have run. The findings JSON gets two
+optional members, so this is a MINOR change and `schemaVersion` of the report is `1.4.0`:
+
+- the top-level array `causes`, one object per cause (`causeId`, `ruleId`, `title`, `signature`,
+  `classification`, `explanation`, `severity`, `count`, `files`, `findingIds`, and when classified
+  `classifiedBy`, `reason`, `source`, `knownCauseEntry`, `recogniser`), in the order of record 0013,
+  decision 7;
+- the member `causeId` of every kept finding (not of a suppressed one).
+
+`causeId` is `C-` and the first 16 hexadecimal characters of the SHA-256 of the canonical JSON of the
+cause's signature (record 0013, decision 4); the schema `description` states it. No other member, no
+`findingId`, no order and no count changes. `report.html` gets a Causes section after the summary;
+section 3 above is otherwise unchanged (`tests/causes/test_cause_outputs.py` checks that every
+finding is in exactly one cause and that the flat list keeps every finding).
+
+**Migration.** A consumer of schema 1.3.0 can ignore the two new members; one that validates with
+`additionalProperties: false` against the 1.3.0 schema must take the 1.4.0 schema. The effective
+configuration gets a `causes` table only when a known-causes file is given, so `configHash` of a run
+without one is unchanged.
+
 ## Amendment 2026-12-26: the Neo4j import was run on Neo4j 5.26
 
 The export was imported with `import.sh` into Neo4j 5.26.35 Community and compared with the in-memory graph:
 the 35 public DEXPI 1.3 files as one graph, C01V04 alone, the public DEXPI 2.0.1 reference diagram, and the
-synthetic 1.3 and 1.4 files. Nodes,
-relationships, labels, relationship types and every property value were equal, so the header grammar of
-section 7 is confirmed. Quotes, line breaks, backslashes, empty strings and non-Latin text also came through
-unchanged.
+synthetic 1.3 and 1.4 files. Nodes, relationships, labels, relationship types and every property value were
+equal, so the header grammar of section 7 is confirmed. Quotes, line breaks, backslashes, empty strings and
+non-Latin text also came through unchanged.
 
 The run found one defect. `neo4j-admin` writes `import.report` to the current folder, and `import.sh` changes to
 the export folder, so the import failed (exit code 70) when the Neo4j user could not write there. `import.sh`

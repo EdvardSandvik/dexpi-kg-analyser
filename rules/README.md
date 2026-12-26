@@ -41,6 +41,25 @@ expression is a configuration error (exit code 2). The `scope_properties` parame
 whose values are tested; its default covers the instrumentation function and loop numbers, and an equipment
 `TagName` is tested only if you add it. While the rule is disabled it does not run.
 
+## Cause declarations (`causes.yaml`)
+
+After the rules have run, the findings are grouped into causes (`docs/adr/0013-finding-causes.md`).
+`causes.yaml`, validated by `causes.schema.json` and `tests/causes/test_declarations.py`, says for each rule
+which evidence fields form the pattern of its cause (`signature`), how a value that depends on the
+serialisation is mapped to one version-neutral value (`normalise`, for example `FromID` and `SourceItem` to
+`start`), which field another serialisation names otherwise (`rename`), and which built-in recognisers look at its findings. A rule that is not listed uses all its evidence
+fields. It describes the report only: changing it changes no finding and no `findingId`, but it changes the
+`causeId` of that rule's causes, so note it in the changelog.
+
+When you add a rule whose evidence names one element (an identifier, an IRI, a tag, a free text), counts
+something of one element or file, or holds a value that differs between Proteus and DEXPI XML, add a
+declaration that leaves that field out, renames or normalises it, or else every finding of the rule becomes a
+cause of its own, and a DEXPI 1.3 file and its 2.0 conversion give different causes
+(`tests/causes/test_declarations.py` checks this on the positive fixtures). A built-in recogniser needs a
+public source for the situation it calls `expected` (the one recogniser, `instrument-supply`, cites
+ANSI/ISA-5.1-2009 Table 5.3.2 and ISA-5.1-1984 section 6.2); it only classifies and ranks, it never removes
+a finding.
+
 ## DEXPI 2.0 (version label `2.0`)
 
 Audit of catalogue version 1.13.0 for files read by the DEXPI 2.0 reader (DEXPI XML, `fileFormat` `dexpiXml`).

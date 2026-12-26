@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
+from dexpi_kg.causes.grouping import CauseAssignment, assign_causes, causes_json
 from dexpi_kg.config.catalogue import catalogue_rules
 from dexpi_kg.config.model import SEVERITY_ORDER
 from dexpi_kg.model.findings import CATEGORIES, KINDS, RUN_SCOPE_FILE, Finding
@@ -38,7 +39,7 @@ if TYPE_CHECKING:  # the rules package imports this module, so the import is for
     from dexpi_kg.rules.suppression import SuppressedFinding
 
 #: Version of the findings JSON Schema (``schemas/findings.schema.json``).
-FINDINGS_SCHEMA_VERSION = "1.3.0"
+FINDINGS_SCHEMA_VERSION = "1.4.0"
 TOOL_NAME = "dexpi-kg-analyser"
 
 
@@ -193,13 +194,19 @@ def build_report(
     files: Sequence[FileRecord],
     findings: Sequence[Finding],
     suppressed: Sequence[SuppressedFinding] = (),
+    causes: CauseAssignment | None = None,
 ) -> dict[str, Any]:
     """The report object that is written as ``findings.json`` and rendered as ``report.html``.
 
     ``findings`` are the kept findings; ``suppressed`` are those that another rule owns (decision
     record 0011, section 9), listed under ``suppressed`` and counted in ``summary.suppressed``.
+    ``causes`` gives each kept finding its cause (decision record 0013); without it the causes are
+    grouped from the findings alone (no originating system, no drawing, no known-causes file).
+    Each kept finding gets its ``causeId`` and the report its ``causes`` section; suppressed
+    findings belong to no cause.
     """
     ordered = ordered_findings(findings)
+    assignment = causes if causes is not None else assign_causes(findings)
     records = sorted(files, key=lambda record: record.path)
     versions = sorted({r.dexpi_version for r in records if r.dexpi_version is not None})
     report: dict[str, Any] = {
@@ -214,7 +221,11 @@ def build_report(
         "dexpiVersions": versions,
         "files": [record.to_json() for record in records],
         "summary": summarise([finding for _, finding in ordered]),
-        "findings": [{"findingId": fid, **finding.to_json()} for fid, finding in ordered],
+        "findings": [
+            {"findingId": fid, **finding.to_json(), "causeId": assignment.cause_of(finding)}
+            for fid, finding in ordered
+        ],
+        "causes": causes_json(ordered, assignment),
         "suppressed": [],
     }
     if build_timestamp is not None:

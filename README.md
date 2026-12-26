@@ -71,10 +71,11 @@ with drawing information. Analyse it with:
 .venv/bin/dexpi-kg analyse tests/fixtures/public/dexpi-1.3/C01V04-VER.EX01.xml --out out/C01V04
 ```
 
-The tool prints one line and exits with code 0 (the run below took about 2 seconds):
+The tool prints two lines and exits with code 0 (the run below took about 2 seconds):
 
 ```text
 Analysed 1 file(s): 6 finding(s) (critical 0, important 0, minor 6); 60 output file(s) written to out/C01V04.
+The findings have 4 cause(s): defect 0, unclassified 4, expected 0 (see Causes in report.html).
 ```
 
 The six findings (default rule pack, rule catalogue of 2026-10-20) are:
@@ -94,7 +95,7 @@ version is printed in `report.html`.
 
 | File | What it is |
 |---|---|
-| `report.html` | The findings report: summary by severity, category and kind, then every finding with its message, location, rationale and source. Each finding links to the other views (see "The views and their links"). |
+| `report.html` | The findings report: summary by severity, category and kind, the causes of the findings (see "Causes of findings"), then every finding with its message, location, rationale and source. Each finding links to the other views (see "The views and their links"). |
 | `findings.json` | The same findings in machine-readable form, with the configuration, the tool and catalogue versions and, per file, the DEXPI version, the schema validation result and the mapping coverage. The format is described by `src/dexpi_kg/schemas/findings.schema.json`. |
 | `graph.html` | The interactive knowledge graph, with the findings highlighted; works offline (`docs/visualisation.md`, "The graph page"). |
 | `drawing.html` | The file's own piping and instrumentation diagram, drawn from the Proteus graphics in the file (or, for a DEXPI 2.0 file, its `Diagram`), with the element of a finding highlighted (`docs/visualisation.md`, "Drawing view"). |
@@ -121,6 +122,61 @@ Drawing, Side by side, XML**. "Report" opens the element's findings in `report.h
 element's lines in `source.html`. A view that was switched off (see below) is left out of the set. A
 click on an element in the drawing or in the graph of the side-by-side view selects the same element in
 the other pane. Details: `docs/visualisation.md`, "Links between the views".
+
+### Causes of findings
+
+Many findings often have one cause: an export tool that writes no revision number gives one finding per
+sheet. After the rules have run, the analyser groups the findings into causes (architecture decision
+record 0013, `docs/adr/0013-finding-causes.md`). A cause is the findings of one rule with the same pattern
+(the evidence fields that `rules/causes.yaml` names for the rule, such as which end of a segment is
+missing) from the same exporting tool (originating system, vendor and version in the file header). It
+works alike for DEXPI 1.3, 1.4 and 2.0 files and for runs that mix them: a DEXPI 1.3 file and its 2.0
+conversion give the same causes.
+
+`report.html` shows the causes after the summary and before the list of findings, the ones that need
+work first: per cause the number of findings, a badge (`defect`, `unclassified` or `expected`) and a
+sentence that says what the findings have in common; opened, the reason and source of the
+classification and the findings themselves with their links to the other views. `findings.json` holds
+them under `causes`, and each finding names its `causeId`, a hash of the cause's signature that stays
+the same across runs, files and DEXPI versions. A cause never hides a finding: every finding stays in
+the list and in every count, with its severity.
+
+A cause is `unclassified` unless something classifies it:
+
+- a built-in recogniser: a signal line whose open end lies next to an instrument supply text such as
+  `IA`, `AS`, `A/S` or `HS-70 psig` is drawn so by ISA-5.1 (the supply has no element on the P&ID), so
+  those DEXPI-CONF-035 findings form their own cause, `expected`, with the source (`AS`, `SS` and `WS`
+  are forms of the 1984 edition that the 2009 table does not list; see `docs/sources.md`, `isa-51-1984`);
+- your own known-causes file, given with `--known-causes FILE` (or `known_causes` in the `[causes]`
+  table of the configuration file). Its first matching entry wins:
+
+```yaml
+version: 1
+causes:
+- rule: META-FAIR-002                         # or cause_id: C-0123456789abcdef
+  evidence: {missingItems: [revisionNumber, drawingName]}
+  origin: {vendor: Example Software}          # optional: system, vendor, version
+  classification: defect                      # defect, expected or unclassified
+  reason: The export tool writes no revision number and no drawing name.
+- rule: DEXPI-CONF-035
+  recognised: {openEnd: instrument-supply}
+  classification: expected
+  reason: Supplies are drawn as open lines by our drawing standard.
+  source: Project drawing standard, section 4.2   # required for expected
+supply_texts: [HYD/S, HYD/R]                  # more texts the supply recogniser accepts
+```
+
+The format is `src/dexpi_kg/schemas/known-causes.schema.json`; an error in the file gives exit code 2.
+The synthetic files in `tests/fixtures/synthetic-causes/` show each pattern in both DEXPI versions:
+
+```sh
+.venv/bin/dexpi-kg analyse tests/fixtures/synthetic-causes --out out/causes
+```
+
+gives 38 findings in 8 causes; for example the two signal lines per sheet at `A/S` and `HS-70 psig`
+are one `expected` cause of 8 findings across the four files. The public DEXPI reference P&ID in both versions
+(`C01V04-VER.EX01.xml` and `reference_pid.xml` in one folder) gives 11 findings in 4 causes, three of
+them shared by the 1.3 and the 2.0.1 file under the same identifier.
 
 ### Several files
 
@@ -169,6 +225,7 @@ Options of `analyse`:
 | `--rules PACK` | Rule pack: `default`, `conformance`, `kg-quality`, `minimal` or `full` (default `default`; `full` adds the rules that are off by default, such as the tag-pattern rule NAME-ID-019). |
 | `--config FILE` | Configuration file (below). Command-line options override it, and it overrides the defaults. |
 | `--fail-on SEVERITY` | Exit with code 1 when a finding has this severity or a more severe one (`critical`, `important`, `minor`). By default findings do not change the exit code. |
+| `--known-causes FILE` | Classify causes of findings from a YAML file (see "Causes of findings"). It explains and ranks findings and never removes one. |
 | `--no-drawing` | Leave out `drawing.html` and `view.html`, and the "Drawing" and "Side by side" links. |
 | `--no-source` | Leave out `source.html`, and the "XML" links. Use it when the output is shared and the input file's text should not be copied into it. |
 | `--combined` | Build one knowledge graph for all files. |
@@ -202,8 +259,9 @@ source = false                      # the same as --no-source
 
 The other tables are `[rules.parameters.<rule>]` (parameters of a rule, for example the tag pattern of
 NAME-ID-019, listed in the rule's page in `docs/rules/`), `[xsd]` (`dir`, or `paths` per schema version),
-`[limits]` (`max_file_bytes`, default 500 000 000; `max_xsd_violations`, default 1 000; `max_depth`) and
-`[export]` (`data_license`, the licence written into the exports). Errors in the file name the setting and
+`[limits]` (`max_file_bytes`, default 500 000 000; `max_xsd_violations`, default 1 000; `max_depth`),
+`[export]` (`data_license`, the licence written into the exports) and `[causes]` (`known_causes`, the
+known-causes file, relative to the configuration file). Errors in the file name the setting and
 give exit code 2. The requirements are FR-CFG-001 to FR-CFG-005 in `docs/requirements.md`.
 
 ## Local user interface
@@ -370,19 +428,18 @@ every node typed, full provenance and an origin on every edge.
   publisher). The finding is kept on purpose as a known limitation (user decision of 2026-10-21, review
   097 finding m7).
 
-- **Open questions:** logical ends of a wrong class get no finding; one systematic
-  export error gives one finding per occurrence (hundreds of findings with the same cause); drawing symbols
-  that carry relations are not graph nodes.
+- **Open questions:** logical ends of a wrong class get no finding in DEXPI 1.x files; one systematic
+  export error still gives one finding per occurrence, although the report groups them into one cause (see
+  "Causes of findings"); drawing symbols that carry relations are not graph nodes.
 - **Heuristic rules are minor.** Every heuristic rule has severity minor by default (requirement
   FR-RUL-003); raise it per project in the configuration file if needed.
 
 ## Recommended next steps
 
-1. Rules for DEXPI 2.0: schema validity and dangling references. Also: reading the Process package, and
-   a DEXPI 1.4 example file to test the 1.4 reading and drawing on.
+1. Reading the Process package of DEXPI 2.0, and a DEXPI 1.4 example file to test the 1.4 reading and
+   drawing on.
 2. New evaluation data that the rules have not seen, for a blind figure of the current catalogue.
-3. A grouped view in `report.html` for findings with one cause, and a rule for logical ends of a wrong
-   class.
+3. A rule for logical ends of a wrong class in DEXPI 1.x files (DEXPI-CONF-046 checks 2.0 files).
 4. Map the remaining DEXPI classes (`ActuatingElectricalSystem`, `Note`) and the plant-data elements.
 5. Decide whether literal backslash-n texts and unbound labels should be reported.
 
@@ -392,6 +449,7 @@ every node typed, full provenance and an origin on every edge.
 |---|---|
 | `src/dexpi_kg/` | Library and command-line tool (`docs/architecture.md` lists the components) |
 | `rules/catalogue.yaml` | Single source of truth for the analysis rules; `docs/rules/` is generated from it |
+| `rules/causes.yaml` | Which evidence fields of each rule form the pattern of a cause of findings (decision record 0013) |
 | `tests/` | Tests, fixtures and golden files; `tests/fixtures/public/` holds the public DEXPI examples |
 | `vendor/dexpi/` | Vendored public DEXPI 2.0.1 files with their origin (`SOURCE.md`) |
 | `scripts/` | Generators, the benchmark, the schema fetcher |

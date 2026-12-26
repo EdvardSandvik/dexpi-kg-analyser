@@ -61,6 +61,9 @@ src/dexpi_kg/
                   (DEXPI-CONF-036 and -037 read the drawing model through RawXmlAccess.drawing() and
                   draws_itself(); the import of drawing/ is deferred, and drawing/ in turn imports viz/
                   and export/ for its page writer, so the rules layer depends on them at run time)
+  causes/         grouping of findings into causes after the rules: signatures, causeId, the
+                  declarations of rules/causes.yaml, the known-causes file and the recogniser
+                  instrument-supply on the drawing model (types only from drawing/)     ADR-0013
   export/         jsonio, findings, html_report, turtle, graphml, neo4j, safe_write   ADR-0009
                   (SARIF, FR-EXP-006, is a "should" and is not built in version 1)
   viz/            build_view_data() and the self-contained HTML graph with findings overlay ADR-0010
@@ -157,7 +160,7 @@ findings.
 | To add | Do | Do not touch | Test that guards it |
 |---|---|---|---|
 | A reader (new DEXPI version or format) | Add a module under `readers/` with a profile and, if needed, hook overrides; add one `ReaderSpec` to the registry tuple | builder, exporters, rules, existing reader modules | FR-ING-006 (dummy reader flows through), FR-ING-014 (1.x module hashes unchanged) |
-| A rule | Add the entry to `rules/catalogue.yaml` (id, kind, sources, fixtures, ...), implement the detection function registered under that id, add one positive and one negative fixture | the KG schema (unless the rule needs a new property, which is a schema change) | FR-RUL-001, FR-RUL-004 meta-tests |
+| A rule | Add the entry to `rules/catalogue.yaml` (id, kind, sources, fixtures, ...), implement the detection function registered under that id, add one positive and one negative fixture; when its evidence names one element or differs by serialisation, declare its cause pattern in `rules/causes.yaml` (ADR-0013) | the KG schema (unless the rule needs a new property, which is a schema change) | FR-RUL-001, FR-RUL-004 meta-tests |
 | An exporter | Implement `Exporter.export(view, schema, run_metadata, out_dir)` and register it | the KG, the builder | golden-file test per exporter (FR-EXP-004), FR-KG-004 provenance re-load test |
 | A KG class, relationship type or property | Add the entry to `kg_schema.yaml` (name, label, definition, DEXPI link, domain/range, properties), map it in the builder, add a CQ or rule that uses it | IRI derivation | naming and label tests (ADR-0006), FR-KG-001, schema-utilisation report (FR-RUL-C3) |
 | An inferred relationship | New type named `INFERRED_...` with `basis: heuristic`, edges with `origin: inferred`, `derivationMethod`, `confidence`; off by default | any spec-defined type | FR-MOD-007, FR-KG-011 |

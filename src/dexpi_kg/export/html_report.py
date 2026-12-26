@@ -31,6 +31,14 @@ code { word-break: break-all; }
 tr.marked td { background: #fff3c4; }
 #focus-line { padding: 0.3rem 0.6rem; background: #eef5fb; border-left: 4px solid #0072b2; }
 #focus-line[hidden] { display: none; }
+details.cause { border: 1px solid #999999; margin: 0.4rem 0; padding: 0.3rem 0.6rem; }
+details.cause > summary { cursor: pointer; }
+.badge { display: inline-block; padding: 0 0.4rem; border-radius: 0.6rem; font-size: 0.85em; }
+.badge-defect { background: #b00020; color: #ffffff; }
+.badge-expected { background: #2e7d32; color: #ffffff; }
+.badge-unclassified { background: #dddddd; color: #1b1b1b; }
+.cause-count { font-weight: bold; margin-right: 0.3rem; }
+ul.members { margin: 0.3rem 0; }
 """
 
 _SCRIPT = """
@@ -50,6 +58,9 @@ function hashValues() {
 }
 function findingRows() {
   return Array.prototype.slice.call(document.querySelectorAll('tr.finding'));
+}
+function causeBlocks() {
+  return Array.prototype.slice.call(document.querySelectorAll('details.cause'));
 }
 function applyFilters() {
   var wanted = {};
@@ -81,7 +92,12 @@ function fromHash() {
   nodeFilter = null;
   rows.forEach(function (row) { row.classList.remove('marked'); });
   if (line) { line.textContent = ''; line.hidden = true; }
-  if (values.finding !== undefined) {
+  if (values.cause !== undefined) {
+    causeBlocks().forEach(function (block) {
+      if (!target && block.getAttribute('data-cause') === values.cause) { target = block; }
+    });
+    if (target) { target.open = true; }
+  } else if (values.finding !== undefined) {
     rows.forEach(function (row) {
       if (!target && row.getAttribute('data-finding') === values.finding) { target = row; }
     });
@@ -261,6 +277,11 @@ def _finding_row(
     evidence = _evidence_text(finding["evidence"])
     if evidence:
         detail += f"<div class='muted'>Evidence: {_e(evidence)}</div>"
+    if "causeId" in finding:
+        detail += (
+            f"<div class='muted'>Cause: <code class='cause-ref'>{_e(finding['causeId'])}</code>"
+            "</div>"
+        )
     return (
         f"<tr class='finding severity-{_e(finding['severity'])}' "
         f"data-severity='{_e(finding['severity'])}' data-category='{_e(finding['category'])}' "
@@ -272,6 +293,86 @@ def _finding_row(
         f"{_view_links(finding, graph_pages, drawing_pages, source_links, source_pages)}</td>"
         f"<td>{_e(finding['message'])}{detail}</td>"
         f"<td><code>{_e(finding['findingId'])}</code></td></tr>"
+    )
+
+
+_CLASSIFICATION_WORDS = {
+    "defect": "defect",
+    "expected": "expected",
+    "unclassified": "unclassified",
+}
+
+
+def _cause_block(
+    cause: Mapping[str, Any],
+    findings: Mapping[str, Mapping[str, Any]],
+    graph_pages: Mapping[str, str] | None,
+    drawing_pages: Mapping[str, tuple[str, str]] | None,
+    source_links: Mapping[str, tuple[str, int, int]] | None,
+    source_pages: Mapping[str, str] | None,
+) -> str:
+    """One cause: count, classification badge and explanation; its findings when expanded."""
+    classification = str(cause["classification"])
+    detail = []
+    if "reason" in cause:
+        by = {"knownCauses": "the known-causes file", "recogniser": "a built-in recogniser"}.get(
+            str(cause.get("classifiedBy", "")), ""
+        )
+        where = f" (classified by {by})" if by else ""
+        detail.append(f"<div><strong>Reason{_e(where)}.</strong> {_e(cause['reason'])}</div>")
+    if "source" in cause:
+        detail.append(f"<div class='muted'>Source: {_e(cause['source'])}</div>")
+    detail.append(
+        f"<div class='muted'>Cause identifier <code>{_e(cause['causeId'])}</code>; "
+        f"files: {_e(', '.join(cause['files']))}.</div>"
+    )
+    members = []
+    for finding_id in cause["findingIds"]:
+        finding = findings[finding_id]
+        links = _view_links(finding, graph_pages, drawing_pages, source_links, source_pages)
+        members.append(
+            f"<li class='member' data-finding='{_e(finding_id)}'>"
+            f"<code>{_e(_location_text(finding['location']))}</code>{links} "
+            f"{_e(finding['message'])}</li>"
+        )
+    return (
+        f"<details class='cause classification-{_e(classification)}' "
+        f"data-cause='{_e(cause['causeId'])}' data-classification='{_e(classification)}' "
+        f"data-rule='{_e(cause['ruleId'])}' data-count='{_e(cause['count'])}'>"
+        f"<summary><span class='cause-count'>{_e(cause['count'])}</span>"
+        f"<span class='badge badge-{_e(classification)}'>"
+        f"{_e(_CLASSIFICATION_WORDS.get(classification, classification))}</span> "
+        f"{_e(cause['explanation'])}</summary>"
+        + "".join(detail)
+        + f"<ul class='members'>{''.join(members)}</ul></details>"
+    )
+
+
+def _causes_html(
+    report: Mapping[str, Any],
+    graph_pages: Mapping[str, str] | None,
+    drawing_pages: Mapping[str, tuple[str, str]] | None,
+    source_links: Mapping[str, tuple[str, int, int]] | None,
+    source_pages: Mapping[str, str] | None,
+) -> str:
+    """The Causes view: every cause, in the report's order, before the flat list of findings."""
+    causes = report.get("causes", [])
+    if not causes:
+        return "<p>No causes: there are no findings.</p>"
+    counts = dict.fromkeys(_CLASSIFICATION_WORDS, 0)
+    for cause in causes:
+        counts[cause["classification"]] = counts.get(cause["classification"], 0) + 1
+    findings = {f["findingId"]: f for f in report["findings"]}
+    intro = (
+        f"<p id='causes-summary'>{len(causes)} {'cause' if len(causes) == 1 else 'causes'} "
+        f"for {len(report['findings'])} findings: {counts['defect']} defect, "
+        f"{counts['unclassified']} unclassified, {counts['expected']} expected. A cause groups "
+        "the findings of one rule with the same pattern from the same exporting tool; it "
+        "explains and ranks them and hides none (every finding is also in the list below).</p>"
+    )
+    return intro + "".join(
+        _cause_block(cause, findings, graph_pages, drawing_pages, source_links, source_pages)
+        for cause in causes
     )
 
 
@@ -378,6 +479,8 @@ def render_report(
         + _counts_table("By severity", summary["bySeverity"], "Severity")
         + _counts_table("By category", summary["byCategory"], "Category", categories)
         + _counts_table("By kind", summary["byKind"], "Kind")
+        + "\n<h2 id='causes'>Causes</h2>\n"
+        + _causes_html(report, graph_pages, drawing_pages, source_links, source_pages)
         + f"\n<h2>Files</h2><table id='files'><tr>{files_header}</tr>"
         + _file_rows(report["files"])
         + "</table>\n<h2>Findings</h2>\n"
