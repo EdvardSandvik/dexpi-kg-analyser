@@ -20,8 +20,9 @@ from dexpi_kg.causes.signature import Signature, build_signature, cause_id
 from dexpi_kg.causes.supply import (
     BUILTIN_SUPPLY_TEXTS,
     RECOGNISED_VALUE,
-    supply_key,
-    supply_texts_at_open_ends,
+    SupplyIndex,
+    SupplyKeys,
+    text_key,
 )
 from dexpi_kg.config.model import SEVERITY_ORDER
 from dexpi_kg.model.findings import RUN_SCOPE_FILE, Finding
@@ -76,14 +77,17 @@ class CauseAssignment:
 
 
 class _Recognising:
-    """The recognisers' state for one run: the drawings read so far and the supply keys."""
+    """The recognisers' state for one run: the drawings read so far, the supply index of each
+    (built once per drawing) and the supply keys."""
 
     def __init__(self, context: CauseContext) -> None:
         self.context = context
         self.drawings: dict[str, DrawingModel | None] = {}
+        self.indexes: dict[str, SupplyIndex] = {}
         extra = context.known.supply_texts if context.known is not None else ()
-        self.supply_keys = frozenset(
-            key for key in (*BUILTIN_SUPPLY_TEXTS, *(supply_key(t) for t in extra)) if key
+        self.supply_keys = SupplyKeys(
+            words=frozenset(BUILTIN_SUPPLY_TEXTS),
+            texts=frozenset(key for key in (text_key(t) for t in extra) if key),
         )
 
     def drawing(self, file: str) -> DrawingModel | None:
@@ -103,7 +107,10 @@ class _Recognising:
         drawing = self.drawing(finding.location.file)
         if drawing is None or not drawing.has_graphics:
             return ()
-        return supply_texts_at_open_ends(drawing, element, self.supply_keys)
+        index = self.indexes.get(finding.location.file)
+        if index is None:
+            index = self.indexes[finding.location.file] = SupplyIndex(drawing, self.supply_keys)
+        return index.texts_at_open_ends(element)
 
 
 def assign_causes(

@@ -143,6 +143,9 @@ def entry(**members: Any) -> dict[str, Any]:
         (entry(classification="defect", reason=""), "'reason' must be a non-empty string"),
         (entry(classification="defect", evidence=[]), "'evidence' must be a mapping"),
         (entry(classification="defect", evidence={"a": {"b": 1}}), "'evidence.a' must be"),
+        (entry(classification="defect", evidence={"a": 12.5}), "'evidence.a' is a decimal"),
+        (entry(classification="defect", evidence={"a": [1, 0.5]}), "'evidence.a' is a decimal"),
+        (entry(classification="defect", evidence={"a": [1, None]}), "'evidence.a' must be"),
         (entry(classification="defect", origin={"name": "x"}), "unknown member 'name'"),
         (entry(classification="defect", origin={"vendor": 1}), "'origin.vendor' must be"),
         (entry(classification="defect", recognised={"x": "y"}), "unknown member 'x'"),
@@ -164,3 +167,43 @@ def test_an_unreadable_or_invalid_file_is_a_configuration_error(tmp_path: Path) 
     broken.write_text("version: [1\n", encoding="utf-8")
     with pytest.raises(ConfigurationError, match="invalid known-causes file"):
         load_known_causes(broken)
+
+
+def ratio_finding(evidence: dict[str, Any]) -> Finding:
+    return Finding(
+        rule_id="X-001",
+        rule_version="1.0.0",
+        title="t",
+        message="m",
+        category="C",
+        severity="minor",
+        kind="best-practice",
+        location=FindingLocation(file="a.xml"),
+        rationale="r",
+        fix_hint="h",
+        evidence=evidence,
+    )
+
+
+def classified_by(known: dict[str, Any], finding: Finding) -> int | None:
+    assignment = assign_causes([finding], CauseContext(known=parse_known_causes(known)))
+    return assignment.causes[assignment.cause_of(finding)].known_cause_entry
+
+
+def test_a_boolean_and_a_number_do_not_match() -> None:
+    def known(value: Any) -> dict[str, Any]:
+        return {
+            "version": 1,
+            "causes": [
+                {"rule": "X-001", "evidence": {"flag": value}, "classification": "defect",
+                 "reason": "r"}
+            ],
+        }  # fmt: skip
+
+    assert classified_by(known(1), ratio_finding({"flag": True})) is None
+    assert classified_by(known(True), ratio_finding({"flag": 1})) is None
+    assert classified_by(known(True), ratio_finding({"flag": True})) == 1
+    assert classified_by(known([1, True]), ratio_finding({"flag": (1, True)})) == 1
+    assert classified_by(known([True, 1]), ratio_finding({"flag": (1, True)})) is None
+    assert classified_by(known("1"), ratio_finding({"flag": 1})) is None
+    assert classified_by(known([1]), ratio_finding({"flag": 1})) is None

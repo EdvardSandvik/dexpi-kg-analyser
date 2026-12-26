@@ -20,11 +20,16 @@ with code 2. Example::
 
 An entry matches a cause when every member it gives agrees with the cause: ``cause_id`` with the
 identifier, ``rule`` with the signature's ``ruleId``, and each member of ``evidence``, ``origin``
-and ``recognised`` with the member of the same name in the signature (exact values; a list is
-compared as a list). An entry must give ``cause_id`` or ``rule``. The first matching entry in file
-order classifies the cause; it wins over a built-in recogniser. ``expected`` needs a ``source``.
-``supply_texts`` adds texts to those the recogniser ``instrument-supply`` takes for an instrument
-supply.
+and ``recognised`` with the member of the same name in the signature (exact values of the same
+type: ``true`` does not match ``1`` and ``"1"`` does not match ``1``; a list is compared as a
+list, item by item). An evidence value is a string, an integer, a boolean or a list of these, as
+in the findings; a decimal number is refused with a clear message, because no finding holds one
+(a ratio such as ``ratioPercent`` is a string in ``findings.json``). An entry must give
+``cause_id`` or ``rule``. The first matching entry in file order classifies the cause; it wins
+over a built-in recogniser. ``expected`` needs a ``source``. ``supply_texts`` adds texts to those
+the recogniser ``instrument-supply`` takes for an instrument supply; a drawn text matches one as a
+whole, upper case, without ``/`` and ``.`` and with its words separated by one space (``HYD/S``
+matches ``hyd/s`` but not ``HYD/S 5 bar``).
 """
 
 from __future__ import annotations
@@ -85,9 +90,22 @@ class KnownCause:
         ):
             given = signature[part]
             for key, value in wanted.items():
-                if key not in given or given[key] != value:
+                if key not in given or not same_value(given[key], value):
                     return False
         return True
+
+
+def same_value(given: Any, wanted: Any) -> bool:
+    """Whether a signature value equals an entry's value: of the same type (a boolean is not an
+    integer, a string is not a number), a list item by item."""
+    if isinstance(given, (list, tuple)) or isinstance(wanted, (list, tuple)):
+        return (
+            isinstance(given, (list, tuple))
+            and isinstance(wanted, (list, tuple))
+            and len(given) == len(wanted)
+            and all(same_value(a, b) for a, b in zip(given, wanted, strict=True))
+        )
+    return type(given) is type(wanted) and bool(given == wanted)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -121,10 +139,19 @@ def _text(entry: Mapping[str, Any], key: str, where: str, *, required: bool) -> 
     return " ".join(value.split())
 
 
+def _scalar(value: Any) -> bool:
+    return isinstance(value, (str, int, bool))
+
+
+def _has_decimal(value: Any) -> bool:
+    items = value if isinstance(value, list) else [value]
+    return any(isinstance(item, float) for item in items)
+
+
 def _scalar_or_list(value: Any) -> bool:
-    if isinstance(value, (str, int, bool)):
+    if _scalar(value):
         return True
-    return isinstance(value, list) and all(isinstance(item, (str, int, bool)) for item in value)
+    return isinstance(value, list) and all(_scalar(item) for item in value)
 
 
 def _members(
@@ -137,6 +164,12 @@ def _members(
         if not isinstance(name, str) or (allowed is not None and name not in allowed):
             names = ", ".join(sorted(allowed or ()))
             raise _fail(where, f"'{key}' has the unknown member {name!r} (allowed: {names})")
+        if allowed is None and _has_decimal(item):
+            raise _fail(
+                where,
+                f"'{key}.{name}' is a decimal number, which no finding's evidence holds; write "
+                "the value as findings.json gives it (a ratio is a string, for example '12.5')",
+            )
         if not _scalar_or_list(item) or (allowed is not None and not isinstance(item, str)):
             raise _fail(where, f"'{key}.{name}' must be a string, integer, boolean or a list")
     return dict(value)

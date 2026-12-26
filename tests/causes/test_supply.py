@@ -2,15 +2,26 @@
 
 from __future__ import annotations
 
+import math
+import random
+from collections.abc import Iterator
+
 import pytest
 
+from dexpi_kg.causes import assign_causes, supply
+from dexpi_kg.causes.grouping import CauseContext
 from dexpi_kg.causes.supply import (
     BUILTIN_SUPPLY_TEXTS,
+    DISTANCE_IN_TEXT_HEIGHTS,
+    SupplyIndex,
+    SupplyKeys,
     chain_ends,
     supply_key,
     supply_texts_at_open_ends,
+    text_key,
 )
 from dexpi_kg.drawing.model import Box, DrawingModel, Item, Primitive, Sheet, Style, Transform
+from dexpi_kg.model.findings import Finding, FindingLocation
 
 KEYS = frozenset(BUILTIN_SUPPLY_TEXTS)
 
@@ -126,3 +137,129 @@ def test_texts_and_lines_of_placed_symbols_are_transformed() -> None:
     )
     other = drawing(placed_line, placed_text)
     assert supply_texts_at_open_ends(other, "SL-1", KEYS) == ("NS-150 psig",)
+
+
+# ------------------------------------------------------------------- user texts and the grid
+
+
+def test_a_user_supply_text_matches_a_drawn_text_as_a_whole() -> None:
+    keys = SupplyKeys(words=KEYS, texts=frozenset({text_key("HYD/S"), text_key("Air  set 2")}))
+    for drawn, found in (
+        ("hyd/s", True),
+        ("HYD/S 5 bar", False),  # the first word alone does not match a user text
+        ("AIR SET 2", True),
+        ("Air", False),
+        ("IA 7 barg", True),  # the built-in abbreviations still match by the first word
+    ):
+        model = drawing(line("SL-1", (0, 0), (20, 0)), label(drawn, 21, 0))
+        assert bool(supply_texts_at_open_ends(model, "SL-1", keys)) is found, drawn
+
+
+def _brute_force(model: DrawingModel, element: str, keys: SupplyKeys) -> tuple[str, ...]:
+    """The recogniser without its index: every supply text against every open end."""
+    lines = [
+        item.primitive.points
+        for item in model.items
+        if item.owner == element and item.primitive and item.primitive.kind == "polyline"
+    ]
+    found = set()
+    for end in chain_ends(lines):
+        for item in model.items:
+            p = item.primitive
+            if p is None or p.kind != "text" or item.box is None or not keys.matches(p.text):
+                continue
+            box = item.box
+            dx = max(box.min_x - end[0], 0.0, end[0] - box.max_x)
+            dy = max(box.min_y - end[1], 0.0, end[1] - box.max_y)
+            if math.hypot(dx, dy) <= DISTANCE_IN_TEXT_HEIGHTS * p.height:
+                found.add(" ".join(p.text.split()))
+    return tuple(sorted(found))
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_the_index_finds_what_a_comparison_with_every_text_finds(seed: int) -> None:
+    rng = random.Random(seed)
+    items: list[Item] = []
+    for n in range(40):
+        x, y = rng.uniform(0, 200), rng.uniform(0, 100)
+        items.append(line(f"SL-{n % 12}", (x, y), (x + rng.uniform(-20, 20), y)))
+    for _ in range(60):
+        height = rng.choice((0.5, 2.5, 2.5, 4.0, 30.0))
+        text = rng.choice(("IA", "A/S", "NS 7 bar", "I/P", "FT 101"))
+        items.append(label(text, rng.uniform(0, 200), rng.uniform(0, 100), height))
+    model = drawing(*items)
+    keys = SupplyKeys(words=KEYS)
+    index = SupplyIndex(model, keys)
+    for n in range(12):
+        assert index.texts_at_open_ends(f"SL-{n}") == _brute_force(model, f"SL-{n}", keys)
+
+
+def test_texts_and_ends_without_a_finite_position_are_next_to_nothing() -> None:
+    model = drawing(
+        line("SL-1", (0, 0), (20, 0)),
+        line("SL-2", (math.inf, 0), (20, 50)),
+        label("IA", 21, 0, height=math.inf),
+        label("AS", math.nan, 0),
+        label("NS", 21, 50),
+    )
+    assert supply_texts_at_open_ends(model, "SL-1", KEYS) == ()
+    assert supply_texts_at_open_ends(model, "SL-2", KEYS) == ("NS",)
+
+
+class _CountingItems(tuple[Item, ...]):
+    """The items of a drawing, counting how often they are read."""
+
+    reads = 0
+
+    def __iter__(self) -> Iterator[Item]:
+        type(self).reads += 1
+        return super().__iter__()
+
+
+def _signal_finding(element: str) -> Finding:
+    return Finding(
+        rule_id="DEXPI-CONF-035",
+        rule_version="1.2.0",
+        title="Signal line has no logical end",
+        message="m",
+        category="A",
+        severity="minor",
+        kind="heuristic",
+        location=FindingLocation(file="a.xml", element_id=element),
+        rationale="r",
+        fix_hint="h",
+        evidence={"missingEnds": ("logical start",)},
+    )
+
+
+def test_a_drawing_is_read_once_for_all_its_findings() -> None:
+    """The supply texts and lines of a drawing are collected once, and each end is compared with
+    the texts near it only, so the work grows linearly with the drawing."""
+    lines = 400
+    items: list[Item] = []
+    for n in range(lines):
+        items.append(line(f"SL-{n}", (10.0 * n, 0), (10.0 * n, 5)))
+        items.append(label("IA", 10.0 * n, 6))
+    model = DrawingModel(
+        has_graphics=True,
+        sheet=Sheet(Box(0, 0, 10.0 * lines, 100)),
+        items=_CountingItems(items),
+    )
+    findings = [_signal_finding(f"SL-{n}") for n in range(lines)]
+    calls = 0
+    real = supply._distance
+
+    def counting(point: tuple[float, float], box: tuple[float, float, float, float]) -> float:
+        nonlocal calls
+        calls += 1
+        return real(point, box)
+
+    _CountingItems.reads = 0
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(supply, "_distance", counting)
+        assignment = assign_causes(findings, CauseContext(drawing_of=lambda _file: model))
+    causes = {assignment.cause_of(f) for f in findings}
+    assert len(causes) == 1
+    assert assignment.causes[causes.pop()].recognised_texts == ("IA",)
+    assert _CountingItems.reads <= 4  # the comparison with every text read them once per finding
+    assert calls <= 4 * 2 * lines  # and made lines * lines * 2 distance comparisons
