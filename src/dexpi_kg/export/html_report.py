@@ -389,7 +389,7 @@ def _filter(
 
 
 def _own_rules_html(report: Mapping[str, Any]) -> str:
-    """Which rule file of the user took part in the run (decision record 0014), if any."""
+    """Which rule file of the user took part in the run (decision record 0015), if any."""
     own = report.get("configuration", {}).get("rules", {}).get("ownRules")
     if not own:
         return ""

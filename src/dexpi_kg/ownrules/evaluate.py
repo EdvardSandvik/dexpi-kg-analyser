@@ -1,4 +1,4 @@
-"""Run own rules on a knowledge graph, as rules of the engine (decision record 0014, decision 3).
+"""Run own rules on a knowledge graph, as rules of the engine (decision record 0015, decision 3).
 
 :func:`with_own_rules` adds the rules of a file to a rule set. The engine then treats them like any
 other rule: it isolates their errors, completes the locations and orders the findings.

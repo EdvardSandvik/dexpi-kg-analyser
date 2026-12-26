@@ -1,4 +1,4 @@
-"""Read and check a rule file (decision record 0014, decisions 1, 2 and 5).
+"""Read and check a rule file (decision record 0015, decisions 1, 2 and 5).
 
 The YAML is read as text only: no value is guessed to be a number, a date or a truth value, so
 ``010`` stays ``010`` and ``no`` stays ``no``. Before the document is built, its size, its depth

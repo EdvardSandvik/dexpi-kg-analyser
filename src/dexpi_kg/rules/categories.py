@@ -28,7 +28,7 @@ def category_label(key: str, catalogue: Mapping[str, Any] | None = None) -> str:
 
     A rule category adds its rule identifier prefix in brackets; ``parse`` and ``internal`` have
     none (``parse: reading the file``). ``own`` is no catalogue category: it marks the findings of a
-    user's own rule file (decision record 0014).
+    user's own rule file (decision record 0015).
     """
     if key == "own":
         return "own: rules from your own rule file"

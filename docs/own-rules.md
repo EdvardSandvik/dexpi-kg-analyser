@@ -118,8 +118,9 @@ those the rule looks at in the same drawing, has too.
 
 **Combine** conditions with `all: [...]`, `any: [...]` and `not:`.
 
-**Patterns** use the RE2 syntax: `[0-9]{4}` is four digits, `[A-Z]+` one or more capital letters,
-`(P|PU)` either text, `.*` anything. Look-ahead, look-behind and back-references do not exist in it.
+**Patterns** use the usual regular expression signs: `[0-9]{4}` is four digits, `[A-Z]+` one or more capital letters,
+`(P|PU)` either text, `.*` anything. `\d` is a digit, and `\.` a real dot.
+Upper and lower case differ. Look-ahead, look-behind, back-references and `(?i)` are not supported.
 
 ## Examples to copy
 

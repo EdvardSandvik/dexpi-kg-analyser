@@ -507,7 +507,7 @@ finding is in exactly one cause and that the flat list keeps every finding).
 configuration gets a `causes` table only when a known-causes file is given, so `configHash` of a run
 without one is unchanged.
 
-## Amendment 2026-12-26: own rules, findings schema 1.5.0 (record 0014)
+## Amendment 2026-12-26: own rules, findings schema 1.5.0 (record 0015)
 
 Findings of a user's own rule file have the category `own` and the kind `own`. Both values are new, so
 this is a MINOR change and `schemaVersion` is `1.5.0`. `summary.byCategory.own` and `summary.byKind.own`

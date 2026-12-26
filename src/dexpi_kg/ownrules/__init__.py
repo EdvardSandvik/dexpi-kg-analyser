@@ -1,4 +1,4 @@
-"""Own rules: rules that a user writes in a YAML file, without Python (decision record 0014).
+"""Own rules: rules that a user writes in a YAML file, without Python (decision record 0015).
 
 - :mod:`~dexpi_kg.ownrules.names`: the class, property and link names a rule may use;
 - :mod:`~dexpi_kg.ownrules.model`: the parsed rule file;

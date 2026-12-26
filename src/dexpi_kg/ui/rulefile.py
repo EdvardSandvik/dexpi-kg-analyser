@@ -1,4 +1,4 @@
-"""The user's rule file in the local user interface (decision record 0014, decision 6).
+"""The user's rule file in the local user interface (decision record 0015, decision 6).
 
 The working folder holds one rule file at a time, ``rules/active.json`` with its name and its text.
 A run gets its own copy, so that an old run still shows the rules it used.

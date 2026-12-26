@@ -147,7 +147,7 @@ def assign_causes(
         if finding in of:
             continue
         # The evidence of an own rule holds the values of each element, so it is left out of the
-        # signature: the findings of one own rule are one cause (decision record 0014).
+        # signature: the findings of one own rule are one cause (decision record 0015).
         declaration = (
             Declaration(rule=finding.rule_id, signature=())
             if finding.category == "own"

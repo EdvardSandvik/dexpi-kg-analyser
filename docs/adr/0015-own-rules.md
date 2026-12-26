@@ -1,4 +1,4 @@
-# 0014. Own rules: a rule file that users write without Python
+# 0015. Own rules: a rule file that users write without Python
 
 - Status: proposed (the user approved the design on 2026-12-26; review with the change that builds it)
 - Date: 2026-12-26
@@ -33,9 +33,14 @@ Option C.
 3. **The rules join the engine as ordinary rules** (`with_own_rules`) on the knowledge graph layer, so
    error isolation, locations, ordering and the views work as for every other rule. A rule gives at most 1000
    findings per file and then says how many are left out.
-4. **Patterns run on RE2** (`google-re2`, BSD-3-Clause), whose matching time is linear in the text. The
-   standard library's `re` backtracks: `(a+)+b` took 6 seconds on 27 letters. This is the reason for the new
-   dependency. For the same reason a rule file cannot set the pattern parameters of built-in rules, which use `re`.
+4. **Patterns have our own small matcher** (`ownrules/patterns.py`), whose time grows linearly with the
+   text. The standard library's `re` backtracks: `(a+)+b` took 6 seconds on 27 letters. The matcher reads
+   the common part of the `re` syntax, refuses the rest with a message, and bounds the size of a pattern.
+   The first version used `google-re2`. It has no ready-made package for macOS 12, and compiling it
+   failed there, so the analyser could not be installed (found by the user on 2026-12-26). Making it optional, with `re` as
+   the fallback, was rejected: the same rule file could then behave differently on two computers, and limits
+   on length and nesting do not make `re` safe (`(a+)+b` is short and shallow). A rule file cannot set
+   the pattern parameters of built-in rules, which use `re`.
 5. **Findings are marked `own`**, as category and kind (findings schema 1.5.0). The `own` counts appear only when
    there are such findings, so that a run without a rule file changes in nothing but the schema version. All
    findings of one own rule in files of one originating system form one cause. The effective configuration records the file's name, SHA-256,
@@ -48,7 +53,7 @@ Option C.
 ## Consequences
 
 - Users write and exchange rules without Python; what the format cannot express is listed in the guide.
-- One more runtime dependency, with compiled wheels for the supported systems.
+- No new dependency. We maintain about 300 lines of pattern code, tested against `re` on fixed and random patterns.
 - The format has a version number. A later version may add keys; `version: 1` files must keep their meaning.
 - A rule file with many rules on a very large drawing takes time in proportion to both.
 - The names come from the DEXPI 1.3 and 1.4 class tables and the graph schema. A class or property that

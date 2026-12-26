@@ -152,7 +152,7 @@ def summarise(findings: Sequence[Finding]) -> dict[str, Any]:
     """Counts by severity, category and kind.
 
     Every key is always present, except ``own``: it is there only when own rules gave findings, so
-    the report of a run without a rule file is the same as before (decision record 0014).
+    the report of a run without a rule file is the same as before (decision record 0015).
     """
     by_severity: Counter[str] = Counter(f.severity for f in findings)
     by_category: Counter[str] = Counter(f.category for f in findings)

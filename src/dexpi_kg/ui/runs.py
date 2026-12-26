@@ -5,7 +5,7 @@ decision record 0012, decision 10)::
 
     input/      the uploaded DEXPI files, under cleaned names
     out/        the outputs of the analyse command (decision record 0009 and ``api.write_outputs``)
-    rules/      the user's own rule file, when the run used one (decision record 0014)
+    rules/      the user's own rule file, when the run used one (decision record 0015)
     run.json    files, rule pack, start and end time, analyser version, exit status, counts
 
 The analysis runs the ``analyse`` command itself (:func:`dexpi_kg.cli.main`), so a run gives the

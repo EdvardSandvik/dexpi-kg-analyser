@@ -17,7 +17,7 @@ ParameterValue: TypeAlias = bool | int | float | str | tuple[str, ...] | None
 PACKS: tuple[str, ...] = ("default", "conformance", "kg-quality", "minimal", "full")
 #: Rule categories a user may disable (the reserved categories are not rules).
 RULE_CATEGORIES: tuple[str, ...] = ("A", "C", "D", "E")
-#: The kinds of catalogue rules a user may disable. Own rules (decision record 0014) have the kind
+#: The kinds of catalogue rules a user may disable. Own rules (decision record 0015) have the kind
 #: ``own``; they are switched off in their rule file.
 RULE_KINDS: tuple[str, ...] = ("standard", "best-practice", "heuristic")
 #: Severities from the most to the least severe; the index is the severity rank.
@@ -40,7 +40,7 @@ class RuleOverride:
 class RulesConfig:
     """Rule selection: pack, disabled categories and kinds, overrides and parameters.
 
-    ``my_rules`` is the user's own rule file (decision record 0014), absolute once loaded.
+    ``my_rules`` is the user's own rule file (decision record 0015), absolute once loaded.
     """
 
     pack: str = "default"
