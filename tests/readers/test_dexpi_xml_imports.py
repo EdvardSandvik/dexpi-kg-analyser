@@ -260,3 +260,107 @@ def test_analyse_still_refuses_a_model_file_given_alone() -> None:
     (only,) = result.files
     assert only.read.status == "unsupported-version"
     assert only.findings[0].evidence["reason"] == "dexpiXmlModelFile"
+
+
+# -------------------------------------------------------- known models and the bounds of imports
+
+COMPLETE = FIXTURES / "synthetic-dexpi-2.0" / "complete-plant.xml"
+PLANT_IMPORT = '<Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>'
+
+
+@pytest.mark.parametrize("model", ["Process", "MetaData"])
+def test_process_and_metadata_models_are_known(tmp_path: Path, model: str) -> None:
+    """The Process and MetaData models of the release are known: importing them leaves the file
+    ``ok`` and reads nothing."""
+    source = f"https://data.dexpi.org/models/2.0.1/{model}.xml"
+    assert known_model(source) == model
+    path = tmp_path / "plant.xml"
+    text = COMPLETE.read_text(encoding="utf-8")
+    extra = f'\n  <Import prefix="{model}" source="{source}"/>'
+    path.write_text(text.replace(PLANT_IMPORT, PLANT_IMPORT + extra), encoding="utf-8")
+    result = read_file(path, context_for(path))
+    assert result.status == "ok"
+    assert result.findings == ()
+
+
+def _plant_with_imports(folder: Path, *imports: str) -> Path:
+    path = folder / "plant.xml"
+    path.write_text(PLANT_TEXT.replace(IMPORT, "\n  ".join(imports)), encoding="utf-8")
+    return path
+
+
+def _load(path: Path, **limits: int) -> tuple[list[dict[str, object]], list[str]]:
+    context = ReaderContext(document_key="p", source_file="p", **limits)  # type: ignore[arg-type]
+    root = etree.parse(str(path)).getroot()
+    outcome = load_imports(path, root, load_class_model(), context, ElementLines(None))
+    return [dict(f.evidence) for f in outcome.findings], outcome.read
+
+
+def test_an_import_of_the_file_itself_is_refused(tmp_path: Path) -> None:
+    result = read_variant(tmp_path, "plant.xml")
+    assert result.status == "partial"
+    assert [f.evidence["cause"] for f in result.findings] == ["selfImport"]
+
+
+def test_each_imported_file_is_read_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A file imported again, under the same or another prefix, is parsed once; its classes are
+    known under every prefix."""
+    from dexpi_kg.readers.dexpi_xml import imports
+
+    folder = tmp_path / "in"
+    folder.mkdir()
+    shutil.copy(EXTENSION, folder / "plant.ext.xml")
+    path = _plant_with_imports(
+        folder,
+        IMPORT,
+        IMPORT,
+        '<Import prefix="Y" source="plant.ext.xml"/>',
+        '<Import prefix="Z" source="./plant.ext.xml"/>',
+    )
+    parsed: list[Path] = []
+    original = imports.parse_document
+
+    def counting(target: Path) -> etree._ElementTree:
+        parsed.append(target)
+        return original(target)
+
+    monkeypatch.setattr(imports, "parse_document", counting)
+    context = ReaderContext(document_key="p", source_file="p")
+    root = etree.parse(str(path)).getroot()
+    outcome = load_imports(path, root, load_class_model(), context, ElementLines(None))
+    assert outcome.findings == []
+    assert parsed == [(folder / "plant.ext.xml").resolve()]
+    assert all(outcome.model.has_class(f"{p}/CustomEquipment") for p in ("X", "Y", "Z"))
+
+
+def test_the_number_of_extension_imports_is_bounded(tmp_path: Path) -> None:
+    folder = tmp_path / "in"
+    folder.mkdir()
+    shutil.copy(EXTENSION, folder / "plant.ext.xml")
+    others = [f'<Import prefix="E{n}" source="plant.ext.xml"/>' for n in range(5)]
+    path = _plant_with_imports(folder, IMPORT, *others)
+    findings, read = _load(path, max_extension_imports=2)
+    assert read == ["plant.ext.xml", "plant.ext.xml"]
+    assert findings == [{"reason": "importLimitReached", "limit": 2, "notRead": 4}]
+    result = read_file(path, context_for(path))  # the default limit reads all six
+    assert result.status == "ok"
+
+
+def test_the_total_size_of_the_imported_files_is_bounded(tmp_path: Path) -> None:
+    folder = tmp_path / "in"
+    folder.mkdir()
+    for name in ("a.ext.xml", "b.ext.xml"):
+        shutil.copy(EXTENSION, folder / name)
+    path = _plant_with_imports(
+        folder,
+        '<Import prefix="X" source="a.ext.xml"/>',
+        '<Import prefix="Y" source="b.ext.xml"/>',
+    )
+    size = EXTENSION.stat().st_size
+    findings, read = _load(path, max_import_bytes=size + size // 2)
+    assert read == ["a.ext.xml"]
+    assert [(f["reason"], f["cause"]) for f in findings] == [
+        ("importNotRead", "importBytesExceeded")
+    ]
+    findings, read = _load(path, max_import_bytes=2 * size)
+    assert (findings, read) == ([], ["a.ext.xml", "b.ext.xml"])
