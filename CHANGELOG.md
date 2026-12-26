@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The README is a short introduction with a quick start. Its reference text moved to `docs/usage.md`, `docs/limitations.md`, `docs/performance.md`, `docs/releases.md` and `CONTRIBUTING.md`.
+
 ### Added
 - DEXPI 2.0 and 2.0.1 reader (`dexpi-xml-2`, FR-ING-014). It replaces the stub that returned `unsupported-version`. DEXPI XML files (root `Model`) are now read into the version-neutral canonical model: equipment, nozzles, chambers, piping systems, segments, pipes and nodes with their connectivity, instrumentation functions, actuating and measuring systems, off-page connectors, metadata and the drawing. The modules are `src/dexpi_kg/readers/dexpi_xml/` and `src/dexpi_kg/readers/common/`; no 1.x reader module changed.
   - The version family is `2.0`, and the exact release from `Import@source` is `DexpiModel.schema_version`.

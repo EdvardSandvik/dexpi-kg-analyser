@@ -7,6 +7,24 @@
 5. Every new rule needs a catalogue entry with sources, plus a positive and a negative fixture.
 6. Every new dependency needs an ADR and an entry in `docs/licenses.md`.
 
+## Checks
+
+`make check` runs lint, type checks and the tests (it fails when the schema cache is
+missing, so that tests that need it cannot skip silently; `make check ALLOW_MISSING_XSD=1` allows it on
+purpose).
+
+## Repository map
+
+| Path | What |
+|---|---|
+| `src/dexpi_kg/` | Library and command-line tool (`docs/architecture.md` lists the components) |
+| `rules/catalogue.yaml` | Single source of truth for the analysis rules; `docs/rules/` is generated from it |
+| `rules/causes.yaml` | Which evidence fields of each rule form the pattern of a cause of findings (decision record 0013) |
+| `tests/` | Tests, fixtures and golden files; `tests/fixtures/public/` holds the public DEXPI examples |
+| `vendor/dexpi/` | Vendored public DEXPI 2.0.1 files with their origin (`SOURCE.md`) |
+| `scripts/` | Generators, the benchmark, the schema fetcher |
+| `docs/` | Requirements, architecture, architecture decision records, research, sources, licences |
+
 ## Keys and secret files
 
 The repository is public. Never commit a key, a password, a token or a local settings file.
