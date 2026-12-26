@@ -74,9 +74,10 @@ Constraints from the earlier records:
    - `origin`: the originating system of the finding's file, `system`, `vendor` and `version`, from
      the DEXPI model header of the canonical model (absent values left out; `{}` at `run:` and for a
      file without a model);
-   - `evidence`: the evidence fields the rule's declaration lists, each value mapped through the
-     declaration's `normalise` table (element by element in a list); all evidence fields when the
-     rule is not declared;
+   - `evidence`: the evidence fields the rule's declaration lists, after its `rename` table (a field
+     that the other serialisation names otherwise fills one signature field), each value mapped
+     through the declaration's `normalise` table (element by element in a list); all evidence fields
+     when the rule is not declared;
    - `recognised`: what a built-in recogniser found about the finding, for example
      `{"openEnd": "instrument-supply"}`; `{}` when nothing was recognised.
 
@@ -91,16 +92,23 @@ Constraints from the earlier records:
    `OriginatingSystemName`, `…VendorName`, `…Version`), and a recogniser that needs the drawing uses
    the shared drawing model. Where a rule's evidence differs by serialisation the declaration
    normalises it (DEXPI-CONF-031 and -022/-023: `FromID`/`SourceItem` to `start`, `ToID`/`TargetItem`
-   to `end`) or leaves the field out (DEXPI-CONF-035 `drawnConnection`, DEXPI-CONF-020
-   `proteusName`). A DEXPI 1.3 or 1.4 file and its DEXPI 2.0 conversion therefore give the same cause
+   to `end`), renames it (DEXPI-CONF-030: `referenceAttribute` in Proteus and `property` in DEXPI
+   XML both fill `reference`) or leaves the field out (DEXPI-CONF-035 `drawnConnection`,
+   DEXPI-CONF-020 `proteusName`). A DEXPI 1.3 or 1.4 file and its DEXPI 2.0 conversion therefore give the same cause
    for the same pattern, and a run that mixes them puts both into one cause. A rule that applies to
    one version only gives causes for that version only. Tested on one synthetic sheet pair written
    in both formats (`tests/fixtures/synthetic-causes/`) and on a mixed run.
 3. **Declarations.** `rules/causes.yaml` (schema `rules/causes.schema.json`, packaged like the
-   catalogue) lists, per rule, `signature` (evidence field names), an optional `normalise` table and
-   optional `recognisers`, and defines the built-in recognisers with their classification, reason and
-   source. A field is left out of a signature when it names one element or depends on the
-   serialisation. Every rule named is a catalogue rule or a reserved identifier (test). The file
+   catalogue) lists, per rule, `signature` (evidence field names), optional `rename` and `normalise`
+   tables and optional `recognisers`, and defines the built-in recognisers with their
+   classification, reason and source. A field is left out of a signature when it names one element
+   or depends on the serialisation, and so is a count or size of one element or one file (a degree,
+   a component count, a ratio), unless the count is the pattern itself (no CONNECTED_TO link, no
+   plant item, no label). Every rule named is a catalogue rule or a reserved identifier (test). A
+   test runs the positive fixture of every rule and fails when a rule whose evidence names or counts
+   one element (a field of a fixed list of such names, or a value that is a `#id`, the finding's
+   element identifier or an instance IRI) has no declaration, or keeps such a field in its
+   signature. The file
    describes the report, not what a rule checks: changing it changes no finding, no `findingId` and
    no catalogue version. It can be folded into the catalogue later (Consequences).
 4. **Cause identifier.** `causeId` is `C-` followed by the first 16 hexadecimal characters of the
@@ -118,7 +126,8 @@ Constraints from the earlier records:
    `known_causes` in the `[causes]` table of the configuration file. An entry gives `cause_id` or
    `rule`, optionally `evidence`, `origin` and `recognised` members that must equal the signature's,
    a `classification`, a `reason`, and a `source` (required for `expected`); `supply_texts` adds
-   texts to the recogniser of decision 6. A malformed file is a configuration error (exit code 2).
+   texts to the recogniser of decision 6. A value matches only a value of the same type (`true` is
+   not `1`); a decimal number is refused, because no evidence holds one. A malformed file is a configuration error (exit code 2).
    Its path (redacted) and the SHA-256 of its bytes enter the effective configuration and so
    `configHash`; without the file the configuration and its hash are unchanged.
 6. **Built-in recogniser `instrument-supply`.** ISA-5.1 draws the power supply of an instrument as a
@@ -135,7 +144,10 @@ Constraints from the earlier records:
    these findings form their own cause, classified `expected` with the source. It reads the drawing
    only of files with such a finding, and only through the shared drawing model; it never changes a
    finding. Other supply spellings (`HYD/S`) are the user's to add (`supply_texts`): no public source
-   for them was found.
+   for them was found. A user's text matches a drawn text as a whole (upper case, without `/` and
+   `.`, words separated by one space), not by its first word. The supply texts and lines of a
+   drawing are read once, and an end is compared only with the supply texts in its cell of a grid,
+   so the recogniser takes linear time in the drawing.
 7. **Output.** The findings JSON gets the section `causes` and each kept finding the member
    `causeId` (findings schema 1.4.0, a MINOR change: both are optional in the schema and always
    written by this version). A cause holds `causeId`, `ruleId`, `title`, `signature`,
