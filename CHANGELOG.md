@@ -14,6 +14,12 @@ All notable changes to this project are documented here. The format follows
   route along it joins the two ends, and the route's notes then say so. Test:
   `tests/viz/test_route_search.py` (tank T4750 of public example C01V04).
 
+### Fixed
+- Neo4j export: `import.sh` no longer fails when the Neo4j user cannot write to the export folder. The import
+  report goes to a temporary file, whose path the script prints. `neo4j/README.txt` explains the report file
+  and how to replace an existing database. The import was run for the first time on a real installation (Neo4j
+  5.26.35 Community), and the result equals the source graph (decision record 0009, amendment of 2026-12-26).
+
 ## [1.1.0] - 2026-12-05
 
 The version used for the results of the project thesis. Rule catalogue 1.11.0 (unchanged from 1.0.0);
