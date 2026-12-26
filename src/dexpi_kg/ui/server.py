@@ -300,18 +300,20 @@ class RequestHandler(BaseHTTPRequestHandler):
         if not self._may_change_state():
             return
         run_id = parts[2]
-        if self.server.analyst.is_active(run_id):
-            self._fail(
-                HTTPStatus.CONFLICT, "The run is being uploaded or analysed; delete it afterwards."
-            )
-            return
         try:
-            self.server.store.delete(run_id)
+            with self.server.analyst.unless_active(run_id) as active:
+                if not active:
+                    self.server.store.delete(run_id)
         except RunNotFoundError:
             self._fail(HTTPStatus.NOT_FOUND, "There is no such run.")
             return
         except OSError as error:
             self._fail(HTTPStatus.INTERNAL_SERVER_ERROR, f"The run could not be deleted: {error}")
+            return
+        if active:
+            self._fail(
+                HTTPStatus.CONFLICT, "The run is being uploaded or analysed; delete it afterwards."
+            )
             return
         self._send_json(HTTPStatus.OK, {"deleted": run_id})
 
