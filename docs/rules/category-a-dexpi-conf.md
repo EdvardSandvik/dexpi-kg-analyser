@@ -1827,7 +1827,7 @@ None.
 | Kind | `standard` |
 | Default severity | `minor` |
 | Enabled by default | yes |
-| Rule version | 1.0.0 |
+| Rule version | 1.1.0 |
 | Applies to DEXPI | 2.0 |
 | Layer | `raw-xml` |
 | Subject | `source-file` |
@@ -1864,6 +1864,8 @@ None.
 - negative: `tests/fixtures/rules/DEXPI-CONF-040/negative.xml` (present)
 
 **Fix hint.** Use a property that the class declares, with the element of its kind (Data, Components or References), or declare it in a class extension of an imported extension model.
+
+**Notes.** Version 1.1.0 (catalogue 1.13.0, review of 2026-12-26): a property that is not found on a class with a supertype that was not read (of a model that only the extension model imports) is not judged, because the class may inherit it (decision record 0003, R-24).
 
 <a id="dexpi-conf-041"></a>
 ## DEXPI-CONF-041: A DEXPI XML property has as many values as its multiplicity allows
@@ -2011,7 +2013,7 @@ None.
 | Kind | `standard` |
 | Default severity | `important` |
 | Enabled by default | yes |
-| Rule version | 1.0.0 |
+| Rule version | 1.1.0 |
 | Applies to DEXPI | 2.0 |
 | Layer | `raw-xml` |
 | Subject | `source-file` |
@@ -2048,6 +2050,8 @@ None.
 - negative: `tests/fixtures/rules/DEXPI-CONF-044/negative.xml` (present)
 
 **Fix hint.** Give the quantity a unit of its own kind (a length in a LengthUnit, a pressure in a PressureGaugeUnit or PressureAbsoluteUnit).
+
+**Notes.** Version 1.1.0 (catalogue 1.13.0, review of 2026-12-26): in a file that imports release 2.0.0, the unit PercentageUnit.Percent is a unit of the properties that take a RatioUnit, the name that release 2.0.1 gives the enumeration (decision record 0003, R-23). In a 2.0.1 file it is reported.
 
 <a id="dexpi-conf-045"></a>
 ## DEXPI-CONF-045: A DEXPI XML identifier reference names an object of the file
@@ -2107,7 +2111,7 @@ None.
 | Kind | `standard` |
 | Default severity | `important` |
 | Enabled by default | yes |
-| Rule version | 1.0.0 |
+| Rule version | 1.1.0 |
 | Applies to DEXPI | 2.0 |
 | Layer | `raw-xml` |
 | Subject | `source-file` |
@@ -2144,6 +2148,8 @@ None.
 - negative: `tests/fixtures/rules/DEXPI-CONF-046/negative.xml` (present)
 
 **Fix hint.** Reference (or compose) an object of the class the property takes, as the specification's class table gives it.
+
+**Notes.** Version 1.1.0 (catalogue 1.13.0, review of 2026-12-26): an object of a class with a supertype that was not read (of a model that only the extension model imports) is not judged, because the class may inherit from an admitted type (decision record 0003, R-24).
 
 <a id="dexpi-conf-047"></a>
 ## DEXPI-CONF-047: A DEXPI XML piping network segment holds items but has no connection and no end

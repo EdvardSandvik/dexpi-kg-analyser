@@ -24,8 +24,9 @@ DEXPI-CONF-016 to -022, -024 and -034, which read the 1.x class tables and the P
 
 What the class model does not know is never judged, so a gap of the analyser is not reported as a
 fault of the file: objects of the ``Process`` model (out of scope, R-12), the classes of an
-extension model that the reader could not read (it reports that with a ``parse`` finding), and a
-property whose type the model does not define.
+extension model that the reader could not read (it reports that with a ``parse`` finding), a
+property whose type the model does not define, and what a class inherits from a model that only an
+extension model imports (the reader does not follow those imports, R-17).
 
 The catalogue applies these rules to the version ``2.0`` only, and the engine runs a raw-XML rule
 of no Proteus version only on a DEXPI XML file. This module imports neither the readers nor an XML
@@ -263,7 +264,8 @@ class _Lookup:
     """A property as the class model knows it, or why it is not judged."""
 
     prop: Any = None
-    #: The property is beyond the class model (an extension that was not read); not judged.
+    #: The property is beyond the class model (of an extension that was not read, or perhaps
+    #: inherited from a supertype that was not read); not judged.
     skipped: bool = False
 
 
@@ -275,8 +277,11 @@ def _class_property(index: _Index, type_name: str, written: str) -> _Lookup:
         written = index.qualify(written)
         if index.unjudged_model(written):
             return _Lookup(skipped=True)
-        return _Lookup(prop=model.extension_property(type_name, written))
-    return _Lookup(prop=model.properties(type_name).get(written))
+        prop = model.extension_property(type_name, written)
+    else:
+        prop = model.properties(type_name).get(written)
+    # a class with an unread supertype may inherit the property from it
+    return _Lookup(prop=prop, skipped=prop is None and not model.is_complete(type_name))
 
 
 def _object_properties(
@@ -917,8 +922,9 @@ def referenced_class_allowed(ctx: RuleContext) -> Iterator[Violation]:
 
     For ``References`` and ``ObjectReference``, the object the identifier names; for
     ``Components``, each object inside. An object of a class that the class model does not know
-    (DEXPI-CONF-039), or of the Process model or an unread extension, is not judged, and neither is
-    a property whose types the model does not define.
+    (DEXPI-CONF-039), of a class with a supertype that was not read, or of the Process model or an
+    unread extension, is not judged, and neither is a property whose types the model does not
+    define.
     """
     index = _index(ctx)
     if index is None:
@@ -940,6 +946,8 @@ def referenced_class_allowed(ctx: RuleContext) -> Iterator[Violation]:
                     continue
                 if any(model.is_a(target_type, t) for t in prop.types):
                     continue
+                if not model.is_complete(target_type):
+                    continue  # it may be one of the types through a supertype that was not read
                 how = "refers to" if kind == "reference" or element is not target else "holds"
                 yield Violation(
                     message=(

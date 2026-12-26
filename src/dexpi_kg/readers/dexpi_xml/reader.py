@@ -49,8 +49,9 @@ from dexpi_kg.spec.version_family import known_version_for
 READER_ID = "dexpi-xml-2"
 #: The version-family label of every file this reader reads (R-01).
 DEXPI_VERSION: DexpiVersion = "2.0"
-#: The releases of the family that the reader knows exactly; the schema is the same for both.
-KNOWN_RELEASES = ("2.0", "2.0.1")
+#: The releases of the family that the reader knows exactly; the schema is the same for all. The
+#: published 2.0 files import ``/models/2.0.0/``.
+KNOWN_RELEASES = ("2.0", "2.0.0", "2.0.1")
 #: The release whose schema is vendored (the 2.0 schema is byte-identical, vendor/dexpi).
 SCHEMA_RELEASE = "2.0.1"
 SCHEMA_FILE = "DEXPI_XML_Schema_2_0_1.xsd"
@@ -153,7 +154,8 @@ class DexpiXmlReader:
             )
         lines = element_lines(path, tree)
         xsd_result = self._validate(tree, release, context, findings, lines)
-        imports = load_imports(path, root, load_class_model(), context, lines)
+        class_model = load_class_model().for_releases(releases)
+        imports = load_imports(path, root, class_model, context, lines)
         findings.extend(imports.findings)
         prefixes = instance_prefixes(root)
         mapper = DexpiXmlMapper(imports.model, document, context, lines, release, prefixes)

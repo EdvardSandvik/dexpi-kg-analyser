@@ -12,6 +12,7 @@ from conftest import FIXTURES, context_for
 from dexpi_kg.model import ReaderContext, ReadResult
 from dexpi_kg.model.entities import Equipment, PipingComponent
 from dexpi_kg.readers import read_file
+from dexpi_kg.readers.dexpi_xml import imports as imports_module
 from dexpi_kg.readers.dexpi_xml.classes import load_class_model
 from dexpi_kg.readers.dexpi_xml.imports import known_model, load_imports, local_target
 from dexpi_kg.readers.elementlines import ElementLines
@@ -294,6 +295,31 @@ def _load(path: Path, **limits: int) -> tuple[list[dict[str, object]], list[str]
     root = etree.parse(str(path)).getroot()
     outcome = load_imports(path, root, load_class_model(), context, ElementLines(None))
     return [dict(f.evidence) for f in outcome.findings], outcome.read
+
+
+@pytest.mark.parametrize(
+    ("text", "bound"),
+    [
+        ("1", 1),
+        (" 2 ", 2),
+        (None, None),
+        ("", None),
+        ("*", None),
+        ("-1", None),
+        ("\u00b2", None),
+        ("9" * 5000, None),
+    ],
+)
+def test_a_multiplicity_that_is_no_plain_number_is_left_out(
+    text: str | None, bound: int | None
+) -> None:
+    element = etree.Element("ConcreteClass")
+    declared = etree.SubElement(element, "DataProperty", name="part")
+    if text is not None:
+        declared.set("lower", text)
+        declared.set("upper", text)
+    entry = imports_module._property_entries(element, {}, "X")["part"]
+    assert (entry["lower"], entry["upper"]) == (bound or 0, bound)
 
 
 def test_an_import_of_the_file_itself_is_refused(tmp_path: Path) -> None:

@@ -2,7 +2,7 @@
 
 A second pass over the parsed tree, separate from the plant model reader, as the Proteus graphics
 reader is (architecture decision record 0012, decision 5, and its amendment of 2026-12-20, which
-lists the assumptions G-01 to G-14). It gives the same drawing model, so the SVG writer, the
+lists the assumptions G-01 to G-15). It gives the same drawing model, so the SVG writer, the
 drawing page and the side-by-side view are unchanged. The rules (specification 2.0.1, section
 3.1.4, Core Diagram package):
 
@@ -32,6 +32,9 @@ drawing page and the side-by-side view are unchanged. The rules (specification 2
   references, as a Proteus ``Node`` position locates the node.
 - G-09: an ``EllipseArc``'s angles are on the unit circle; they become angles on the ellipse.
 
+- G-15: a type is read with the file's own ``Import`` prefixes, as the plant reader reads it
+  (decision record 0003, R-17b): ``C/Diagram.Diagram`` is the Core class when ``C`` names Core.
+
 The record lists G-10 to G-14 (styles, the located elements, classes, the sheet, the counts).
 Everything that cannot be drawn is counted as not drawn, by reason, never guessed (record 0012,
 decision 6).
@@ -41,7 +44,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from functools import cache
 
@@ -68,6 +71,7 @@ from dexpi_kg.drawing.reader import (
     sheet_of,
 )
 from dexpi_kg.readers.dexpi_xml.classes import ClassModel, load_class_model
+from dexpi_kg.readers.dexpi_xml.imports import instance_prefixes, qualify_type
 
 DIAGRAM = "Core/Diagram.Diagram"
 REPRESENTATION_GROUP = "Core/Diagram.RepresentationGroup"
@@ -150,6 +154,10 @@ def simple_class(type_name: str) -> str:
 
 
 # ----------------------------------------------------------------------------- reading values
+
+
+def _type_of(element: etree._Element, prefixes: Mapping[str, str]) -> str:
+    return qualify_type(element.get("type") or "", prefixes)
 
 
 def _objects(element: etree._Element) -> list[etree._Element]:
@@ -278,6 +286,7 @@ class _Pass:
 
     by_id: dict[str, etree._Element]
     flip: float  # MinY + MaxY: a sheet y becomes flip - y (G-01)
+    prefixes: Mapping[str, str]  # the file's Import prefixes -> the model names (G-15)
     not_drawn: Counter[str] = field(default_factory=Counter)
     shapes: dict[str, tuple[Primitive, ...]] = field(default_factory=dict)
     node_positions: dict[str, Point] = field(default_factory=dict)
@@ -286,6 +295,10 @@ class _Pass:
 
     def skip(self, reason: str) -> None:
         self.not_drawn[reason] += 1
+
+    def type_of(self, element: etree._Element) -> str:
+        """The class name of an object in the reader's terms (G-15), or ``""``."""
+        return _type_of(element, self.prefixes)
 
     def sheet_point(self, point: Point) -> Point:
         return (point[0], self.flip - point[1])
@@ -399,7 +412,7 @@ class _Pass:
                 self.skip(TEMPLATE_FILLED)
                 string = template
             else:
-                if template == "" or not _has_template(element):
+                if template == "" or not self.templates(element):
                     self.skip(EMPTY_TEXT)
                 return None, refers
         if "\n" in string or "\r" in string:
@@ -419,6 +432,10 @@ class _Pass:
             source="Text",
         ), refers
 
+    def templates(self, element: etree._Element) -> list[etree._Element]:
+        """The ``TextTemplate`` objects of a ``Text``."""
+        return [o for o in _objects(element) if _classes().is_a(self.type_of(o), TEXT_TEMPLATE)]
+
     def template(
         self, element: etree._Element, *, resolve: bool
     ) -> tuple[str | None, tuple[str, ...]]:
@@ -427,14 +444,14 @@ class _Pass:
         a part cannot be resolved, counted). The Text value is drawn when it has one (G-06): it is
         the text the exporting tool formatted (``100 °C``), where the template gives the stored
         value and the unit literal (``100.0 DegreeCelsius``)."""
-        templates = [o for o in _objects(element) if _classes().is_a(o.get("type"), TEXT_TEMPLATE)]
+        templates = self.templates(element)
         if not templates:
             return None, ()
         parts: list[str] = []
         refers: list[str] = []
         resolved = True
         for fragment in _objects(templates[0]):
-            kind = fragment.get("type") or ""
+            kind = self.type_of(fragment)
             if _classes().is_a(kind, LITERAL_TEXT):
                 parts.append(_string(fragment, "Text") or "")
             elif _classes().is_a(kind, ATTRIBUTE_REPRESENTATION):
@@ -494,13 +511,13 @@ class _Pass:
     def read_shapes(self, catalogue: etree._Element) -> None:
         for shape in _objects(catalogue):
             shape_id = shape.get("id")
-            if not shape_id or not _classes().is_a(shape.get("type"), SHAPE):
+            if not shape_id or not _classes().is_a(self.type_of(shape), SHAPE):
                 continue
             if shape_id in self.shapes:
                 continue
             primitives: list[Primitive] = []
             for element in _objects(shape):
-                kind = kind_of(element.get("type") or "")
+                kind = kind_of(self.type_of(element))
                 if kind not in PRIMITIVES:
                     self.skip(NOT_IN_SHAPE.format(kind=simple_class(element.get("type") or "")))
                     continue
@@ -515,7 +532,7 @@ class _Pass:
         for element in diagram.iter():
             if local_name(element) != "Object":
                 continue
-            if kind_of(element.get("type") or "") != NODE_POSITION:
+            if kind_of(self.type_of(element)) != NODE_POSITION:
                 continue
             position = _point(element, "Position")
             if position is None:
@@ -535,7 +552,7 @@ class _Pass:
             else:
                 self.skip(NO_REPRESENTED)
         for below in _objects(element):
-            kind = kind_of(below.get("type") or "")
+            kind = kind_of(self.type_of(below))
             if kind == REPRESENTATION_GROUP:
                 self.group(below, owner, top=False)
             elif kind == TYPE_GROUP:
@@ -546,9 +563,9 @@ class _Pass:
                 self.skip(UNKNOWN_CLASS.format(kind=simple_class(below.get("type") or "Object")))
 
     def type_group(self, element: etree._Element, owner: str) -> None:
-        label = is_label(element.get("type") or "")
+        label = is_label(self.type_of(element))
         for below in _objects(element):
-            kind = kind_of(below.get("type") or "")
+            kind = kind_of(self.type_of(below))
             if kind == SHAPE_USAGE:
                 self.shape_usage(below, owner, label)
             elif kind in PRIMITIVES:
@@ -603,10 +620,6 @@ class _Pass:
         self.items.append(
             Item(owner, "", drawn, placement=placement, symbol=shape_id, is_label=label)
         )
-
-
-def _has_template(element: etree._Element) -> bool:
-    return any(_classes().is_a(o.get("type"), TEXT_TEMPLATE) for o in _objects(element))
 
 
 def _local_point(point: Point) -> Point:
@@ -687,6 +700,7 @@ def _elements(root: etree._Element, skipped: set[etree._Element]) -> list[Locate
 
 def read_dexpi_xml_drawing(root: etree._Element) -> DrawingModel:
     """The drawing model of a parsed DEXPI XML tree (root ``Model``)."""
+    prefixes = instance_prefixes(root)
     by_id: dict[str, etree._Element] = {}
     diagrams: list[etree._Element] = []
     catalogues: list[etree._Element] = []
@@ -696,7 +710,7 @@ def read_dexpi_xml_drawing(root: etree._Element) -> DrawingModel:
         element_id = element.get("id")
         if element_id:
             by_id.setdefault(element_id, element)
-        kind = element.get("type") or ""
+        kind = _type_of(element, prefixes)
         if _classes().is_a(kind, DIAGRAM):
             diagrams.append(element)
         elif _classes().is_a(kind, SHAPE_CATALOGUE):
@@ -704,7 +718,7 @@ def read_dexpi_xml_drawing(root: etree._Element) -> DrawingModel:
     diagram = diagrams[0] if diagrams else None
     extent = _extent(diagram) if diagram is not None else None
     flip = (extent.min_y + extent.max_y) if extent is not None else 0.0
-    reading = _Pass(by_id, flip)
+    reading = _Pass(by_id, flip, prefixes)
     for catalogue in catalogues:
         reading.read_shapes(catalogue)
     for _extra in diagrams[1:]:

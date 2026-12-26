@@ -477,3 +477,69 @@ def test_a_dangling_signal_line_end_is_reported_once(
         if finding.rule_id in ("DEXPI-CONF-035", "DEXPI-CONF-045"):
             counts[finding.rule_id] = counts.get(finding.rule_id, 0) + 1
     assert counts == rules
+
+
+# ------------------------------------------------------- the 2.0.0 release and chained extensions
+
+
+def _judged(tmp_path: Path, text: str, **models: str) -> list[tuple[str, str]]:
+    """The DEXPI XML findings (rule, reason) of a file with extension models beside it."""
+    path = tmp_path / "in" / "plant.xml"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    for name, content in models.items():
+        (path.parent / f"{name}.xml").write_text(content, encoding="utf-8")
+    found = run_rules([load_fixture_at(path, path.parent)], Configuration())
+    return [
+        (f.rule_id, str(f.evidence.get("reason", "")))
+        for f in found
+        if f.rule_id in DEXPI_XML_RULES
+    ]
+
+
+SEGMENT = '<Object id="PipingNetworkSegment1" type="Plant/Piping.PipingNetworkSegment">'
+INCLINATION = (
+    '<Data property="Inclination">'
+    '<AggregatedDataValue type="Core/PhysicalQuantities.PhysicalQuantity"><Data property="Unit">'
+    '<DataReference data="Core/PhysicalQuantities.{unit}"/></Data><Data property="Value">'
+    "<Double>2</Double></Data></AggregatedDataValue></Data>"
+)
+
+
+@pytest.mark.parametrize(
+    ("release", "unit", "expected"),
+    [
+        ("2.0.0", "PercentageUnit.Percent", []),
+        ("2.0", "PercentageUnit.Percent", []),
+        ("2.0.1", "RatioUnit.Percent", []),
+        # 2.0.1 renamed the enumeration, so its old name is wrong there
+        ("2.0.1", "PercentageUnit.Percent", [("DEXPI-CONF-044", "unknownEnumeration")]),
+        ("2.0.0", "PercentageUnit.Fraction", [("DEXPI-CONF-044", "unknownLiteral")]),
+        ("2.0.0", "LengthUnit.Metre", [("DEXPI-CONF-044", "otherEnumeration")]),
+    ],
+)
+def test_a_percentage_is_judged_by_the_release_of_the_file(
+    tmp_path: Path, release: str, unit: str, expected: list[tuple[str, str]]
+) -> None:
+    text = COMPLETE.read_text(encoding="utf-8").replace("/models/2.0.1/", f"/models/{release}/")
+    assert text.count(SEGMENT) == 1
+    text = text.replace(SEGMENT, SEGMENT + INCLINATION.format(unit=unit))
+    assert _judged(tmp_path, text) == expected
+
+
+EXTENDED = (SYNTHETIC / "extension" / "plant.xml").read_text(encoding="utf-8")
+EXTENSION = (SYNTHETIC / "extension" / "plant.ext.xml").read_text(encoding="utf-8")
+CUSTOM_SUPER = 'superTypes="P/ProcessEquipment.ProcessEquipment"'
+
+
+def test_a_class_with_a_supertype_that_was_not_read_is_not_judged_by_it(tmp_path: Path) -> None:
+    """The reader does not follow the imports of an extension model (record 0003, R-17, R-24)."""
+    assert EXTENSION.count(CUSTOM_SUPER) == 1
+    chained = EXTENSION.replace(CUSTOM_SUPER, 'superTypes="B/Base"').replace(
+        '<Import prefix="C"', '<Import prefix="B" source="base.xml"/>\n  <Import prefix="C"'
+    )
+    assert _judged(tmp_path, EXTENDED, **{"plant.ext": chained}) == []
+    # with a known supertype that is no plant item, the same object is reported
+    wrong = EXTENSION.replace(CUSTOM_SUPER, 'superTypes="P/Piping.PipingNode"')
+    rules = {rule for rule, _ in _judged(tmp_path, EXTENDED, **{"plant.ext": wrong})}
+    assert rules >= {"DEXPI-CONF-040", "DEXPI-CONF-046"}

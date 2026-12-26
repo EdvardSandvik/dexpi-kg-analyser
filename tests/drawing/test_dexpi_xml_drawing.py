@@ -1,5 +1,5 @@
 """The DEXPI XML (2.0/2.0.1) graphics reader, one construct at a time (record 0012, amendment
-2026-12-20, G-01 to G-14).
+2026-12-20, G-01 to G-15).
 
 Each test writes a small synthetic file with :mod:`dexpi_xml_helpers` and checks the drawing model
 or its SVG. The SVG of a 2.0 file shows the file's own coordinates (y down), because the reader
@@ -633,6 +633,24 @@ def test_the_graphics_fixture_is_drawn_whole() -> None:
     }
     texts = [p.text for p in primitives(drawing) if p.kind == "text"]
     assert texts == ["Synthetic P&ID", "T1", "MNb L-1", "V1"]
+
+
+def test_the_graphics_are_read_with_the_import_prefixes_of_the_file() -> None:
+    """Core and Plant imported as ``C`` and ``P`` give the drawing of the standard prefixes
+    (G-15), not an empty sheet with the notice that the file has no Diagram."""
+    source = SMALL_PID.read_text(encoding="utf-8")
+    renamed = source
+    for name, prefix in (("Core", "C"), ("Plant", "P")):
+        renamed = (
+            renamed.replace(f'prefix="{name}"', f'prefix="{prefix}"')
+            .replace(f'type="{name}/', f'type="{prefix}/')
+            .replace(f'data="{name}/', f'data="{prefix}/')
+        )
+    assert 'type="Core/' not in renamed
+    assert 'type="C/Diagram.Diagram"' in renamed
+    drawing = read_drawing(etree.ElementTree(etree.fromstring(renamed.encode("utf-8"))))
+    assert drawing.has_graphics
+    assert drawing == read_drawing(etree.parse(str(SMALL_PID)))
 
 
 def test_malformed_values_are_counted_or_defaulted_never_guessed(tmp_path: Path) -> None:
