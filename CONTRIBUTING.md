@@ -33,3 +33,20 @@ The repository is public. Never commit a key, a password, a token or a local set
   that contains a key or such a file. The rules are in `.gitleaks.toml`.
 - The `Secret scan` workflow scans every pushed branch and pull request.
 - If a key does reach GitHub, revoke it first. Deleting the file or the commit is not enough.
+
+## Automated reviews
+
+Every pull request to `main` gets these checks; `check` (the CI workflow) must pass before a merge.
+
+- **CI** (`.github/workflows/ci.yml`): lint, format, `mypy --strict`, the tests with coverage and
+  pre-commit, as `make check` does locally.
+- **CodeQL** (`.github/workflows/codeql.yml`): static analysis of the Python code and of the workflow
+  files, on every pull request, on `main` and weekly. Alerts appear in the pull request's checks and
+  under **Security > Code scanning**.
+- **Dependabot** (`.github/dependabot.yml`): weekly pull requests that update the GitHub Actions and
+  the Python dependencies in `uv.lock`, with minor and patch updates grouped, plus security updates
+  as they come.
+
+Whoever reviews a pull request follows [REVIEW.md](REVIEW.md).
+
+Never report a vulnerability in an issue or a pull request; see [SECURITY.md](SECURITY.md).

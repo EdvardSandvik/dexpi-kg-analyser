@@ -99,7 +99,9 @@ The public files it is tested on are teaching examples, not drawings of real pla
 
 Report a problem or ask a question in the
 [issues](https://github.com/EdvardSandvik/dexpi-kg-analyser/issues). Do not attach confidential drawings:
-the repository is public. To change the code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+the repository is public. Report a
+security problem privately, as [SECURITY.md](SECURITY.md) describes. To change the code, start with
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Background and licence
 
