@@ -15,5 +15,6 @@ Each sheet holds the three patterns the causes group:
 | A signal line without a logical end next to the text `FO`, which is not a supply text | 1 DEXPI-CONF-035 | one `unclassified` cause |
 | Piping segments with only a start (2) and with only an end (1) | 3 DEXPI-CONF-031 | two causes, `missingEnd` `end` and `start`, the same for `FromID`/`ToID` and `SourceItem`/`TargetItem` |
 
-The two versions give the same cause identifiers for these patterns. The DEXPI 1.3 sheets also give META-FAIR-003
-and META-FAIR-004 findings, rules that do not apply to the header of a DEXPI 2.0 file.
+The two versions give the same cause identifiers for these patterns. All sheets also give META-FAIR-003 and
+META-FAIR-013 findings, and the DEXPI 1.3 sheets give META-FAIR-004 findings, a rule that does not apply to
+DEXPI 2.0 files. The sheets are valid against the schemas of their versions, so they give no other findings.

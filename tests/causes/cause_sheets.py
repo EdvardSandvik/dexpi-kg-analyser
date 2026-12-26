@@ -9,7 +9,8 @@ Each sheet holds the three patterns that decision record 0013 groups into causes
 - piping segments with one end (DEXPI-CONF-031): two with only a start, one with only an end.
 
 The two writers draw the same geometry in the coordinates of their format (Proteus y up, DEXPI XML
-y down on a 100 high sheet). The committed copies are in ``tests/fixtures/synthetic-causes/``;
+y down on a 100 high sheet) and use the same identifiers, without hyphens, which the DEXPI 2.0.1
+schema does not admit in an ``id``. The committed copies are in ``tests/fixtures/synthetic-causes/``;
 ``test_fixtures_are_current`` checks that they equal what this module writes. No public or
 industrial content: every name is invented.
 """
@@ -24,6 +25,7 @@ if str(DRAWINGS) not in sys.path:  # the DEXPI XML helpers of the drawing tests
     sys.path.insert(0, str(DRAWINGS))
 
 from dexpi_xml_helpers import (  # noqa: E402
+    colour_value,
     components,
     data,
     group,
@@ -42,15 +44,15 @@ ORIGIN = ("Synthetic exporter", "dexpi-kg-analyser tests", "3.1")
 #: ``(signal line, start point, end point, text near the open end or "", text position)`` in
 #: Proteus coordinates (y up); the open end is the end point.
 SIGNAL_LINES: tuple[tuple[str, tuple[float, float], tuple[float, float], str], ...] = (
-    ("SignalLine-1", (40.0, 60.0), (60.0, 60.0), "A/S"),
-    ("SignalLine-2", (40.0, 40.0), (60.0, 40.0), "HS-70 psig"),
-    ("SignalLine-3", (40.0, 20.0), (60.0, 20.0), "FO"),
+    ("SignalLine_1", (40.0, 60.0), (60.0, 60.0), "A/S"),
+    ("SignalLine_2", (40.0, 40.0), (60.0, 40.0), "HS-70 psig"),
+    ("SignalLine_3", (40.0, 20.0), (60.0, 20.0), "FO"),
 )
 #: ``(segment, start item or "", end item or "", start point, end point)``.
 SEGMENTS: tuple[tuple[str, str, str, tuple[float, float], tuple[float, float]], ...] = (
-    ("Segment-1", "Nozzle-1", "", (100.0, 80.0), (130.0, 80.0)),
-    ("Segment-2", "Nozzle-2", "", (100.0, 70.0), (130.0, 70.0)),
-    ("Segment-3", "", "Nozzle-3", (100.0, 60.0), (130.0, 60.0)),
+    ("Segment_1", "Nozzle_1", "", (100.0, 80.0), (130.0, 80.0)),
+    ("Segment_2", "Nozzle_2", "", (100.0, 70.0), (130.0, 70.0)),
+    ("Segment_3", "", "Nozzle_3", (100.0, 60.0), (130.0, 60.0)),
 )
 SHEET_HEIGHT = 100.0
 TEXT_HEIGHT = 2.5
@@ -97,7 +99,7 @@ def _proteus_text(value: str, at: tuple[float, float]) -> str:
 def proteus_sheet(number: int) -> str:
     """Sheet ``number`` as a DEXPI 1.3 Proteus file."""
     system, vendor, version = ORIGIN
-    nozzles = "".join(f'<Nozzle ID="Nozzle-{n}" {_cls("Nozzle")}/>' for n in (1, 2, 3))
+    nozzles = "".join(f'<Nozzle ID="Nozzle_{n}" {_cls("Nozzle")}/>' for n in (1, 2, 3))
     segments = "".join(
         f'<PipingNetworkSegment ID="{name}" {_cls("PipingNetworkSegment")}>'
         + _centre_line(start_point, end_point)
@@ -109,7 +111,7 @@ def proteus_sheet(number: int) -> str:
     )
     lines = "".join(
         f'<InformationFlow ID="{name}" {_cls("SignalLineFunction")}>'
-        '<Association Type="has logical start" ItemID="PIF-1"/>'
+        '<Association Type="has logical start" ItemID="PIF_1"/>'
         + f'<Label ID="{name}-Label" {_cls("Label")}>'
         + _proteus_text(label, _text_position(end))
         + "</Label>"
@@ -138,10 +140,10 @@ def proteus_sheet(number: int) -> str:
         '<Presentation LineType="0" LineWeight="0" R="1" G="1" B="1"/>'
         f'<Extent><Min X="0" Y="0" Z="0"/><Max X="200" Y="{SHEET_HEIGHT}" Z="0"/></Extent>'
         "</Drawing>"
-        f'<Equipment ID="Tank-1" {_cls("Tank")}>{nozzles}</Equipment>'
-        f'<PipingNetworkSystem ID="PipingSystem-1" {_cls("PipingNetworkSystem")}>'
+        f'<Equipment ID="Tank_1" {_cls("Tank")}>{nozzles}</Equipment>'
+        f'<PipingNetworkSystem ID="PipingSystem_1" {_cls("PipingNetworkSystem")}>'
         f"{segments}</PipingNetworkSystem>"
-        f'<ProcessInstrumentationFunction ID="PIF-1" {_cls("ProcessInstrumentationFunction")}>'
+        f'<ProcessInstrumentationFunction ID="PIF_1" {_cls("ProcessInstrumentationFunction")}>'
         f"{inverse}{lines}</ProcessInstrumentationFunction>"
         "</PlantModel>\n"
     )
@@ -162,14 +164,14 @@ def dexpi_xml_sheet(number: int) -> str:
         "Nozzles",
         *(
             obj(
-                "Plant/Equipment.ProcessNozzle",
-                components("Nodes", obj("Plant/Piping.PipingNode", "", f"Node-{n}")),
-                f"Nozzle-{n}",
+                "Plant/ProcessEquipment.ProcessNozzle",
+                components("Nodes", obj("Plant/Piping.PipingNode", "", f"Node_{n}")),
+                f"Nozzle_{n}",
             )
             for n in (1, 2, 3)
         ),
     )
-    tank = obj("Plant/ProcessEquipment.Tank", nozzles + data("TagName", string("T1")), "Tank-1")
+    tank = obj("Plant/ProcessEquipment.Tank", nozzles + data("TagName", string("T1")), "Tank_1")
     segments = components(
         "Segments",
         *(
@@ -182,21 +184,21 @@ def dexpi_xml_sheet(number: int) -> str:
             for name, start, end, _, _ in SEGMENTS
         ),
     )
-    system_xml = obj("Plant/Piping.PipingNetworkSystem", segments, "PipingSystem-1")
+    system_xml = obj("Plant/Piping.PipingNetworkSystem", segments, "PipingSystem_1")
     lines = components(
         "SignalConveyingFunctions",
         *(
-            obj("Plant/Instrumentation.SignalLineFunction", references("Source", "PIF-1"), name)
+            obj("Plant/Instrumentation.SignalLineFunction", references("Source", "PIF_1"), name)
             for name, *_ in SIGNAL_LINES
         ),
     )
-    pif = obj("Plant/Instrumentation.ProcessInstrumentationFunction", lines, "PIF-1")
+    pif = obj("Plant/Instrumentation.ProcessInstrumentationFunction", lines, "PIF_1")
     metadata = components(
         "MetaData",
         obj(
             "Plant/Diagram.PlantMetaData",
             data("DrawingNumber", string(f"SYN-{number:03d}")),
-            "PlantMetaData-1",
+            "PlantMetaData_1",
         ),
     )
     plant = obj(
@@ -221,7 +223,8 @@ def dexpi_xml_sheet(number: int) -> str:
         "Diagram",
         obj(
             "Core/Diagram.Diagram",
-            components("Groups", groups)
+            data("BackgroundColor", colour_value(255, 255, 255))
+            + components("Groups", groups)
             + data("MaxX", "<Double>200</Double>")
             + data("MaxY", f"<Double>{SHEET_HEIGHT}</Double>")
             + data("MinX", "<Double>0</Double>")
@@ -234,7 +237,7 @@ def dexpi_xml_sheet(number: int) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f"<!-- Synthetic DEXPI 2.0.1 sheet {number} for the cause tests "
         "(tests/causes/cause_sheets.py). -->\n"
-        f'<Model name="synthetic-causes-{number}" uri="http://example.org/synthetic-causes">'
+        f'<Model name="synthetic_causes_{number}" uri="http://example.org/synthetic-causes">'
         '<Import prefix="Core" source="https://data.dexpi.org/models/2.0.1/Core.xml"/>'
         '<Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>'
         '<Object type="Core/EngineeringModel">'

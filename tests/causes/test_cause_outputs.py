@@ -47,6 +47,12 @@ def test_fixtures_are_current(tmp_path: Path) -> None:
         )
 
 
+def test_the_dexpi_xml_sheets_give_no_finding_beside_the_patterns() -> None:
+    # An invalid sheet would bury the patterns under schema and class-model findings.
+    found = {f["ruleId"] for f in analyse(V20, CONFIG).report["findings"]}
+    assert found == {*PATTERNS, "META-FAIR-003"}
+
+
 @pytest.mark.parametrize("folder", [V13, V20], ids=["dexpi-1.3", "dexpi-2.0.1"])
 def test_each_pattern_of_two_sheets_is_one_cause(folder: Path) -> None:
     report = analyse(folder, CONFIG).report

@@ -173,7 +173,7 @@ The synthetic files in `tests/fixtures/synthetic-causes/` show each pattern in b
 .venv/bin/dexpi-kg analyse tests/fixtures/synthetic-causes --out out/causes
 ```
 
-gives 36 findings in 8 causes; for example the two signal lines per sheet at `A/S` and `HS-70 psig`
+gives 38 findings in 8 causes; for example the two signal lines per sheet at `A/S` and `HS-70 psig`
 are one `expected` cause of 8 findings across the four files. The public DEXPI reference P&ID in both versions
 (`C01V04-VER.EX01.xml` and `reference_pid.xml` in one folder) gives 11 findings in 4 causes, three of
 them shared by the 1.3 and the 2.0.1 file under the same identifier.
