@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Build
+- The actions in the CI workflow are pinned to full commit SHAs, with the version in a comment; behaviour unchanged.
+- CodeQL analysis of the Python code and of the workflow files, on pull requests, on `main` and weekly
+  (`.github/workflows/codeql.yml`).
+- Dependabot: weekly updates for GitHub Actions and for the Python dependencies (`uv` ecosystem), minor and patch
+  updates grouped (`.github/dependabot.yml`).
+- `REVIEW.md`: project-specific guidance for anyone reviewing a pull request.
+- `SECURITY.md`: supported versions, private vulnerability reporting, scope and expected response;
+  `CONTRIBUTING.md` describes the automated reviews.
+
 ### Added
 - DEXPI 2.0 and 2.0.1 reader (`dexpi-xml-2`, FR-ING-014). It replaces the stub that returned `unsupported-version`. DEXPI XML files (root `Model`) are now read into the version-neutral canonical model: equipment, nozzles, chambers, piping systems, segments, pipes and nodes with their connectivity, instrumentation functions, actuating and measuring systems, off-page connectors, metadata and the drawing. The modules are `src/dexpi_kg/readers/dexpi_xml/` and `src/dexpi_kg/readers/common/`; no 1.x reader module changed.
   - The version family is `2.0`, and the exact release from `Import@source` is `DexpiModel.schema_version`.
