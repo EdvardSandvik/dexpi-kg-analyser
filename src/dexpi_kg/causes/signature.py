@@ -7,8 +7,9 @@ A signature is a JSON object with exactly four members:
   (``system``, ``vendor``, ``version``; an absent value is left out, and a finding at ``run:`` or
   in a file without a model has ``{}``);
 - ``evidence``: the evidence fields the rule's declaration lists (all of them for an undeclared
-  rule), each value mapped by the declaration's ``normalise`` table, element by element for a
-  list;
+  rule), after the declaration's ``rename`` (an evidence field named otherwise in the other
+  serialisation fills the signature field it names), each value mapped by the declaration's
+  ``normalise`` table, element by element for a list;
 - ``recognised``: what a recogniser found about the finding, such as
   ``{"openEnd": "instrument-supply"}``; ``{}`` when nothing was recognised.
 
@@ -44,13 +45,16 @@ def _normalised(value: EvidenceValue, table: Mapping[str, str]) -> Any:
 
 
 def evidence_signature(finding: Finding, declaration: Declaration) -> dict[str, Any]:
-    """The evidence part of the signature: the declared fields, normalised."""
+    """The evidence part of the signature: the declared fields, renamed and normalised."""
+    evidence: dict[str, EvidenceValue] = {}
+    for key in sorted(finding.evidence):
+        evidence.setdefault(declaration.rename.get(key, key), finding.evidence[key])
     names = declaration.signature
-    chosen = sorted(finding.evidence) if names is None else list(names)
+    chosen = sorted(evidence) if names is None else list(names)
     result: dict[str, Any] = {}
     for name in chosen:
-        if name in finding.evidence:
-            result[name] = _normalised(finding.evidence[name], declaration.normalise.get(name, {}))
+        if name in evidence:
+            result[name] = _normalised(evidence[name], declaration.normalise.get(name, {}))
     return result
 
 

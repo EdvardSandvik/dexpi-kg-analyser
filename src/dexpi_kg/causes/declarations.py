@@ -40,11 +40,14 @@ class Declaration:
     """The cause declaration of one rule.
 
     ``signature`` is ``None`` when the rule is not declared: all its evidence fields are used.
+    ``rename`` gives an evidence field the name of the signature field it fills (a field named
+    otherwise in the other serialisation); ``signature`` and ``normalise`` use the new names.
     """
 
     rule: str
     signature: tuple[str, ...] | None = None
     normalise: Mapping[str, Mapping[str, str]] = field(default_factory=dict)
+    rename: Mapping[str, str] = field(default_factory=dict)
     recognisers: tuple[str, ...] = ()
 
 
@@ -98,6 +101,7 @@ def parse_declarations(data: Mapping[str, Any]) -> Declarations:
                 str(key): {str(k): str(v) for k, v in values.items()}
                 for key, values in dict(entry.get("normalise") or {}).items()
             },
+            rename={str(k): str(v) for k, v in dict(entry.get("rename") or {}).items()},
             recognisers=named,
         )
     return Declarations(

@@ -8,7 +8,11 @@
 # left out when it names one element (an identifier, an IRI, a tag, a free text), so that findings of one
 # pattern share one cause; and when its value depends on the serialisation (Proteus XML or DEXPI XML)
 # rather than on the model, so that a DEXPI 1.3 file and its DEXPI 2.0 conversion give the same cause.
-# `normalise` maps serialisation-specific values to one version-neutral value.
+# `normalise` maps serialisation-specific values to one version-neutral value, and `rename` gives an
+# evidence field that has another name in the other serialisation one signature field (applied before
+# `normalise` and `signature`, which use the new name). Counts and sizes of one element or one file
+# (a degree, a component count, a ratio) are left out as well; a count is kept only where it is the
+# pattern itself (0 or more, tests/causes/test_declarations.py lists those).
 #
 # This file is kept apart from rules/catalogue.yaml on purpose (decision record 0013, decision 3): it
 # describes the report, not what a rule checks, and changing it changes no finding.
@@ -25,7 +29,8 @@ recognisers:
     source: isa-51-2009, Table 5.3.2 rows 1 to 3, p. 46, and clause 5.3.3 note (1)
 declarations:
 - rule: DEXPI-CONF-001
-  signature: [validatorErrorType]
+  # violationsOmitted keeps the one 'violations omitted' finding apart from the violations.
+  signature: [validatorErrorType, violationsOmitted]
 - rule: DEXPI-CONF-008
   signature: [attribute]
 - rule: DEXPI-CONF-011
@@ -58,6 +63,8 @@ declarations:
     attribute: {FromID: start, ToID: end}
 - rule: DEXPI-CONF-024
   signature: [attribute, reason]
+- rule: DEXPI-CONF-025
+  signature: [nodeType, relationship]
 - rule: DEXPI-CONF-026
   signature: []
 - rule: DEXPI-CONF-027
@@ -67,7 +74,10 @@ declarations:
 - rule: DEXPI-CONF-029
   signature: [direction, relationship]
 - rule: DEXPI-CONF-030
-  signature: [reason, referenceAttribute]
+  # The reference is named by its attribute in Proteus (referenceAttribute) and by its property in
+  # DEXPI XML (property): one signature field, reference, in both.
+  signature: [reason, reference]
+  rename: {property: reference, referenceAttribute: reference}
 - rule: DEXPI-CONF-031
   signature: [missingEnd, presentEnd]
   normalise:
@@ -89,14 +99,73 @@ declarations:
   signature: [componentName, entryClass]
 - rule: DEXPI-CONF-038
   signature: [plantItems]
+- rule: DEXPI-CONF-039
+  signature: [reason, type]
+- rule: DEXPI-CONF-040
+  signature: [class, dataType, declaredKind, element, property, reason]
+- rule: DEXPI-CONF-041
+  # count, lower and upper are left out: the count is the element's, the bounds are the multiplicity.
+  signature: [multiplicity, property, reason]
+- rule: DEXPI-CONF-042
+  signature: [admittedTypes, property, valueElement, valueType]
+- rule: DEXPI-CONF-043
+  # value is left out, as for DEXPI-CONF-018: one cause per property and enumeration.
+  signature: [admittedTypes, enumeration, property, reason]
+- rule: DEXPI-CONF-044
+  signature: [admittedTypes, enumeration, property, quantityProperty, reason]
+- rule: DEXPI-CONF-045
+  # value is the dangling #id and count its repetitions in one element; findingsOmitted keeps the
+  # finding that counts the findings past the limit apart.
+  signature: [element, findingsOmitted, property]
+- rule: DEXPI-CONF-046
+  signature: [admittedTypes, class, property, targetClass]
+- rule: DEXPI-CONF-047
+  signature: []
+- rule: KG-STRUCT-007
+  signature: [minRatio]
+- rule: KG-STRUCT-008
+  signature: [minRatio]
+- rule: KG-STRUCT-010
+  signature: [type]
+- rule: KG-STRUCT-014
+  signature: [datatype, property]
+- rule: KG-STRUCT-015
+  signature: []
+- rule: KG-STRUCT-016
+  signature: [maxParents]
+- rule: KG-STRUCT-017
+  signature: []
+- rule: KG-STRUCT-018
+  signature: [label, maxDegree]
+- rule: KG-STRUCT-019
+  signature: [kind, reason]
 - rule: META-FAIR-001
   signature: []
+- rule: META-FAIR-003
+  signature: [reason]
 - rule: META-FAIR-007
+  signature: []
+- rule: META-FAIR-009
   signature: []
 - rule: META-FAIR-013
   signature: [missingItems]
+- rule: NAME-ID-005
+  # labelCount is the pattern: no label (0) or more than one.
+  signature: [kind, labelCount]
+- rule: NAME-ID-012
+  signature: []
+- rule: NAME-ID-013
+  signature: []
+- rule: NAME-ID-016
+  signature: [maxLength]
+- rule: NAME-ID-017
+  signature: []
+- rule: NAME-ID-018
+  signature: [source]
 - rule: NAME-ID-019
   signature: [property]
+- rule: NAME-ID-020
+  signature: [missing]
 - rule: parse
   signature: [reason]
 - rule: unsupported-version

@@ -146,3 +146,34 @@ def test_the_identifier_has_a_fixed_form_and_non_ascii_text_is_kept() -> None:
     assert identifier.startswith("C-")
     assert len(identifier) == 18
     assert int(identifier[2:], 16) >= 0
+
+
+def test_a_renamed_field_fills_the_signature_field_in_both_serialisations() -> None:
+    """DEXPI-CONF-030 names the reference by its attribute in Proteus and by its property in
+    DEXPI XML; both fill the one field ``reference``, and the value of the reference is left out."""
+    declaration = load_declarations().of("DEXPI-CONF-030")
+    proteus = finding(
+        "DEXPI-CONF-030",
+        evidence={"reason": "unsupportedForm", "referenceAttribute": "Name", "referenceValue": "A"},
+    )
+    dexpi_xml = finding(
+        "DEXPI-CONF-030",
+        evidence={"reason": "unsupportedForm", "property": "Name", "referenceValue": "Plant/B"},
+    )
+    signature = build_signature(proteus, declaration, ORIGIN)
+    assert signature["evidence"] == {"reason": "unsupportedForm", "reference": "Name"}
+    assert build_signature(dexpi_xml, declaration, ORIGIN) == signature
+    empty = finding("DEXPI-CONF-030", evidence={"reason": "noReference"})
+    assert build_signature(empty, declaration, ORIGIN)["evidence"] == {"reason": "noReference"}
+
+
+def test_a_rename_is_applied_before_normalise() -> None:
+    declaration = Declaration(
+        rule="X",
+        signature=("end",),
+        rename={"attribute": "end", "property": "end"},
+        normalise={"end": {"FromID": "start", "SourceItem": "start"}},
+    )
+    for evidence in ({"attribute": "FromID"}, {"property": "SourceItem"}):
+        signature = build_signature(finding(evidence=evidence), declaration, {})
+        assert signature["evidence"] == {"end": "start"}
