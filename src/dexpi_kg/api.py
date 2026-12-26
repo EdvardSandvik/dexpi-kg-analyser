@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from dexpi_kg import __version__
+from dexpi_kg.causes import CauseContext, KnownCauses, assign_causes, load_known_causes
 from dexpi_kg.config import (
     Configuration,
     ConfigurationError,
@@ -303,7 +304,12 @@ def analyse(
         timestamp = resolve_build_timestamp(enabled=configuration.output.timestamp, environ=env)
     except BuildTimestampError as error:
         raise ConfigurationError(str(error)) from error
-    effective = effective_configuration(configuration, root)
+    known: KnownCauses | None = None
+    if configuration.causes.known_causes is not None:
+        known = load_known_causes(configuration.causes.known_causes)
+    effective = effective_configuration(
+        configuration, root, known_causes_sha256=known.sha256 if known is not None else None
+    )
     config_hash = configuration_hash(effective)
     build_info = make_build_info(build_timestamp=timestamp, config_hash=config_hash)
 
@@ -370,6 +376,16 @@ def analyse(
             combined = combine(graphs)
         except Exception as error:
             all_findings.append(_internal_error(RUN_SCOPE_FILE, "combine", error))
+    by_path = {a.path: a for a in analyses}
+
+    def drawing_of(file: str) -> DrawingModel | None:
+        analysis = by_path.get(file)
+        return None if analysis is None else _file_drawing(root, analysis)
+
+    causes = assign_causes(
+        all_findings,
+        CauseContext(origins=_origins(analyses), drawing_of=drawing_of, known=known),
+    )
     report = build_report(
         tool_version=__version__,
         catalogue_version=catalogue_version(),
@@ -379,6 +395,7 @@ def analyse(
         files=[a.record for a in analyses],
         findings=all_findings,
         suppressed=suppressed,
+        causes=causes,
     )
     return AnalysisResult(
         configuration=configuration,
@@ -558,7 +575,36 @@ def _drawing_folders(result: AnalysisResult) -> dict[str, str]:
     return {name: f"graphs/{name}" for name in files}
 
 
+def _origins(analyses: list[FileAnalysis]) -> dict[str, dict[str, str]]:
+    """The originating system of each file, from its DEXPI model header (decision record 0013).
+
+    The canonical model holds it alike for every DEXPI version: Proteus ``PlantInformation``
+    attributes and the DEXPI 2.0 ``OriginatingSystem…`` data both map to it.
+    """
+    origins: dict[str, dict[str, str]] = {}
+    for analysis in analyses:
+        model = analysis.model
+        header = model.dexpi_model if model is not None else None
+        if header is None:
+            continue
+        origins[analysis.path] = {
+            key: value
+            for key, value in (
+                ("system", header.originating_system),
+                ("vendor", header.originating_system_vendor),
+                ("version", header.originating_system_version),
+            )
+            if value
+        }
+    return origins
+
+
 def _drawing_model(result: AnalysisResult, analysis: FileAnalysis) -> DrawingModel:
+    """The file's drawing, read from the tree the reader kept, or from the file again."""
+    return _file_drawing(result.input_root, analysis)
+
+
+def _file_drawing(root: Path, analysis: FileAnalysis) -> DrawingModel:
     """The file's drawing, read from the tree the reader kept, or from the file again.
 
     Proteus graphics and the Diagram of a DEXPI XML file (DEXPI 2.0) are read; a file of any other
@@ -570,7 +616,7 @@ def _drawing_model(result: AnalysisResult, analysis: FileAnalysis) -> DrawingMod
     raw = analysis.read.raw_xml
     if isinstance(raw, RawXmlView):
         return read_drawing(raw.tree)
-    return read_drawing_file(result.input_root / analysis.path)
+    return read_drawing_file(root / analysis.path)
 
 
 def _source_ranges(result: AnalysisResult, analysis: FileAnalysis) -> SourceRanges:

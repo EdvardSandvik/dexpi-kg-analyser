@@ -21,6 +21,7 @@ from dexpi_kg.config.model import (
     PACKS,
     RULE_CATEGORIES,
     SEVERITY_ORDER,
+    CausesConfig,
     Configuration,
     ExportConfig,
     LimitsConfig,
@@ -47,6 +48,7 @@ class CommandLineOverrides:
     combined: bool | None = None
     drawing: bool | None = None
     source: bool | None = None
+    known_causes: Path | None = None
 
 
 def load_configuration(
@@ -87,18 +89,22 @@ def apply_overrides(config: Configuration, overrides: CommandLineOverrides) -> C
         output = replace(output, drawing=overrides.drawing)
     if overrides.source is not None:
         output = replace(output, source=overrides.source)
-    return replace(config, rules=rules, output=output)
+    causes = config.causes
+    if overrides.known_causes is not None:
+        causes = replace(causes, known_causes=overrides.known_causes.resolve())
+    return replace(config, rules=rules, output=output, causes=causes)
 
 
 def parse_configuration(data: Mapping[str, Any], *, base_directory: Path) -> Configuration:
     """Validate parsed TOML data. Relative paths are taken relative to ``base_directory``."""
-    _only_keys("", data, {"rules", "xsd", "limits", "output", "export"})
+    _only_keys("", data, {"rules", "xsd", "limits", "output", "export", "causes"})
     return Configuration(
         rules=_parse_rules(_table(data, "rules")),
         xsd=_parse_xsd(_table(data, "xsd"), base_directory),
         limits=_parse_limits(_table(data, "limits")),
         output=_parse_output(_table(data, "output")),
         export=_parse_export(_table(data, "export")),
+        causes=_parse_causes(_table(data, "causes"), base_directory),
     )
 
 
@@ -361,3 +367,9 @@ def _parse_output(table: Mapping[str, Any]) -> OutputConfig:
 def _parse_export(table: Mapping[str, Any]) -> ExportConfig:
     _only_keys("export.", table, {"data_license"})
     return ExportConfig(data_license=_string(table, "data_license", "export."))
+
+
+def _parse_causes(table: Mapping[str, Any], base: Path) -> CausesConfig:
+    _only_keys("causes.", table, {"known_causes"})
+    known = _string(table, "known_causes", "causes.")
+    return CausesConfig(known_causes=_resolve(base, known) if known is not None else None)

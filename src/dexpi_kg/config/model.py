@@ -89,6 +89,13 @@ class ExportConfig:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class CausesConfig:
+    """Cause grouping (decision record 0013): the user's known-causes file, absolute once loaded."""
+
+    known_causes: Path | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Configuration:
     """The effective configuration of one run."""
 
@@ -97,3 +104,4 @@ class Configuration:
     limits: LimitsConfig = field(default_factory=LimitsConfig)
     output: OutputConfig = field(default_factory=OutputConfig)
     export: ExportConfig = field(default_factory=ExportConfig)
+    causes: CausesConfig = field(default_factory=CausesConfig)

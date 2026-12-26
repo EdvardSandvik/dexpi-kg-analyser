@@ -142,6 +142,15 @@ def _add_common(parser: argparse.ArgumentParser, *, with_rules: bool) -> None:
             help=f"rule pack, one of: {', '.join(PACKS)} (default: default)",
         )
         parser.add_argument(
+            "--known-causes",
+            type=Path,
+            metavar="FILE",
+            help="YAML file that classifies causes of findings as defect, expected or "
+            "unclassified, with a reason (and a source for expected); it explains and ranks "
+            "findings in the report and never removes one (known_causes in the [causes] table "
+            "of the configuration file)",
+        )
+        parser.add_argument(
             "--fail-on",
             choices=SEVERITY_ORDER,
             metavar="SEVERITY",
@@ -289,6 +298,7 @@ def _configuration(args: argparse.Namespace, *, with_rules: bool) -> Configurati
         combined=True if getattr(args, "combined", False) else None,
         drawing=False if getattr(args, "no_drawing", False) else None,
         source=False if getattr(args, "no_source", False) else None,
+        known_causes=getattr(args, "known_causes", None),
     )
     return load_configuration(args.config, overrides)
 
@@ -311,6 +321,17 @@ def _run_analysis(args: argparse.Namespace, *, full: bool, stdout: TextIO, stder
         f"{len(written)} output file(s) written to {args.out}.",
         file=stdout,
     )
+    causes = result.report.get("causes", [])
+    if full and causes:
+        counts = dict.fromkeys(("defect", "unclassified", "expected"), 0)
+        for cause in causes:
+            counts[cause["classification"]] += 1
+        print(
+            f"The findings have {len(causes)} cause(s): defect {counts['defect']}, "
+            f"unclassified {counts['unclassified']}, expected {counts['expected']} "
+            "(see Causes in report.html).",
+            file=stdout,
+        )
     if not full:
         unread = sum(1 for f in result.files if f.graph is None)
         if unread:

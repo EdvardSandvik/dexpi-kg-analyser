@@ -33,7 +33,7 @@ FIXTURES = ROOT / "tests" / "fixtures"
 SCHEMA_PATH = ROOT / "src" / "dexpi_kg" / "schemas" / "findings.schema.json"
 #: Hash of the schema file at version 1.2.0. If this fails, the output shape changed: bump the
 #: schema version (FR-REP-002) and then update both constants.
-SCHEMA_SNAPSHOT = ("1.3.0", "d9666824194b8eda3d7eae77bf6b07574f8f5ce58cb2f51680eef86d2a01ba64")
+SCHEMA_SNAPSHOT = ("1.4.0", "9fb0a7da4e6544477e38976ec7eafd9ac22a6687c1d509320987e2f63f95a5ca")
 
 
 def make(
