@@ -19,6 +19,12 @@ All notable changes to this project are documented here. The format follows
   report goes to a temporary file, whose path the script prints. `neo4j/README.txt` explains the report file
   and how to replace an existing database. The import was run for the first time on a real installation (Neo4j
   5.26.35 Community), and the result equals the source graph (decision record 0009, amendment of 2026-12-26).
+- Local user interface: a run can be deleted as soon as its record says `finished`. The worker wrote the final
+  run record and only then freed the analysis slot, so a delete sent in between was refused with 409 ("The run is
+  being uploaded or analysed"); this made `tests/ui/test_server.py::test_delete_removes_the_run` fail now and
+  then. The worker now writes the final record and frees the slot under one lock, which a delete also takes, so a
+  delete sent in that moment waits for the worker and then succeeds. A run still cannot be deleted while it is
+  uploaded or analysed. Test: `test_a_run_is_deletable_as_soon_as_its_record_says_finished`.
 
 ## [1.1.0] - 2026-12-05
 
