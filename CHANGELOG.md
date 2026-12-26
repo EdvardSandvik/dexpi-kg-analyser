@@ -14,6 +14,10 @@ All notable changes to this project are documented here. The format follows
   route along it joins the two ends, and the route's notes then say so. Test:
   `tests/viz/test_route_search.py` (tank T4750 of public example C01V04).
 
+### Build
+- Keys, tokens and secret files are kept out of the repository: `.gitignore` entries, a gitleaks pre-commit hook and
+  a `Secret scan` workflow that scans the history of every pushed branch, with the rules in `.gitleaks.toml`.
+
 ## [1.1.0] - 2026-12-05
 
 The version used for the results of the project thesis. Rule catalogue 1.11.0 (unchanged from 1.0.0);
