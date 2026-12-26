@@ -12,9 +12,7 @@ All notable changes to this project are documented here. The format follows
   (`.github/workflows/codeql.yml`).
 - Dependabot: weekly updates for GitHub Actions and for the Python dependencies (`uv` ecosystem), minor and patch
   updates grouped (`.github/dependabot.yml`).
-- Automatic Claude review of pull requests with the code-review plugin of the Claude Code GitHub Action
-  (`.github/workflows/claude-review.yml`), guided by `REVIEW.md`. It runs on `pull_request` only, so a fork gets no
-  secrets, skips drafts, and skips cleanly while no `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret is set.
+- `REVIEW.md`: project-specific guidance for anyone reviewing a pull request.
 - `SECURITY.md`: supported versions, private vulnerability reporting, scope and expected response;
   `CONTRIBUTING.md` describes the automated reviews.
 

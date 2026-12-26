@@ -1,6 +1,6 @@
 # Review guidance
 
-For anyone reviewing a pull request here, the automated Claude review included. The analyser reads
+For anyone reviewing a pull request here, a person or an automated reviewer. The analyser reads
 DEXPI P&ID files, which may come from someone else, and writes a knowledge graph, findings and HTML
 pages. Flag a change only when it breaks one of the points below or is a real bug.
 
