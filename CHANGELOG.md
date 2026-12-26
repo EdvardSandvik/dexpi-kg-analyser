@@ -42,6 +42,7 @@ All notable changes to this project are documented here. The format follows
   - The DEXPI 2.0.1 reference P&ID gives no finding of the new or adapted rules. On 1.3 and 1.4 files no rule finds anything different; the findings name the new versions and sources of the three adapted rules.
   - The audit table in `rules/README.md` gives the status and reason of every rule for 2.0; the rules that stay off 2.0 have no counterpart there or are covered by another rule.
   - Tests: `tests/rules/test_dexpi_xml_rules.py`; fixtures in `tests/fixtures/rules/DEXPI-CONF-039/` to `-047/` and `tests/fixtures/synthetic-dexpi-2.0/rules/`.
+  - Review of 2026-12-26: the 2.0 rules read types and literals with the file's own `Import` prefixes, as the reader does, so a file that imports Core and Plant under other prefixes gives the same findings (`RawXmlAccess.prefixes`). DEXPI-CONF-045 (1.1.0) reports a token repeated in one element once, with a count, and at most `max_findings` (1000) findings per file plus one that counts the rest. DEXPI-CONF-035 (1.2.0) no longer reports a 2.0 signal-line end whose reference is written but dangling; DEXPI-CONF-045 or -030 reports it.
 
 ### Changed
 - Rules, schemas and outputs accept the DEXPI version label `2.0`.

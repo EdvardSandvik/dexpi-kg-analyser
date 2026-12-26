@@ -95,7 +95,7 @@ to an unmapped object) never reaches the model layer of the Proteus rules.
 | DEXPI-CONF-030 | yes (adapted) | Rule 1.1.0. A `References` token in the name form (`Prefix/Name`), which the reader does not resolve, on any reference property including the four ends of a segment or connection; the message names the property. |
 | DEXPI-CONF-031 | yes (adapted) | Rule 1.1.0. A segment with one end; the message names the 2.0 terms `SourceItem` and `TargetItem`. |
 | DEXPI-CONF-032, -038 | yes | Model facts that do not depend on the serialisation (tag names, presence of plant items). |
-| DEXPI-CONF-035 | yes (adapted) | Rule 1.1.0. An end is present when the line owns an association resolved to `SignalConveyingFunction.Source` or `.Target`, the form a 2.0 reference takes in the model. |
+| DEXPI-CONF-035 | yes (adapted) | Rule 1.2.0. An end is present when the line owns an association resolved to `SignalConveyingFunction.Source` or `.Target`, the form a 2.0 reference takes in the model, or a written `Source` or `Target` reference that does not resolve (DEXPI-CONF-045 or -030 reports it). |
 | DEXPI-CONF-039 to -047 | yes (2.0 only) | The DEXPI XML rules above: class (039), property (040), multiplicity (041), value type (042), enumeration literal (043), unit (044), dangling identifier (045), class of a target (046), segment without connection and end (047, heuristic). Silent on the DEXPI 2.0.1 reference P&ID. |
 | KG-STRUCT-001 to -019 | yes | Read the KG, its schema or the RDF view, which are the same for every version. |
 | NAME-ID-001 to -023 | yes | Read the KG, its schema or the RDF view. |
