@@ -20,6 +20,7 @@ from dexpi_kg.causes.signature import Signature, build_signature, cause_id
 from dexpi_kg.causes.supply import (
     BUILTIN_SUPPLY_TEXTS,
     RECOGNISED_VALUE,
+    Side,
     SupplyIndex,
     SupplyKeys,
     text_key,
@@ -76,6 +77,10 @@ class CauseAssignment:
         return self.of[finding]
 
 
+#: The missing end that DEXPI-CONF-035 names -> the end of the drawn line.
+_SIDES: Mapping[str, Side] = {"logical start": "start", "logical end": "end"}
+
+
 class _Recognising:
     """The recognisers' state for one run: the drawings read so far, the supply index of each
     (built once per drawing) and the supply keys."""
@@ -101,8 +106,14 @@ class _Recognising:
         return self.drawings[file]
 
     def instrument_supply(self, finding: Finding) -> tuple[str, ...]:
+        """The supply texts at the end that the finding says is missing. A line that lacks both
+        ends is not explained: a supply line still names its instrument."""
         element = finding.location.element_id
-        if element is None:
+        missing = finding.evidence.get("missingEnds")
+        if element is None or not isinstance(missing, tuple) or len(missing) != 1:
+            return ()
+        side = _SIDES.get(str(missing[0]))
+        if side is None:
             return ()
         drawing = self.drawing(finding.location.file)
         if drawing is None or not drawing.has_graphics:
@@ -110,7 +121,7 @@ class _Recognising:
         index = self.indexes.get(finding.location.file)
         if index is None:
             index = self.indexes[finding.location.file] = SupplyIndex(drawing, self.supply_keys)
-        return index.texts_at_open_ends(element)
+        return index.texts_at_open_ends(element, side)
 
 
 def assign_causes(

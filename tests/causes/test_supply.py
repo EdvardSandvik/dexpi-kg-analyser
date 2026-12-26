@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import random
 from collections.abc import Iterator
+from dataclasses import replace
 
 import pytest
 
@@ -20,7 +21,16 @@ from dexpi_kg.causes.supply import (
     supply_texts_at_open_ends,
     text_key,
 )
-from dexpi_kg.drawing.model import Box, DrawingModel, Item, Primitive, Sheet, Style, Transform
+from dexpi_kg.drawing.model import (
+    Box,
+    DrawingModel,
+    Item,
+    Located,
+    Primitive,
+    Sheet,
+    Style,
+    Transform,
+)
 from dexpi_kg.model.findings import Finding, FindingLocation
 
 KEYS = frozenset(BUILTIN_SUPPLY_TEXTS)
@@ -66,6 +76,22 @@ def drawing(
         ("I/P", "IP"),
         ("HYD/S", "HYDS"),
         ("", ""),
+        # the examples of the standard and the usual spellings of a level
+        ("PA-70 kPa", "PA"),
+        ("NS-150 PSIG", "NS"),
+        ("IA 3.5-7 bar(g)", "IA"),
+        ("AS (7 barg)", "AS"),
+        ("ES 24 V DC", "ES"),
+        ("ES-230VAC 50 Hz", "ES"),
+        # a tag, a material, a note: the first word is not enough
+        ("HS-101", ""),
+        ("WS-12", ""),
+        ("AS-100", ""),
+        ("SS 316", ""),
+        ("SS 316 L", ""),
+        ("AS BUILT", ""),
+        ("PA HIGH", ""),
+        ("70 psig", ""),
     ],
 )
 def test_supply_key(text: str, key: str) -> None:
@@ -102,6 +128,52 @@ def test_the_distance_scales_with_the_text_so_the_unit_does_not_matter() -> None
 def test_a_text_that_is_not_a_supply_text_is_ignored() -> None:
     model = drawing(line("SL-1", (0, 0), (20, 0)), label("FO", 21, 0), label("I/P", 21, 1))
     assert supply_texts_at_open_ends(model, "SL-1", KEYS) == ()
+
+
+@pytest.mark.parametrize("value", ["HS-101", "SS 316", "AS BUILT"])
+def test_a_text_that_only_begins_like_a_supply_is_ignored(value: str) -> None:
+    model = drawing(line("SL-1", (0, 0), (20, 0)), label(value, 21, 0))
+    assert supply_texts_at_open_ends(model, "SL-1", KEYS) == ()
+
+
+def test_the_letters_in_an_instrument_bubble_are_a_tag() -> None:
+    bubble = replace(label("HS", 21, 0), owner="PIF-1")
+    items = (line("SL-1", (0, 0), (20, 0)), bubble)
+    located = Located("PIF-1", "ProcessInstrumentationFunction", "own", bubble.box)
+    model = replace(drawing(*items), elements=(located,))
+    assert supply_texts_at_open_ends(model, "SL-1", KEYS) == ()
+    listed = SupplyKeys(words=KEYS, texts=frozenset({text_key("HS")}))
+    assert supply_texts_at_open_ends(model, "SL-1", listed) == ("HS",)
+    # the same text on the line itself is a supply text
+    own = replace(model, items=(items[0], replace(bubble, owner="SL-1")))
+    assert supply_texts_at_open_ends(own, "SL-1", KEYS) == ("HS",)
+
+
+def test_the_two_ends_of_a_line_are_told_apart() -> None:
+    lines = [((0, 0), (10, 0)), ((10, 0), (10, 10))]
+    assert chain_ends(lines, "start") == [(0.0, 0.0)]
+    assert chain_ends(lines, "end") == [(10.0, 10.0)]
+
+
+@pytest.mark.parametrize(
+    ("missing", "at_start", "recognised"),
+    [
+        (("logical end",), False, True),
+        (("logical start",), True, True),
+        (("logical end",), True, False),  # the supply text is at the connected end
+        (("logical start",), False, False),
+        (("logical start", "logical end"), False, False),  # the instrument is missing too
+        ((), False, False),
+    ],
+)
+def test_only_the_missing_end_is_explained_by_a_supply(
+    missing: tuple[str, ...], at_start: bool, recognised: bool
+) -> None:
+    model = drawing(line("SL-1", (50, 0), (90, 0)), label("IA", 45 if at_start else 91, 0))
+    finding = _signal_finding("SL-1", missing)
+    assignment = assign_causes([finding], CauseContext(drawing_of=lambda _file: model))
+    cause = assignment.causes[assignment.cause_of(finding)]
+    assert cause.classification == ("expected" if recognised else "unclassified")
 
 
 def test_another_element_line_and_a_missing_line_find_nothing() -> None:
@@ -149,7 +221,7 @@ def test_a_user_supply_text_matches_a_drawn_text_as_a_whole() -> None:
         ("HYD/S 5 bar", False),  # the first word alone does not match a user text
         ("AIR SET 2", True),
         ("Air", False),
-        ("IA 7 barg", True),  # the built-in abbreviations still match by the first word
+        ("IA 7 barg", True),  # a built-in abbreviation takes a level
     ):
         model = drawing(line("SL-1", (0, 0), (20, 0)), label(drawn, 21, 0))
         assert bool(supply_texts_at_open_ends(model, "SL-1", keys)) is found, drawn
@@ -216,7 +288,7 @@ class _CountingItems(tuple[Item, ...]):
         return super().__iter__()
 
 
-def _signal_finding(element: str) -> Finding:
+def _signal_finding(element: str, missing: tuple[str, ...] = ("logical end",)) -> Finding:
     return Finding(
         rule_id="DEXPI-CONF-035",
         rule_version="1.2.0",
@@ -228,7 +300,7 @@ def _signal_finding(element: str) -> Finding:
         location=FindingLocation(file="a.xml", element_id=element),
         rationale="r",
         fix_hint="h",
-        evidence={"missingEnds": ("logical start",)},
+        evidence={"missingEnds": missing},
     )
 
 

@@ -148,6 +148,22 @@ Constraints from the earlier records:
    `.`, words separated by one space), not by its first word. The supply texts and lines of a
    drawing are read once, and an end is compared only with the supply texts in its cell of a grid,
    so the recogniser takes linear time in the drawing.
+
+   Narrowed in the review of 2026-12-26, because an `expected` cause ranks last and must not hold a
+   real gap:
+   - The first word alone is not enough. A built-in abbreviation counts when it is the whole text or
+     is followed by a supply level, a number with a unit of pressure or voltage (`IA-7 barg`,
+     `HS-70 psig`, `ES 24 V DC`). `AS BUILT`, `SS 316` and the tag `HS-101` do not count. A level
+     without a unit (`AS-100`) looks like a tag and does not count either; a project that writes it so
+     lists it in `supply_texts`.
+   - A text that belongs to a `ProcessInstrumentationFunction` is the tag in its bubble (`HS` is a hand
+     switch) and counts only when the user lists it.
+   - Only the end that the finding names as missing is looked at: the open first point of the drawn
+     line for the logical start, the open last point for the logical end. In the four public files with
+     drawn signal lines, this order holds for the 13 of 17 lines whose ends can be told apart by the
+     position of the connected objects. A line drawn the other way round stays `unclassified`, unless
+     a supply text lies at its other end.
+   - A line that lacks both ends is not recognised: the instrument it supplies is missing too.
 7. **Output.** The findings JSON gets the section `causes` and each kept finding the member
    `causeId` (findings schema 1.4.0, a MINOR change: both are optional in the schema and always
    written by this version). A cause holds `causeId`, `ruleId`, `title`, `signature`,

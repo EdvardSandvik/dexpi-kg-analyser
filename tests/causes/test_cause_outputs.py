@@ -193,6 +193,22 @@ def test_the_known_causes_file_classifies_and_ranks_but_removes_nothing(tmp_path
     assert "causes" not in plain["configuration"]
 
 
+@pytest.mark.parametrize("folder", [V13, V20], ids=["1.3", "2.0.1"])
+@pytest.mark.parametrize("text", ["HS-101", "SS 316", "AS BUILT"])
+def test_an_open_line_next_to_a_tag_or_a_note_is_not_expected(
+    tmp_path: Path, folder: Path, text: str
+) -> None:
+    """The defect stays among the causes to look at, in both serialisations."""
+    sheet = (folder / "sheet-1.xml").read_text(encoding="utf-8")
+    assert "HS-70 psig" in sheet
+    (tmp_path / "sheet-1.xml").write_text(sheet.replace("HS-70 psig", text), encoding="utf-8")
+    signal = by_rule(analyse(tmp_path, CONFIG).report, "DEXPI-CONF-035")
+    assert sorted((c["classification"], c["count"]) for c in signal) == [
+        ("expected", 1),
+        ("unclassified", 2),
+    ]
+
+
 def test_user_supply_texts_extend_the_recogniser(tmp_path: Path) -> None:
     folder = tmp_path / "in"
     folder.mkdir()

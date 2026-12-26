@@ -3,7 +3,7 @@
 A signal line that brings an instrument its power supply (instrument air, plant air, nitrogen, gas,
 electric or hydraulic power) is drawn by ISA-5.1 as a line ending at the instrument, marked with
 the supply's abbreviation; its other end has no element on the P&ID (ANSI/ISA-5.1-2009,
-Table 5.3.2 rows 1 to 3 and clause 5.3.3 note 1). Such a line has no logical start or end, so
+Table 5.3.2 rows 1 to 3 and clause 5.3.3 note 1). Such a line lacks its logical start or end, so
 DEXPI-CONF-035 reports it, and the report then explains the finding instead of leaving it open.
 
 The recogniser works on the shared drawing model (:mod:`dexpi_kg.drawing.model`), which the
@@ -13,11 +13,18 @@ not shared by two of them (the ends of the drawn chain) and at the supply texts 
 An end is next to a text when its distance to the text's box is at most ``2`` times the text's
 height (the factor is :data:`DISTANCE_IN_TEXT_HEIGHTS`): relative to the text, because the
 drawing unit of a file cannot be trusted (decision record 0012, context). A text is a supply text
-when its first word, upper-cased, with ``/`` and ``.`` removed, is one of the supply
-abbreviations; so ``A/S``, ``AS`` and ``IA-7 barg`` are supply texts and ``I/P`` is not. A supply
-text of the user's known-causes file matches a drawn text as a whole (:func:`text_key`), not by
-its first word. A text or an end that is not at a finite position, or a text without a finite
-positive height, is next to nothing.
+when it is one of the supply abbreviations (upper-cased, with ``/`` and ``.`` removed), alone or
+followed by a supply level, a number with a unit of pressure or voltage; so ``A/S``, ``AS`` and
+``IA-7 barg`` are supply texts, and ``I/P``, ``AS BUILT``, ``SS 316`` and the tag ``HS-101`` are
+not. The letters in an instrument's own bubble are its tag, not a supply text (``HS`` is also a
+hand switch). A supply text of the user's known-causes file matches a drawn text as a whole
+(:func:`text_key`), wherever it is. A text or an end that is not at a finite position, or a text
+without a finite positive height, is next to nothing.
+
+Only the end that the finding says is missing counts: a line is drawn from its logical start to
+its logical end, so the open first point of its polylines is the start and the open last point
+the end. A line that lacks both ends is not explained by a supply, because the instrument's end
+is missing too.
 
 :class:`SupplyIndex` reads the supply texts and the lines of a drawing once and finds the texts
 near an end in a grid, so the look-ups for all findings of a drawing take time linear in its
@@ -32,7 +39,7 @@ import math
 import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Literal, TypeAlias
 
 if TYPE_CHECKING:  # only the types: importing the drawing package would pull in the page writers
     from dexpi_kg.drawing.model import DrawingModel, Item, Point
@@ -50,15 +57,31 @@ DISTANCE_IN_TEXT_HEIGHTS = 2.0
 #: The value the recogniser puts into the signature (member ``openEnd`` of ``recognised``).
 RECOGNISED_VALUE = "instrument-supply"
 
-_FIRST_WORD = re.compile(r"[^\s\-]+")
+#: The two ends of a drawn line: ``start`` is its first point, ``end`` its last.
+Side: TypeAlias = Literal["start", "end"]
+#: The classes whose own texts are instrument tags (the bubble), as the drawing model names them.
+TAGGED_CLASSES = frozenset({"ProcessInstrumentationFunction"})
+
+_NUMBER = r"\d+(?:[.,]\d+)?"
+#: A supply level: a number, or a range, with a unit of pressure or voltage (``70 psig``,
+#: ``24 V DC``). A number without a unit is no level: ``HS-101`` is far more often a tag.
+_LEVEL = (
+    rf"\(?{_NUMBER}(?:\s*-\s*{_NUMBER})?\s*"
+    r"(?:psi[ga]?|[mk]?bar\s?(?:[ga]|\([ga]\))?|[kM]?Pa\s?(?:[ga]|\([ga]\))?|kgf?/cm[2\u00b2]"
+    r"|k?V\s?(?:AC|DC)?(?:\s*,?\s*\d+\s*Hz)?)\)?"
+)
+_SUPPLY_TEXT = re.compile(
+    rf"(?P<name>[A-Z]+(?:[/.][A-Z]+)*)\.?(?:[\s\-]*{_LEVEL})?", re.IGNORECASE | re.ASCII
+)
 
 
 def supply_key(text: str) -> str:
-    """The comparable form of a text: its first word, upper case, without ``/`` and ``.``."""
-    match = _FIRST_WORD.search(text.strip())
+    """The abbreviation of a text that is an abbreviation, alone or with a supply level: upper
+    case, without ``/`` and ``.``; ``""`` for any other text."""
+    match = _SUPPLY_TEXT.fullmatch(text.strip())
     if match is None:
         return ""
-    return match.group(0).upper().replace("/", "").replace(".", "")
+    return match.group("name").upper().replace("/", "").replace(".", "")
 
 
 def text_key(text: str) -> str:
@@ -69,16 +92,17 @@ def text_key(text: str) -> str:
 
 @dataclass(frozen=True, slots=True)
 class SupplyKeys:
-    """What makes a text a supply text: its first word (:func:`supply_key`) is one of ``words``
+    """What makes a text a supply text: its abbreviation (:func:`supply_key`) is one of ``words``
     (the built-in abbreviations), or the whole text (:func:`text_key`) is one of ``texts`` (the
     user's ``supply_texts``)."""
 
     words: frozenset[str] = frozenset()
     texts: frozenset[str] = frozenset()
 
-    def matches(self, text: str) -> bool:
-        """Whether ``text`` is a supply text."""
-        return supply_key(text) in self.words or text_key(text) in self.texts
+    def matches(self, text: str, *, tag: bool = False) -> bool:
+        """Whether ``text`` is a supply text. A ``tag``, a text of an instrument's own bubble,
+        is one only when the user lists it."""
+        return (not tag and supply_key(text) in self.words) or text_key(text) in self.texts
 
 
 def _polylines_by_owner(drawing: DrawingModel) -> dict[str, list[tuple[Point, ...]]]:
@@ -94,25 +118,31 @@ def _polylines_by_owner(drawing: DrawingModel) -> dict[str, list[tuple[Point, ..
     return found
 
 
-def chain_ends(lines: Iterable[tuple[Point, ...]]) -> list[Point]:
-    """The end points that only one polyline has: the open ends of the drawn chain."""
+def chain_ends(lines: Iterable[tuple[Point, ...]], side: Side | None = None) -> list[Point]:
+    """The end points that only one polyline has: the open ends of the drawn chain; with ``side``
+    only those that are the first point (``start``) or the last point (``end``) of a polyline."""
     counts: dict[tuple[float, float], int] = {}
-    order: list[tuple[float, float]] = []
+    sides: dict[tuple[float, float], Side] = {}
     for points in lines:
         if len(points) < 2:
             continue
-        for end in (points[0], points[-1]):
+        ends: tuple[tuple[Side, Point], ...] = (("start", points[0]), ("end", points[-1]))
+        for name, end in ends:
             key = (round(end[0], 6), round(end[1], 6))
-            if key not in counts:
-                order.append(key)
+            sides.setdefault(key, name)
             counts[key] = counts.get(key, 0) + 1
-    return [key for key in order if counts[key] == 1]
+    return [
+        key for key, name in sides.items() if counts[key] == 1 and (side is None or side == name)
+    ]
 
 
-def _texts(drawing: DrawingModel) -> Iterator[tuple[str, _Box, float]]:
-    """Every drawn text as ``(text, box, height)`` in drawing coordinates."""
+def _texts(drawing: DrawingModel) -> Iterator[tuple[str, _Box, float, bool]]:
+    """Every drawn text as ``(text, box, height, tag)`` in drawing coordinates; ``tag`` says
+    whether it is a text of an instrument's own bubble."""
+    tagged = {e.element_id for e in drawing.elements if e.tag in TAGGED_CLASSES}
     for item in drawing.items:
-        yield from _item_texts(drawing, item)
+        for text, box, height in _item_texts(drawing, item):
+            yield text, box, height, item.owner in tagged
 
 
 def _item_texts(drawing: DrawingModel, item: Item) -> Iterator[tuple[str, _Box, float]]:
@@ -158,9 +188,9 @@ class SupplyIndex:
     def __init__(self, drawing: DrawingModel, keys: SupplyKeys) -> None:
         self._lines = _polylines_by_owner(drawing)
         texts: list[tuple[str, _Box, float]] = []
-        for text, box, height in _texts(drawing):
+        for text, box, height, tag in _texts(drawing):
             limit = DISTANCE_IN_TEXT_HEIGHTS * height
-            if height > 0 and _finite(*box, limit) and keys.matches(text):
+            if height > 0 and _finite(*box, limit) and keys.matches(text, tag=tag):
                 texts.append((" ".join(text.split()), box, limit))
         self._texts = texts
         sizes = sorted(_widened_size(box, limit) for _, box, limit in texts)
@@ -180,10 +210,11 @@ class SupplyIndex:
                 for y in range(y0, y1 + 1):
                     grid.setdefault((x, y), []).append(index)
 
-    def texts_at_open_ends(self, element_id: str) -> tuple[str, ...]:
-        """The supply texts next to an open end of the element's drawn line, sorted and unique."""
+    def texts_at_open_ends(self, element_id: str, side: Side | None = None) -> tuple[str, ...]:
+        """The supply texts next to an open end of the element's drawn line (``side``: only its
+        start or only its end), sorted and unique."""
         found: set[str] = set()
-        for end in chain_ends(self._lines.get(element_id, ())):
+        for end in chain_ends(self._lines.get(element_id, ()), side):
             if not _finite(*end):
                 continue
             for level, grid in self._grids.items():
@@ -205,7 +236,7 @@ def supply_texts_at_open_ends(
 ) -> tuple[str, ...]:
     """The supply texts next to an open end of the element's drawn line, sorted and unique.
 
-    ``keys`` are :class:`SupplyKeys`, or first-word abbreviations in the form of
+    ``keys`` are :class:`SupplyKeys`, or abbreviations in the form of
     :func:`supply_key`. The result is empty when the element has no drawn polyline or no supply
     text is near an end. For many look-ups on one drawing, build one :class:`SupplyIndex`.
     """
