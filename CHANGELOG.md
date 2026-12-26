@@ -22,6 +22,10 @@ All notable changes to this project are documented here. The format follows
   delete sent in that moment waits for the worker and then succeeds. A run still cannot be deleted while it is
   uploaded or analysed. Test: `test_a_run_is_deletable_as_soon_as_its_record_says_finished`.
 
+### Build
+- Keys, tokens and secret files are kept out of the repository: `.gitignore` entries, a gitleaks pre-commit hook and
+  a `Secret scan` workflow that scans the history of every pushed branch, with the rules in `.gitleaks.toml`.
+
 ## [1.1.0] - 2026-12-05
 
 The version used for the results of the project thesis. Rule catalogue 1.11.0 (unchanged from 1.0.0);
