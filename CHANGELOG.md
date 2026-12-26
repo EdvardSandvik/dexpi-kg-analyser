@@ -14,6 +14,14 @@ All notable changes to this project are documented here. The format follows
   route along it joins the two ends, and the route's notes then say so. Test:
   `tests/viz/test_route_search.py` (tank T4750 of public example C01V04).
 
+### Fixed
+- Local user interface: a run can be deleted as soon as its record says `finished`. The worker wrote the final
+  run record and only then freed the analysis slot, so a delete sent in between was refused with 409 ("The run is
+  being uploaded or analysed"); this made `tests/ui/test_server.py::test_delete_removes_the_run` fail now and
+  then. The worker now writes the final record and frees the slot under one lock, which a delete also takes, so a
+  delete sent in that moment waits for the worker and then succeeds. A run still cannot be deleted while it is
+  uploaded or analysed. Test: `test_a_run_is_deletable_as_soon_as_its_record_says_finished`.
+
 ## [1.1.0] - 2026-12-05
 
 The version used for the results of the project thesis. Rule catalogue 1.11.0 (unchanged from 1.0.0);

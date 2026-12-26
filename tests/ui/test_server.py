@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import threading
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from dexpi_kg import __version__
 from dexpi_kg.ui.runs import BusyError, RunStore, output_pages, safe_upload_name
@@ -132,6 +135,53 @@ def test_delete_removes_the_run(client: Any) -> None:
     assert client.get(f"/runs/{run_id}/").status == 404
     assert client.request("DELETE", f"/api/runs/{run_id}", headers=headers).status == 404
     assert client.get("/api/runs").json()["runs"] == []
+
+
+def test_a_run_is_deletable_as_soon_as_its_record_says_finished(
+    client: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Regression: the worker wrote ``finished`` and only then freed the slot, so a DELETE sent
+    in between was refused with 409. The worker is held right after that write here.
+    """
+    store = client.server.store
+    written, resume = threading.Event(), threading.Event()
+    write = store.write
+
+    def held_write(run_id: str, record: dict[str, Any]) -> None:
+        write(run_id, record)
+        if record.get("status") == "finished":
+            written.set()
+            assert resume.wait(timeout=30), "the test did not let the worker go on"
+
+    monkeypatch.setattr(store, "write", held_write)
+    reply = client.upload([(PUBLIC_FIXTURE.name, PUBLIC_FIXTURE.read_bytes())])
+    assert reply.status == 202, reply.text
+    run_id = reply.json()["id"]
+    try:
+        assert written.wait(timeout=120), "the analysis did not finish"
+        # The window: the record says finished while the worker still holds the slot.
+        assert client.get(f"/api/runs/{run_id}").json()["status"] == "finished"
+        assert client.server.analyst.is_active(run_id)
+        replies: list[Any] = []
+        deleting = threading.Thread(
+            target=lambda: replies.append(
+                client.request(
+                    "DELETE", f"/api/runs/{run_id}", headers={"X-Dexpi-Token": client.token}
+                )
+            )
+        )
+        deleting.start()
+        # Before the fix the DELETE is answered at once with 409; after it, the DELETE waits
+        # for the worker to end the run.
+        deleting.join(timeout=1.0)
+    finally:
+        resume.set()
+    deleting.join(timeout=30)
+    assert [r.status for r in replies] == [200], [r.text for r in replies]
+    assert client.get(f"/api/runs/{run_id}").status == 404
+    client.server.analyst.wait(timeout=30)
+    assert not client.server.analyst.is_active(run_id)
+    assert client.upload([(PUBLIC_FIXTURE.name, PUBLIC_FIXTURE.read_bytes())]).status == 202
 
 
 def test_only_one_analysis_at_a_time(client: Any) -> None:
