@@ -303,7 +303,7 @@ fixtures (NFR-TEST-004).
 1. ~~FR-EXP-005 wording.~~ Closed by the user on 2026-10-08 (review 025 Q14): the tool licence goes on the tool
    resource; a data licence is written only through `export.dataLicense`.
 2. ~~ADR-0004 to ADR-0007 dependencies.~~ Reconciled in brief 026 (Context).
-3. The SARIF mapping, the Neo4j header grammar and the exact Turtle vocabulary terms need verification against the
+3. The SARIF mapping, the Neo4j header grammar (confirmed, amendment of 2026-12-26) and the exact Turtle vocabulary terms need verification against the
    primary sources in Phase 3 (UNVERIFIED above).
 
 ## Sources
@@ -506,3 +506,16 @@ finding is in exactly one cause and that the flat list keeps every finding).
 `additionalProperties: false` against the 1.3.0 schema must take the 1.4.0 schema. The effective
 configuration gets a `causes` table only when a known-causes file is given, so `configHash` of a run
 without one is unchanged.
+
+## Amendment 2026-12-26: the Neo4j import was run on Neo4j 5.26
+
+The export was imported with `import.sh` into Neo4j 5.26.35 Community and compared with the in-memory graph:
+the 35 public DEXPI 1.3 files as one graph, C01V04 alone, the public DEXPI 2.0.1 reference diagram, and the
+synthetic 1.3 and 1.4 files. Nodes, relationships, labels, relationship types and every property value were
+equal, so the header grammar of section 7 is confirmed. Quotes, line breaks, backslashes, empty strings and
+non-Latin text also came through unchanged.
+
+The run found one defect. `neo4j-admin` writes `import.report` to the current folder, and `import.sh` changes to
+the export folder, so the import failed (exit code 70) when the Neo4j user could not write there. `import.sh`
+now passes `--report-file` with a temporary file and prints its path. `README.txt` describes the option for
+those who type the command themselves.
