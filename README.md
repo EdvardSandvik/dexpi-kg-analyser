@@ -80,8 +80,8 @@ certain versions. The [rule list](docs/rules/index.md) gives every rule with its
 - **It does not catch everything.** No findings means that no rule fired, not that the file is correct.
 - **It does not read all of DEXPI 2.0.** Process models (block and process flow diagrams) are left out.
 
-The public files it is tested on are teaching examples, not drawings of real plants. See
-[known limitations and next steps](docs/limitations.md).
+The example files in this repository are public teaching examples, not drawings of real plants. For the
+details, see [known limitations and next steps](docs/limitations.md).
 
 ## Documentation
 
