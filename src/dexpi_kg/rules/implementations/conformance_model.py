@@ -493,6 +493,11 @@ _LOGICAL_ENDS = (
     ("has logical start", "SignalConveyingFunction.Source", "logical start"),
     ("has logical end", "SignalConveyingFunction.Target", "logical end"),
 )
+#: The DEXPI XML property of each logical end, and the reasons of an unresolved reference that
+#: another rule reports: a ``#id`` that names no object (DEXPI-CONF-045) and a name-form reference
+#: (DEXPI-CONF-030).
+_DEXPI_XML_ENDS = {"logical start": "Source", "logical end": "Target"}
+_REPORTED_ELSEWHERE = frozenset({"notFound", "unsupportedForm"})
 
 
 @register("DEXPI-CONF-035")
@@ -505,6 +510,10 @@ def signal_line_with_open_end(ctx: RuleContext) -> Iterator[Violation]:
     the line holds an association of the end's type or one that the reader resolved to the
     reference attribute ``Source`` or ``Target`` with the line as its owner (the form of a DEXPI 2.0
     reference, which has no association type of its own).
+
+    In a DEXPI 2.0 file an end whose ``Source`` or ``Target`` reference is written but names no
+    object of the file (``#id``, DEXPI-CONF-045) or is in the name form (DEXPI-CONF-030) is
+    present: those rules report the reference, so this rule does not report it a second time.
     """
     for line in ctx.model.of_type(SignalConveyingFunction):
         types = {association.association_type for association in line.associations}
@@ -513,10 +522,22 @@ def signal_line_with_open_end(ctx: RuleContext) -> Iterator[Violation]:
             for association in line.associations
             if association.side == "forward"
         }
+        dangling = (
+            {
+                association.association_type
+                for association in line.associations
+                if isinstance(association.target, UnresolvedReference)
+                and association.target.reason in _REPORTED_ELSEWHERE
+            }
+            if ctx.dexpi_version == "2.0"
+            else set()
+        )
         missing = [
             name
             for kind, attribute, name in _LOGICAL_ENDS
-            if kind not in types and attribute not in owned
+            if kind not in types
+            and attribute not in owned
+            and _DEXPI_XML_ENDS[name] not in dangling
         ]
         if not missing:
             continue

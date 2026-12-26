@@ -74,7 +74,9 @@ class RawXmlView:
     element (the first line of its start tag); ``None`` means the parser's lines.
     ``class_model`` is the DEXPI XML class model of the file, with the classes of the extension
     models it imports (decision record 0003, amendments R-17 and of 2026-12-22); ``None`` for a
-    Proteus file, whose rules read the 1.x class tables.
+    Proteus file, whose rules read the 1.x class tables. ``prefixes`` maps the ``Import`` prefixes
+    of a DEXPI XML file to the models they name (``C`` -> ``Core``, decision record 0003, R-17b),
+    as the reader read them; empty for a Proteus file.
     """
 
     tree: etree._ElementTree
@@ -82,6 +84,7 @@ class RawXmlView:
     coverage: MappingCoverage
     lines: ElementLines | None = None
     class_model: ClassModel | None = None
+    prefixes: Mapping[str, str] = field(default_factory=dict)
 
 
 def coverage_of(result: ReadResult) -> MappingCoverage | None:

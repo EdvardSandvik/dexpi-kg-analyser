@@ -1,5 +1,5 @@
 {
-  "configHash": "bda7883318d82ad7d2e1cb16f46c74076a03fa1e41b269a247daf0f17dfd6df6",
+  "configHash": "3eb5aeec5a5ed6aa22a319ca254e1a9c50ebc186811c70f3632e65c3743d793c",
   "configuration": {
     "export": {},
     "limits": {
@@ -18,6 +18,9 @@
       "parameters": {
         "DEXPI-CONF-036": {
           "tolerance_share": 0.002
+        },
+        "DEXPI-CONF-045": {
+          "max_findings": 1000
         },
         "KG-STRUCT-007": {
           "exclude_terms": [

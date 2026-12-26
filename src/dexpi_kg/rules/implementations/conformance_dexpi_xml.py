@@ -98,6 +98,15 @@ def short(qualified: str) -> str:
     return qualified.rsplit("/", 1)[-1].rsplit(".", 1)[-1]
 
 
+def qualified(reference: str, prefixes: Mapping[str, str]) -> str:
+    """``C/Equipment.Tank`` -> ``Core/Equipment.Tank`` when the file imports Core as ``C``: a class,
+    data type or literal reference read with the file's own ``Import`` prefixes, as the reader
+    reads it (decision record 0003, R-17b); a name without a mapped prefix is returned unchanged."""
+    prefix, separator, rest = reference.partition("/")
+    model = prefixes.get(prefix) if separator and prefix else None
+    return reference if model is None or model == prefix else f"{model}/{rest}"
+
+
 def _type_list(types: Sequence[str]) -> str:
     return " or ".join(short(t) for t in types) if types else "any type"
 
@@ -120,10 +129,14 @@ class _Index:
     """The objects of a file, its identifiers and its imports, built once per file."""
 
     model: ClassModel
+    #: The file's ``Import`` prefixes -> the models they name (``RawXmlAccess.prefixes``).
+    prefixes: Mapping[str, str] = field(default_factory=dict)
     objects: list[_Object] = field(default_factory=list)
     by_id: dict[str, XmlElement] = field(default_factory=dict)
+    #: The models the file imports, by the name its prefix maps to (``Core`` for ``C``).
     imported: set[str] = field(default_factory=set)
-    #: Prefixes of extension imports of which the class model holds no class (not read, R-17).
+    #: Models the file imports of which the class model holds no class: an extension import that
+    #: the reader did not read (R-17), or a known model without classes in the table (MetaData).
     unread: set[str] = field(default_factory=set)
     #: Keyed by ``id()`` of the element; the ``_Object`` keeps the element (and so its id) alive.
     by_element: dict[int, _Object] = field(default_factory=dict)
@@ -142,6 +155,10 @@ class _Index:
     def object_of(self, element: XmlElement) -> _Object | None:
         return self.by_element.get(id(element))
 
+    def qualify(self, reference: str) -> str:
+        """``reference`` read with the file's own prefixes (:func:`qualified`)."""
+        return qualified(reference, self.prefixes) if self.prefixes else reference
+
 
 _INDEXES: weakref.WeakKeyDictionary[RawXmlAccess, _Index] = weakref.WeakKeyDictionary()
 
@@ -155,7 +172,7 @@ def _index(ctx: RuleContext) -> _Index | None:
     model = raw.class_model
     if model is None:
         return None
-    index = _Index(model=model)
+    index = _Index(model=model, prefixes=dict(raw.prefixes))
     root = raw.xpath("/*")
     elements = list(root[0].iter()) if root else []
     known_prefixes = {model_of(name) for name in model.classes}
@@ -163,13 +180,15 @@ def _index(ctx: RuleContext) -> _Index | None:
         name = local_name(element)
         if name == "Import" and element.getparent() is not None and element.get("prefix"):
             prefix = str(element.get("prefix"))
-            index.imported.add(prefix)
-            if prefix not in KNOWN_MODELS and prefix not in known_prefixes:
-                index.unread.add(prefix)
+            # a prefix whose source is a known model (C for .../Core.xml) is read as that model
+            imported = index.prefixes.get(prefix, prefix)
+            index.imported.add(imported)
+            if imported not in KNOWN_MODELS and imported not in known_prefixes:
+                index.unread.add(imported)
     for element in elements:
         if local_name(element) != "Object":
             continue
-        type_name = element.get("type") or ""
+        type_name = index.qualify(element.get("type") or "")
         item = _Object(element, type_name, bool(type_name) and not index.unjudged_model(type_name))
         index.objects.append(item)
         index.by_element[id(element)] = item
@@ -253,6 +272,7 @@ def _class_property(index: _Index, type_name: str, written: str) -> _Lookup:
     or a supertype; a qualified name (``P13/AngleValve_P13.part1``) a class extension property."""
     model = index.model
     if model_of(written):
+        written = index.qualify(written)
         if index.unjudged_model(written):
             return _Lookup(skipped=True)
         return _Lookup(prop=model.extension_property(type_name, written))
@@ -392,7 +412,7 @@ def _nested_data(index: _Index, data: XmlElement) -> Iterator[tuple[XmlElement, 
     for value in _children(data):
         if local_name(value) != "AggregatedDataValue":
             continue
-        aggregate = value.get("type") or ""
+        aggregate = index.qualify(value.get("type") or "")
         if index.model.datatype_kind(aggregate) != "aggregated":
             continue
         for inner in _children(value):
@@ -445,7 +465,7 @@ def property_multiplicity(ctx: RuleContext) -> Iterator[Violation]:
             if local_name(child) != "Data":
                 continue
             for value in _aggregated_values(index, child):
-                aggregate = value.get("type") or ""
+                aggregate = index.qualify(value.get("type") or "")
                 counts = {}
                 first = {}
                 for inner in _children(value):
@@ -469,7 +489,7 @@ def _aggregated_values(index: _Index, data: XmlElement) -> Iterator[XmlElement]:
     for value in _children(data):
         if local_name(value) != "AggregatedDataValue":
             continue
-        if index.model.datatype_kind(value.get("type") or "") != "aggregated":
+        if index.model.datatype_kind(index.qualify(value.get("type") or "")) != "aggregated":
             continue
         yield value
         for inner in _children(value):
@@ -590,7 +610,7 @@ def _data_values(
         yield _Value(owner, data, value, written, tuple(resolved), from_parameter)
         if tag != "AggregatedDataValue":
             continue
-        aggregate = value.get("type") or ""
+        aggregate = index.qualify(value.get("type") or "")
         if model.datatype_kind(aggregate) != "aggregated":
             continue
         inner_properties = model.datatype_properties(aggregate)
@@ -616,15 +636,16 @@ def _literal(model: ClassModel, reference: str) -> tuple[str, str] | None:
     return enumeration, literal
 
 
-def _fits(model: ClassModel, value: XmlElement, types: Sequence[str]) -> bool:
+def _fits(index: _Index, value: XmlElement, types: Sequence[str]) -> bool:
     """Whether the value element is of a kind that one of the admitted types takes."""
+    model = index.model
     tag = local_name(value)
     kinds = {name: model.datatype_kind(name) for name in types}
     if tag in PRIMITIVE_KINDS:
         return PRIMITIVE_KINDS[tag] in kinds.values()
     if tag == "DataReference":
         return any(kind in REFERENCE_KINDS for kind in kinds.values())
-    aggregate = value.get("type") or ""
+    aggregate = index.qualify(value.get("type") or "")
     return any(
         kind in ("aggregated", "abstract") and model.datatype_is_a(aggregate, name)
         for name, kind in kinds.items()
@@ -654,10 +675,9 @@ def data_value_type(ctx: RuleContext) -> Iterator[Violation]:
     index = _index(ctx)
     if index is None:
         return
-    model = index.model
     for item in _values(index):
         value = item.value
-        if _fits(model, value, item.types):
+        if _fits(index, value, item.types):
             continue
         tag = local_name(value)
         evidence: Evidence = {
@@ -666,7 +686,7 @@ def data_value_type(ctx: RuleContext) -> Iterator[Violation]:
             "admittedTypes": list(item.types),
         }
         if tag == "AggregatedDataValue":
-            evidence["valueType"] = value.get("type") or ""
+            evidence["valueType"] = index.qualify(value.get("type") or "")
         yield Violation(
             message=(
                 f"{_describe(item.owner)}: the Data '{item.property_name}' holds "
@@ -694,7 +714,7 @@ def enumeration_literal_valid(ctx: RuleContext) -> Iterator[Violation]:
         enumerations = [t for t in item.types if model.datatype_kind(t) in REFERENCE_KINDS]
         if not enumerations:
             continue  # the value is of the wrong kind: DEXPI-CONF-042
-        problem = _literal_problem(index, item.value.get("data") or "", enumerations)
+        problem = _literal_problem(index, index.qualify(item.value.get("data") or ""), enumerations)
         if problem is None:
             continue
         detail, evidence = problem
@@ -756,7 +776,7 @@ def physical_quantity_unit_valid(ctx: RuleContext) -> Iterator[Violation]:
     for item in _values(index):
         if not item.from_parameter or local_name(item.value) != "DataReference":
             continue
-        problem = _literal_problem(index, item.value.get("data") or "", item.types)
+        problem = _literal_problem(index, index.qualify(item.value.get("data") or ""), item.types)
         if problem is None:
             continue
         detail, evidence = problem
@@ -791,9 +811,11 @@ def _quantity_property(item: _Value) -> str:
 
 
 def _reference_tokens(index: _Index) -> Iterator[tuple[XmlElement, str, str]]:
-    """Every identifier reference of the file: the element, the property (or attribute) and the
-    token. ``References@objects`` (one token per object), ``ObjectReference@object`` and a
-    ``DataReference@data`` written as an identifier."""
+    """Every reference token held by an object of the file: the element, the property and the
+    token, for each token of a ``References@objects`` and the ``object`` of an
+    ``ObjectReference`` in a ``Components``. Tokens in the name form are yielded too; the caller
+    judges only the identifier form (``#id``). ``DataReference@data`` names a literal, not an
+    object, and is not read here."""
     for item in index.objects:
         for child in _children(item.element):
             tag = local_name(child)
@@ -817,29 +839,72 @@ def identifier_reference_resolves(ctx: RuleContext) -> Iterator[Violation]:
     name an object of that file; the imported models hold classes, not objects. A reference in the
     name form (``Prefix/Name``) is not an IDREF and is not judged here (DEXPI-CONF-030 reports the
     ones the reader met).
+
+    One finding per element and dangling token: the same token written again in one
+    ``References`` is counted (evidence ``count``), not reported again. At most ``max_findings``
+    findings per file; one more finding then counts the dangling references left out
+    (evidence ``findingsOmitted``, ``omittedCount``, ``maxFindings``), as DEXPI-CONF-001 counts
+    the schema violations past its limit.
     """
     index = _index(ctx)
     if index is None:
         return
-    for element, prop, token in _reference_tokens(index):
-        if not token.startswith("#") or token[1:] in index.by_id:
-            continue
-        holder = element.getparent()
-        if local_name(element) == "ObjectReference" and holder is not None:
-            holder = holder.getparent()
-        written = (
-            f"References '{prop}'"
-            if local_name(element) == "References"
-            else f"an ObjectReference in Components '{prop}'"
-        )
+    limit = int(str(ctx.params["max_findings"]))
+    reported = 0
+    omitted = 0
+    for element, prop, counts in _dangling_tokens(index):
+        for token, count in counts.items():
+            if reported >= limit:
+                omitted += 1
+                continue
+            reported += 1
+            holder = element.getparent()
+            if local_name(element) == "ObjectReference" and holder is not None:
+                holder = holder.getparent()
+            written = (
+                f"References '{prop}'"
+                if local_name(element) == "References"
+                else f"an ObjectReference in Components '{prop}'"
+            )
+            times = f" ({count} times)" if count > 1 else ""
+            yield Violation(
+                message=(
+                    f"{_describe(holder)}: {written} refers to '{token}'{times}, but no object of "
+                    f"the file has the id '{token[1:]}'."
+                ),
+                location=_location(ctx, index, element),
+                evidence={
+                    "property": prop,
+                    "value": token,
+                    "element": local_name(element),
+                    "count": count,
+                },
+            )
+    if omitted:
         yield Violation(
             message=(
-                f"{_describe(holder)}: {written} refers to '{token}', but no object of the file "
-                f"has the id '{token[1:]}'."
+                f"{omitted} further dangling identifier references were left out of this report: "
+                f"the limit max_findings ({limit}) was reached."
             ),
-            location=_location(ctx, index, element),
-            evidence={"property": prop, "value": token, "element": local_name(element)},
+            evidence={"findingsOmitted": True, "omittedCount": omitted, "maxFindings": limit},
         )
+
+
+def _dangling_tokens(index: _Index) -> Iterator[tuple[XmlElement, str, dict[str, int]]]:
+    """Per element of :func:`_reference_tokens`: its property and its dangling ``#id`` tokens,
+    each once in the order first written, with the number of times it is written."""
+    current: XmlElement | None = None
+    current_prop = ""
+    counts: dict[str, int] = {}
+    for element, prop, token in _reference_tokens(index):
+        if element is not current:
+            if current is not None and counts:
+                yield current, current_prop, counts
+            current, current_prop, counts = element, prop, {}
+        if token.startswith("#") and token[1:] not in index.by_id:
+            counts[token] = counts.get(token, 0) + 1
+    if current is not None and counts:
+        yield current, current_prop, counts
 
 
 # ------------------------------------------------------------------------------ DEXPI-CONF-046

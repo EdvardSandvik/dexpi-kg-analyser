@@ -106,6 +106,12 @@ class RawXmlAccess:
         return self._view.class_model
 
     @property
+    def prefixes(self) -> Mapping[str, str]:
+        """The ``Import`` prefixes of a DEXPI XML file -> the models they name (``C`` -> ``Core``,
+        decision record 0003, R-17b), as the reader read them; empty for a Proteus file."""
+        return self._view.prefixes
+
+    @property
     def id_index(self) -> Mapping[str, tuple[etree._Element, ...]]:
         """Each ``ID`` value to its elements in document order, so that duplicates are visible."""
         return self._view.id_index

@@ -155,9 +155,8 @@ class DexpiXmlReader:
         xsd_result = self._validate(tree, release, context, findings, lines)
         imports = load_imports(path, root, load_class_model(), context, lines)
         findings.extend(imports.findings)
-        mapper = DexpiXmlMapper(
-            imports.model, document, context, lines, release, instance_prefixes(root)
-        )
+        prefixes = instance_prefixes(root)
+        mapper = DexpiXmlMapper(imports.model, document, context, lines, release, prefixes)
         outcome = mapper.run(root)
         findings.extend(outcome.findings)
         if not outcome.has_engineering_model:
@@ -179,6 +178,7 @@ class DexpiXmlReader:
             coverage=outcome.coverage,
             lines=lines,
             class_model=imports.model,
+            prefixes=prefixes,
         )
         return ReadResult(
             reader_id=READER_ID,

@@ -1585,7 +1585,7 @@ None.
 | Kind | `heuristic` |
 | Default severity | `minor` |
 | Enabled by default | yes |
-| Rule version | 1.1.0 |
+| Rule version | 1.2.0 |
 | Applies to DEXPI | 1.3, 1.4, 2.0 |
 | Layer | `model` |
 | Subject | `model` |
@@ -1593,7 +1593,7 @@ None.
 | Emission | `per-violation` |
 | Requirements | FR-RUL-A4, FR-RUL-010, FR-RUL-011 |
 
-**Description.** A signal line (SignalConveyingFunction, the Proteus InformationFlow) has no Association of type 'has logical start' (its Source) or none of type 'has logical end' (its Target). One observation per signal line, with evidence naming the missing end or ends and whether a drawn Connection is present. A drawn Connection does not count as an end. An end is also present when the line owns an association that the reader resolved to the reference attribute Source or Target, which is how a DEXPI 2.0 reference reaches the model.
+**Description.** A signal line (SignalConveyingFunction, the Proteus InformationFlow) has no Association of type 'has logical start' (its Source) or none of type 'has logical end' (its Target). One observation per signal line, with evidence naming the missing end or ends and whether a drawn Connection is present. A drawn Connection does not count as an end. An end is also present when the line owns an association that the reader resolved to the reference attribute Source or Target, which is how a DEXPI 2.0 reference reaches the model. Since version 1.2.0 (catalogue 1.13.0), in a DEXPI 2.0 file an end whose Source or Target reference is written but does not resolve, because its '#id' names no object of the file (DEXPI-CONF-045 reports it) or it is in the name form (DEXPI-CONF-030 reports it), is present too, so that one dangling reference gives one finding.
 
 **Rationale.** The specification gives a signal line its ends as its logical start and end, Source and Target (spec13 9.26.6, 9.26.7, with the allowed classes in 9.27 and 9.28); the drawn Connection of a signal line is not a specified end (user decision of 2026-10-13). Both have multiplicity 0..1, so an open end is allowed and the rule is an observation, like DEXPI-CONF-031 for piping network segments. Added by user decision of 2026-10-17 (brief 079): a signal line with both ends is not a fault, one with an open end is reported.
 
@@ -1622,7 +1622,7 @@ None.
 
 **Fix hint.** Add the missing logical start or end Association, or ignore the observation if the open end is intended.
 
-**Notes.** Later addition (brief 079).
+**Notes.** Later addition (brief 079). Version 1.2.0 (catalogue 1.13.0, review of 2026-12-26): a written but dangling DEXPI 2.0 end is left to DEXPI-CONF-045 and -030; on a 1.3 or 1.4 file the rule finds nothing different.
 
 <a id="dexpi-conf-036"></a>
 ## DEXPI-CONF-036: Drawn piping network segment touches another element but has no Connection end
@@ -1817,7 +1817,7 @@ None.
 
 **Fix hint.** Name a concrete class of the DEXPI 2.0.1 model (for example Plant/ProcessEquipment.ProcessNozzle, not Plant/Equipment.ProcessNozzle), or declare the class in an extension model that the file imports.
 
-**Notes.** Added in catalogue 1.13.0 (2026-12-22) for DEXPI 2.0, with DEXPI-CONF-040 to -046. A file that imports the Core or Plant model under another prefix than 'Core' or 'Plant' is read by the reader as if its classes were unknown; this rule then reports them, which is the reader's limitation as much as the file's (open item).
+**Notes.** Added in catalogue 1.13.0 (2026-12-22) for DEXPI 2.0, with DEXPI-CONF-040 to -046. A type is read with the file's own Import prefixes, as the reader reads it (decision record 0003, R-17b): a file that imports the Core or Plant model under another prefix than 'Core' or 'Plant' (for example 'C' for https://data.dexpi.org/models/2.0.1/Core.xml) is judged as the same file with the standard prefixes, and gives the same findings. A prefix that the file does not import is still reported.
 
 <a id="dexpi-conf-040"></a>
 ## DEXPI-CONF-040: A DEXPI XML property is a property of the object's class, of the kind written
@@ -2057,7 +2057,7 @@ None.
 | Kind | `standard` |
 | Default severity | `important` |
 | Enabled by default | yes |
-| Rule version | 1.0.0 |
+| Rule version | 1.1.0 |
 | Applies to DEXPI | 2.0 |
 | Layer | `raw-xml` |
 | Subject | `source-file` |
@@ -2065,13 +2065,13 @@ None.
 | Emission | `per-violation` |
 | Requirements | FR-RUL-A2, FR-ING-007, FR-ING-014 |
 
-**Description.** DEXPI 2.0 (DEXPI XML) only. Every identifier reference ('#id') of the file names the id of an object of the same file: each token of References@objects and the object of an ObjectReference, wherever they are in the file (plant objects, graphics and objects that the reader does not map). One finding per dangling token, naming the holding object, the property and the token. A reference in the name form ('Prefix/Name') is not an identifier reference and is not judged here; DEXPI-CONF-030 reports the ones the reader met. The DEXPI XML counterpart of DEXPI-CONF-021, -022 and -024 (Association@ItemID, Connection@FromID and @ToID, and the node references, which in DEXPI XML are SourceNode and TargetNode references by id).
+**Description.** DEXPI 2.0 (DEXPI XML) only. Every identifier reference ('#id') of the file names the id of an object of the same file: each token of References@objects and the object of an ObjectReference, wherever they are in the file (plant objects, graphics and objects that the reader does not map). One finding per element and dangling token, naming the holding object, the property and the token; the same token written more than once in one References is one finding, with the number of times in the evidence key count. At most 'max_findings' findings per file; one more finding then counts the dangling references left out (evidence findingsOmitted, omittedCount and maxFindings), as DEXPI-CONF-001 counts schema violations past its limit. A reference in the name form ('Prefix/Name') is not an identifier reference and is not judged here; DEXPI-CONF-030 reports the ones the reader met. The DEXPI XML counterpart of DEXPI-CONF-021, -022 and -024 (Association@ItemID, Connection@FromID and @ToID, and the node references, which in DEXPI XML are SourceNode and TargetNode references by id).
 
 **Rationale.** 'An IDREF is a reference to an ID in the same file' (specification 2.1.2, simple types). The XML schema types References@objects as nameOrIdReferences, a pattern, so a dangling identifier passes it. The imported models hold classes, not objects, so no imported file can hold the target. A dangling reference loses the relationship (a connection end, a sensing location, a represented object of the drawing); the reader keeps the ones it maps as UnresolvedReference records (decision record 0003, R-16), and this rule reports them.
 
 **Why this default severity.** Project choice (requirements section 1, point 3), as for DEXPI-CONF-021 and -022: the relationship is lost; the rest of the file is still usable.
 
-**Detection.** Layer: raw XML of a DEXPI XML file. Collect the id of every Object of the file; report every token of a References@objects and every ObjectReference@object that starts with '#' and whose rest is not such an id.
+**Detection.** Layer: raw XML of a DEXPI XML file. Collect the id of every Object of the file; report every distinct token of a References@objects and every ObjectReference@object that starts with '#' and whose rest is not such an id, once per element, up to max_findings per file and then one summary finding.
 
 **Sources.**
 
@@ -2080,7 +2080,9 @@ None.
 
 **Parameters.**
 
-None.
+| Name | Type | Default | Meaning | Source of the default |
+|---|---|---|---|---|
+| `max_findings` | integer | `1000` | Most findings per file; past it, one finding counts the dangling references left out. | project choice (review of 2026-12-26), the default of the reader's limit of schema violations (maxXsdViolations), so that a file with very many dangling references gives a report of bounded size |
 
 **Known deviations.**
 
@@ -2094,6 +2096,8 @@ None.
 - negative: `tests/fixtures/rules/DEXPI-CONF-045/negative.xml` (present)
 
 **Fix hint.** Point the reference at the id of an existing object of the file, or remove it.
+
+**Notes.** Version 1.1.0 (catalogue 1.13.0, review of 2026-12-26): a token repeated in one element is one finding with a count, and the findings per file are bounded by max_findings.
 
 <a id="dexpi-conf-046"></a>
 ## DEXPI-CONF-046: A DEXPI XML referenced or composed object has a class that the property takes

@@ -352,3 +352,128 @@ def test_edge_cases(
         assert fragment in finding.message
         if reason is not None:
             assert finding.evidence["reason"] == reason
+
+
+# ---------------------------------------------------------------- the review of 2026-12-26
+
+COMPLETE = SYNTHETIC / "complete-plant.xml"
+SIGNAL_TARGET = '<References objects="#ActuatingFunction1" property="Target"/>'
+
+
+def _prefixed(text: str) -> str:
+    """The file with Core imported as ``C`` and Plant as ``P``."""
+    return (
+        text.replace('prefix="Core"', 'prefix="C"')
+        .replace('prefix="Plant"', 'prefix="P"')
+        .replace('type="Core/', 'type="C/')
+        .replace('type="Plant/', 'type="P/')
+        .replace('data="Core/', 'data="C/')
+        .replace('data="Plant/', 'data="P/')
+    )
+
+
+def _summary(path: Path, config: Configuration | None = None) -> list[tuple[Any, ...]]:
+    found = run_rules([load_fixture_at(path, path.parent)], config or Configuration())
+    return sorted(
+        (f.rule_id, f.message, f.location.line, tuple(sorted(f.evidence.items())))
+        for f in found
+        if f.rule_id.startswith(("DEXPI-CONF", "META-FAIR", "parse"))
+    )
+
+
+@pytest.mark.parametrize(
+    "name", ["complete-plant.xml", "broken/unknown-type.xml", "broken/missing-reference-target.xml"]
+)
+def test_core_and_plant_under_other_prefixes_give_the_same_findings(
+    tmp_path: Path, name: str
+) -> None:
+    """The 2.0 rules read types with the file's own Import prefixes (record 0003, R-17b)."""
+    text = (SYNTHETIC / name).read_text(encoding="utf-8")
+    standard = tmp_path / "standard" / "plant.xml"
+    prefixed = tmp_path / "prefixed" / "plant.xml"
+    for path, content in ((standard, text), (prefixed, _prefixed(text))):
+        path.parent.mkdir()
+        path.write_text(content, encoding="utf-8")
+    assert 'type="P/' in prefixed.read_text(encoding="utf-8")
+    assert _summary(prefixed) == _summary(standard)
+
+
+def test_a_known_core_or_plant_prefix_is_judged(tmp_path: Path) -> None:
+    """A prefix whose source is the Core or Plant model is not taken for an unread extension:
+    an unknown class under it is reported."""
+    text = _prefixed(COMPLETE.read_text(encoding="utf-8")).replace(
+        'type="P/ProcessEquipment.Tank"', 'type="P/ProcessEquipment.Teleporter"'
+    )
+    path = tmp_path / "plant.xml"
+    path.write_text(text, encoding="utf-8")
+    found = [
+        f
+        for f in run_rules([load_fixture_at(path, tmp_path)], configuration_for("DEXPI-CONF-039"))
+        if f.rule_id == "DEXPI-CONF-039"
+    ]
+    assert [(f.evidence["type"], f.evidence["reason"]) for f in found] == [
+        ("Plant/ProcessEquipment.Teleporter", "unknownClass")
+    ]
+
+
+def _conf_045(tmp_path: Path, objects: str, **parameters: int) -> list[Any]:
+    text = COMPLETE.read_text(encoding="utf-8").replace(
+        SIGNAL_TARGET, f'<References objects="{objects}" property="Target"/>'
+    )
+    path = tmp_path / "plant.xml"
+    path.write_text(text, encoding="utf-8")
+    extra = {"rules": {"parameters": {"DEXPI-CONF-045": parameters}}} if parameters else None
+    config = configuration_for("DEXPI-CONF-045", extra)
+    return [
+        f
+        for f in run_rules([load_fixture_at(path, tmp_path)], config)
+        if f.rule_id == "DEXPI-CONF-045"
+    ]
+
+
+def test_a_repeated_dangling_token_is_one_finding_with_a_count(tmp_path: Path) -> None:
+    found = _conf_045(tmp_path, "#Gone1 #Gone2 #Gone1 #Gone1")
+    assert [(f.evidence["value"], f.evidence["count"]) for f in found] == [
+        ("#Gone1", 3),
+        ("#Gone2", 1),
+    ]
+    assert "'#Gone1' (3 times)" in found[0].message
+
+
+def test_the_dangling_reference_findings_per_file_are_bounded(tmp_path: Path) -> None:
+    objects = " ".join(f"#Gone{n}" for n in range(5))
+    found = _conf_045(tmp_path, objects, max_findings=2)
+    (summary,) = [f for f in found if "findingsOmitted" in f.evidence]  # the report sorts it first
+    assert sorted(str(f.evidence.get("value")) for f in found if f is not summary) == [
+        "#Gone0",
+        "#Gone1",
+    ]
+    assert dict(summary.evidence) == {
+        "findingsOmitted": True,
+        "omittedCount": 3,
+        "maxFindings": 2,
+    }
+    assert summary.message.startswith("3 further dangling identifier references")
+    assert len(_conf_045(tmp_path, objects)) == 5  # the default limit reports all five
+
+
+@pytest.mark.parametrize(
+    ("objects", "rules"),
+    [
+        ("#Gone1", {"DEXPI-CONF-045": 1}),  # a dangling end: DEXPI-CONF-045 only
+        ("", {"DEXPI-CONF-035": 1}),  # an end without a reference: DEXPI-CONF-035
+    ],
+)
+def test_a_dangling_signal_line_end_is_reported_once(
+    tmp_path: Path, objects: str, rules: dict[str, int]
+) -> None:
+    text = COMPLETE.read_text(encoding="utf-8").replace(
+        SIGNAL_TARGET, f'<References objects="{objects}" property="Target"/>'
+    )
+    path = tmp_path / "plant.xml"
+    path.write_text(text, encoding="utf-8")
+    counts: dict[str, int] = {}
+    for finding in run_rules([load_fixture_at(path, tmp_path)], Configuration()):
+        if finding.rule_id in ("DEXPI-CONF-035", "DEXPI-CONF-045"):
+            counts[finding.rule_id] = counts.get(finding.rule_id, 0) + 1
+    assert counts == rules
