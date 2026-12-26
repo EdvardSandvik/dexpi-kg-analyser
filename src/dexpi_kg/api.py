@@ -33,10 +33,12 @@ from dexpi_kg.config import (
 from dexpi_kg.config.model import SEVERITY_ORDER
 from dexpi_kg.drawing import (
     DRAWING_FILE,
+    DRAWN_FORMATS,
     VIEW_FILE,
     DrawingModel,
     PageOptions,
     ViewOptions,
+    drawing_not_read,
     read_drawing,
     read_drawing_file,
     write_drawing_page,
@@ -62,6 +64,7 @@ from dexpi_kg.model.findings import RUN_SCOPE_FILE, Finding, FindingLocation
 from dexpi_kg.model.provenance import BuildTimestampError, resolve_build_timestamp
 from dexpi_kg.readers import coverage_of, default_context, read_file, sniff
 from dexpi_kg.readers.coverage import RawXmlView
+from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
 from dexpi_kg.readers.xmlsafe import file_sha256
 from dexpi_kg.rules import (
     RuleEngineError,
@@ -218,6 +221,34 @@ def _coverage_json(read: ReadResult) -> dict[str, Any] | None:
     }
 
 
+def _imported_model_analysis(
+    path: Path, relative: str, root: Path, importers: tuple[Path, ...]
+) -> FileAnalysis:
+    """A DEXPI XML extension model that another input file imports: skipped, not an input.
+
+    Its classes are read as part of each importing file (decision record 0003, R-17); on its own
+    it holds no plant, so no reader runs on it. Its file record gets the status ``skipped``, which
+    only the orchestration sets, and a note naming the importing files, instead of an
+    ``unsupported-version`` finding (R-18).
+    """
+    names = ", ".join(repr(p.relative_to(root).as_posix()) for p in importers)
+    read = ReadResult(
+        reader_id=None,
+        status="unsupported-version",
+        version_note=(
+            f"A DEXPI XML extension model imported by {names}. Its classes are read as part of "
+            "that file; on its own it holds no plant, so it is not analysed."
+        ),
+    )
+    return FileAnalysis(
+        path=relative,
+        read=read,
+        graph=None,
+        findings=(),
+        record=replace(_file_record(path, relative, read), reader_status="skipped"),
+    )
+
+
 def _file_record(path: Path, relative: str, read: ReadResult) -> FileRecord:
     document = read.document
     sha256 = document.sha256 if document is not None else None
@@ -277,8 +308,13 @@ def analyse(
     build_info = make_build_info(build_timestamp=timestamp, config_hash=config_hash)
 
     analyses: list[FileAnalysis] = []
+    imported = imported_model_files(paths, max_file_bytes=configuration.limits.max_file_bytes)
     for file_path in paths:
         relative = file_path.relative_to(root).as_posix()
+        if file_path in imported:
+            importers = imported[file_path]
+            analyses.append(_imported_model_analysis(file_path, relative, root, importers))
+            continue
         context: ReaderContext = default_context(file_path, root)
         context = ReaderContext(
             document_key=context.document_key,
@@ -523,7 +559,14 @@ def _drawing_folders(result: AnalysisResult) -> dict[str, str]:
 
 
 def _drawing_model(result: AnalysisResult, analysis: FileAnalysis) -> DrawingModel:
-    """The file's drawing, read from the tree the reader kept, or from the file again."""
+    """The file's drawing, read from the tree the reader kept, or from the file again.
+
+    Proteus graphics and the Diagram of a DEXPI XML file (DEXPI 2.0) are read; a file of any other
+    serialisation gets an empty drawing that says its graphics are not read.
+    """
+    document = analysis.read.document
+    if document is not None and document.file_format not in DRAWN_FORMATS:
+        return drawing_not_read(document.file_format)
     raw = analysis.read.raw_xml
     if isinstance(raw, RawXmlView):
         return read_drawing(raw.tree)

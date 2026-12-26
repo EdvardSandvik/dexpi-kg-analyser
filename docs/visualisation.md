@@ -337,8 +337,11 @@ of any of them): `BsplineCurve`, `CompositeCurve`, surfaces (`Surface`, `Bspline
 `Plane`), multi-line text (`String` children), a `Text` without `String`, a centre line with fewer than two points,
 a `TrimmedCurve` without its curve. Drawn but simplified, also listed: a line break inside `String` (one line),
 `SlantAngle` (not applied), `Hatch` (a tint), a `ComponentName` with no catalogue entry (a magenta cross at its
-`Location` when the element has no drawing primitives of its own; see "The magenta cross" below). DEXPI 2.0 diagrams are not drawn in this version. On the three public graphics files nothing is in
-the list.
+`Location` when the element has no drawing primitives of its own; see "The magenta cross" below). On the three public graphics files nothing is in
+the list. DEXPI 2.0 diagrams (DEXPI XML) are drawn by a second reader, `src/dexpi_kg/drawing/dexpi_xml.py`, into the
+same drawing model: y-down coordinates and clockwise angles are flipped, `ShapeUsage` is placed as a Proteus symbol,
+each primitive belongs to the object its `RepresentationGroup` represents, and its own reasons for "not drawn" are
+listed the same way (decision record 0012, amendment of 2026-12-20, G-01 to G-15).
 
 Two further counts (brief 093):
 

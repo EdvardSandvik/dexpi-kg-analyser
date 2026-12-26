@@ -41,6 +41,8 @@ from dexpi_kg.drawing.model import (
 from dexpi_kg.readers.proteus.graphics import ANNOTATION_ELEMENTS, SURFACE_ELEMENTS
 from dexpi_kg.readers.xmlsafe import classify_error, parse_document
 
+#: The serialisations whose graphics are read (``file_format`` of the document provenance).
+DRAWN_FORMATS = frozenset({"proteusXml", "dexpiXml"})
 #: Primitive elements the reader draws.
 LINE_TAGS = frozenset({"PolyLine", "Line", "CenterLine"})
 DRAWN_TAGS = LINE_TAGS | {"Shape", "Circle", "Ellipse", "TrimmedCurve", "Text"}
@@ -372,8 +374,8 @@ def placement_of(element: etree._Element) -> Transform | None:
 
 
 @dataclass(slots=True)
-class _Element:
-    """An element with an ``ID`` outside the catalogue, as the walk met it."""
+class LocatedElement:
+    """An element with an identifier (outside the catalogue), as a graphics reader met it."""
 
     element_id: str
     tag: str
@@ -389,7 +391,7 @@ class _Walk:
     catalogue: dict[str, tuple[Primitive, ...]]
     reading: _Reading
     items: list[Item] = field(default_factory=list)
-    elements: list[_Element] = field(default_factory=list)
+    elements: list[LocatedElement] = field(default_factory=list)
     positions: int = 0
     drawing: etree._Element | None = None
 
@@ -416,7 +418,7 @@ class _Walk:
                 and local_name(parent_element) == "PipingNetworkSegment"
             ):
                 owner = line_id
-                self.elements.append(_Element(line_id, tag, parent, (), None))
+                self.elements.append(LocatedElement(line_id, tag, parent, (), None))
             primitive = read_primitive(element, self.reading)
             if child(element, "Position") is not None:
                 self.positions += 1
@@ -452,7 +454,7 @@ class _Walk:
         if element_id:
             placed = position(element) if tag == "Node" else None
             self.elements.append(
-                _Element(
+                LocatedElement(
                     element_id,
                     tag,
                     parent,
@@ -527,7 +529,11 @@ def _sheet(drawing: etree._Element | None, items: list[Item]) -> Sheet:
     background = "#ffffff"
     if drawing is not None:
         background = colour(child(drawing, "Presentation"), "#ffffff")
-    extent = _extent(drawing)
+    return sheet_of(_extent(drawing), background, items)
+
+
+def sheet_of(extent: Box | None, background: str, items: list[Item]) -> Sheet:
+    """The sheet: the extent from the file, else the content with a margin, else A3."""
     if extent is not None:
         return Sheet(extent, background, True)
     boxes = [item.box for item in items if item.box is not None]
@@ -572,14 +578,22 @@ def _union(boxes: list[Box]) -> Box | None:
 _Found = tuple[str, Box, tuple[str, ...]]
 
 
-def locate(elements: list[_Element], items: list[Item], sheet: Sheet) -> tuple[Located, ...]:
+def locate(
+    elements: list[LocatedElement],
+    items: list[Item],
+    sheet: Sheet,
+    sheet_tags: frozenset[str] = frozenset({"Drawing"}),
+    sheet_ids: frozenset[str] = frozenset(),
+) -> tuple[Located, ...]:
     """Where each element is shown (record 0012 decision 7, research note section 3).
 
     In this order: its own geometry (its symbol, centre lines and other primitives outside
     labels, or a node position), its labels (``label``: primitives in a ``Label`` below it and
     texts that name it by ``ItemID``), its descendants (``children``), the nearest ancestor that
     has a location (``parent``), the elements it names in an ``Association`` (``associated``);
-    else ``none``. Every box is grown to a minimum size.
+    else ``none``. Every box is grown to a minimum size. An element whose tag is one of
+    ``sheet_tags`` (the Proteus ``Drawing``, the DEXPI XML ``Diagram``) or whose identifier is one
+    of ``sheet_ids`` (the object a DEXPI XML ``Diagram`` represents) is shown at the whole sheet.
     """
     own: dict[str, list[Box]] = {}
     label: dict[str, list[Box]] = {}
@@ -604,7 +618,7 @@ def locate(elements: list[_Element], items: list[Item], sheet: Sheet) -> tuple[L
     direct: dict[str, _Found] = {}
     for element in elements:
         key = element.element_id
-        if element.tag == "Drawing":
+        if element.tag in sheet_tags or key in sheet_ids:
             direct[key] = ("own", sheet.box, ())
         elif key in own:
             direct[key] = ("own", _union_of(own[key]), ())
@@ -662,8 +676,16 @@ def locate(elements: list[_Element], items: list[Item], sheet: Sheet) -> tuple[L
 
 
 def read_drawing(tree: etree._ElementTree | etree._Element) -> DrawingModel:
-    """The drawing model of a parsed Proteus tree (parse it with ``readers/xmlsafe.py``)."""
+    """The drawing model of a parsed tree (parse it with ``readers/xmlsafe.py``).
+
+    A Proteus tree is read here; a DEXPI XML tree (root ``Model``, DEXPI 2.0 and 2.0.1) by
+    :func:`dexpi_kg.drawing.dexpi_xml.read_dexpi_xml_drawing`.
+    """
     root = tree.getroot() if isinstance(tree, etree._ElementTree) else tree
+    if local_name(root) == "Model":
+        from dexpi_kg.drawing.dexpi_xml import read_dexpi_xml_drawing
+
+        return read_dexpi_xml_drawing(root)
     reading = _Reading()
     catalogue = read_catalogue(root, reading)
     walk = _Walk(catalogue, reading)
@@ -678,6 +700,20 @@ def read_drawing(tree: etree._ElementTree | etree._Element) -> DrawingModel:
         elements=locate(walk.elements, walk.items, sheet),
         not_drawn=tuple(sorted(reading.not_drawn.items())),
         drawing_name=(walk.drawing.get("Name") or "") if walk.drawing is not None else "",
+    )
+
+
+def drawing_not_read(file_format: str) -> DrawingModel:
+    """The drawing model of a file whose graphics this view does not read (DEXPI XML).
+
+    The graphics reader knows the Proteus graphics only; a DEXPI XML file (DEXPI 2.0) keeps its
+    drawing in the Diagram package, which is not read in this version. The page shows an empty
+    sheet and says why.
+    """
+    return DrawingModel(
+        has_graphics=False,
+        sheet=Sheet(DEFAULT_SHEET, "#ffffff", False),
+        not_read=file_format,
     )
 
 

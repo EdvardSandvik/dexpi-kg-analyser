@@ -38,7 +38,7 @@ if TYPE_CHECKING:  # the rules package imports this module, so the import is for
     from dexpi_kg.rules.suppression import SuppressedFinding
 
 #: Version of the findings JSON Schema (``schemas/findings.schema.json``).
-FINDINGS_SCHEMA_VERSION = "1.2.0"
+FINDINGS_SCHEMA_VERSION = "1.3.0"
 TOOL_NAME = "dexpi-kg-analyser"
 
 

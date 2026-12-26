@@ -253,3 +253,76 @@ User decisions of 2026-10-12 (journal), on top of the family principle of 2026-1
    `findings.json` carries a `versionNote` (and `report.html` a line) saying that the exact release is
    unknown; the note is not a finding (findings schema 1.1.0, decision record 0009). A value that is no
    release of a known value (`4.10`, `4.3`, `4.01`, `4.0.1`) stays `unsupported-version`.
+
+## Amendment 2026-12-19: the DEXPI XML 2.x reader
+
+The `dexpi-xml-2` stub is replaced by a reader of DEXPI 2.0 and 2.0.1 files ("DEXPI XML", root `Model`; specification 2.0.1, section 2.1). It follows the extension point above. The new modules are under `readers/dexpi_xml/`: `reader.py` (the stages), `mapper.py` (the tree to the canonical model), `classes.py` (the class model), `values.py` (`Data` to generic attributes) and `data/` (derived data files). Shared tables are in `readers/common/canonical.py`. The registry entry changes its factory and nothing else. No module under `readers/proteus/` changes. `stub.py` is deleted, and the FR-ING-014 test registers its own test-only reader as before, now hashing the `dexpi_xml` modules as well. `xsd.py` is unchanged. The equivalence of the 2.0.1 reference P&ID and its 1.3 counterpart C01V04 is tested in `tests/readers/test_dexpi_xml_equivalence.py`. Its differences K1 to K7 are listed there.
+
+**Class model.** The DEXPI XML schema checks only the generic `Object`/`Data`/`Components`/`References` structure. The classes, their inheritance and their properties are defined in the model files `Core.xml` and `Plant.xml` of the specification. `scripts/derive_dexpi_xml_tables.py` derives a JSON table from the hash-pinned published files: 342 classes and the enumerations with their literals and `rdl_uri`. The table is committed, with its source in `vendor/dexpi/SOURCE.md`, under CC BY 4.0.
+
+Assumptions (each one line of reason; the tests name them where they matter):
+
+- **R-01** The version-family label is `2.0` for DEXPI 2.0 and 2.0.1, and `file_format` is `dexpiXml`. The two releases share one schema, and rules key on the family.
+- **R-02** The exact release is read from the `Import@source` addresses (`/models/<release>/Core.xml`, `Plant.xml`) and stored as `DexpiModel.schema_version`. This is the field of the 1.x analogue (the schema release) and needs no new model field. The published 2.0 files import `/models/2.0.0/`: `2.0`, `2.0.0` and `2.0.1` are the releases known exactly.
+  - A further patch level of 2.0 (`2.0.7`), several releases, or no import gives a `version_note`.
+  - A release of another family (`3.0`) gives `unsupported-version` (`unknownDexpiXmlRelease`).
+  - A model file (classes, no `Object`) gives `unsupported-version` (`dexpiXmlModelFile`).
+- **R-03** The header comes from the `Core/EngineeringModel` data. `ExportDateTime` is split at `T` into `export_date` and `export_time`. `OriginatingSystemName`, `...VendorName` and `...Version` go to `originating_*`. `application` and `application_version` stay None, because 2.0 has no such header values. A file without an engineering model gives the parse finding `noEngineeringModel` (status partial).
+- **R-04** The canonical kind of a class is decided in three steps:
+  1. A table of six anchors: `Diagram`, `MetaData`, `PlantMetaData`, `Chamber`, `Pipe`, `PipingNode`. Their 2.0 names or structure differ from 1.x.
+  2. For a `Plant/` class, the same simple class name in the 1.4 and then the 1.3 class table, through the Proteus tag of that entry. 2.0.1 kept the 1.x class names; this covers 228 classes.
+  3. The nearest supertype (`ProcessSafetyFunction` becomes a process instrumentation function).
+
+  `dexpi_class` is the 2.0 simple name and `dexpi_class_uri` is the class's `rdl_uri`. The 1.3 name is the same except for the renames the anchors list.
+- **R-05** Every `Data` of a mapped object becomes a generic attribute, so nothing is lost. It gets `set_name` `DexpiAttributes` when the class defines that data property, and None otherwise. The typed fields (tag name parts, numbers, line number, fluid code and so on) are filled from these attributes with the field table of the 1.x reader.
+- **R-06** Values are converted as follows:
+  - A scalar keeps its text and gets the format `string`, `integer`, `double`, `boolean` or `dateTime`.
+  - `Undefined` becomes value None.
+  - `DataReference` becomes the literal name, with the literal's `rdl_uri` as `value_uri` and the enumeration as `type_name`.
+  - `PhysicalQuantity` becomes value, `units` and `units_uri`.
+  - `MultiLanguageString` becomes one attribute per language.
+  - Any other aggregated value is flattened to `Property.Member`.
+- **R-07** A segment's chain is its `Items` plus its `Pipe` connections. They are ordered by walking the connections from the segment's `SourceItem` (forward first, then backward), because 2.0 connections are unordered. Without a `SourceItem`, the walk starts at a pipe whose source end is open, else at an item that starts a connection and ends none. What the walk does not reach follows in document order.
+  - A `DirectPipingConnection` orders the chain and is no entity, since 1.x has no counterpart.
+  - Resolved pipe and connection ends are consumed when they order the chain or are the segment's connection; any other end stays as an association without `dexpi_attribute` (revised 2026-12-26, see R-07a below). An unresolved end stays as an association without `dexpi_attribute`.
+  - The node a pipe ends at is not stored, because the model has no field for it.
+- **R-08** A `References` element becomes an association per referenced id. Its `association_type` is the property name, and its `dexpi_attribute` is `DeclaringClass.Property` with side `forward` when the target's class satisfies the property's type (else None), so the schema's typed relationships apply unchanged.
+  - The ends of a segment or pipe are kept with the 1.x attribute names `FromID`/`FromNode`/`ToID`/`ToNode`; all other references use `ItemID`.
+  - A token without `#` is `unsupportedForm`.
+  - A node end that names no node is `notFound`; one that names a mapped object that is no piping node is `notANode` (revised 2026-12-26, R-08a below).
+- **R-09** A piping node's `node_index` is its 1-based position in the owner's `Nodes`. `node_type` and `node_flow` stay None, and so do the `flow_in` and `flow_out` of items, because 2.0 has none of these.
+- **R-10** 2.0 has no signal nodes. A signal conveying function keeps its `Source` and `Target` references as associations and has no `SegmentConnection`. Its graph edges `HAS_LOGICAL_START`/`HAS_LOGICAL_END` are those of 1.3.
+- **R-11** Element keys follow ADR-0005:
+  - An object with an id is keyed `id:` + id; a duplicate gets `~k`.
+  - An object without one is keyed by the parent key plus its path, for example `id:ActuatingSystem1/Components[2]/Object[1]`, where `Components[n]` counts the parent's `Components` elements.
+  - The root is `/Model[1]`.
+  - An association has the key of its `References` element, plus `/objects[k]` when it lists several ids.
+- **R-12** Graphics and out of scope (not mapped in this iteration, counted per FR-ING-011):
+  - Graphics: everything inside the diagram except its `Data`, and every object of `Core/Diagram.` or `Plant/Diagram.` without a kind. They are counted in `graphics_counts`, and the diagram itself becomes the `Drawing`.
+  - Out of scope: `ShapeCatalogues` is counted as `shapeCatalogue`, and the `Process` package as `processModel`. That name has no schema entry yet (open).
+- **R-13** Coverage counts an `Object` under its `type` and every other element under its tag, as a Proteus element is counted under its tag.
+- **R-14** An object whose class is unknown or has no kind is unmapped with everything inside it, as an unmapped Proteus element is. Examples are `Core/Note`, a second persistent identifier and `ObjectReference`. A reference to such an object is `targetNotModelled`, with `target_kind` `dexpiClass` when the class is known and `proteus` otherwise (the enumeration has no neutral value; open).
+- **R-15** The reader validates against `data/DEXPI_XML_Schema_2_0_1.xsd`, the vendored 2.0.1 schema with its internal entities expanded. The safe parser expands no entities and refuses a schema with a document type declaration. `xsd_paths` `2.0.1` (or `2.0`) overrides it.
+- **R-16** Status: a parse finding (document type ignored, depth exceeded, no engineering model) gives partial, and a file that is not well-formed gives failed. A duplicate id or a dangling reference gives no reader finding, as in the 1.x reader; the rules report them.
+- **R-17** An `Import` other than the DEXPI Core, Plant, Process and MetaData models and the Builtin meta model is an extension model (Process and MetaData added 2026-12-26, R-17a below) (`readers/dexpi_xml/imports.py`). Such files come, for example, from a converter that adds `CustomEquipment` or `X_P13` class extensions.
+  - It is read only when `source` is a relative file name that stays inside the input file's folder after symbolic links are resolved. Reading uses the safe parser and the context's size and depth limits, and nothing is ever fetched over the network.
+  - Its `ConcreteClass`/`AbstractClass` entries are added, for that file only, under the import's prefix (`P13/CustomEquipment`). Their supertypes are written with the extension's own prefixes for Core and Plant, so their kind falls through to the nearest known supertype (R-04). `dexpi_class` is the extension class name and `dexpi_class_uri` is None.
+  - A property declared on an extension class counts as a class-model property (`set_name` `DexpiAttributes`). A `ClassExtension` property, written `P13/AngleValve_P13.part1`, becomes a generic attribute named `part1` in the set `P13/AngleValve_P13`, so it stays apart from the DEXPI attributes and can be traced to its extension. A `ClassExtension` reference property gives an association without `dexpi_attribute`.
+  - An extension import that is missing, refused (remote, absolute, outside the folder), too large, too deep, not well-formed or not a `Model` gives one `parse` finding (severity important, reason `importNotRead`, evidence `source`, `prefix`, `cause`), and the file is partial. Its classes then stay unmapped (R-14).
+  - Imports inside the extension model are not followed.
+- **R-18** (2026-12-20) An extension model that is itself one of the input files, and that another input file imports under the rules of R-17, is not analysed as an input of its own (`imported_model_files` in `readers/dexpi_xml/imports.py`, called by `api.analyse`).
+  - No reader runs on it. Its file record has the reader status `skipped`, which the findings schema already allowed and which only the orchestration sets (a reader still cannot return it), and a version note naming the importing files. It gets no finding and no graph.
+  - It counts only if its root `Model` declares classes and holds no object (the same test that gives `dexpiXmlModelFile`), it is within the size limit, and a local `Import@source` of another input names it. Candidates are sniffed first; only a named one is parsed, with the safe parser.
+  - A model file that no input imports, or that is given alone, is still refused as before (`unsupported-version`, reason `dexpiXmlModelFile`, critical), because then it is the only thing the user asked to analyse.
+  - Reason: a converted folder holds each plant file beside its extension model. Before R-18, every such folder gave one critical finding per extension model, although the model had been read correctly as part of its plant file.
+
+### Amendment 2026-12-26: review fixes of the DEXPI XML reader
+
+A code and security review of the reader found ends of a segment that were dropped, prefixes that were not read, and work that was not bounded. The following assumptions revise or add to those above. Tests: `tests/readers/test_dexpi_xml_mapping.py`, `test_dexpi_xml_imports.py`, `test_dexpi_xml_scaling.py`.
+
+- **R-07a** A side of a segment (source or target) that has no own end (`SourceItem`, `TargetItem`) takes the outer end of the chain's first or last connection: the item where the walk of R-07 starts or stops, when that item is outside the segment, with the connection's node on that side if the segment states none. The reference keeps the provenance of the pipe's `References`. Every other resolved connection end that neither orders the chain (an own item, or a node of one) nor is an end of the segment's connection is kept as an association, so no stated end is lost. Reason: `complete-plant.xml` lost the edge between `GlobeValve1` and `Pipe3` of its second segment, which states only its target, and DEXPI-CONF-031 reported the segment as having one end.
+- **R-07b** The walk indexes the connections by their source and target items, and the chain by a set, so ordering a segment is linear in its size. Its result is unchanged.
+- **R-08a** A `References` names each id once: a repeated token is dropped. Only the first token of the first `References` of an end is the end; a further token or a further `References` of the same end is kept as an association instead of being dropped. A `SourceNode` or `TargetNode` that names a mapped object which is no piping node is unresolved with the reason `notANode` (KG schema 0.5.0), not `notFound`, because the id exists.
+- **R-08b** A file keeps at most 10 000 unresolved-reference records (`ReaderContext.max_unresolved_references`). Past the limit, a reference is not recorded, and one `parse` finding (severity important, reason `unresolvedReferencesOmitted`, evidence `limit`, `omitted`) counts the rest; the file is then partial. This follows the limit of schema violations.
+- **R-17a** The Process and MetaData models of a release (`https://data.dexpi.org/models/<release>/Process.xml`, `MetaData.xml`; the 2.0.1 Core and Plant models import the latter) are known models: their import is never read and does not make the file partial. The extension imports of one file are bounded. An import of the file itself is refused (cause `selfImport`). Each target file is parsed once, and a further import of it, under another prefix, reuses it. At most 16 extension imports are considered (`ReaderContext.max_extension_imports`); one finding (reason `importLimitReached`, evidence `limit`, `notRead`) names how many further ones were not read. The files read stay within 100 000 000 bytes together (`max_import_bytes`; cause `importBytesExceeded`). These limits are not settings of the configuration file.
+- **R-17b** The `Import` prefixes of the file name its models. They are read once per file (`imports.instance_prefixes`): a known model's prefix maps to its name (`C` for `.../Core.xml` is `Core`), an extension model's prefix to itself. Every class name the mapper compares (`Object@type`, `AggregatedDataValue@type`) and every enumeration literal (`DataReference@data`) is read with them, as R-17 reads the supertypes of an extension model. A file that imports Core and Plant under other prefixes gives the graph of the standard prefixes. The graphics reader reads them too (decision record 0012, G-15).

@@ -13,7 +13,7 @@
     a owl:Ontology ;
     dcterms:license <https://spdx.org/licenses/Apache-2.0> ;
     dcterms:title "DEXPI knowledge-graph schema" ;
-    owl:versionInfo "0.4.0" .
+    owl:versionInfo "0.5.0" .
 
 dkg:ActuatingElectricalFunction
     a owl:Class ;
@@ -338,7 +338,7 @@ dkg:dexpiVersion
     a owl:DatatypeProperty ;
     rdfs:label "DEXPI version"@en ;
     rdfs:range xsd:string ;
-    skos:definition "A DEXPI version property is a provenance property that gives the DEXPI version family that the reader detected for the source file, as the label 1.3 or 1.4."@en .
+    skos:definition "A DEXPI version property is a provenance property that gives the DEXPI version family that the reader detected for the source file, as the label 1.3, 1.4 or 2.0."@en .
 
 dkg:directionEvidence
     a owl:DatatypeProperty ;

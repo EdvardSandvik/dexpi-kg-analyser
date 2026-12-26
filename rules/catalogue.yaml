@@ -19,8 +19,9 @@
 # official_examples: what the rule does on the 35 official DEXPI 1.3.1 examples; 'fires' or 'silent', measured by
 # brief 056 (FR-RUL-010 (e), FR-RUL-011); the full counts are in tests/rules/baseline/official_examples.json.
 # Source keys are keys of docs/sources.md or of the pending_sources list below.
-# Version values: applies_to_versions holds exactly '1.3' or '1.4' (the DEXPI version family; '1.3' covers 1.3
-# and 1.3.1). Prose may say 'DEXPI 1.3.x' for the family.
+# Version values: applies_to_versions holds exactly '1.3', '1.4' or '2.0' (the DEXPI version family; '1.3'
+# covers 1.3 and 1.3.1, '2.0' covers 2.0 and 2.0.1, the DEXPI XML family). Prose may say 'DEXPI 1.3.x' for the
+# family. The audit of which rule applies to '2.0', and why, is in rules/README.md.
 # Reserved finding IDs (engine findings, not rules) omit 'kind'; the findings schema allows that absence only
 # for the categories parse and internal. Run-scoped findings use the pseudo-path 'run:' in location.file.
 # Category B (P&ID topology) was dropped on 2026-10-08 by user decision: the analyser flags faults
@@ -28,7 +29,7 @@
 # the other categories are not renumbered.
 # A rule with `status: withdrawn` (with withdrawn_reason and withdrawn_on) keeps its text for traceability; it has
 # no implementation or fixtures, is never run, is not counted, and its identifier is not reused.
-catalogue_version: 1.11.0
+catalogue_version: 1.12.0
 status: >-
   Complete (91 active rules and 2 withdrawn since version 1.10.0; 88 and 2 in versions 1.8.0 and 1.9.0; 86 and
   2 in version 1.7.0; 87 and 1 from version 1.1.0): every active rule is implemented and has a positive and a negative fixture (status present),
@@ -77,7 +78,13 @@ status: >-
   DEXPI-CONF-038 (a file with no plant item); the note of DEXPI-CONF-031 points to DEXPI-CONF-036. Version
   1.11.0 (brief 094, 2026-10-20, later change):
   DEXPI-CONF-037 (1.1.0) counts only placed elements without a drawing primitive of their own, as the drawing
-  view does (brief 088); an element that carries its own lines or texts is drawn and is not invisible.
+  view does (brief 088); an element that carries its own lines or texts is drawn and is not invisible. Version
+  1.12.0 (2026-12-19, the DEXPI 2.0 reader): applies_to_versions may hold '2.0' (DEXPI 2.0 and 2.0.1, DEXPI
+  XML). 59 of the 91 active rules apply to it; the 32 that read the Proteus serialisation (the xsd and raw-xml
+  layers, the Proteus Association and Connection forms, node indices and paired associations) or a fact that
+  2.0 does not state (META-FAIR-003, -004) do not (audit in rules/README.md). DEXPI-CONF-025 (1.2.0),
+  -028 (2.3.0), -031 (1.1.0), -035 (1.1.0) and META-FAIR-005 (1.2.0) say how they read a 2.0 file; on a 1.3
+  or 1.4 file no rule finds anything different.
 id_scheme:
   A: DEXPI-CONF
   C: KG-STRUCT
@@ -1647,13 +1654,15 @@ rules:
   notes: >-
     Observed values in the examples are 1 to 4 (digest 2.6) but the validity of every value was not measured.
 - id: DEXPI-CONF-025
-  version: 1.1.0
+  version: 1.2.0
   title: The node at FromNode or ToNode has Type 'process'
   description: >-
     For a piping connection, that is an edge leaving a PipingNetworkSegment, the Node addressed by FromNode
     (ToNode) has Type='process'. A node of Type 'signal', 'unspecified' or without Type gives one finding.
     Signal lines (edges leaving a SignalConveyingFunction) end at signal nodes by design and are not
     examined.
+    In DEXPI 2.0 (DEXPI XML) a node has no Type, as every node is a piping node, so for a 2.0 file only the
+    ownership is checked (version profile).
   rationale: >-
     A piping connection attaches to a process node; the XSD allows any Node type and cannot tell which
     node an index addresses.
@@ -1682,6 +1691,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -1799,7 +1809,7 @@ rules:
   - FR-RUL-A3
   notes: '''Clear from context'' is undefined in the spec (digest 2.6, UNVERIFIED), hence heuristic.'
 - id: DEXPI-CONF-028
-  version: 2.2.0
+  version: 2.3.0
   title: A reference points to a class that the specification allows for that attribute
   description: >-
     For each KG edge of a relationship type with domain_includes or range_includes in the KG schema
@@ -1821,6 +1831,9 @@ rules:
     range_includes: the type of SignalConveyingFunction.Source (SignalConveyingFunctionSource) or .Target
     (SignalConveyingFunctionTarget) with its subclasses, so a flow-out signal off-page connector is not a
     logical start and a flow-in one not a logical end. Both DEXPI versions are accepted, as for the other lists.
+    A DEXPI 2.0 file has no class tables of its own: its classes are looked up in the 1.4 tables first and the
+    1.3 tables second (2.0 includes the P&ID Specification 1.4), and ProcessSafetyFunction, which 2.0.1 adds,
+    as the ProcessInstrumentationFunction it specialises (dexpi_kg.spec.profiles).
   rationale: >-
     The lists come from the spec's type definitions of the reference attributes (SourceItem is a PipingSourceItem,
     SensingLocation is one of Nozzle, PipingComponent, PipingNetworkSegment, and in DEXPI 1.4 also Mount, and so on). A legal-looking
@@ -1845,6 +1858,12 @@ rules:
       start and end of a signal line, tables)
   - key: dexpi-class-tables
     locator: classes.*.ancestors; association types per attribute
+  - key: dexpiorg-specs
+    locator: >-
+      Specifications page: DEXPI 2.0 "includes P&ID Specification 1.4 and Process Specification" (the 1.4 tables
+      for a 2.0 file)
+  - key: spec201
+    locator: changelog (ProcessSafetyFunction, a subclass of ProcessInstrumentationFunction; digest 4 item 5)
   detection:
     layer: kg
     subject: kg-instance
@@ -1862,6 +1881,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -1932,6 +1952,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2016,12 +2037,15 @@ rules:
     Added by brief 032 (review 031 N1) so that DEXPI-CONF-021 can stay a strict standard rule. Resolving by
     name is a possible later opt-in extension (ADR-0008 stage 4).
 - id: DEXPI-CONF-031
-  version: 1.0.0
+  version: 1.1.0
   title: Connection has only one end
   description: >-
     A Connection of a PipingNetworkSegment has a FromID without a ToID, or a ToID without a FromID. One
     observation per connection, with evidence naming the missing end. Read from the canonical model, because
     the KG does not keep the Connection element.
+    In a DEXPI 2.0 file the ends are the segment's SourceItem and TargetItem references, and the message names
+    them so; a side the segment does not state takes the outer end of its first or last pipe (decision record
+    0003, R-07a), so the rule reports a side that neither the segment nor its pipes state.
   rationale: >-
     The specification allows it: SourceItem and TargetItem have multiplicity 0..1 (spec13 8.54.26 to 8.54.29;
     digest 2.5, 2.6). 10 of 59 connections in the 35 official examples have one end. A connection that names
@@ -2048,6 +2072,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2107,6 +2132,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2263,13 +2289,15 @@ rules:
     because the first half of the rationale (spec13 8.54.1 and 8.54.3: the segment describes no piping) holds
     for one item as for many; what the rule finds is unchanged.
 - id: DEXPI-CONF-035
-  version: 1.0.0
+  version: 1.1.0
   title: Signal line without a logical start or a logical end
   description: >-
     A signal line (SignalConveyingFunction, the Proteus InformationFlow) has no Association of type 'has logical
     start' (its Source) or none of type 'has logical end' (its Target). One observation per signal line, with
     evidence naming the missing end or ends and whether a drawn Connection is present. A drawn Connection does
     not count as an end.
+    An end is also present when the line owns an association that the reader resolved to the reference
+    attribute Source or Target, which is how a DEXPI 2.0 reference reaches the model.
   rationale: >-
     The specification gives a signal line its ends as its logical start and end, Source and Target (spec13
     9.26.6, 9.26.7, with the allowed classes in 9.27 and 9.28); the drawn Connection of a signal line is not a
@@ -2297,6 +2325,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2535,6 +2564,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2588,6 +2618,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2634,6 +2665,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2683,6 +2715,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2730,6 +2763,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2782,6 +2816,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -2884,6 +2919,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: min_ratio
     type: number
@@ -2957,6 +2993,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: min_ratio
     type: number
@@ -3028,6 +3065,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3072,6 +3110,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3121,6 +3160,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3166,6 +3206,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3215,6 +3256,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3261,6 +3303,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3310,6 +3353,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3358,6 +3402,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3403,6 +3448,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: max_size
     type: integer
@@ -3470,6 +3516,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: max_degree
     type: integer
@@ -3544,6 +3591,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3596,6 +3644,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: conventions_source
     type: string
@@ -3648,6 +3697,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3695,6 +3745,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3740,6 +3791,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3792,6 +3844,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3837,6 +3890,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3882,6 +3936,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3931,6 +3986,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -3972,6 +4028,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4014,6 +4071,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4059,6 +4117,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4109,6 +4168,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: file_extension_pattern
     type: regex
@@ -4161,6 +4221,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: version_segment_pattern
     type: regex
@@ -4218,6 +4279,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4272,6 +4334,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4320,6 +4383,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: max_length
     type: integer
@@ -4383,6 +4447,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: rebuild
     type: boolean
@@ -4445,6 +4510,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4510,6 +4576,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: pattern
     type: regex
@@ -4591,6 +4658,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4640,6 +4708,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4697,6 +4766,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: external_namespaces
     type: list
@@ -4768,6 +4838,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4819,6 +4890,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -4866,6 +4938,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: required_items
     type: list
@@ -4978,13 +5051,15 @@ rules:
   - FR-RUL-E1
   - FR-RUL-010
 - id: META-FAIR-005
-  version: 1.1.0
+  version: 1.2.0
   title: OriginatingSystemVendor or OriginatingSystemVersion is not stated
   description: >-
     PlantInformation has no OriginatingSystemVendor or no OriginatingSystemVersion attribute. One finding
     per absent attribute, reported as a category E metadata gap, not as a conformance error: both attributes
     are NullableString, and omitting a NullableString attribute is the spec's way to transfer the null value,
     so a file without them is conformant.
+    In a DEXPI 2.0 file the data are OriginatingSystemVendorName and OriginatingSystemVersion of the
+    EngineeringModel, and the message names them so.
   rationale: >-
     The vendor and version identify the tool that produced the file, which matters for reproducing a result
     and for judging tool-specific behaviour (FAIR R1: rich provenance). The spec does not require a value.
@@ -5013,6 +5088,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations:
   - KD-4
@@ -5070,6 +5146,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters:
   - name: reference_time
     type: string
@@ -5130,6 +5207,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -5185,6 +5263,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -5238,6 +5317,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -5292,6 +5372,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -5345,6 +5426,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -5395,6 +5477,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:
@@ -5441,6 +5524,7 @@ rules:
   applies_to_versions:
   - '1.3'
   - '1.4'
+  - '2.0'
   parameters: []
   known_deviations: []
   official_examples:

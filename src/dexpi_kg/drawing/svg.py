@@ -66,6 +66,15 @@ DASH_PATTERNS: dict[str, tuple[float, ...]] = {
     "5": (3.0, 4.0),
     "6": (10.0, 4.0, 3.0, 4.0, 3.0, 4.0),
     "7": (5.0, 4.0, 2.0, 4.0),
+    # DEXPI 2.0 DashStyle literals: the patterns for round line caps of specification 2.0.1
+    # section 3.1.4 (DashStyle, "Appearance"), in multiples of the stroke width
+    "Dot": (0.0, 2.0),
+    "Dash": (5.0, 7.0),
+    "LongDash": (11.0, 13.0),
+    "LongDashShortDash": (11.0, 13.0, 2.0, 13.0),
+    "ShortDash": (3.0, 1.5),
+    "LongDashShortDashShortDash": (11.0, 13.0, 2.0, 6.0, 2.0, 13.0),
+    "DashShortDash": (5.0, 7.0, 2.0, 7.0),
 }
 _ANCHOR = {"Left": "start", "Center": "middle", "Right": "end"}
 

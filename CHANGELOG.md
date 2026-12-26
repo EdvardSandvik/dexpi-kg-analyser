@@ -6,7 +6,43 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- DEXPI 2.0 and 2.0.1 reader (`dexpi-xml-2`, FR-ING-014). It replaces the stub that returned `unsupported-version`. DEXPI XML files (root `Model`) are now read into the version-neutral canonical model: equipment, nozzles, chambers, piping systems, segments, pipes and nodes with their connectivity, instrumentation functions, actuating and measuring systems, off-page connectors, metadata and the drawing. The modules are `src/dexpi_kg/readers/dexpi_xml/` and `src/dexpi_kg/readers/common/`; no 1.x reader module changed.
+  - The version family is `2.0`, and the exact release from `Import@source` is `DexpiModel.schema_version`.
+  - Files are validated against the vendored 2.0.1 schema, using an entity-expanded copy.
+  - Classes are mapped through the 2.0.1 class model, a table derived from the specification's `Core.xml` and `Plant.xml` by `scripts/derive_dexpi_xml_tables.py` (CC BY 4.0, `vendor/dexpi/SOURCE.md`).
+  - Graphics and the shape catalogue are counted but not mapped.
+  - Decisions and assumptions R-01 to R-16 are in the amendment of 2026-12-19 to decision record 0003.
+  - On the official DEXPI 2.0.1 reference P&ID the reader reports status ok with no findings, 213 entities and 56 `CONNECTED_TO` edges. Every edge of its graph is an edge of the graph of its 1.3 counterpart C01V04. The only differences are the 1.3 signal nodes and their connections, and the 1.3 chamber-to-nozzle back references.
+  - Tests: `tests/readers/test_dexpi_xml_*.py`; fixtures in `tests/fixtures/synthetic-dexpi-2.0/`.
+  - Extension models imported as a sibling file (`<Import prefix="P13" source="<stem>.ext.xml"/>`) are read (R-17). Their classes take the kind of their nearest known supertype, and their class-extension properties become generic attributes in the extension's set. An import that is missing, remote or outside the input folder gives a `parse` finding (`importNotRead`) and is never fetched. A segment without a source end now starts its chain at the pipe whose source is open (R-07).
+  - Effect on 17 industrial P&IDs converted from DEXPI 1.3 to 2.0.1 (not distributed with the project):
+    - Nothing is unmapped any more, against 149 extension-class objects unmapped before.
+    - Piping connectivity (`CONNECTED_TO`, `FLOWS_TO`) is identical to the 1.3 reading in 17 of 17 sheets (3 of 17 before).
+  - An extension model that another input file imports is no longer analysed as an input of its own (R-18). Its file record has the reader status `skipped` and a note naming the importing file, with no finding. Before, each such model gave one critical `unsupported-version` finding (`dexpiXmlModelFile`); on the 17 converted industrial P&IDs that was 17 critical findings. A model file that no input imports, or that is given alone, is still refused.
+  - Review fixes (amendment of 2026-12-26 to decision record 0003, R-07a to R-17b):
+    - A segment side without an own `SourceItem` or `TargetItem` takes the outer end of its first or last pipe, and any other stated pipe end that is not the segment's end is kept as an association. In `complete-plant.xml` the edge between `GlobeValve1` and `Pipe3` is now in the graph, and the DEXPI-CONF-031 finding on its second segment is gone.
+    - Core and Plant imported under other prefixes than `Core` and `Plant` are read by the file's own `Import` prefixes, and give the same graph and the same drawing. Importing the Process or MetaData model no longer makes the file `partial`.
+    - Each extension import is read once per file, an import of the file itself is refused, and the number and total size of the extension imports per file are bounded (findings `importLimitReached`, cause `importBytesExceeded`).
+    - Segment connections are ordered in linear time, and the knowledge graph builder numbers the items and pipes of a chain in linear time (1.x outputs byte-identical).
+    - Repeated tokens of one `References` are one reference, and the unresolved-reference records per file are bounded, with one finding past the limit (`unresolvedReferencesOmitted`).
+    - `2.0.0`, the release that the published DEXPI 2.0 files import, is a known release: such a file no longer gets the note that its exact release is unknown.
+    - A multiplicity of an extension model that is no plain number (such as `lower="²"`) is left out instead of ending the reading of the file with an internal error.
+    - A further token or `References` of a segment or pipe end is kept as an association instead of being dropped, and a node end that names a mapped object that is no piping node has the new reason `notANode` (KG schema 0.5.0).
+
+- DEXPI 2.0 graphics: the drawing page, "show in drawing" highlighting and the side-by-side view now work for DEXPI XML files. A second graphics reader, `src/dexpi_kg/drawing/dexpi_xml.py`, reads the file's `Diagram` (specification 2.0.1, section 3.1.4) into the same drawing model as the Proteus reader; `read_drawing` chooses it by the root element `Model`. Proteus output is unchanged (golden SVGs byte-identical).
+  - Drawn: the sheet from `MinX`..`MaxY` and `BackgroundColor`; `PolyLine`, `Polygon`, `Ellipse`, `EllipseArc` (angles on the unit circle), `Text` with alignment and rotation, `ConnectorLine` between node positions, `ShapeUsage` of catalogue shapes with mirror, scale and rotation; colours, widths and the eight `DashStyle` patterns of the specification. Y-down coordinates and clockwise angles are flipped into the drawing model.
+  - Each primitive belongs to the object its nearest `RepresentationGroup` represents, keyed by the object's id as the plant reader records it, so a finding's element is highlighted; label groups and `TextTemplate` references locate objects without geometry, and piping nodes are located at their `PipingNodePosition`.
+  - What cannot be drawn is counted on the page by reason, never guessed. Decisions G-01 to G-14 are in the amendment of 2026-12-20 to decision record 0012.
+  - The reference P&ID draws the same 474 entries as C01V04, 468 of them identical (the other six are label texts that the 2.0.1 file places 1 to 2.5 mm apart); 136 of 136 owner boxes agree. On the 17 converted industrial P&IDs every one of the 23,811 drawn entries coincides with an entry of the 1.3 original (to 0.01 mm), nothing is counted as not drawn, and 7 of 12,970 elements cannot be located (1.3: 11 of 20,927).
+  - Tests: `tests/drawing/test_dexpi_xml_drawing*.py`, golden `tests/drawing/golden/reference_pid.svg`, fixture `tests/fixtures/synthetic-dexpi-2.0/graphics/small-pid.xml`.
+
 ### Changed
+- Rules, schemas and outputs accept the DEXPI version label `2.0`.
+  - 59 of the 91 rules apply to DEXPI 2.0 files. The Proteus raw-XML and XSD rules are kept off them by the catalogue (`applies_to_versions`) and by the engine. The audit is in `rules/README.md`.
+  - Version bumps: KG schema 0.5.0, findings schema 1.3.0, catalogue 1.12.0.
+  - The drawing page of a DEXPI XML file draws its `Diagram` (see Added); a file of any other
+    serialisation would get a page that says its graphics are not read.
 - Piping route finder: a route follows the flow the file states. The route with the fewest steps against the
   stated flow (`FLOWS_TO`) is taken first, then the one with the fewest passes through equipment, then the one with
   the fewest steps; a step whose flow is unknown, both ways or contradictory counts as along the flow. A route from an

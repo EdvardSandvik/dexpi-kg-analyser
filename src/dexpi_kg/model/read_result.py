@@ -26,6 +26,12 @@ class ReaderContext:
 
     Limits are provisional defaults (NFR-ROB-002, decision record 0008); ``max_depth`` ``None``
     means the parser's own limit. ``xsd_paths`` maps a ``SchemaVersion`` to a schema file.
+
+    Three limits of the DEXPI XML reader are not settings of the configuration file (decision
+    record 0003, amendment, R-17a and R-08b); they keep their defaults unless a caller sets them:
+    ``max_extension_imports``, the extension models read per file; ``max_import_bytes``, their
+    total size in bytes; ``max_unresolved_references``, the unresolved-reference records kept
+    per file (one finding counts the rest).
     """
 
     document_key: str
@@ -33,6 +39,9 @@ class ReaderContext:
     max_file_bytes: int = 500_000_000
     max_xsd_violations: int = 1000
     max_depth: int | None = None
+    max_extension_imports: int = 16
+    max_import_bytes: int = 100_000_000
+    max_unresolved_references: int = 10_000
     xsd_paths: Mapping[str, Path] = field(default_factory=lambda: MappingProxyType({}), hash=False)
     xsd_dir: Path | None = None
 

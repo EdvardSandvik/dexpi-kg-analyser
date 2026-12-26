@@ -2,8 +2,8 @@
 
 Builds a knowledge graph from DEXPI (Data Exchange in the Process Industry) piping and instrumentation
 diagram files and analyses the file and the graph for faults. It reads DEXPI 1.3 and 1.4 files in their
-Proteus XML (Extensible Markup Language) serialisation; DEXPI 2.0 files are recognised but not read (see
-"Known limitations").
+Proteus XML (Extensible Markup Language) serialisation, and DEXPI 2.0 and 2.0.1 files in DEXPI XML (see
+"Known limitations" for what 2.0 reading leaves out).
 
 The analysis reports:
 
@@ -97,7 +97,7 @@ version is printed in `report.html`.
 | `report.html` | The findings report: summary by severity, category and kind, then every finding with its message, location, rationale and source. Each finding links to the other views (see "The views and their links"). |
 | `findings.json` | The same findings in machine-readable form, with the configuration, the tool and catalogue versions and, per file, the DEXPI version, the schema validation result and the mapping coverage. The format is described by `src/dexpi_kg/schemas/findings.schema.json`. |
 | `graph.html` | The interactive knowledge graph, with the findings highlighted; works offline (`docs/visualisation.md`, "The graph page"). |
-| `drawing.html` | The file's own piping and instrumentation diagram, drawn from the Proteus graphics in the file, with the element of a finding highlighted (`docs/visualisation.md`, "Drawing view"). |
+| `drawing.html` | The file's own piping and instrumentation diagram, drawn from the Proteus graphics in the file (or, for a DEXPI 2.0 file, its `Diagram`), with the element of a finding highlighted (`docs/visualisation.md`, "Drawing view"). |
 | `view.html` | Side by side: the drawing (left) and the knowledge graph (right) at the same element, with the element's XML lines below (`docs/visualisation.md`, "Side-by-side view"). |
 | `source.html` | The XML source view: the input file's text with line numbers, opened at an element's lines, with search and "go to line" (`docs/visualisation.md`, "XML source view"). It holds a full copy of the input file's text. |
 | `kg.ttl` | The knowledge graph in Turtle (Resource Description Framework). |
@@ -277,10 +277,15 @@ every node typed, full provenance and an origin on every edge.
 
 **Input and reading**
 
-- **DEXPI 2.0 is not read.** A DEXPI 2.0 file (DEXPI XML, root element `Model`) is recognised and
-  reported as `unsupported-version`; the reader is a stub (`src/dexpi_kg/readers/dexpi_xml/stub.py`), so no
-  knowledge graph, no findings on the content and no drawing are produced (architecture decision record
-  0003).
+- **DEXPI 2.0 is read without its Process model.** DEXPI 2.0 and 2.0.1 files (DEXPI XML, root element
+  `Model`) are read into the same knowledge graph and drawing as 1.x files. The `dexpi-xml-2` reader is
+  described in the amendment of 2026-12-19 to architecture decision record 0003, and the 2.0 graphics in the
+  amendment of 2026-12-20 to record 0012. These are left out:
+  - the Process package (PFD/BFD content) is counted but not mapped;
+  - 32 of the 91 rules do not apply to 2.0 files, because they check Proteus constructs
+    (`rules/README.md`);
+  - no rule yet reports DEXPI XML schema violations or dangling `#id` references, although the reader
+    records both.
 - **Not everything is mapped.** These are counted as unmapped in the mapping coverage of the run, never
   silently lost:
   - the plant-data elements of `PlantItem`, such as `NominalDiameter`, `Description`, `Weight` and
@@ -371,9 +376,8 @@ every node typed, full provenance and an origin on every edge.
 ## Recommended next steps
 
 1. Run the Neo4j import once on a real Neo4j 5 installation and record the result.
-2. A DEXPI 2.0 reader (the 2.0.1 drawing model names the object each drawing group represents, so a 2.0
-   drawing would be simpler to locate; `docs/research/proteus-graphics.md`), and a DEXPI 1.4 example file
-   to test the 1.4 reading and drawing on.
+2. Rules for DEXPI 2.0: schema validity and dangling references. Also: reading the Process package, and
+   a DEXPI 1.4 example file to test the 1.4 reading and drawing on.
 3. New evaluation data that the rules have not seen, for a blind figure of the current catalogue.
 4. A grouped view in `report.html` for findings with one cause, and a rule for logical ends of a wrong
    class.

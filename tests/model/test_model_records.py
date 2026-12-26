@@ -38,7 +38,7 @@ def _clock() -> datetime:
         ({"source_file": "a\\b.xml"}, "relative"),
         ({"source_file": ""}, "non-empty"),
         ({"sha256": "ABC"}, "sha256"),
-        ({"dexpi_version": "2.0"}, "DEXPI version"),
+        ({"dexpi_version": "2.1"}, "DEXPI version"),
         ({"file_format": "xml"}, "file format"),
     ],
 )

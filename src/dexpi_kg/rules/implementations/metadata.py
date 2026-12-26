@@ -21,6 +21,7 @@ from dexpi_kg.kg.graph import KnowledgeGraph
 from dexpi_kg.rules.base import Location, Violation
 from dexpi_kg.rules.context import RuleContext
 from dexpi_kg.rules.registry import register
+from dexpi_kg.spec.profiles import version_profile
 
 _RDF_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
 _OWL_ONTOLOGY = "<http://www.w3.org/2002/07/owl#Ontology>"
@@ -160,10 +161,7 @@ def drawing_without_revision(ctx: RuleContext) -> Iterator[Violation]:
 
 # ------------------------------------------------------------------------------------ META-FAIR-005
 
-_ORIGINATING_SYSTEM = (
-    ("originatingSystemVendor", "OriginatingSystemVendor"),
-    ("originatingSystemVersion", "OriginatingSystemVersion"),
-)
+_ORIGINATING_SYSTEM = ("originatingSystemVendor", "originatingSystemVersion")
 
 
 @register("META-FAIR-005")
@@ -172,25 +170,30 @@ def originating_system_not_stated(ctx: RuleContext) -> Iterator[Violation]:
 
     One violation per absent property. A present but empty value is not reported: omission is the
     spec's way to transfer the null value, and a stated empty value is a conformance question.
+    The message names the element and attribute as the file's version writes them (Proteus
+    ``PlantInformation@OriginatingSystemVendor``, DEXPI XML ``EngineeringModel`` data
+    ``OriginatingSystemVendorName``; the version profile).
     """
     graph = ctx.kg.graph
     if graph is None:
         return
+    holder, *names = version_profile(ctx.dexpi_version).originating_system
+    attributes = dict(zip(_ORIGINATING_SYSTEM, names, strict=True))
     for iri in graph.nodes("DexpiModel"):
         properties = graph.properties(iri)
         # Two official examples name the system but give neither vendor nor version (KD-6).
         known = (
             not _is_blank(properties.get("originatingSystem"))
-            and _ORIGINATING_SYSTEM[0][0] not in properties
-            and _ORIGINATING_SYSTEM[1][0] not in properties
+            and _ORIGINATING_SYSTEM[0] not in properties
+            and _ORIGINATING_SYSTEM[1] not in properties
         )
-        for name, attribute in _ORIGINATING_SYSTEM:
+        for name in _ORIGINATING_SYSTEM:
             if name not in properties:
                 evidence: dict[str, str] = {"property": name}
                 if known:
                     evidence["knownDeviation"] = "KD-6"
                 yield Violation(
-                    message=f"PlantInformation has no {attribute} attribute, so the exporting "
+                    message=f"{holder} has no {attributes[name]} attribute, so the exporting "
                     "tool is not identified.",
                     location=Location(iri=iri),
                     evidence=evidence,
