@@ -116,9 +116,14 @@ def _script(node_files: list[str], rel_files: list[str]) -> str:
         "#!/bin/sh",
         "# Bulk import into an empty or non-existent database (neo4j-admin database import full).",
         "# Usage: sh import.sh [database name]",
+        "# The import report goes to a temporary file, because neo4j-admin writes it to the",
+        "# current folder by default and the Neo4j user may not be allowed to write there.",
         "set -eu",
         'cd "$(dirname "$0")"',
+        'report="$(mktemp "${TMPDIR:-/tmp}/dexpi-kg-import.XXXXXX")"',
+        'echo "Import report: $report"',
         f'neo4j-admin database import full "${{1:-{DEFAULT_DATABASE}}}" \\',
+        '  --report-file="$report" \\',
     ]
     arguments = _import_command(node_files, rel_files)
     for index, argument in enumerate(arguments):
@@ -141,7 +146,13 @@ def _readme(node_files: list[str], rel_files: list[str]) -> str:
         "\n"
         f"  {command}\n"
         "\n"
-        "On a system with a POSIX shell, 'sh import.sh [database name]' runs the same command.\n"
+        "neo4j-admin writes the file import.report to the current folder. If the user that runs\n"
+        "it may not write to this folder, the import fails: add --report-file=<path> with a path\n"
+        "that user can write to. To replace a database that already holds data, add\n"
+        "--overwrite-destination=true; this deletes the data in that database.\n"
+        "\n"
+        "On a system with a POSIX shell, 'sh import.sh [database name]' runs the same command,\n"
+        "with the report in a temporary file whose path it prints.\n"
         "The files nodes_<Label>.csv hold the nodes and rels_<TYPE>.csv the relationships. The\n"
         "first line of each file is its header. manifest.json holds the licence and version\n"
         "metadata and the counts of nodes and relationships.\n"

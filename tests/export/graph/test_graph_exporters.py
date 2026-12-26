@@ -345,6 +345,36 @@ def test_neo4j_csv_headers_counts_and_provenance(fixture: Path, tmp_path: Path) 
     assert script.count("--nodes=") == sum(e["kind"] == "nodes" for e in manifest["files"])
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="import.sh needs a POSIX shell")
+def test_neo4j_import_script_writes_its_report_outside_the_export_folder(tmp_path: Path) -> None:
+    """The Neo4j user may lack write access to the export folder (seen on Neo4j 5.26.35)."""
+    neo4j.write(view_of(COMPLETE_14), SCHEMA, tmp_path, options())
+    folder = tmp_path / "neo4j"
+    before = sorted(p.name for p in folder.iterdir())
+    binaries = tmp_path / "bin"
+    binaries.mkdir()
+    fake = binaries / "neo4j-admin"
+    fake.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n', encoding="utf-8")
+    fake.chmod(0o755)
+    reports = tmp_path / "temporary files"
+    reports.mkdir()
+    env = {**os.environ, "PATH": f"{binaries}{os.pathsep}{os.environ['PATH']}"}
+    env["TMPDIR"] = str(reports)
+    done = subprocess.run(
+        ["sh", str(folder / "import.sh"), "plant"],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    arguments = done.stdout.splitlines()
+    assert arguments[1:5] == ["database", "import", "full", "plant"]
+    report = next(a for a in arguments if a.startswith("--report-file=")).partition("=")[2]
+    assert Path(report).parent == reports
+    assert arguments[0] == f"Import report: {report}"
+    assert sorted(p.name for p in folder.iterdir()) == before
+
+
 def test_neo4j_quotes_and_special_characters_round_trip(tmp_path: Path) -> None:
     text = 'say "hi",\nnew line\r\nand\ttab, \u2028 \x00'
     view = with_display_name(view_of(COMPLETE_14), text)
