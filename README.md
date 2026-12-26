@@ -103,7 +103,7 @@ version is printed in `report.html`.
 | `source.html` | The XML source view: the input file's text with line numbers, opened at an element's lines, with search and "go to line" (`docs/visualisation.md`, "XML source view"). It holds a full copy of the input file's text. |
 | `kg.ttl` | The knowledge graph in Turtle (Resource Description Framework). |
 | `kg.graphml` | The knowledge graph in GraphML (Graph Markup Language), for general graph tools. |
-| `neo4j/` | Import files for the Neo4j graph database: one comma-separated values file per node label (21 here) and per relationship type (28 here), `import.sh` with the `neo4j-admin database import full` command, `manifest.json` (licence, versions, counts) and `README.txt`. Not verified on a real Neo4j installation (see "Known limitations"). |
+| `neo4j/` | Import files for the Neo4j graph database: one comma-separated values file per node label (21 here) and per relationship type (28 here), `import.sh` with the `neo4j-admin database import full` command, `manifest.json` (licence, versions, counts) and `README.txt`. Tested on Neo4j 5.26 (see "Known limitations"). |
 
 The schema of the knowledge graph is in `docs/kg-schema.md` (generated); the decisions behind the outputs
 are in architecture decision record 0009 (`docs/adr/0009-output-formats.md`).
@@ -399,10 +399,13 @@ every node typed, full provenance and an origin on every edge.
 
 **Exports and performance**
 
-- **Neo4j import not verified.** The Neo4j export (`neo4j/` with its comma-separated values files,
-  `import.sh` and manifest) has **not been verified on a real Neo4j installation** (user decision of
-  2026-10-19). The option `--multiline-fields=true` and the header format were checked against the Neo4j 5
-  Operations Manual only (`docs/sources.md`, key `neo4j-import`; handoff 043).
+- **Neo4j import tested on one version.** On 2026-12-26 the export was imported with `import.sh` into Neo4j
+  5.26.35 Community (the Docker image `neo4j:5.26-community`). Nodes, relationships, labels, relationship
+  types and every property value matched the source graph for the 35 public DEXPI 1.3 files (combined: 865
+  nodes, 1 527 relationships), the public DEXPI 2.0.1 reference diagram (214 nodes, 443 relationships) and the
+  synthetic 1.3 and 1.4 files. Not tested: the Enterprise edition,
+  Windows, very large graphs and a real DEXPI 1.4 file (none is public). The import needs an empty or
+  non-existent database (`neo4j/README.txt` says how to replace one).
 - **No SARIF output.** Findings in SARIF (Static Analysis Results Interchange Format), for code-review
   tools, were a "should" requirement (FR-EXP-006) and are not produced in version 1.
 - **Large files.** The 50 000-item benchmark plant takes about 93 seconds and 2.7 GB, close to the 120
@@ -433,13 +436,12 @@ every node typed, full provenance and an origin on every edge.
 
 ## Recommended next steps
 
-1. Run the Neo4j import once on a real Neo4j 5 installation and record the result.
-2. Reading the Process package of DEXPI 2.0, and a DEXPI 1.4 example file to test the 1.4 reading and
+1. Reading the Process package of DEXPI 2.0, and a DEXPI 1.4 example file to test the 1.4 reading and
    drawing on.
-3. New evaluation data that the rules have not seen, for a blind figure of the current catalogue.
-4. A rule for logical ends of a wrong class in DEXPI 1.x files (DEXPI-CONF-046 checks 2.0 files).
-5. Map the remaining DEXPI classes (`ActuatingElectricalSystem`, `Note`) and the plant-data elements.
-6. Decide whether literal backslash-n texts and unbound labels should be reported.
+2. New evaluation data that the rules have not seen, for a blind figure of the current catalogue.
+3. A rule for logical ends of a wrong class in DEXPI 1.x files (DEXPI-CONF-046 checks 2.0 files).
+4. Map the remaining DEXPI classes (`ActuatingElectricalSystem`, `Note`) and the plant-data elements.
+5. Decide whether literal backslash-n texts and unbound labels should be reported.
 
 ## Repository map
 

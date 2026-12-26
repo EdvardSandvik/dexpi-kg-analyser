@@ -22,3 +22,42 @@ out/
 
 # Proteus XML schemas are fetched here by scripts/fetch_proteus_xsd.py (no licence; never committed)
 .cache/
+
+# Keys, passwords and local settings: never commit these (.gitleaks.toml blocks them as well)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.envrc
+.netrc
+.npmrc
+.pypirc
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+credentials
+credentials.*
+secret.json
+secret.yaml
+secret.yml
+secret.toml
+secret.txt
+secret.env
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.toml
+secrets.txt
+secrets.env
+service-account*.json
+service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+.claude/settings.local.json

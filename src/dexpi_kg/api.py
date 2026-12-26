@@ -17,13 +17,14 @@ Example::
 from __future__ import annotations
 
 import os
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
 from dexpi_kg import __version__
 from dexpi_kg.causes import CauseContext, KnownCauses, assign_causes, load_known_causes
+from dexpi_kg.causes.supply import Side
 from dexpi_kg.config import (
     Configuration,
     ConfigurationError,
@@ -61,8 +62,10 @@ from dexpi_kg.export.turtle import RdfViews
 from dexpi_kg.kg import KnowledgeGraph, combine, make_build_info
 from dexpi_kg.kg.builder import build_from_read_result
 from dexpi_kg.model import CanonicalModel, ReaderContext, ReadResult
+from dexpi_kg.model.entities import SignalConveyingFunction
 from dexpi_kg.model.findings import RUN_SCOPE_FILE, Finding, FindingLocation
 from dexpi_kg.model.provenance import BuildTimestampError, resolve_build_timestamp
+from dexpi_kg.model.references import ResolvedReference
 from dexpi_kg.readers import coverage_of, default_context, read_file, sniff
 from dexpi_kg.readers.coverage import RawXmlView
 from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
@@ -384,7 +387,12 @@ def analyse(
 
     causes = assign_causes(
         all_findings,
-        CauseContext(origins=_origins(analyses), drawing_of=drawing_of, known=known),
+        CauseContext(
+            origins=_origins(analyses),
+            drawing_of=drawing_of,
+            known=known,
+            signal_ends_of=_signal_ends_of(by_path),
+        ),
     )
     report = build_report(
         tool_version=__version__,
@@ -573,6 +581,48 @@ def _drawing_folders(result: AnalysisResult) -> dict[str, str]:
     if len(result.graphs) == 1:
         return dict.fromkeys(files, "")
     return {name: f"graphs/{name}" for name in files}
+
+
+def _signal_ends_of(
+    analyses: Mapping[str, FileAnalysis],
+) -> Callable[[str, str, Side], tuple[str, ...]]:
+    """The look-up of the objects at a signal line's logical start or end (decision record 0013,
+    decision 6), as ``ID`` values; the lines of a file are read at its first look-up."""
+    ends: dict[str, dict[tuple[str, Side], tuple[str, ...]]] = {}
+
+    def signal_ends(file: str, element_id: str, side: Side) -> tuple[str, ...]:
+        if file not in ends:
+            analysis = analyses.get(file)
+            model = analysis.model if analysis is not None else None
+            ends[file] = {} if model is None else _signal_ends(model)
+        return ends[file].get((element_id, side), ())
+
+    return signal_ends
+
+
+def _signal_ends(model: CanonicalModel) -> dict[tuple[str, Side], tuple[str, ...]]:
+    sides: tuple[tuple[Side, str, str], ...] = (
+        ("start", "has logical start", "SignalConveyingFunction.Source"),
+        ("end", "has logical end", "SignalConveyingFunction.Target"),
+    )
+    found: dict[tuple[str, Side], tuple[str, ...]] = {}
+    for line in model.of_type(SignalConveyingFunction):
+        line_id = line.provenance.element_id
+        if line_id is None:
+            continue
+        for side, kind, attribute in sides:
+            targets = (
+                model.get(a.target.target)
+                for a in line.associations
+                if isinstance(a.target, ResolvedReference)
+                and (
+                    a.association_type == kind
+                    or (a.dexpi_attribute == attribute and a.side == "forward")
+                )
+            )
+            ids = (t.provenance.element_id for t in targets if t is not None)
+            found[line_id, side] = tuple(i for i in ids if i is not None)
+    return found
 
 
 def _origins(analyses: list[FileAnalysis]) -> dict[str, dict[str, str]]:

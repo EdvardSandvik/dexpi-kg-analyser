@@ -161,9 +161,23 @@ Constraints from the earlier records:
    - Only the end that the finding names as missing is looked at: the open first point of the drawn
      line for the logical start, the open last point for the logical end. In the four public files with
      drawn signal lines, this order holds for the 13 of 17 lines whose ends can be told apart by the
-     position of the connected objects. A line drawn the other way round stays `unclassified`, unless
-     a supply text lies at its other end.
+     position of the connected objects. (Superseded below for lines whose connected object is drawn.)
    - A line that lacks both ends is not recognised: the instrument it supplies is missing too.
+
+   Amended later on 2026-12-26: the connected object tells the drawn ends apart, not the drawing
+   order. The missing end is the open end away from the object at the line's other logical end, when
+   that object has geometry of its own and one drawn end is at most half as far from it as the other.
+   Otherwise the drawing order decides, as before.
+   - Why: the drawing order holds for every signal line of the public 1.3 and 2.0 files that can be
+     judged, but not for every exporting tool. In the DEXPI 1.2 examples of `gl-ttc`, exported from
+     several CAD tools, 60 drawn lines have a connected object with geometry of its own; 13 of them
+     (6 different lines, repeated in several exports) are drawn from their logical end to their
+     start. All 13 are Smart P&ID exports, 13 of the 42 judged there; none of the 18 others is
+     reversed.
+   - Limits: none of these files holds a supply text, so the effect on real supply lines is not
+     measured. For an object without geometry of its own (an actuating function is shown at its
+     parent), the drawing order still decides, and a line drawn backwards is then judged at the wrong
+     end.
 7. **Output.** The findings JSON gets the section `causes` and each kept finding the member
    `causeId` (findings schema 1.4.0, a MINOR change: both are optional in the schema and always
    written by this version). A cause holds `causeId`, `ruleId`, `title`, `signature`,
