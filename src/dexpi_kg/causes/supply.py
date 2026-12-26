@@ -21,10 +21,13 @@ hand switch). A supply text of the user's known-causes file matches a drawn text
 (:func:`text_key`), wherever it is. A text or an end that is not at a finite position, or a text
 without a finite positive height, is next to nothing.
 
-Only the end that the finding says is missing counts: a line is drawn from its logical start to
-its logical end, so the open first point of its polylines is the start and the open last point
-the end. A line that lacks both ends is not explained by a supply, because the instrument's end
-is missing too.
+Only the end that the finding says is missing counts. The object at the line's other logical end
+tells which drawn end that is: the missing end is the one away from the object, whichever way the
+line was drawn (Smart P&ID exports draw some lines from their logical end to their start; decision
+record 0013, decision 6). When the object has no geometry of its own, or neither drawn end is
+clearly nearer to it (:data:`CLEARLY_NEARER`), the drawing order decides: the open first point of
+the polylines is the start and the open last point the end. A line that lacks both ends is not
+explained by a supply, because the instrument's end is missing too.
 
 :class:`SupplyIndex` reads the supply texts and the lines of a drawing once and finds the texts
 near an end in a grid, so the look-ups for all findings of a drawing take time linear in its
@@ -37,7 +40,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal, TypeAlias
 
@@ -55,6 +58,9 @@ _Box: TypeAlias = tuple[float, float, float, float]
 BUILTIN_SUPPLY_TEXTS: tuple[str, ...] = ("AS", "ES", "GS", "HS", "IA", "NS", "PA", "SS", "WS")
 #: The largest distance from a line end to a text's box, in heights of that text.
 DISTANCE_IN_TEXT_HEIGHTS = 2.0
+#: A drawn end is at an object when its distance to the object's box is at most this share of the
+#: other end's distance.
+CLEARLY_NEARER = 0.5
 #: The value the recogniser puts into the signature (member ``openEnd`` of ``recognised``).
 RECOGNISED_VALUE = "instrument-supply"
 
@@ -188,6 +194,11 @@ class SupplyIndex:
 
     def __init__(self, drawing: DrawingModel, keys: SupplyKeys) -> None:
         self._lines = _polylines_by_owner(drawing)
+        self._boxes: dict[str, _Box] = {
+            e.element_id: (e.box.min_x, e.box.min_y, e.box.max_x, e.box.max_y)
+            for e in drawing.elements
+            if e.how == "own" and e.box is not None
+        }
         texts: list[tuple[str, _Box, float]] = []
         for text, box, height, tag in _texts(drawing):
             limit = DISTANCE_IN_TEXT_HEIGHTS * height
@@ -211,11 +222,31 @@ class SupplyIndex:
                 for y in range(y0, y1 + 1):
                     grid.setdefault((x, y), []).append(index)
 
-    def texts_at_open_ends(self, element_id: str, side: Side | None = None) -> tuple[str, ...]:
-        """The supply texts next to an open end of the element's drawn line (``side``: only its
-        start or only its end), sorted and unique."""
+    def _missing_ends(self, element_id: str, side: Side, present: Sequence[str]) -> list[Point]:
+        """The drawn ends at the logical end ``side``, which has no object: the end away from the
+        objects ``present`` at the other logical end, else the end that the drawing order gives."""
+        lines = self._lines.get(element_id, ())
+        ends = chain_ends(lines)
+        boxes = [self._boxes[name] for name in present if name in self._boxes]
+        if len(ends) == 2 and boxes and all(_finite(*end) for end in ends):
+            first, last = (min(_distance(end, box) for box in boxes) for end in ends)
+            if first != last and min(first, last) <= CLEARLY_NEARER * max(first, last):
+                return [ends[1] if first < last else ends[0]]
+        return chain_ends(lines, side)
+
+    def texts_at_open_ends(
+        self, element_id: str, side: Side | None = None, present: Sequence[str] = ()
+    ) -> tuple[str, ...]:
+        """The supply texts next to an open end of the element's drawn line, sorted and unique.
+
+        ``side`` limits them to the logical start or end, the one without an object; ``present``
+        names the objects at the other one, which tell the two drawn ends apart."""
+        if side is None:
+            ends = chain_ends(self._lines.get(element_id, ()))
+        else:
+            ends = self._missing_ends(element_id, side, present)
         found: set[str] = set()
-        for end in chain_ends(self._lines.get(element_id, ()), side):
+        for end in ends:
             if not _finite(*end):
                 continue
             for level, grid in self._grids.items():

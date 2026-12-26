@@ -1,0 +1,24 @@
+# Rules for the secret scan (.github/workflows/secret-scan.yml and .pre-commit-config.yaml).
+title = "dexpi-kg-analyser"
+
+# All default rules for API keys, tokens and private keys.
+[extend]
+useDefault = true
+
+# Files that must never be committed, whatever they contain.
+[[rules]]
+id = "secret-file"
+description = "A file that usually holds keys, passwords or local settings"
+path = '''(?i)(^|/)(\.env(\.[^/]+)?|\.envrc|\.netrc|\.npmrc|\.pypirc|id_(rsa|dsa|ecdsa|ed25519)|credentials(\.[^/]+)?|secrets?\.(json|ya?ml|toml|txt|env)|service[-_]account[^/]*\.json|[^/]+\.(pem|key|p12|pfx|jks|keystore|kdbx)|\.claude/settings\.local\.json)$'''
+
+  [[rules.allowlists]]
+  description = "Templates without values"
+  paths = ['''(^|/)\.env\.(example|sample|template)$''']
+
+# Source identifiers in the rule catalogue ("key: proteus-42-xsd") look like keys to the default rule.
+[[allowlists]]
+description = "Source identifiers in the rule catalogue"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^rules/catalogue\.yaml$''']
+regexes = ['''proteus-[0-9a-z]+-xsd''']
