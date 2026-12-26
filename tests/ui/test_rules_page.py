@@ -86,6 +86,7 @@ def test_the_rules_are_tried_on_a_drawing_and_nothing_is_kept(client: Any) -> No
     before = sorted(client.server.settings.work_dir.rglob("*"))
     reply = send(client, "/api/rules/try", "a.xml", drawing)
     assert reply.status == 200, reply.text
+    assert reply.json()["file"] == "a.xml"
     assert [r["id"] for r in reply.json()["rules"]] == ["MYCO-001", "MYCO-002", "MYCO-003"]
     broken = send(client, "/api/rules/try", "b.xml", BROKEN_FIXTURE.read_bytes())
     assert "could not be read" in broken.json()["problem"]

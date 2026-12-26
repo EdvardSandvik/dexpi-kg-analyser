@@ -480,7 +480,7 @@ class RequestHandler(BaseHTTPRequestHandler):
             return
         try:
             with tempfile.TemporaryDirectory(dir=self.server.settings.work_dir) as folder:
-                path = Path(folder) / name
+                path = Path(folder) / "drawing.xml"  # a fixed name: the sent one is only shown
                 self._store_file(path, described[0][1])
                 trial = try_on(own.rules, path)
         except Exception as error:  # a defect must not leave the page waiting
@@ -489,7 +489,7 @@ class RequestHandler(BaseHTTPRequestHandler):
             return
         finally:
             self.server.analyst.release()
-        self._send_json(HTTPStatus.OK, trial.to_json())
+        self._send_json(HTTPStatus.OK, trial.to_json() | {"file": name})
 
     # ------------------------------------------------------------------ uploading
 
