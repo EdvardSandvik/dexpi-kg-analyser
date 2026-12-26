@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Build
+- The actions in the CI workflow are pinned to full commit SHAs, with the version in a comment; behaviour unchanged.
+- CodeQL analysis of the Python code and of the workflow files, on pull requests, on `main` and weekly
+  (`.github/workflows/codeql.yml`).
+- Dependabot: weekly updates for GitHub Actions and for the Python dependencies (`uv` ecosystem), minor and patch
+  updates grouped (`.github/dependabot.yml`).
+- Automatic Claude review of pull requests with the code-review plugin of the Claude Code GitHub Action
+  (`.github/workflows/claude-review.yml`), guided by `REVIEW.md`. It runs on `pull_request` only, so a fork gets no
+  secrets, skips drafts, and skips cleanly while no `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret is set.
+- `SECURITY.md`: supported versions, private vulnerability reporting, scope and expected response;
+  `CONTRIBUTING.md` describes the automated reviews.
+
 ### Changed
 - Piping route finder: a route follows the flow the file states. The route with the fewest steps against the
   stated flow (`FLOWS_TO`) is taken first, then the one with the fewest passes through equipment, then the one with
