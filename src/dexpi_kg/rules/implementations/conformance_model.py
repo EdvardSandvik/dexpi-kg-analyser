@@ -385,10 +385,18 @@ def _node_count(ctx: RuleContext, item: Reference | None) -> int | None:
 
 @register("DEXPI-CONF-030")
 def association_not_resolved(ctx: RuleContext) -> Iterator[Violation]:
-    """Layer ``model``: an Association that the analyser could not resolve (not a dangling ID)."""
-    for holder, record in _unresolved(
-        ctx, tuple(_ALL_REFERENCE_ATTRIBUTES), ("unsupportedForm", "noReference")
-    ):
+    """Layer ``model``: an Association that the analyser could not resolve (not a dangling ID).
+
+    In a DEXPI XML file (version profile not Proteus) the records are ``References`` tokens in the
+    name form, on any reference property including the four ends of a segment or a piping
+    connection, and the message names the property.
+    """
+    proteus = version_profile(ctx.dexpi_version).proteus
+    attributes = _ALL_REFERENCE_ATTRIBUTES if proteus else _DEXPI_XML_REFERENCE_ATTRIBUTES
+    for holder, record in _unresolved(ctx, attributes, ("unsupportedForm", "noReference")):
+        if not proteus:
+            yield _dexpi_xml_unresolved(holder, record)
+            continue
         evidence: dict[str, EvidenceInput] = {"reason": record.reason}
         if record.reason == "unsupportedForm":
             evidence["referenceAttribute"] = record.attribute
@@ -406,6 +414,38 @@ def association_not_resolved(ctx: RuleContext) -> Iterator[Violation]:
 
 
 _ALL_REFERENCE_ATTRIBUTES = ("ItemID", "TagName", "Name", "ItemURI", "PersistentIDIdentifier")
+#: The attributes under which the DEXPI XML reader keeps a reference (R-08): ``Name`` for a name
+#: form token of a reference property, the 1.x connection attributes for the ends of a connection.
+_DEXPI_XML_REFERENCE_ATTRIBUTES = ("ItemID", "Name", "FromID", "ToID", "FromNode", "ToNode")
+_DEXPI_XML_END_NAMES = {
+    "FromID": "SourceItem",
+    "ToID": "TargetItem",
+    "FromNode": "SourceNode",
+    "ToNode": "TargetNode",
+}
+
+
+def _dexpi_xml_unresolved(holder: Entity, record: UnresolvedReference) -> Violation:
+    """The DEXPI-CONF-030 violation of a DEXPI XML reference: a token in the name form, or an
+    empty ``objects``."""
+    prop = _DEXPI_XML_END_NAMES.get(record.attribute)
+    if prop is None:
+        associations: tuple[Association, ...] = getattr(holder, "associations", ())
+        prop = next((a.association_type for a in associations if a.target is record), None)
+    named = f"The References '{prop}'" if prop else "A References"
+    evidence: dict[str, EvidenceInput] = {"reason": record.reason}
+    if prop:
+        evidence["property"] = prop
+    if record.reason == "unsupportedForm":
+        evidence["referenceValue"] = record.value
+        message = (
+            f"{named} of {_describe(holder)} names its target in the name form "
+            f"'{record.value}', not by an identifier ('#id'); this analyser resolves only "
+            "identifiers."
+        )
+    else:
+        message = f"{named} of {_describe(holder)} names no object."
+    return Violation(message=message, location=_location(holder, record), evidence=evidence)
 
 
 # ------------------------------------------------------------------------------ DEXPI-CONF-031
@@ -453,6 +493,11 @@ _LOGICAL_ENDS = (
     ("has logical start", "SignalConveyingFunction.Source", "logical start"),
     ("has logical end", "SignalConveyingFunction.Target", "logical end"),
 )
+#: The DEXPI XML property of each logical end, and the reasons of an unresolved reference that
+#: another rule reports: a ``#id`` that names no object (DEXPI-CONF-045) and a name-form reference
+#: (DEXPI-CONF-030).
+_DEXPI_XML_ENDS = {"logical start": "Source", "logical end": "Target"}
+_REPORTED_ELSEWHERE = frozenset({"notFound", "unsupportedForm"})
 
 
 @register("DEXPI-CONF-035")
@@ -465,6 +510,10 @@ def signal_line_with_open_end(ctx: RuleContext) -> Iterator[Violation]:
     the line holds an association of the end's type or one that the reader resolved to the
     reference attribute ``Source`` or ``Target`` with the line as its owner (the form of a DEXPI 2.0
     reference, which has no association type of its own).
+
+    In a DEXPI 2.0 file an end whose ``Source`` or ``Target`` reference is written but names no
+    object of the file (``#id``, DEXPI-CONF-045) or is in the name form (DEXPI-CONF-030) is
+    present: those rules report the reference, so this rule does not report it a second time.
     """
     for line in ctx.model.of_type(SignalConveyingFunction):
         types = {association.association_type for association in line.associations}
@@ -473,10 +522,22 @@ def signal_line_with_open_end(ctx: RuleContext) -> Iterator[Violation]:
             for association in line.associations
             if association.side == "forward"
         }
+        dangling = (
+            {
+                association.association_type
+                for association in line.associations
+                if isinstance(association.target, UnresolvedReference)
+                and association.target.reason in _REPORTED_ELSEWHERE
+            }
+            if ctx.dexpi_version == "2.0"
+            else set()
+        )
         missing = [
             name
             for kind, attribute, name in _LOGICAL_ENDS
-            if kind not in types and attribute not in owned
+            if kind not in types
+            and attribute not in owned
+            and _DEXPI_XML_ENDS[name] not in dangling
         ]
         if not missing:
             continue

@@ -280,9 +280,25 @@ def _findings(read: ReadResult, config: Configuration | None = None) -> dict[str
     return found
 
 
+def _raw_view_2_0() -> RawXmlView:
+    """The raw-XML view that the DEXPI XML reader gives with the model of ``read_result_2_0``."""
+    from dexpi_kg.readers.dexpi_xml.classes import load_class_model
+
+    tree = etree.ElementTree(etree.fromstring(DEXPI_XML.split("\n", 1)[1].encode()))
+    return RawXmlView(
+        tree=tree,
+        id_index={},
+        coverage=MappingCoverage(mapped={}, unmapped={}),
+        class_model=load_class_model(),
+    )
+
+
 def test_only_the_audited_rules_run_on_a_2_0_file() -> None:
     applies = {r["id"] for r in catalogue_rules() if "2.0" in r["applies_to_versions"]}
-    found = _findings(read_result_2_0())
+    read = read_result_2_0(
+        raw_xml=_raw_view_2_0(), xsd=XsdResult(status="validated", schema_version="2.0.1")
+    )
+    found = _findings(read)
     assert "internal-error" not in found
     assert "layer-skipped" not in found
     assert set(found) - {"layer-skipped"} <= applies
@@ -323,6 +339,9 @@ def test_dexpi_conf_028_reads_the_1_4_tables_for_2_0_classes() -> None:
 
 
 def test_the_proteus_rules_never_run_on_dexpi_xml_even_if_the_catalogue_said_so() -> None:
+    # The raw-xml rules of Proteus XML do not run on a DEXPI XML file even when the catalogue lists
+    # '2.0' for them; the xsd layer does (the 2.0 reader validates, decision record 0003, amendment
+    # of 2026-12-22), and reports the reader's violations under DEXPI-CONF-001.
     tree = etree.ElementTree(etree.fromstring(DEXPI_XML.split("\n", 1)[1].encode()))
     raw = RawXmlView(tree=tree, id_index={}, coverage=MappingCoverage(mapped={}, unmapped={}))
     read = read_result_2_0(
@@ -332,15 +351,39 @@ def test_the_proteus_rules_never_run_on_dexpi_xml_even_if_the_catalogue_said_so(
         ),
     )
     base = default_rule_set()
+    proteus_raw = {
+        rule["id"]
+        for rule in base.catalogue
+        if rule["detection"]["layer"] == "raw-xml" and "2.0" not in rule["applies_to_versions"]
+    }
     widened = tuple(
         {**rule, "applies_to_versions": ["1.3", "1.4", "2.0"]}
-        if rule["detection"]["layer"] in {"xsd", "raw-xml"}
+        if rule["id"] in proteus_raw
         else rule
         for rule in base.catalogue
     )
     run = run_rule_engine([_File(read)], rule_set=replace(base, catalogue=widened))
-    layers = {rule["id"]: rule["detection"]["layer"] for rule in base.catalogue}
-    assert not [f for f in run.findings if layers.get(f.rule_id) in {"xsd", "raw-xml"}]
+    assert not [f for f in run.findings if f.rule_id in proteus_raw]
+    assert [f.message for f in run.findings if f.rule_id == "DEXPI-CONF-001"] == ["bad"]
+    assert not [f for f in run.findings if f.rule_id in {"layer-skipped", "internal-error"}]
+
+
+def test_the_dexpi_xml_rules_never_run_on_proteus_xml_even_if_the_catalogue_said_so() -> None:
+    from dexpi_kg.readers import default_context, read_file
+
+    path = ROOT / "tests/fixtures/rules/DEXPI-CONF-020/positive.xml"
+    proteus = _File(read_file(path, default_context(path, path.parent)))
+    base = default_rule_set()
+    dexpi_xml = {r["id"] for r in base.catalogue if r["applies_to_versions"] == ["2.0"]}
+    assert dexpi_xml
+    widened = tuple(
+        {**rule, "applies_to_versions": ["1.3", "1.4", "2.0"]} if rule["id"] in dexpi_xml else rule
+        for rule in base.catalogue
+    )
+    run = run_rule_engine([proteus], rule_set=replace(base, catalogue=widened))
+    assert proteus.read.document is not None
+    assert proteus.read.document.dexpi_version in {"1.3", "1.4"}
+    assert not [f for f in run.findings if f.rule_id in dexpi_xml]
     assert not [f for f in run.findings if f.rule_id in {"layer-skipped", "internal-error"}]
 
 

@@ -82,6 +82,61 @@ def test_derive_classes_on_a_small_model(tool: ModuleType, tmp_path: Path) -> No
     }
 
 
+DATATYPES = """<Model name="Core" uri="http://example.org/Core">
+  <Package name="Q">
+    <AbstractDataType name="Unit"/>
+    <Enumeration name="LengthUnit" superTypes="/Q.Unit">
+      <EnumerationLiteral name="Metre"/>
+    </Enumeration>
+    <AggregatedDataType name="Quantity">
+      <DataTypeParameter name="UnitType">
+        <DataTypeReference type="/Q.Unit"/>
+      </DataTypeParameter>
+      <DataProperty name="Unit" lower="1" upper="1">
+        <DataTypeReference type="/Q.Quantity.UnitType"/>
+      </DataProperty>
+      <DataProperty name="Value" lower="1" upper="1">
+        <DataTypeReference type="Builtin/Double"/>
+      </DataProperty>
+    </AggregatedDataType>
+    <ConcreteClass name="Rod">
+      <DataProperty name="Length" lower="0" upper="1">
+        <UnionDataType>
+          <DataTypeReference type="Builtin/Undefined"/>
+          <BoundDataType>
+            <DataTypeReference type="/Q.Quantity"/>
+            <DataTypeBinding parameter="/Q.Quantity.UnitType">
+              <DataTypeReference type="/Q.LengthUnit"/>
+            </DataTypeBinding>
+          </BoundDataType>
+        </UnionDataType>
+      </DataProperty>
+    </ConcreteClass>
+  </Package>
+</Model>
+"""
+
+
+def test_derive_data_types_and_bindings(tool: ModuleType, tmp_path: Path) -> None:
+    path = tmp_path / "Core.xml"
+    path.write_text(DATATYPES, encoding="utf-8")
+    table = tool.derive_classes([path])
+    datatypes = table["datatypes"]
+    assert datatypes["Builtin/Double"] == {"kind": "double", "supers": []}
+    assert set(tool.BUILTIN_TYPES) <= set(datatypes)
+    assert datatypes["Core/Q.Unit"] == {"kind": "abstract", "supers": []}
+    assert datatypes["Core/Q.LengthUnit"] == {"kind": "enumeration", "supers": ["Core/Q.Unit"]}
+    quantity = datatypes["Core/Q.Quantity"]
+    assert quantity["kind"] == "aggregated"
+    assert quantity["parameters"] == {"Core/Q.Quantity.UnitType": ["Core/Q.Unit"]}
+    assert quantity["properties"]["Unit"]["types"] == ["Core/Q.Quantity.UnitType"]
+    assert quantity["properties"]["Value"]["lower"] == 1
+    length = table["classes"]["Core/Q.Rod"]["properties"]["Length"]
+    assert length["types"] == ["Builtin/Undefined", "Core/Q.Quantity"]
+    assert length["bindings"] == {"Core/Q.Quantity.UnitType": ["Core/Q.LengthUnit"]}
+    assert table["enumerations"]["Core/Q.LengthUnit"] == {"Metre": None}
+
+
 def test_expand_internal_entities(tool: ModuleType) -> None:
     text = (
         '<?xml version="1.0"?>\n<!DOCTYPE schema [\n<!ENTITY a "x">\n<!ENTITY b "&a;y">\n]>\n'

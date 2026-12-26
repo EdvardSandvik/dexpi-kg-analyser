@@ -1,0 +1,35 @@
+{
+  "ruleId": "DEXPI-CONF-040",
+  "findings": [
+    {
+      "line": 35,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Components[2]/Object[1]/Data[1]",
+      "elementId": "Nozzle1",
+      "evidence": {
+        "property": "Chamber",
+        "reason": "wrongKind"
+      },
+      "messageContains": "'Nozzle1' (ProcessNozzle): Data names the property 'Chamber', which"
+    },
+    {
+      "line": 53,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[1]/AggregatedDataValue[1]/Data[3]",
+      "elementId": "Tank1",
+      "evidence": {
+        "property": "Magnitude",
+        "reason": "unknownProperty"
+      },
+      "messageContains": "An aggregated value of type PhysicalQuantity: Data names the property"
+    },
+    {
+      "line": 68,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[3]",
+      "elementId": "Tank1",
+      "evidence": {
+        "property": "Colour",
+        "reason": "unknownProperty"
+      },
+      "messageContains": "'Tank1' (Tank): Data names the property 'Colour', which Tank does not"
+    }
+  ]
+}

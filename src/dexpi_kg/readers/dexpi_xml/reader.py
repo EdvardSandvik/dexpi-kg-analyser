@@ -154,11 +154,11 @@ class DexpiXmlReader:
             )
         lines = element_lines(path, tree)
         xsd_result = self._validate(tree, release, context, findings, lines)
-        imports = load_imports(path, root, load_class_model(), context, lines)
+        class_model = load_class_model().for_releases(releases)
+        imports = load_imports(path, root, class_model, context, lines)
         findings.extend(imports.findings)
-        mapper = DexpiXmlMapper(
-            imports.model, document, context, lines, release, instance_prefixes(root)
-        )
+        prefixes = instance_prefixes(root)
+        mapper = DexpiXmlMapper(imports.model, document, context, lines, release, prefixes)
         outcome = mapper.run(root)
         findings.extend(outcome.findings)
         if not outcome.has_engineering_model:
@@ -175,7 +175,12 @@ class DexpiXmlReader:
             )
         status: ReaderStatus = "partial" if any(f.rule_id == "parse" for f in findings) else "ok"
         view = RawXmlView(
-            tree=tree, id_index=outcome.id_index, coverage=outcome.coverage, lines=lines
+            tree=tree,
+            id_index=outcome.id_index,
+            coverage=outcome.coverage,
+            lines=lines,
+            class_model=imports.model,
+            prefixes=prefixes,
         )
         return ReadResult(
             reader_id=READER_ID,

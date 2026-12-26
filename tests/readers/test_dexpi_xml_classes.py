@@ -114,3 +114,32 @@ def test_hierarchy_properties_and_uris() -> None:
     assert MODEL.literal_uri("Plant/Enumerations.FailActionClassification.Nothing") is None
     assert simple_name("Plant/Piping.GlobeValve") == "GlobeValve"
     assert simple_name("Plant/PlantModel") == "PlantModel"
+
+
+def test_data_types_and_bindings() -> None:
+    # The data types of the class model (amendment of 2026-12-22): kinds, supertypes, the
+    # properties and parameters of aggregated data types, and the bindings of a property.
+    assert MODEL.datatype_kind("Builtin/String") == "string"
+    assert MODEL.datatype_kind("Builtin/AnyURI") == "string"
+    assert MODEL.datatype_kind("Core/PhysicalQuantities.PhysicalQuantity") == "aggregated"
+    assert MODEL.datatype_kind("Core/PhysicalQuantities.LengthUnit") == "enumeration"
+    assert MODEL.datatype_kind("Plant/Equipment.Teleporter") is None
+    gauge = "Core/PhysicalQuantities.PressureGaugeUnit"
+    assert MODEL.datatype_is_a(gauge, "Core/PhysicalQuantities.PressureUnit")
+    assert MODEL.datatype_is_a(gauge, "Core/PhysicalQuantities.PhysicalQuantityUnit")
+    assert not MODEL.datatype_is_a(gauge, "Core/PhysicalQuantities.LengthUnit")
+    assert MODEL.datatype_ancestors("Plant/Equipment.Teleporter") == ("Plant/Equipment.Teleporter",)
+    quantity = "Core/PhysicalQuantities.PhysicalQuantity"
+    parts = MODEL.datatype_properties(quantity)
+    assert set(parts) == {"Unit", "Value"}
+    assert parts["Value"].types == ("Builtin/Double",)
+    assert (parts["Unit"].lower, parts["Unit"].upper) == (1, 1)
+    assert MODEL.datatype_parameters(quantity) == {
+        f"{quantity}.UnitType": ("Core/PhysicalQuantities.PhysicalQuantityUnit",)
+    }
+    assert MODEL.datatype_properties("Builtin/String") == {}
+    length = MODEL.properties("Plant/ProcessEquipment.Tank")["CylinderLength"]
+    assert dict(length.bindings) == {
+        f"{quantity}.UnitType": ("Core/PhysicalQuantities.LengthUnit",)
+    }
+    assert MODEL.properties("Plant/ProcessEquipment.Tank")["TagName"].bindings == ()
