@@ -42,12 +42,14 @@ class CauseContext:
     ``origins`` maps a file (``location.file``) to its originating system (``system``, ``vendor``,
     ``version``). ``drawing_of`` returns the drawing model of a file, or ``None``; it is called at
     most once per file, and only for files with a finding whose rule declares a recogniser.
-    ``known`` is the user's known-causes file.
+    ``known`` is the user's known-causes file. ``signal_ends_of`` returns the ``ID`` of the objects
+    at the logical start or end of a signal line, given its file, its ``ID`` and the side.
     """
 
     origins: Mapping[str, Mapping[str, str]] = field(default_factory=dict)
     drawing_of: Callable[[str], DrawingModel | None] | None = None
     known: KnownCauses | None = None
+    signal_ends_of: Callable[[str, str, Side], Sequence[str]] | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -121,7 +123,11 @@ class _Recognising:
         index = self.indexes.get(finding.location.file)
         if index is None:
             index = self.indexes[finding.location.file] = SupplyIndex(drawing, self.supply_keys)
-        return index.texts_at_open_ends(element, side)
+        present: Sequence[str] = ()
+        if self.context.signal_ends_of is not None:
+            other: Side = "end" if side == "start" else "start"
+            present = self.context.signal_ends_of(finding.location.file, element, other)
+        return index.texts_at_open_ends(element, side, present)
 
 
 def assign_causes(
