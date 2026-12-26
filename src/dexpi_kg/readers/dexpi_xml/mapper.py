@@ -18,7 +18,11 @@ assumptions):
 - a segment's ``Items`` and its ``Pipe`` connections form its chain, ordered by walking the
   connections from the segment's ``SourceItem`` (R-07); a ``DirectPipingConnection`` orders the
   chain and is no entity; the segment's own ``SourceItem``, ``SourceNode``, ``TargetItem`` and
-  ``TargetNode`` give its :class:`SegmentConnection`;
+  ``TargetNode`` give its :class:`SegmentConnection`, and a side without an own end takes the outer
+  end of the first or last connection (R-07a); a connection end that neither orders the chain nor
+  is an end of the segment stays an association;
+- the ``Import`` prefixes of the file name its models: every class and literal reference is read
+  with them (R-17b);
 - ``PipingNode`` objects in ``Nodes`` are the nodes of their owner (R-09); 2.0 has no signal
   nodes (R-10);
 - the first ``Core/PersistentIdentifier`` gives the persistent identifier of its owner;
@@ -28,7 +32,8 @@ assumptions):
 - an ``Object`` of a class that the model does not know, or that has no kind, is unmapped with
   everything inside it, as an unmapped Proteus element is (R-14).
 
-Input faults never raise: a dangling reference becomes an :class:`UnresolvedReference`, a
+Input faults never raise: a dangling reference becomes an :class:`UnresolvedReference` (at most
+``ReaderContext.max_unresolved_references`` per file, then one finding counts the rest, R-08b), a
 duplicated ``id`` a second key ``id:X~2`` (decision record 0005).
 """
 
@@ -76,6 +81,7 @@ from dexpi_kg.readers.dexpi_xml.classes import (
     ClassModel,
     simple_name,
 )
+from dexpi_kg.readers.dexpi_xml.imports import qualify_type
 from dexpi_kg.readers.dexpi_xml.values import DEXPI_SET, children, generic_attributes
 from dexpi_kg.readers.diagnostics import parse_finding
 from dexpi_kg.readers.elementlines import ElementLines
@@ -108,10 +114,11 @@ def local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1] if tag.startswith("{") else tag
 
 
-def count_name(element: etree._Element, tag: str) -> str:
-    """The coverage name of an element: an ``Object`` by its class, anything else by its tag."""
+def count_name(element: etree._Element, tag: str, prefixes: Mapping[str, str] | None = None) -> str:
+    """The coverage name of an element: an ``Object`` by its class (with the model names of
+    ``prefixes``, R-17b), anything else by its tag."""
     if tag == "Object":
-        return element.get("type") or "Object"
+        return qualify_type(element.get("type") or "", prefixes or {}) or "Object"
     return tag
 
 
@@ -122,7 +129,8 @@ class _ReferenceDraft:
         self.key = key
         self.provenance = provenance
         self.property = element.get("property") or ""
-        self.tokens = (element.get("objects") or "").split()
+        #: The referenced IDs in order, each once: a repeated token names the same object again.
+        self.tokens = list(dict.fromkeys((element.get("objects") or "").split()))
 
 
 class _Draft:
@@ -146,6 +154,8 @@ class _Draft:
         self.generic: list[GenericAttribute] = []
         self.references: list[_ReferenceDraft] = []
         self.ends: dict[str, _ReferenceDraft] = {}
+        #: Further ``References`` of an end already in ``ends``: kept as associations.
+        self.extra_ends: list[_ReferenceDraft] = []
         #: A segment's connections in document order: pipes and direct piping connections.
         self.connections: list[_Draft] = []
         self.persistent_seen = False
@@ -209,8 +219,11 @@ class DexpiXmlMapper:
         context: ReaderContext,
         lines: ElementLines | None = None,
         release: str | None = None,
+        prefixes: Mapping[str, str] | None = None,
     ) -> None:
         self.classes = classes
+        #: Import prefix of the file -> model name (``imports.instance_prefixes``, R-17b).
+        self.prefixes: Mapping[str, str] = prefixes or {}
         self.document = document
         self.context = context
         self.lines = lines if lines is not None else ElementLines(None)
@@ -232,6 +245,17 @@ class DexpiXmlMapper:
         self.findings: list[Finding] = []
         self.depth_reported = False
         self.engineering_seen = False
+        #: (reference draft, 1-based token) of the connection ends that order a chain or are a
+        #: segment's connection; every other end is kept as an association (R-07).
+        self.absorbed: set[tuple[int, int]] = set()
+        #: A segment's (by ``id`` of its draft) ends taken from its first or last connection.
+        self.filled_ends: dict[int, dict[str, tuple[ResolvedReference, _ReferenceDraft]]] = {}
+        self.unresolved_count = 0
+        self.unresolved_omitted = 0
+
+    def _type(self, element: etree._Element) -> str:
+        """The class of an ``Object`` with its prefix read as the model it names (R-17b)."""
+        return qualify_type(element.get("type") or "", self.prefixes)
 
     # ------------------------------------------------------------------------------ counting
 
@@ -285,7 +309,7 @@ class DexpiXmlMapper:
 
     def _open(self, element: etree._Element, parent: _Frame | None) -> _Frame:
         tag = local_name(str(element.tag))
-        name = count_name(element, tag)
+        name = count_name(element, tag, self.prefixes)
         if parent is None:
             self.root_key = ElementKey.for_root(tag)
             self.used_keys.add(self.root_key)
@@ -343,7 +367,7 @@ class DexpiXmlMapper:
         if element_id:
             self.id_elements.setdefault(element_id, []).append(element)
             if element_id not in self.all_ids:
-                self.all_ids[element_id] = _IdTarget(element.get("type") or "Object", bucket)
+                self.all_ids[element_id] = _IdTarget(self._type(element) or "Object", bucket)
 
     # ----------------------------------------------------------------------- the model level
 
@@ -360,7 +384,7 @@ class DexpiXmlMapper:
             return self._subtree("consumed", name, depth)
         if (
             tag == "Object"
-            and element.get("type") == ENGINEERING_MODEL
+            and self._type(element) == ENGINEERING_MODEL
             and not self.engineering_seen
         ):
             self.engineering_seen = True
@@ -416,7 +440,7 @@ class DexpiXmlMapper:
         xpath: str,
         key: ElementKey,
     ) -> _Frame:
-        type_name = element.get("type") or ""
+        type_name = self._type(element)
         if tag != "Object":
             return self._subtree("inert", name, depth)
         if parent.prop == "Diagram":
@@ -463,7 +487,7 @@ class DexpiXmlMapper:
             prop = self.classes.properties(draft.type_name).get(
                 name_written
             ) or self.classes.extension_property(draft.type_name, name_written)
-            draft.generic.extend(generic_attributes(element, prop, self.classes))
+            draft.generic.extend(generic_attributes(element, prop, self.classes, self.prefixes))
             return self._subtree("consumed", name, depth)
         if tag == "References" and draft.kind not in NON_CONCEPTUAL_KINDS:
             reference = _ReferenceDraft(key, self._provenance(xpath, element, tag, None), element)
@@ -472,7 +496,10 @@ class DexpiXmlMapper:
                 "Pipe",
                 "DirectPipingConnection",
             ):
-                draft.ends.setdefault(reference.property, reference)
+                if reference.property in draft.ends:
+                    draft.extra_ends.append(reference)
+                else:
+                    draft.ends[reference.property] = reference
             else:
                 draft.references.append(reference)
             return self._subtree("consumed", name, depth)
@@ -492,7 +519,7 @@ class DexpiXmlMapper:
         owner = parent.draft
         if tag != "Object":
             return self._subtree("inert", name, depth)  # ObjectReference (R-14)
-        type_name = element.get("type") or ""
+        type_name = self._type(element)
         if type_name.startswith(PROCESS_MODEL_PREFIX):
             self._note_id(element, "oos")
             return self._subtree("oos", name, depth, PROCESS_MODEL)
@@ -561,7 +588,7 @@ class DexpiXmlMapper:
                 dexpi_class_uri=self.classes.class_uri(type_name),
             )
         self.drafts.append(draft)
-        self._count(self.mapped, count_name(element, "Object"))
+        self._count(self.mapped, count_name(element, "Object", self.prefixes))
         self._note_id(element, "mapped")
         if element_id is not None:
             self.first_by_id.setdefault(element_id, draft)
@@ -665,7 +692,9 @@ class DexpiXmlMapper:
             )
             return resolved, draft
         details: dict[str, Any] = {}
-        if draft is None and value in self.all_ids:
+        if draft is not None:
+            reason = "notANode"  # a node end names a mapped object that is no piping node
+        elif value in self.all_ids:
             reason = "targetNotModelled"
             details = self._target_details(value)
         else:
@@ -680,9 +709,21 @@ class DexpiXmlMapper:
         )
         return record, None
 
+    def _admit(self, reference: Reference) -> bool:
+        """Whether a record may go into the model: a resolved one always, an unresolved one while
+        the file has fewer than ``max_unresolved_references`` of them (the rest are counted)."""
+        if isinstance(reference, ResolvedReference):
+            return True
+        if self.unresolved_count < self.context.max_unresolved_references:
+            self.unresolved_count += 1
+            return True
+        self.unresolved_omitted += 1
+        return False
+
     def _end(
         self, draft: _Draft, name: str
     ) -> tuple[Reference | None, _Draft | None, _ReferenceDraft | None]:
+        """The first token of an end; further tokens and ends are associations (R-07)."""
         reference = draft.ends.get(name)
         if reference is None:
             return None, None, None
@@ -708,21 +749,31 @@ class DexpiXmlMapper:
         return resolved, target, reference
 
     def _segment_connection(self, draft: _Draft) -> SegmentConnection | None:
-        if not draft.ends:
+        """The segment's own ends; a side without an own end takes the open outer end of the
+        first or last connection of the chain (``filled_ends``, R-07)."""
+        filled = self.filled_ends.get(id(draft), {})
+        if not draft.ends and not filled:
             return None
         parts: dict[str, Reference | None] = {}
         first: _ReferenceDraft | None = None
+        first_filled: _ReferenceDraft | None = None
         for name in END_ATTRIBUTES:
-            reference, _, element = self._end(draft, name)
-            parts[name] = reference
-            if element is not None and (first is None or element.key < first.key):
-                first = element
-        assert first is not None
+            element: _ReferenceDraft | None
+            if name in draft.ends:
+                reference, _, element = self._end(draft, name)
+                if element is not None and (first is None or element.key < first.key):
+                    first = element
+            else:
+                reference, element = filled.get(name, (None, None))
+                first_filled = first_filled or element  # the source side first
+            parts[name] = reference if reference is None or self._admit(reference) else None
+        source = first or first_filled
+        assert source is not None
         provenance = ElementProvenance(
             document=self.document,
-            xpath=first.provenance.xpath,
+            xpath=source.provenance.xpath,
             element_id=None,
-            line=first.provenance.line,
+            line=source.provenance.line,
             element_type="References",
         )
         return SegmentConnection(
@@ -742,30 +793,76 @@ class DexpiXmlMapper:
             target.key if target is not None else None,
         )
 
-    def _order_chain(self, segment: _Draft) -> None:
+    def _prepare_segment(self, segment: _Draft) -> None:
+        """Order the chain, fill the open sides of the segment's connection and decide which
+        connection ends are consumed (R-07); before any entity is built."""
+        for reference in segment.ends.values():
+            self.absorbed.add((id(reference), 1))  # the first token is the segment's connection
+        own = set(segment.lists.get("chain", ()))
+        self._order_chain(segment, own)
+        covered: set[ElementKey] = set()
+        for name in END_ATTRIBUTES:
+            resolved = self._end(segment, name)[1]
+            if resolved is not None:
+                covered.add(resolved.key)
+        covered.update(end.target for end, _ in self.filled_ends.get(id(segment), {}).values())
+        for connection in segment.connections:
+            for name, reference in connection.ends.items():
+                target = self._end(connection, name)[1]
+                if target is None:
+                    continue
+                item = target.owner if target.kind in NODE_KINDS else target
+                if target.key in covered or (item is not None and item.key in own):
+                    self.absorbed.add((id(reference), 1))
+
+    def _order_chain(self, segment: _Draft, own: set[ElementKey]) -> None:
         """Order the chain by walking the connections from the segment's source item (R-07).
 
         The walk starts at the segment's ``SourceItem``; without one, at the first pipe whose
         source end is open, else at the source of the first connection that no other connection
-        leads to. It follows, at each item, the first
-        unused connection that starts there, else the first that ends there. Pipes and own items
-        met on the way are the chain in this order; whatever the walk does not reach follows in
-        document order.
+        leads to. It follows, at each item, the first unused connection that starts there, else
+        the first that ends there. Pipes and own items met on the way are the chain in this
+        order; whatever the walk does not reach follows in document order. The connections are
+        indexed by their source and target items, so the walk is linear in their number.
+
+        A side of the segment without an own end (``SourceItem``, ``TargetItem``) takes the item
+        where the walk starts or stops when that item is outside the segment: the outer end of
+        the first or last connection, with its node (:meth:`_segment_connection`).
         """
         chain = segment.lists.get("chain")
         if not chain:
             return
-        own = set(chain)
         ends = [(c, *self._connection_ends(c)) for c in segment.connections]
-        ordered: list[ElementKey] = []
+        by_source: dict[ElementKey, list[int]] = {}
+        by_target: dict[ElementKey, list[int]] = {}
+        for index, (_, source, target) in enumerate(ends):
+            if source is not None:
+                by_source.setdefault(source, []).append(index)
+            if target is not None:
+                by_target.setdefault(target, []).append(index)
+        cursors: dict[tuple[bool, ElementKey], int] = {}
         used: set[int] = set()
+        ordered: list[ElementKey] = []
+        placed: set[ElementKey] = set()
 
         def take(key: ElementKey | None) -> None:
-            if key is not None and key in own and key not in ordered:
+            if key is not None and key in own and key not in placed:
+                placed.add(key)
                 ordered.append(key)
+
+        def first_unused(
+            table: dict[ElementKey, list[int]], reverse: bool, key: ElementKey
+        ) -> int | None:
+            indices = table.get(key, ())
+            position = cursors.get((reverse, key), 0)
+            while position < len(indices) and indices[position] in used:
+                position += 1
+            cursors[(reverse, key)] = position
+            return indices[position] if position < len(indices) else None
 
         start = self._end(segment, "SourceItem")[1]
         current = start.key if start is not None else None
+        opened = False
         if current is None:
             # a pipe whose source is open (it starts the segment) comes first, else an item
             # that is the source of a connection and the target of none
@@ -778,37 +875,86 @@ class DexpiXmlMapper:
                 None,
             )
             if open_start is not None:
+                opened = True
                 used.add(open_start)
                 take(ends[open_start][0].key)
                 current = ends[open_start][2]
             else:
-                targets = {target for _, _, target in ends if target is not None}
                 current = next(
-                    (s for _, s, _ in ends if s is not None and s not in targets),
+                    (s for _, s, _ in ends if s is not None and s not in by_target),
                     None,
                 )
+        first_item = current
+        first_step: tuple[int, bool] | None = None
+        last_step: tuple[int, bool] | None = None
         take(current)
         while current is not None:
-            step = next(
-                (i for i, (_, s, _) in enumerate(ends) if i not in used and s == current), None
-            )
+            step = first_unused(by_source, False, current)
             reverse = False
             if step is None:
-                step = next(
-                    (i for i, (_, _, t) in enumerate(ends) if i not in used and t == current),
-                    None,
-                )
+                step = first_unused(by_target, True, current)
                 reverse = True
             if step is None:
                 break
             used.add(step)
+            first_step = first_step or (step, reverse)
+            last_step = (step, reverse)
             connection, source, target = ends[step]
             if connection.kind == "Pipe":
                 take(connection.key)
             current = source if reverse else target
             take(current)
-        ordered.extend(key for key in chain if key not in ordered)
+        for key in chain:
+            take(key)
         segment.lists["chain"] = ordered
+        filled: dict[str, tuple[ResolvedReference, _ReferenceDraft]] = {}
+        if (
+            "SourceItem" not in segment.ends
+            and not opened
+            and first_step is not None
+            and first_item is not None
+            and first_item not in own
+        ):
+            self._fill(segment, filled, "Source", ends[first_step[0]][0], not first_step[1])
+        if (
+            "TargetItem" not in segment.ends
+            and last_step is not None
+            and current is not None
+            and current not in own
+        ):
+            self._fill(segment, filled, "Target", ends[last_step[0]][0], last_step[1])
+        if filled:
+            self.filled_ends[id(segment)] = filled
+
+    def _fill(
+        self,
+        segment: _Draft,
+        filled: dict[str, tuple[ResolvedReference, _ReferenceDraft]],
+        side: str,
+        connection: _Draft,
+        source_end: bool,
+    ) -> None:
+        """Give the segment's ``side`` (``Source``, ``Target``) the item, and the node if the
+        segment has none, of an outer end of ``connection`` (its source end if ``source_end``)."""
+        written = "Source" if source_end else "Target"
+        for part, attribute, form in (
+            ("Item", "FromID" if side == "Source" else "ToID", "id"),
+            ("Node", "FromNode" if side == "Source" else "ToNode", None),
+        ):
+            if f"{side}{part}" in segment.ends:
+                continue
+            reference, _, element = self._end(connection, f"{written}{part}")
+            if isinstance(reference, ResolvedReference) and element is not None:
+                filled[f"{side}{part}"] = (
+                    ResolvedReference(
+                        attribute=attribute,  # type: ignore[arg-type]
+                        value=reference.value,
+                        target=reference.target,
+                        provenance=reference.provenance,
+                        form=form,  # type: ignore[arg-type]
+                    ),
+                    element,
+                )
 
     def _association_attribute(
         self, holder: _Draft, prop_name: str, target: _Draft | None
@@ -822,17 +968,21 @@ class DexpiXmlMapper:
         return f"{simple_name(prop.declaring_class)}.{prop_name}", "forward"
 
     def _associations(self, draft: _Draft) -> tuple[Association, ...]:
+        """The references of an entity as associations (R-08). A connection end (of a pipe, a
+        direct piping connection or the segment) is one too unless it orders the chain or is the
+        segment's connection (``absorbed``), so that no stated end is lost (R-07)."""
         found: list[Association] = []
-        references = list(draft.references)
-        if draft.kind == "Pipe":
-            references.extend(draft.ends.values())
+        items: list[tuple[_ReferenceDraft, bool]] = [(r, False) for r in draft.references]
+        if draft.kind in ("Pipe", "PipingNetworkSegment"):
+            items.extend((r, True) for r in (*draft.ends.values(), *draft.extra_ends))
         for connection in draft.connections:
             if connection.kind == "DirectPipingConnection":
-                references.extend(connection.ends.values())
-        for reference in references:
-            structural = reference in draft.ends.values() or reference not in draft.references
+                items.extend((r, True) for r in (*connection.ends.values(), *connection.extra_ends))
+        for reference, structural in items:
             tokens = reference.tokens or [""]
             for index, token in enumerate(tokens, start=1):
+                if structural and (id(reference), index) in self.absorbed:
+                    continue
                 key = reference.key if len(tokens) == 1 else reference.key.child("objects", index)
                 provenance = self._attribute_provenance(reference.provenance)
                 attribute: ReferenceAttribute = (
@@ -856,8 +1006,8 @@ class DexpiXmlMapper:
                         provenance,
                         nodes_only=attribute in ("FromNode", "ToNode"),
                     )
-                if structural and isinstance(target, ResolvedReference):
-                    continue  # a resolved piping-connection end orders the chain (R-07)
+                if not self._admit(target):
+                    continue
                 dexpi_attribute, side = (None, None)
                 if not structural:
                     dexpi_attribute, side = self._association_attribute(
@@ -899,8 +1049,6 @@ class DexpiXmlMapper:
         kwargs["generic_attributes"] = tuple(draft.generic)
         if draft.kind not in NON_CONCEPTUAL_KINDS:
             kwargs["associations"] = self._associations(draft)
-        if draft.kind == "PipingNetworkSegment":
-            self._order_chain(draft)
         for name, keys in draft.lists.items():
             kwargs[name] = tuple(keys)
         if draft.kind == "PipingNetworkSegment":
@@ -914,7 +1062,24 @@ class DexpiXmlMapper:
     def _assemble(self) -> CanonicalModel:
         assert self.root_key is not None
         assert self.root_prov is not None
+        for draft in self.drafts:
+            if draft.kind == "PipingNetworkSegment":
+                self._prepare_segment(draft)
         entities = tuple(self._build(draft) for draft in self.drafts)
+        if self.unresolved_omitted:
+            limit = self.context.max_unresolved_references
+            self.findings.append(
+                parse_finding(
+                    file=self.document.source_file,
+                    message=(
+                        f"{self.unresolved_omitted} further unresolved references were not "
+                        f"recorded (limit {limit} per file)."
+                    ),
+                    severity="important",
+                    reason="unresolvedReferencesOmitted",
+                    evidence={"limit": limit, "omitted": self.unresolved_omitted},
+                )
+            )
         model = DexpiModel(
             key=self.root_key,
             provenance=self.root_prov,

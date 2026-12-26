@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from conftest import FIXTURES, context_for
+from dexpi_kg.kg.builder import build_graph, make_build_info
 from dexpi_kg.model import ReaderContext, ReadResult
 from dexpi_kg.model.entities import (
     ActuatingFunction,
@@ -212,13 +213,23 @@ def test_segment_chain_is_ordered_by_the_connections(complete: ReadResult) -> No
     assert pipe.associations == ()
 
 
-def test_segment_without_source_end(complete: ReadResult) -> None:
+def test_segment_without_source_end_takes_it_from_its_first_pipe(complete: ReadResult) -> None:
+    """Segment 2 states no SourceItem; its first pipe starts at GlobeValve1 of segment 1, which
+    becomes the segment's source item (R-07), so the edge between the valve and Pipe3 is kept."""
     segment = one(complete, PipingNetworkSegment, "id:PipingNetworkSegment2")
     assert isinstance(segment, PipingNetworkSegment)
     assert [k.value for k in segment.chain] == ["id:Pipe3", "id:FlowOutPipeOffPageConnector1"]
-    assert segment.connection is not None
-    assert segment.connection.source_item is None
-    assert segment.connection.source_node is None
+    connection = segment.connection
+    assert connection is not None
+    source = connection.source_item
+    assert isinstance(source, ResolvedReference)
+    assert (source.attribute, source.form) == ("FromID", "id")
+    assert source.target.value == "id:GlobeValve1"
+    assert source.provenance.line == 211  # the pipe's SourceItem
+    assert connection.source_node is None  # the pipe states no SourceNode
+    assert connection.provenance.line == 216  # the segment's own first end
+    pipe = one(complete, Pipe, "id:Pipe3")
+    assert pipe.associations == ()  # type: ignore[attr-defined]
 
 
 def test_piping_items_and_off_page_connector(complete: ReadResult) -> None:
@@ -360,7 +371,7 @@ def test_reference_forms_that_do_not_resolve(variant: Callable[..., ReadResult])
     assert by_value["Chamber1"].attribute == "Name"
     assert by_value["Border1"].reason == "targetNotModelled"
     assert by_value["Border1"].target_kind == "graphics"
-    assert by_value["Nozzle2"].reason == "notFound"  # a node end must name a node
+    assert by_value["Nozzle2"].reason == "notANode"  # a node end must name a node
     assert by_value["Nozzle2"].attribute == "ToNode"
     assert by_value[""].reason == "noReference"
 
@@ -439,20 +450,39 @@ def test_unresolved_direct_connection_end_goes_to_the_segment(
     assert isinstance(association.target, UnresolvedReference)
 
 
-def test_segment_without_any_end_starts_at_the_first_open_connection(
+def test_segment_without_any_end_takes_its_ends_from_its_first_and_last_pipe(
     variant: Callable[..., ReadResult],
 ) -> None:
+    """Without own ends the walk starts at the first open connection; the outer ends of the
+    first and last pipe, with their nodes, become the segment's connection (R-07)."""
     result = variant(
         ("\n".join(SEGMENT1_ENDS), "</Object>"),
     )
     segment = one(result, PipingNetworkSegment, "id:PipingNetworkSegment1")
-    assert segment.connection is None  # type: ignore[attr-defined]
-    assert [k.value for k in segment.chain] == [  # type: ignore[attr-defined]
+    assert isinstance(segment, PipingNetworkSegment)
+    assert [k.value for k in segment.chain] == [
         "id:Pipe1",
         "id:GlobeValve1",
         "id:PropertyBreak1",
         "id:Pipe2",
     ]
+    connection = segment.connection
+    assert connection is not None
+    ends = [
+        (end.attribute, end.target.value, end.provenance.line)
+        for end in connection.references()
+        if isinstance(end, ResolvedReference)
+    ]
+    assert ends == [
+        ("FromID", "id:Nozzle1", 150),
+        ("FromNode", "id:PipingNode1", 151),
+        ("ToID", "id:Nozzle2", 140),
+        ("ToNode", "id:PipingNode2", 141),
+    ]
+    assert connection.provenance.line == 150
+    assert segment.associations == ()
+    for key in ("id:Pipe1", "id:Pipe2"):
+        assert one(result, Pipe, key).associations == ()  # type: ignore[attr-defined]
 
 
 def test_header_without_time_and_other_engineering_data(variant: Callable[..., ReadResult]) -> None:
@@ -661,3 +691,184 @@ def test_a_pipe_with_an_open_source_starts_the_chain(variant: Callable[..., Read
         "id:PropertyBreak1",
         "id:Pipe2",
     ]
+
+
+# ------------------------------------------------------------------ fixes of the 2026-12-26 review
+
+
+def _graph_of(path: Path) -> tuple[dict[str, dict[str, object]], set[tuple[object, ...]]]:
+    """The nodes and edges of the graph of a file with their properties and provenance (the
+    file hash left out), read under one fixed document key so that two files give the same
+    IRIs."""
+    context = ReaderContext(document_key="plant.xml", source_file="plant.xml")
+    result = read_file(path, context)
+    assert result.model is not None
+    graph = build_graph(result.model, make_build_info(build_timestamp=None)).graph
+    nodes = {
+        iri: {
+            **{k: v for k, v in graph.properties(iri).items() if k != "sourceSha256"},
+            **graph.provenance(iri),
+        }
+        for iri in graph.nodes()
+    }
+    edges = {
+        (edge.iri, edge.type, edge.source, edge.target, tuple(graph.properties(edge.iri).items()))
+        for edge in graph.edges()
+    }
+    return nodes, edges
+
+
+def test_core_and_plant_under_other_prefixes_give_the_same_graph(
+    tmp_path: Path, complete: ReadResult
+) -> None:
+    """The prefixes of the file's own imports name the models (R-17b): ``C`` and ``P`` for the
+    Core and Plant models give the graph of the standard prefixes."""
+    text = (
+        COMPLETE_TEXT.replace('prefix="Core"', 'prefix="C"')
+        .replace('prefix="Plant"', 'prefix="P"')
+        .replace('type="Core/', 'type="C/')
+        .replace('type="Plant/', 'type="P/')
+        .replace('data="Core/', 'data="C/')
+        .replace('data="Plant/', 'data="P/')
+    )
+    assert 'type="Plant/' not in text
+    assert 'type="P/' in text
+    other = tmp_path / "prefixed.xml"
+    other.write_text(text, encoding="utf-8")
+    result = read(other)
+    assert result.status == "ok"
+    assert result.mapping_coverage == complete.mapping_coverage
+    assert result.graphics_counts == complete.graphics_counts
+    assert result.model is not None
+    assert tuple(result.model.unresolved_references()) == ()
+    standard_nodes, standard_edges = _graph_of(COMPLETE)
+    nodes, edges = _graph_of(other)
+    assert edges == standard_edges
+    assert nodes == standard_nodes
+
+
+def test_a_pipe_end_gives_the_segment_source_it_does_not_state(
+    variant: Callable[..., ReadResult],
+) -> None:
+    """Without the segment's own SourceItem, the first pipe's SourceItem gives it (R-07); the
+    segment's own SourceNode stays."""
+    own_source = '                <References objects="#Nozzle1" property="SourceItem"/>\n'
+    result = variant((own_source + SEGMENT1_ENDS[1], SEGMENT1_ENDS[1]))
+    segment = one(result, PipingNetworkSegment, "id:PipingNetworkSegment1")
+    assert isinstance(segment, PipingNetworkSegment)
+    connection = segment.connection
+    assert connection is not None
+    source = connection.source_item
+    assert isinstance(source, ResolvedReference)
+    assert (source.attribute, source.target.value, source.form) == ("FromID", "id:Nozzle1", "id")
+    assert source.provenance.line == 150  # Pipe1's SourceItem
+    node = connection.source_node
+    assert isinstance(node, ResolvedReference)
+    assert (node.target.value, node.provenance.line) == ("id:PipingNode1", 186)  # its own
+    assert segment.chain[0].value == "id:Pipe1"
+    assert one(result, Pipe, "id:Pipe1").associations == ()  # type: ignore[attr-defined]
+
+
+def test_an_outer_pipe_end_that_the_segment_does_not_state_is_kept(
+    variant: Callable[..., ReadResult],
+) -> None:
+    """Pipe1 starts at Tank1 while the segment states Nozzle1: the pipe end is an association,
+    so the stated end is not lost (R-07)."""
+    result = variant(
+        (
+            '<References objects="#Nozzle1" property="SourceItem"/>\n' + PIPE1_NEXT,
+            '<References objects="#Tank1" property="SourceItem"/>\n' + PIPE1_NEXT,
+        ),
+    )
+    pipe = one(result, Pipe, "id:Pipe1")
+    (association,) = pipe.associations  # type: ignore[attr-defined]
+    assert association.association_type == "SourceItem"
+    assert isinstance(association.target, ResolvedReference)
+    assert (association.target.attribute, association.target.target.value) == (
+        "FromID",
+        "id:Tank1",
+    )
+    segment = one(result, PipingNetworkSegment, "id:PipingNetworkSegment1")
+    source = segment.connection.source_item  # type: ignore[attr-defined]
+    assert source.target.value == "id:Nozzle1"  # the segment's own end wins
+
+
+def test_further_ends_and_tokens_are_kept_as_associations(
+    variant: Callable[..., ReadResult],
+) -> None:
+    result = variant(
+        (
+            '<References objects="#PipingNode1" property="SourceNode"/>\n'
+            '                    <References objects="#GlobeValve1" property="TargetItem"/>',
+            '<References objects="#PipingNode1" property="SourceNode"/>\n'
+            '                    <References objects="#Tank1" property="SourceItem"/>\n'
+            '                    <References objects="#GlobeValve1" property="TargetItem"/>',
+        ),
+        (
+            '<References objects="#Nozzle1" property="SourceItem"/>\n' + SEGMENT1_ENDS[1],
+            '<References objects="#Nozzle1 #Pump1" property="SourceItem"/>\n' + SEGMENT1_ENDS[1],
+        ),
+    )
+    pipe = one(result, Pipe, "id:Pipe1")
+    (extra,) = pipe.associations  # type: ignore[attr-defined]
+    assert (extra.association_type, extra.target.target.value) == ("SourceItem", "id:Tank1")
+    segment = one(result, PipingNetworkSegment, "id:PipingNetworkSegment1")
+    (second,) = segment.associations  # type: ignore[attr-defined]
+    assert second.key.value.endswith("/objects[2]")
+    assert (second.target.attribute, second.target.target.value) == ("FromID", "id:Pump1")
+    assert segment.connection.source_item.target.value == "id:Nozzle1"  # type: ignore[attr-defined]
+
+
+def test_a_repeated_token_is_one_reference(variant: Callable[..., ReadResult]) -> None:
+    result = variant(
+        (
+            '<References objects="#ProcessInstrumentationFunction1" '
+            'property="ProcessInstrumentationFunctions"/>',
+            '<References objects="#Missing1 #ProcessInstrumentationFunction1 #Missing1 '
+            '#ProcessInstrumentationFunction1" property="ProcessInstrumentationFunctions"/>',
+        ),
+    )
+    assert result.model is not None
+    (loop,) = result.model.of_type(InstrumentationLoopFunction)
+    assert [a.key.value.rsplit("/", 1)[-1] for a in loop.associations] == [
+        "objects[1]",
+        "objects[2]",
+    ]
+    assert [u.value for u in result.model.unresolved_references()] == ["Missing1"]
+
+
+def test_unresolved_records_are_bounded_per_file(variant: Callable[..., ReadResult]) -> None:
+    missing = " ".join(f"#Missing{n}" for n in range(7))
+    replacement = (
+        '<References objects="#ProcessInstrumentationFunction1" '
+        'property="ProcessInstrumentationFunctions"/>',
+        f'<References objects="{missing}" property="ProcessInstrumentationFunctions"/>',
+    )
+    result = variant(replacement, max_unresolved_references=3)
+    assert result.model is not None
+    assert [u.value for u in result.model.unresolved_references()] == [
+        "Missing0",
+        "Missing1",
+        "Missing2",
+    ]
+    assert result.status == "partial"
+    (finding,) = result.findings
+    assert dict(finding.evidence) == {
+        "reason": "unresolvedReferencesOmitted",
+        "limit": 3,
+        "omitted": 4,
+    }
+    assert variant(replacement).status == "ok"  # under the default limit all seven are kept
+
+
+def test_an_empty_segment_has_no_connection(variant: Callable[..., ReadResult]) -> None:
+    result = variant(
+        (
+            '<Object id="PipingNetworkSegment2" type="Plant/Piping.PipingNetworkSegment">',
+            '<Object id="Empty1" type="Plant/Piping.PipingNetworkSegment"/>'
+            '<Object id="PipingNetworkSegment2" type="Plant/Piping.PipingNetworkSegment">',
+        ),
+    )
+    segment = one(result, PipingNetworkSegment, "id:Empty1")
+    assert isinstance(segment, PipingNetworkSegment)
+    assert (segment.chain, segment.connection, segment.associations) == ((), None, ())

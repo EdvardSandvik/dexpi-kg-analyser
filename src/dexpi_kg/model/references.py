@@ -37,6 +37,7 @@ UnresolvedReason = Literal[
     "unsupportedForm",
     "noReference",
     "targetNotModelled",
+    "notANode",
 ]
 """Why a reference is unresolved (schema enumeration ``unresolvedReason``).
 
@@ -56,7 +57,9 @@ UnresolvedReason = Literal[
   when the class tables identify it, its DEXPI class (``target_dexpi_class``). A ``FromNode`` or
   ``ToNode`` index whose item is such an element has this reason too, with the item's details.
   Added on 2026-10-13: DEXPI 1.3 section 3.5 makes these attributes XML identifier
-  references, and an identifier that exists in the file is not "not found".
+  references, and an identifier that exists in the file is not "not found";
+- ``notANode``: a ``FromNode``/``ToNode`` end of a DEXPI XML file (``SourceNode``,
+  ``TargetNode``) names an object that the reader maps, but not as a piping node (schema 0.5.0).
 """
 
 TargetKind = Literal["dexpiClass", "connectionPoint", "graphics", "outOfScope", "proteus"]

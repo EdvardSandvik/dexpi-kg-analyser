@@ -10,12 +10,13 @@ fills them from its generic attributes.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 
 from lxml import etree
 
 from dexpi_kg.model.entities import GenericAttribute
 from dexpi_kg.readers.dexpi_xml.classes import ClassModel, Property
+from dexpi_kg.readers.dexpi_xml.imports import qualify_type
 
 #: Value element -> the ``format`` of the record (the XML Schema datatype of the element).
 SCALAR_FORMATS = {
@@ -64,15 +65,27 @@ def _scalar(data: etree._Element | None) -> tuple[str | None, str | None]:
     return None, None
 
 
+def _qualified(reference: str | None, prefixes: Mapping[str, str]) -> str | None:
+    """A class or literal reference with its prefix read as the model it names (R-17b)."""
+    return None if reference is None else qualify_type(reference, prefixes)
+
+
 def _make(base: dict[str, str | None], **values: str | None) -> GenericAttribute:
     """A record of ``base`` with ``values`` on top (a value in ``values`` wins)."""
     return GenericAttribute(**{**base, **values})
 
 
 def generic_attributes(
-    data: etree._Element, prop: Property | None, model: ClassModel
+    data: etree._Element,
+    prop: Property | None,
+    model: ClassModel,
+    prefixes: Mapping[str, str] | None = None,
 ) -> list[GenericAttribute]:
-    """The records of one ``Data`` element; ``prop`` is the class model's property, if any."""
+    """The records of one ``Data`` element; ``prop`` is the class model's property, if any.
+
+    ``prefixes`` maps the file's Import prefixes to the model names (``Core``, ``Plant``), so
+    that a ``DataReference`` or ``AggregatedDataValue`` written with another prefix is read as
+    the standard one (R-17b)."""
     name = data.get("property")
     set_name = DEXPI_SET if prop is not None and prop.kind == "data" else None
     if prop is not None and prop.extension:
@@ -83,7 +96,7 @@ def generic_attributes(
         "set_name": set_name,
         "attribute_uri": prop.rdl_uri if prop is not None else None,
     }
-    return list(_records(data, str(name or ""), base, model, 0))
+    return list(_records(data, str(name or ""), base, model, 0, prefixes or {}))
 
 
 def _records(
@@ -92,6 +105,7 @@ def _records(
     base: dict[str, str | None],
     model: ClassModel,
     depth: int,
+    prefixes: Mapping[str, str],
 ) -> Iterator[GenericAttribute]:
     for value in children(data):
         tag = value.tag
@@ -100,7 +114,7 @@ def _records(
         elif tag == "Undefined":
             yield _make(base)
         elif tag == "DataReference":
-            reference = value.get("data") or ""
+            reference = _qualified(value.get("data") or "", prefixes) or ""
             enumeration = reference.rpartition(".")[0] or None
             yield _make(
                 base,
@@ -109,7 +123,7 @@ def _records(
                 type_name=enumeration,
             )
         elif tag == "AggregatedDataValue":
-            yield from _aggregated(value, name, base, model, depth)
+            yield from _aggregated(value, name, base, model, depth, prefixes)
 
 
 def _aggregated(
@@ -118,11 +132,13 @@ def _aggregated(
     base: dict[str, str | None],
     model: ClassModel,
     depth: int,
+    prefixes: Mapping[str, str],
 ) -> Iterator[GenericAttribute]:
-    kind = value.get("type")
+    kind = _qualified(value.get("type"), prefixes)
     if kind == PHYSICAL_QUANTITY:
         number, _ = _scalar(_sub_data(value, "Value"))
         _, unit = _scalar(_sub_data(value, "Unit"))
+        unit = _qualified(unit, prefixes)
         yield _make(
             base,
             value=number,
@@ -136,7 +152,7 @@ def _aggregated(
         strings = _sub_data(value, "SingleLanguageStrings")
         for item in children(strings) if strings is not None else ():
             if item.tag == "AggregatedDataValue":
-                yield from _aggregated(item, name, base, model, depth + 1)
+                yield from _aggregated(item, name, base, model, depth + 1, prefixes)
         return
     if kind == SINGLE_LANGUAGE_STRING:
         text, _ = _scalar(_sub_data(value, "Value"))
@@ -150,4 +166,4 @@ def _aggregated(
         if member.tag == "Data":
             member_name = f"{name}.{member.get('property')}"
             nested = {**base, "name": member_name, "type_name": kind}
-            yield from _records(member, member_name, nested, model, depth + 1)
+            yield from _records(member, member_name, nested, model, depth + 1, prefixes)

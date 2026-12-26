@@ -155,13 +155,14 @@ enumerations:
       the XSD in the Phase 3 reader brief.
     source: digest 2.3, 2.6, 2.7, 2.10; review 025 m10 (Proteus-4.1.1rc1 ItemReferenceGroup, L542-549); ConnectionPoints@FlowIn and @FlowOut, Proteus-4.1.1rc1 L930
   - name: unresolvedReason
-    values: [notFound, indexOutOfRange, noConnectionPoints, ambiguousTag, unsupportedForm, noReference, targetNotModelled]
+    values: [notFound, indexOutOfRange, noConnectionPoints, ambiguousTag, unsupportedForm, noReference, targetNotModelled, notANode]
     note: >-
       unsupportedForm - an Association that references by a by-name form, which v1 does not resolve;
       noReference - an Association with no reference attribute at all (ADR-0008 stage 4);
       targetNotModelled - the value is the XML ID of an element of the file that the reader does not map
-      (added in schema 0.3.0, brief 076); notFound is kept for a value that matches no XML ID of the file
-      and, for FromID and ToID, no tag-form reference.
+      (added in schema 0.3.0, brief 076); notANode - a FromNode or ToNode end of a DEXPI XML file names a
+      mapped object that is not a piping node (added in schema 0.5.0); notFound is kept for a value that
+      matches no XML ID of the file and, for FromID and ToID, no tag-form reference.
     source: FR-ING-007, FR-MOD-006; ADR-0008 stage 4; spec13 3.5 (references by XML ID; digest 2.10)
   - name: targetKind
     values: [dexpiClass, connectionPoint, graphics, outOfScope, proteus]
@@ -2355,6 +2356,7 @@ changes:
     brief: 'dexpi-xml-2-reader'
     items:
       - 'Enumeration dexpiVersion gains 2.0, the label of the DEXPI 2.0 family (DEXPI 2.0 and 2.0.1, serialised as DEXPI XML, file format dexpiXml), as decision record 0003 foresees. No class, relationship type or property is added or removed; a 1.3 or 1.4 graph is unchanged apart from the schema version.'
+      - 'Enumeration unresolvedReason gains notANode: a SourceNode or TargetNode end of a DEXPI XML file that names a mapped object which is not a piping node. The 1.x readers never give it.'
   - version: 0.4.0
     date: '2026-11-06'
     brief: '098'

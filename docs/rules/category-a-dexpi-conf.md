@@ -1401,7 +1401,7 @@ None.
 | Emission | `per-violation` |
 | Requirements | FR-RUL-A4, FR-RUL-010, FR-RUL-011 |
 
-**Description.** A Connection of a PipingNetworkSegment has a FromID without a ToID, or a ToID without a FromID. One observation per connection, with evidence naming the missing end. Read from the canonical model, because the KG does not keep the Connection element. In a DEXPI 2.0 file the ends are the segment's SourceItem and TargetItem references, and the message names them so.
+**Description.** A Connection of a PipingNetworkSegment has a FromID without a ToID, or a ToID without a FromID. One observation per connection, with evidence naming the missing end. Read from the canonical model, because the KG does not keep the Connection element. In a DEXPI 2.0 file the ends are the segment's SourceItem and TargetItem references, and the message names them so; a side the segment does not state takes the outer end of its first or last pipe (decision record 0003, R-07a), so the rule reports a side that neither the segment nor its pipes state.
 
 **Rationale.** The specification allows it: SourceItem and TargetItem have multiplicity 0..1 (spec13 8.54.26 to 8.54.29; digest 2.5, 2.6). 10 of 59 connections in the 35 official examples have one end. A connection that names only one end can be an interrupted line, or a line that ends legitimately at a break or a connector. The rule is an observation for the reader of the file, not a violation.
 

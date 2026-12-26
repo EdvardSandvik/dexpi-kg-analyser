@@ -29,7 +29,7 @@ from dexpi_kg.model.read_result import ReaderContext, ReaderStatus, ReadResult, 
 from dexpi_kg.readers import xsd
 from dexpi_kg.readers.coverage import RawXmlView
 from dexpi_kg.readers.dexpi_xml.classes import load_class_model
-from dexpi_kg.readers.dexpi_xml.imports import is_model_file, load_imports
+from dexpi_kg.readers.dexpi_xml.imports import instance_prefixes, is_model_file, load_imports
 from dexpi_kg.readers.dexpi_xml.mapper import DexpiXmlMapper
 from dexpi_kg.readers.diagnostics import (
     parse_finding,
@@ -155,7 +155,9 @@ class DexpiXmlReader:
         xsd_result = self._validate(tree, release, context, findings, lines)
         imports = load_imports(path, root, load_class_model(), context, lines)
         findings.extend(imports.findings)
-        mapper = DexpiXmlMapper(imports.model, document, context, lines, release)
+        mapper = DexpiXmlMapper(
+            imports.model, document, context, lines, release, instance_prefixes(root)
+        )
         outcome = mapper.run(root)
         findings.extend(outcome.findings)
         if not outcome.has_engineering_model:
