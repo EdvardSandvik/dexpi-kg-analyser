@@ -55,6 +55,8 @@ _CLASS_TAGS = {"ConcreteClass": False, "AbstractClass": True}
 MODEL_ELEMENTS = frozenset(
     {"Package", "ConcreteClass", "AbstractClass", "ClassExtension", "Enumeration"}
 )
+#: A ``lower`` or ``upper`` bound; the length limit keeps a hostile value from failing in ``int``.
+_MULTIPLICITY = re.compile(r"[0-9]{1,18}")
 _PROPERTY_KINDS = {
     "CompositionProperty": "composition",
     "DataProperty": "data",
@@ -153,6 +155,13 @@ def _types(element: etree._Element, prefixes: Mapping[str, str], own: str) -> li
     return found
 
 
+def _multiplicity(text: str | None) -> int | None:
+    """A multiplicity bound of an extension model, or ``None`` when it is absent or no plain
+    number (``²`` counts as a digit in Unicode but is not one that ``int`` reads)."""
+    match = _MULTIPLICITY.fullmatch((text or "").strip())
+    return int(match.group()) if match is not None else None
+
+
 def _property_entries(
     element: etree._Element, prefixes: Mapping[str, str], own: str
 ) -> dict[str, dict[str, Any]]:
@@ -161,13 +170,11 @@ def _property_entries(
         kind = _PROPERTY_KINDS.get(child.tag) if isinstance(child.tag, str) else None
         if kind is None or not child.get("name"):
             continue
-        lower = child.get("lower") or "0"
-        upper = child.get("upper")
         result[str(child.get("name"))] = {
             "kind": kind,
             "types": _types(child, prefixes, own),
-            "lower": int(lower) if lower.isdigit() else 0,
-            "upper": int(upper) if upper is not None and upper.isdigit() else None,
+            "lower": _multiplicity(child.get("lower")) or 0,
+            "upper": _multiplicity(child.get("upper")),
         }
     return result
 

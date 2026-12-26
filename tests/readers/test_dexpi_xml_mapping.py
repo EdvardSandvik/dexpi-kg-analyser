@@ -579,9 +579,11 @@ def test_patch_release_and_missing_imports(variant: Callable[..., ReadResult]) -
     assert "more than one release" in mixed.version_note
 
 
-def test_release_decision_without_a_file() -> None:
-    release, note, refused = dexpi_xml.DexpiXmlReader._release(("2.0",), "f.xml")
-    assert (release, note, refused) == ("2.0", None, None)
+@pytest.mark.parametrize("name", ["2.0", "2.0.0", "2.0.1"])
+def test_release_decision_without_a_file(name: str) -> None:
+    """The published 2.0 files import ``/models/2.0.0/``: a known release, without a note."""
+    release, note, refused = dexpi_xml.DexpiXmlReader._release((name,), "f.xml")
+    assert (release, note, refused) == (name, None, None)
 
 
 # --------------------------------------------------------------------------- broken input
