@@ -15,7 +15,7 @@ from typing import Any
 from dexpi_kg import __version__
 from dexpi_kg.ui.security import content_security_policy, inline_script_hashes, style_hash
 
-__all__ = ["Page", "error_page", "home_page", "run_page"]
+__all__ = ["Page", "document", "error_page", "home_page", "run_page"]
 
 #: Rendered markup and the ``Content-Security-Policy`` that goes with it.
 Page = tuple[str, str]
@@ -77,6 +77,17 @@ table.facts th{width:11em}
 table.facts td,table.facts th{padding:4px 8px}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:600}
+#file:focus-visible+label.button,#drawing:focus-visible+label.button{outline:3px solid
+var(--accent);outline-offset:2px}
+label.above{display:block;margin:12px 0 4px;font-weight:600}
+textarea.code{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--fg);
+background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;resize:vertical}
+input[type=search]{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--line);
+background:var(--panel);color:var(--fg);min-width:16em}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;
+cursor:pointer}
+h3{margin:12px 0 4px;font-size:15px}
+[hidden]{display:none!important}
 nav.pages{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
 iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:8px;background:#fff}
 """
@@ -91,6 +102,7 @@ _HOME_SCRIPT = r"""
   var chosen = document.getElementById("chosen");
   var start = document.getElementById("start");
   var pack = document.getElementById("pack");
+  var mine = document.getElementById("mine");
   var progress = document.getElementById("progress");
   var files = [];
   var busy = false;
@@ -200,6 +212,7 @@ _HOME_SCRIPT = r"""
       "Content-Type": "application/octet-stream",
       "X-Dexpi-Token": token,
       "X-Dexpi-Pack": pack.value,
+      "X-Dexpi-My-Rules": mine && mine.checked ? "yes" : "no",
       "X-Dexpi-Files": encodeURIComponent(JSON.stringify(described))
     }).then(function (run) { loadRuns(); poll(run.id, since); })
       .catch(function (error) {
@@ -233,7 +246,7 @@ _HOME_SCRIPT = r"""
         var names = el("td"); var list = el("ul", null, "files");
         (run.files || []).forEach(function (f) { list.appendChild(el("li", f)); });
         names.appendChild(list); row.appendChild(names);
-        row.appendChild(el("td", run.pack || ""));
+        row.appendChild(el("td", (run.pack || "") + (run.myRules ? " + " + run.myRules : "")));
         row.appendChild(el("td", run.status === "finished"
           ? "finished, exit status " + run.exitCode : run.status, "status-" + run.status));
         row.appendChild(counts(run));
@@ -291,9 +304,10 @@ def _e(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
-def _document(
+def document(
     title: str, body: str, *, body_attributes: str = "", script: str = "", wide: bool = False
 ) -> Page:
+    """A whole page. The caller replaces the text ``{meta}`` in its head."""
     scripts = f"<script>{script}</script>" if script else ""
     page = (
         "<!DOCTYPE html>\n<html lang='en'><head><meta charset='utf-8'>"
@@ -310,8 +324,17 @@ def _document(
     return page, policy
 
 
-def home_page(token: str, max_upload_bytes: int) -> Page:
-    """The home screen: choose files and a rule pack, start the analysis, see earlier runs."""
+def home_page(token: str, max_upload_bytes: int, my_rules: str | None = None) -> Page:
+    """The home screen: choose files and a rule pack, start the analysis, see earlier runs.
+
+    ``my_rules`` is the name of the user's rule file; new analyses use it unless it is unticked.
+    """
+    own = (
+        f"<label><input id='mine' type='checkbox' checked> Also use my rules ({_e(my_rules)})"
+        "</label><a href='/rules'>Change my rules</a>"
+        if my_rules is not None
+        else "<a href='/rules'>Add your own rules</a>"
+    )
     options = "".join(
         f"<option value='{_e(value)}'>{_e(label)}</option>" for value, label in OFFERED_PACKS
     )
@@ -322,7 +345,7 @@ def home_page(token: str, max_upload_bytes: int) -> Page:
         "<label for='picker' class='button'>Choose DEXPI files</label>"
         "<div><ul id='chosen' class='files' aria-label='Chosen files'></ul></div></div>"
         "<div class='row'><label for='pack'>Rule pack</label>"
-        f"<select id='pack'>{options}</select>"
+        f"<select id='pack'>{options}</select>{own}"
         "<button id='start' type='button' class='primary' disabled>Start the analysis</button>"
         f"<span class='muted'>Upload limit: {max_upload_bytes // (1024 * 1024)} MB.</span></div>"
         "<div id='progress' aria-live='polite'></div></section>"
@@ -335,7 +358,7 @@ def home_page(token: str, max_upload_bytes: int) -> Page:
         "</tr></thead><tbody id='runs'></tbody></table></div>"
         "<noscript><p>The home screen needs JavaScript.</p></noscript></section>"
     )
-    page, policy = _document(
+    page, policy = document(
         "DEXPI knowledge graph analyser",
         body,
         body_attributes=f" data-max-upload='{int(max_upload_bytes)}'",
@@ -380,6 +403,7 @@ def run_page(record: Mapping[str, Any]) -> Page:
     rows = (
         ("Files", f"<ul class='files'>{files}</ul>"),
         ("Rule pack", _e(record.get("pack", ""))),
+        *((("My rules", _e(record["myRules"])),) if record.get("myRules") else ()),
         ("Status", state),
         ("Findings", _counts_text(record.get("counts"))),
         ("Started (UTC)", _e(record.get("started", ""))),
@@ -421,7 +445,7 @@ def run_page(record: Mapping[str, Any]) -> Page:
         "<p><a href='/'>Back to the home screen</a></p>"
         f"<section><h2>Run {_e(run_id)}</h2>{facts}{messages}</section>{viewer}{downloads}"
     )
-    page, policy = _document(
+    page, policy = document(
         f"Run {run_id}",
         body,
         body_attributes=f" data-run='{_e(run_id)}' data-status='{_e(status)}'",
@@ -437,5 +461,5 @@ def error_page(status: int, message: str) -> Page:
         f"<section><h2>Error {int(status)}</h2><p class='error'>{_e(message)}</p>"
         "<p><a href='/'>Back to the home screen</a></p></section>"
     )
-    page, policy = _document(f"Error {int(status)}", body)
+    page, policy = document(f"Error {int(status)}", body)
     return page.replace("{meta}", "", 1), policy

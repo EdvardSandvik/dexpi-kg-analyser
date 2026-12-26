@@ -346,10 +346,13 @@ def test_id_scheme_matches_prefix_table(catalogue: dict[str, Any]) -> None:
 
 
 def test_every_finding_category_has_a_name(catalogue: dict[str, Any]) -> None:
-    """One name per finding category, the source for report.html and docs/rules/."""
+    """One name per finding category, the source for report.html and docs/rules/.
+
+    ``own`` marks the findings of a user's own rule file, which is not in the catalogue.
+    """
     from dexpi_kg.model.findings import CATEGORIES
 
-    assert set(catalogue["category_names"]) == set(CATEGORIES)
+    assert set(catalogue["category_names"]) == set(CATEGORIES) - {"own"}
     assert all(name.strip() == name and name for name in catalogue["category_names"].values())
 
 

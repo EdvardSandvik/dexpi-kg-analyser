@@ -13,9 +13,9 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Literal, TypeAlias, get_args
 
-Category = Literal["A", "C", "D", "E", "parse", "internal"]
+Category = Literal["A", "C", "D", "E", "own", "parse", "internal"]
 Severity = Literal["critical", "important", "minor"]
-Kind = Literal["standard", "best-practice", "heuristic"]
+Kind = Literal["standard", "best-practice", "heuristic", "own"]
 EvidenceScalar: TypeAlias = str | int | bool
 EvidenceValue: TypeAlias = EvidenceScalar | tuple[EvidenceScalar, ...]
 

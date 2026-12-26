@@ -9,14 +9,22 @@ only. Routes:
 ``GET /api/runs/<run>``                    one run record as JSON (polled during an analysis)
 ``POST /api/runs``                         upload the files of a new run and start its analysis
 ``DELETE /api/runs/<run>``                 delete a run folder
+``GET /rules``                             the Rules page (hands out the session token)
+``GET /api/rules``                         the user's rule file, or null, as JSON
+``POST /api/rules``                        check and keep a rule file
+``DELETE /api/rules``                      forget the rule file
+``GET /api/rules/starter``                 the example rule file
+``GET /api/rules/names``                   the names a rule may use
+``POST /api/rules/try``                    upload one drawing and try the kept rules on it
 ``GET /runs/<run>/``                       the run page
 ``GET /runs/<run>/out/<path>``             a file the analysis wrote, from inside ``out/`` only
 =========================================  ==================================================
 
 The upload body is the bytes of the chosen files one after the other; the header
 ``X-Dexpi-Files`` holds the URL-encoded JSON list ``[{"name": ..., "size": ...}, ...]`` that
-splits it, and ``X-Dexpi-Pack`` the rule pack. Every request is first checked with the security
-functions of :mod:`dexpi_kg.ui.security`.
+splits it, and ``X-Dexpi-Pack`` the rule pack; ``X-Dexpi-My-Rules: yes`` adds the user's rule
+file. A rule file and a drawing to try are sent in the same way, as one file. Every request is
+first checked with the security functions of :mod:`dexpi_kg.ui.security`.
 
 Source: Python documentation of ``http.server``, "Security considerations"
 (https://docs.python.org/3/library/http.server.html).
@@ -27,21 +35,28 @@ from __future__ import annotations
 import json
 import secrets
 import sys
+import tempfile
 import threading
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any, TextIO
 from urllib.parse import unquote
 
 from dexpi_kg import __version__
+from dexpi_kg.ownrules import OwnRulesError, parse_own_rules, starter_text
+from dexpi_kg.ownrules.parser import MAX_FILE_BYTES
 from dexpi_kg.ui.pages import error_page, home_page, run_page
+from dexpi_kg.ui.rulefile import RuleFileStore, names_json
+from dexpi_kg.ui.rules_page import rules_page
 from dexpi_kg.ui.runs import (
     Analyst,
     BusyError,
     RunNotFoundError,
     RunStore,
     UploadError,
+    safe_upload_name,
 )
 from dexpi_kg.ui.security import (
     UnsafeRequestPathError,
@@ -60,6 +75,8 @@ __all__ = ["CONTENT_TYPES", "UiServer", "create_server", "run_server"]
 TOKEN_HEADER = "X-Dexpi-Token"
 FILES_HEADER = "X-Dexpi-Files"
 PACK_HEADER = "X-Dexpi-Pack"
+MY_RULES_HEADER = "X-Dexpi-My-Rules"
+STARTER_NAME = "my-rules.yaml"
 _CHUNK = 1024 * 1024
 
 #: Content types of the files the analyser writes (decision record 0009); anything else is sent
@@ -100,6 +117,7 @@ class UiServer(ThreadingHTTPServer):
         self.token = secrets.token_urlsafe(32)
         self.store = RunStore(settings.work_dir)
         self.analyst = Analyst(self.store)
+        self.rule_file = RuleFileStore(settings.work_dir)
         super().__init__((BIND_ADDRESS, settings.port), RequestHandler)
 
     @property
@@ -250,9 +268,19 @@ class RequestHandler(BaseHTTPRequestHandler):
         if parts is None:
             return
         if parts == ():
+            mine = self.server.rule_file.read()
             self._send_page(
-                HTTPStatus.OK, home_page(self.server.token, self.server.settings.max_upload_bytes)
+                HTTPStatus.OK,
+                home_page(
+                    self.server.token,
+                    self.server.settings.max_upload_bytes,
+                    mine.name if mine is not None else None,
+                ),
             )
+        elif parts == ("rules",):
+            self._send_page(HTTPStatus.OK, rules_page(self.server.token))
+        elif parts[:2] == ("api", "rules"):
+            self._get_rules(parts[2:])
         elif parts == ("favicon.ico",):
             self._send(HTTPStatus.NO_CONTENT, b"", "image/x-icon")
         elif parts == ("api", "runs"):
@@ -280,19 +308,29 @@ class RequestHandler(BaseHTTPRequestHandler):
         parts = self._parts()
         if parts is None:
             return
-        if parts != ("api", "runs"):
+        actions = {
+            ("api", "runs"): self._upload,
+            ("api", "rules"): self._save_rules,
+            ("api", "rules", "try"): self._try_rules,
+        }
+        if parts not in actions:
             self.close_connection = True
             self._fail(HTTPStatus.NOT_FOUND, "There is no such address.")
             return
         if not self._may_change_state():
             return
-        self._upload()
+        actions[parts]()
 
     def do_DELETE(self) -> None:
         if not self._host_checked():
             return
         parts = self._parts()
         if parts is None:
+            return
+        if parts == ("api", "rules"):
+            if self._may_change_state():
+                self.server.rule_file.delete()
+                self._send_json(HTTPStatus.OK, {"active": None})
             return
         if len(parts) != 3 or parts[:2] != ("api", "runs"):
             self._fail(HTTPStatus.NOT_FOUND, "There is no such address.")
@@ -375,16 +413,93 @@ class RequestHandler(BaseHTTPRequestHandler):
             extra["Content-Disposition"] = "attachment"
         self._send(HTTPStatus.OK, body, content_type, policy=policy, extra=extra)
 
+    # ------------------------------------------------------------------ own rules
+
+    def _get_rules(self, rest: tuple[str, ...]) -> None:
+        if rest == ():
+            kept = self.server.rule_file.read()
+            active = kept.to_json() if kept is not None else None
+            self._send_json(HTTPStatus.OK, {"active": active})
+        elif rest == ("starter",):
+            self._send_json(HTTPStatus.OK, {"file": STARTER_NAME, "text": starter_text()})
+        elif rest == ("names",):
+            self._send_json(HTTPStatus.OK, names_json())
+        else:
+            self._fail(HTTPStatus.NOT_FOUND, "There is no such address.")
+
+    def _save_rules(self) -> None:
+        """Check the uploaded rule file and keep it; one with mistakes is refused with all of them.
+
+        The earlier file stays in place then.
+        """
+        described = self._described_upload(
+            MAX_FILE_BYTES, f"The rule file is larger than {MAX_FILE_BYTES // 1024} kB."
+        )
+        if described is None:
+            return
+        raw = self.rfile.read(sum(size for _, size in described))
+        try:
+            if len(described) != 1:
+                raise UploadError("choose one rule file")
+            kept = self.server.rule_file.save(described[0][0], raw)
+        except OwnRulesError as error:
+            self._send_json(
+                HTTPStatus.UNPROCESSABLE_ENTITY,
+                {"error": str(error), "problems": list(error.problems)},
+            )
+        except UploadError as error:
+            self._fail(HTTPStatus.BAD_REQUEST, str(error))
+        except OSError as error:
+            self._fail(HTTPStatus.INTERNAL_SERVER_ERROR, f"The file could not be kept: {error}")
+        else:
+            self._send_json(HTTPStatus.OK, {"active": kept.to_json()})
+
+    def _try_rules(self) -> None:
+        """Try the kept rules on one uploaded drawing; the drawing is deleted afterwards.
+
+        It takes the analysis slot, so that one drawing at a time is read, as for the runs.
+        """
+        from dexpi_kg.ownrules.trial import try_on
+
+        described = self._described_drawings()
+        if described is None:
+            return
+        try:
+            if len(described) != 1:
+                raise UploadError("choose one drawing")
+            name = safe_upload_name(described[0][0])
+            kept = self.server.rule_file.read()
+            if kept is None:
+                raise UploadError("there is no rule file; save one first")
+            own = parse_own_rules(kept.text.encode("utf-8"), kept.name)
+            self.server.analyst.reserve()
+        except (UploadError, OwnRulesError, BusyError) as error:
+            self.close_connection = True
+            busy = isinstance(error, BusyError)
+            self._fail(HTTPStatus.CONFLICT if busy else HTTPStatus.BAD_REQUEST, str(error))
+            return
+        try:
+            with tempfile.TemporaryDirectory(dir=self.server.settings.work_dir) as folder:
+                path = Path(folder) / name
+                self._store_file(path, described[0][1])
+                trial = try_on(own.rules, path)
+        except Exception as error:  # a defect must not leave the page waiting
+            self.close_connection = True
+            self._fail(HTTPStatus.INTERNAL_SERVER_ERROR, f"The rules could not be tried: {error}")
+            return
+        finally:
+            self.server.analyst.release()
+        self._send_json(HTTPStatus.OK, trial.to_json())
+
     # ------------------------------------------------------------------ uploading
 
-    def _upload(self) -> None:
-        """Store the uploaded files in a new run folder and start the analysis."""
-        limit = self.server.settings.max_upload_bytes
+    def _described_upload(self, limit: int, too_large: str) -> list[tuple[str, int]] | None:
+        """The names and sizes of the files in the body, or ``None`` after a refusal is sent."""
         length_text = self.headers.get("Content-Length")
         if self.headers.get("Transfer-Encoding") or length_text is None:
             self.close_connection = True
             self._fail(HTTPStatus.LENGTH_REQUIRED, "The upload must state its length.")
-            return
+            return None
         try:
             length = int(length_text)
         except ValueError:
@@ -392,20 +507,30 @@ class RequestHandler(BaseHTTPRequestHandler):
         if length < 0:
             self.close_connection = True
             self._fail(HTTPStatus.BAD_REQUEST, "The upload length is not a number.")
-            return
+            return None
         if length > limit:
             self.close_connection = True
-            self._fail(
-                HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
-                f"The files are larger than the upload limit of {limit // (1024 * 1024)} MB "
-                "together. Start the server with a larger --max-upload-mb to analyse them.",
-            )
-            return
+            self._fail(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, too_large)
+            return None
         try:
-            described = _described_files(self.headers.get(FILES_HEADER), length)
+            return _described_files(self.headers.get(FILES_HEADER), length)
         except UploadError as error:
             self.close_connection = True
             self._fail(HTTPStatus.BAD_REQUEST, str(error))
+            return None
+
+    def _described_drawings(self) -> list[tuple[str, int]] | None:
+        limit = self.server.settings.max_upload_bytes
+        return self._described_upload(
+            limit,
+            f"The files are larger than the upload limit of {limit // (1024 * 1024)} MB "
+            "together. Start the server with a larger --max-upload-mb to analyse them.",
+        )
+
+    def _upload(self) -> None:
+        """Store the uploaded files in a new run folder and start the analysis."""
+        described = self._described_drawings()
+        if described is None:
             return
         try:
             self.server.analyst.reserve()
@@ -416,8 +541,17 @@ class RequestHandler(BaseHTTPRequestHandler):
         run_id: str | None = None
         try:
             pack = self.headers.get(PACK_HEADER, "default")
+            mine = None
+            if self.headers.get(MY_RULES_HEADER) == "yes":
+                kept = self.server.rule_file.read()
+                if kept is None:
+                    raise UploadError("there is no rule file; reload the home screen")
+                mine = (kept.name, kept.text)
             run_id, stored = self.server.store.create(
-                [name for name, _ in described], pack, before_create=self.server.analyst.claim
+                [name for name, _ in described],
+                pack,
+                before_create=self.server.analyst.claim,
+                my_rules=mine,
             )
             self._store_files(run_id, stored, [size for _, size in described])
         except (UploadError, OSError, ConnectionError) as error:
@@ -438,14 +572,17 @@ class RequestHandler(BaseHTTPRequestHandler):
     def _store_files(self, run_id: str, names: list[str], sizes: list[int]) -> None:
         folder = self.server.store.run_dir(run_id) / "input"
         for name, size in zip(names, sizes, strict=True):
-            remaining = size
-            with (folder / name).open("xb") as target:
-                while remaining:
-                    chunk = self.rfile.read(min(_CHUNK, remaining))
-                    if not chunk:
-                        raise ConnectionError("the browser stopped sending the files")
-                    target.write(chunk)
-                    remaining -= len(chunk)
+            self._store_file(folder / name, size)
+
+    def _store_file(self, path: Path, size: int) -> None:
+        remaining = size
+        with path.open("xb") as target:
+            while remaining:
+                chunk = self.rfile.read(min(_CHUNK, remaining))
+                if not chunk:
+                    raise ConnectionError("the browser stopped sending the files")
+                target.write(chunk)
+                remaining -= len(chunk)
 
     def _mark_failed(self, run_id: str, message: str) -> None:
         try:

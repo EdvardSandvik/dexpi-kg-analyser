@@ -13,11 +13,12 @@ Installed in Phase 3 (brief 033; versions in `uv.lock`, licences read from the i
 | lxml | 6.1.3 | BSD-3-Clause | ADR-0008. The wheel bundles libxml2 2.14.6 |
 | PyYAML | 6.0.3 | MIT | Needed at runtime by the schema and catalogue loaders (review 025 m12) |
 | networkx | 3.6.1 | BSD-3-Clause | ADR-0004 section 7 adopts it. Constraint `>=3.4,<3.7` |
+| google-re2 | 1.1.20251105 | BSD-3-Clause | ADR-0014. Patterns of own rules; the wheel bundles RE2 (BSD-3-Clause) and Abseil (Apache-2.0). Added 2026-12-26 |
 
 The configuration format is TOML read with the standard-library `tomllib` (no dependency).
 
-Checked against `pyproject.toml` and `uv.lock` on 2026-10-20 (brief 095): these three are still the only runtime
-dependencies, at the versions above. The components of Phase 7 add none: the drawing renderer (`drawing/`) and
+Checked against `pyproject.toml` and `uv.lock` on 2026-10-20 (brief 095): lxml, PyYAML and networkx were the only
+runtime dependencies then, at the versions above; google-re2 was added on 2026-12-26. The components of Phase 7 add none: the drawing renderer (`drawing/`) and
 the XML source view (`source/`) are our own code, and the local user interface (`ui/`, `dexpi-kg serve`) uses
 `http.server` from the Python standard library (record 0012, decision 3; source key `python-http-server`).
 

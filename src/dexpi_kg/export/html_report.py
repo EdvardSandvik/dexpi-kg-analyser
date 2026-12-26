@@ -388,6 +388,23 @@ def _filter(
     )
 
 
+def _own_rules_html(report: Mapping[str, Any]) -> str:
+    """Which rule file of the user took part in the run (decision record 0014), if any."""
+    own = report.get("configuration", {}).get("rules", {}).get("ownRules")
+    if not own:
+        return ""
+    changed = ", ".join(own["builtIn"])
+    return (
+        "\n<h2 id='own-rules'>Own rules</h2>"
+        f"<p>This run also used the rule file <b>{_e(own['file'])}</b> ({_e(own['name'])}) with "
+        f"{len(own['rules'])} own rule(s). Their findings have the category <b>own</b>: they "
+        "say what the author of that file wants, not what DEXPI requires.</p>"
+        + (f"<p>The file also changes these built-in rules: {_e(changed)}.</p>" if changed else "")
+        + f"<p class='muted'>Fingerprint of the file (SHA-256) "
+        f"<code>{_e(own['sha256'])}</code>.</p>"
+    )
+
+
 def render_report(
     report: Mapping[str, Any],
     graph_pages: Mapping[str, str] | None = None,
@@ -479,6 +496,7 @@ def render_report(
         + _counts_table("By severity", summary["bySeverity"], "Severity")
         + _counts_table("By category", summary["byCategory"], "Category", categories)
         + _counts_table("By kind", summary["byKind"], "Kind")
+        + _own_rules_html(report)
         + "\n<h2 id='causes'>Causes</h2>\n"
         + _causes_html(report, graph_pages, drawing_pages, source_links, source_pages)
         + f"\n<h2>Files</h2><table id='files'><tr>{files_header}</tr>"

@@ -20,6 +20,7 @@ from dexpi_kg.config.model import (
     DEFAULT_GRAPH_NODE_LIMIT,
     PACKS,
     RULE_CATEGORIES,
+    RULE_KINDS,
     SEVERITY_ORDER,
     CausesConfig,
     Configuration,
@@ -31,7 +32,6 @@ from dexpi_kg.config.model import (
     RulesConfig,
     XsdConfig,
 )
-from dexpi_kg.model.findings import KINDS
 
 
 class ConfigurationError(ValueError):
@@ -49,6 +49,7 @@ class CommandLineOverrides:
     drawing: bool | None = None
     source: bool | None = None
     known_causes: Path | None = None
+    my_rules: Path | None = None
 
 
 def load_configuration(
@@ -77,6 +78,8 @@ def apply_overrides(config: Configuration, overrides: CommandLineOverrides) -> C
     if overrides.pack is not None:
         _check_choice("--rules", overrides.pack, PACKS)
         rules = replace(rules, pack=overrides.pack)
+    if overrides.my_rules is not None:
+        rules = replace(rules, my_rules=overrides.my_rules.resolve())
     output = config.output
     if overrides.fail_on is not None:
         _check_choice("--fail-on", overrides.fail_on, SEVERITY_ORDER)
@@ -99,7 +102,7 @@ def parse_configuration(data: Mapping[str, Any], *, base_directory: Path) -> Con
     """Validate parsed TOML data. Relative paths are taken relative to ``base_directory``."""
     _only_keys("", data, {"rules", "xsd", "limits", "output", "export", "causes"})
     return Configuration(
-        rules=_parse_rules(_table(data, "rules")),
+        rules=_parse_rules(_table(data, "rules"), base_directory),
         xsd=_parse_xsd(_table(data, "xsd"), base_directory),
         limits=_parse_limits(_table(data, "limits")),
         output=_parse_output(_table(data, "output")),
@@ -182,10 +185,13 @@ def _unknown_rule_message(name: str, rule_id: str) -> str:
     return f"setting '{name}' names an unknown rule"
 
 
-def _parse_rules(table: Mapping[str, Any]) -> RulesConfig:
+def _parse_rules(table: Mapping[str, Any], base: Path) -> RulesConfig:
     _only_keys(
-        "rules.", table, {"pack", "disable_categories", "disable_kinds", "overrides", "parameters"}
+        "rules.",
+        table,
+        {"pack", "disable_categories", "disable_kinds", "overrides", "parameters", "my_rules"},
     )
+    my_rules = _string(table, "my_rules", "rules.")
     pack = table.get("pack", "default")
     if not isinstance(pack, str) or pack not in PACKS:
         raise ConfigurationError(
@@ -222,9 +228,10 @@ def _parse_rules(table: Mapping[str, Any]) -> RulesConfig:
     return RulesConfig(
         pack=pack,
         disable_categories=_choices(table, "disable_categories", RULE_CATEGORIES, "rules."),
-        disable_kinds=_choices(table, "disable_kinds", KINDS, "rules."),
+        disable_kinds=_choices(table, "disable_kinds", RULE_KINDS, "rules."),
         overrides=overrides,
         parameters=parameters,
+        my_rules=_resolve(base, my_rules) if my_rules is not None else None,
     )
 
 

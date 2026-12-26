@@ -14,7 +14,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from dexpi_kg.causes.declarations import Declarations, load_declarations
+from dexpi_kg.causes.declarations import Declaration, Declarations, load_declarations
 from dexpi_kg.causes.known import KnownCauses
 from dexpi_kg.causes.signature import Signature, build_signature, cause_id
 from dexpi_kg.causes.supply import (
@@ -140,7 +140,13 @@ def assign_causes(
     for finding in findings:
         if finding in of:
             continue
-        declaration = declared.of(finding.rule_id)
+        # The evidence of an own rule holds the values of each element, so it is left out of the
+        # signature: the findings of one own rule are one cause (decision record 0014).
+        declaration = (
+            Declaration(rule=finding.rule_id, signature=())
+            if finding.category == "own"
+            else declared.of(finding.rule_id)
+        )
         recognised: dict[str, str] = {}
         found_by: str | None = None
         found: tuple[str, ...] = ()
