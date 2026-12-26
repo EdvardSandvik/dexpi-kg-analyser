@@ -145,7 +145,8 @@ A cause is `unclassified` unless something classifies it:
 
 - a built-in recogniser: a signal line whose open end lies next to an instrument supply text such as
   `IA`, `AS`, `A/S` or `HS-70 psig` is drawn so by ISA-5.1 (the supply has no element on the P&ID), so
-  those DEXPI-CONF-035 findings form their own cause, `expected`, with the source;
+  those DEXPI-CONF-035 findings form their own cause, `expected`, with the source (`AS`, `SS` and `WS`
+  are forms of the 1984 edition that the 2009 table does not list; see `docs/sources.md`, `isa-51-1984`);
 - your own known-causes file, given with `--known-causes FILE` (or `known_causes` in the `[causes]`
   table of the configuration file). Its first matching entry wins:
 
@@ -424,20 +425,19 @@ every node typed, full provenance and an origin on every edge.
   publisher). The finding is kept on purpose as a known limitation (user decision of 2026-10-21, review
   097 finding m7).
 
-- **Open questions:** logical ends of a wrong class get no finding; one systematic
-  export error gives one finding per occurrence (hundreds of findings with the same cause); drawing symbols
-  that carry relations are not graph nodes.
+- **Open questions:** logical ends of a wrong class get no finding in DEXPI 1.x files; one systematic
+  export error still gives one finding per occurrence, although the report groups them into one cause (see
+  "Causes of findings"); drawing symbols that carry relations are not graph nodes.
 - **Heuristic rules are minor.** Every heuristic rule has severity minor by default (requirement
   FR-RUL-003); raise it per project in the configuration file if needed.
 
 ## Recommended next steps
 
 1. Run the Neo4j import once on a real Neo4j 5 installation and record the result.
-2. Rules for DEXPI 2.0: schema validity and dangling references. Also: reading the Process package, and
-   a DEXPI 1.4 example file to test the 1.4 reading and drawing on.
+2. Reading the Process package of DEXPI 2.0, and a DEXPI 1.4 example file to test the 1.4 reading and
+   drawing on.
 3. New evaluation data that the rules have not seen, for a blind figure of the current catalogue.
-4. A grouped view in `report.html` for findings with one cause, and a rule for logical ends of a wrong
-   class.
+4. A rule for logical ends of a wrong class in DEXPI 1.x files (DEXPI-CONF-046 checks 2.0 files).
 5. Map the remaining DEXPI classes (`ActuatingElectricalSystem`, `Note`) and the plant-data elements.
 6. Decide whether literal backslash-n texts and unbound labels should be reported.
 

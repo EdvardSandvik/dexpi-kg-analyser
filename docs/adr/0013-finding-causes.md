@@ -139,7 +139,7 @@ Constraints from the earlier records:
    the drawing; an end is next to a supply text when its distance to the text's box is at most twice
    the text's height (relative, because the drawing unit cannot be trusted). A text is a supply text
    when its first word, upper-cased, without `/` and `.`, is one of IA, PA, NS, GS, ES, HS, or AS, SS,
-   WS, the forms of the 1984 edition (`isa-51-1984`, status partial), so `A/S` and `AS` count and
+   WS, the forms of the 1984 edition (`isa-51-1984`, section 6.2), so `A/S` and `AS` count and
    `I/P` does not. When it finds one, the signature gets `recognised.openEnd = instrument-supply`, so
    these findings form their own cause, classified `expected` with the source. It reads the drawing
    only of files with such a finding, and only through the shared drawing model; it never changes a
@@ -203,7 +203,9 @@ Constraints from the earlier records:
 
 - [isa-51-2009]: ANSI/ISA-5.1-2009, clause 5.3.3 note (1), Table 5.3.2 rows 1 to 3, p. 46 (in
   `docs/sources.md`).
-- [isa-51-1984]: ISA-5.1-1984 (R1992), the supply abbreviations AS, SS and WS, through secondary
-  summaries (status partial, in `docs/sources.md`).
+- [isa-51-1984]: ISA-5.1-1984 (R1992), section 6.2, p. 28, the supply abbreviations AS, SS and WS,
+  read on 2026-12-26 (in `docs/sources.md`). The 2009 Table 5.3.2 does not list them, and
+  Table 5.2.2 of that edition uses `WS` for "weigh scale", so a `WS` text next to an open line end
+  can mean something else.
 - Records 0009 (output formats), 0011 (rule engine), 0012 (drawing view; amendment of 2026-12-20).
 - `rules/README.md` (the DEXPI 2.0 audit of the rules); `rules/causes.yaml`.

@@ -57,7 +57,8 @@ declaration that leaves that field out, renames or normalises it, or else every 
 cause of its own, and a DEXPI 1.3 file and its 2.0 conversion give different causes
 (`tests/causes/test_declarations.py` checks this on the positive fixtures). A built-in recogniser needs a
 public source for the situation it calls `expected` (the one recogniser, `instrument-supply`, cites
-ANSI/ISA-5.1-2009 Table 5.3.2); it only classifies and ranks, it never removes a finding.
+ANSI/ISA-5.1-2009 Table 5.3.2 and ISA-5.1-1984 section 6.2); it only classifies and ranks, it never removes
+a finding.
 
 ## DEXPI 2.0 (version label `2.0`)
 

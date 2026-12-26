@@ -50,7 +50,8 @@ _Box: TypeAlias = tuple[float, float, float, float]
 #: The supply abbreviations recognised by default, after :func:`supply_key`: IA, PA, NS and GS
 #: (pneumatic supply), ES (electric power supply) and HS (hydraulic power supply) from
 #: ANSI/ISA-5.1-2009 Table 5.3.2; AS (air supply), SS (steam) and WS (water), the forms of the
-#: 1984 edition (``isa-51-1984`` in ``docs/sources.md``, status partial).
+#: 1984 edition, section 6.2, p. 28 (``isa-51-1984`` in ``docs/sources.md``). The 2009 table does
+#: not list these three.
 BUILTIN_SUPPLY_TEXTS: tuple[str, ...] = ("AS", "ES", "GS", "HS", "IA", "NS", "PA", "SS", "WS")
 #: The largest distance from a line end to a text's box, in heights of that text.
 DISTANCE_IN_TEXT_HEIGHTS = 2.0

@@ -23,10 +23,12 @@ recognisers:
     classification: expected
     reason: >-
       The open end of the signal line lies next to an instrument supply text. ISA-5.1 draws the supply of an
-      instrument (air, gas, nitrogen, electric or hydraulic power) as a line that ends at the instrument,
-      marked with the supply's abbreviation, and has no source element on the P&ID, so the line has no
-      logical start or end.
-    source: isa-51-2009, Table 5.3.2 rows 1 to 3, p. 46, and clause 5.3.3 note (1)
+      instrument (air, gas, nitrogen, steam, water, electric or hydraulic power) as a line that ends at the
+      instrument, marked with the supply's abbreviation, and has no source element on the P&ID, so the line
+      has no logical start or end.
+    source: >-
+      isa-51-2009, Table 5.3.2 rows 1 to 3, p. 46, and clause 5.3.3 note (1), for IA, PA, NS, GS, ES and HS;
+      isa-51-1984, section 6.2, p. 28, for AS, SS and WS
 declarations:
 - rule: DEXPI-CONF-001
   # violationsOmitted keeps the one 'violations omitted' finding apart from the violations.

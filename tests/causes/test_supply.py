@@ -99,7 +99,7 @@ def test_supply_key(text: str, key: str) -> None:
 
 
 def test_the_isa_abbreviations_are_built_in_and_a_converter_is_not() -> None:
-    assert {"IA", "PA", "NS", "GS", "ES", "HS", "AS"} <= KEYS
+    assert {"IA", "PA", "NS", "GS", "ES", "HS", "AS", "SS", "WS"} == KEYS
     assert "IP" not in KEYS
 
 
