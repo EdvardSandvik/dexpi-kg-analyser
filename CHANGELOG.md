@@ -56,6 +56,7 @@ All notable changes to this project are documented here. The format follows
   - On the 36 public files: 94 findings in 17 causes.
   - Review of 2026-12-26: declarations for DEXPI-CONF-025, -039 to -047, KG-STRUCT-007, -008, -010, -014 to -019, META-FAIR-003, -009 and NAME-ID-005, -012, -013, -016 to -018, -020, which leave out the fields that name or count one element (a `#id`, an IRI, a degree, a component count), and DEXPI-CONF-001 keeps its 'violations omitted' finding apart. A test fails when a rule with such evidence has no declaration. DEXPI-CONF-030 names the reference `reference` in both serialisations (the new declaration member `rename`). In a known-causes file a value matches only a value of the same type (`true` is not `1`), a decimal number is refused with a clear message, and a `supply_texts` entry matches a drawn text as a whole. The supply recogniser reads each drawing once and looks up the texts near an end in a grid (linear time).
   - The source of the recogniser `instrument-supply` names both editions of ISA-5.1: `AS`, `SS` and `WS` are not in the 2009 table. Which supply texts are recognised does not change.
+  - `instrument-supply` finds the missing end of a signal line from the position of the object at its other end, so a line drawn backwards, as in some Smart P&ID exports, is judged at the right end. The drawing order still decides when that object has no geometry of its own.
   - Tests: `tests/causes/`; fixtures `tests/fixtures/synthetic-causes/` (two sheets in DEXPI 1.3 and 2.0.1).
 
 ### Changed
