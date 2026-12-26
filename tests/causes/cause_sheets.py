@@ -10,7 +10,8 @@ Each sheet holds the three patterns that decision record 0013 groups into causes
 
 The two writers draw the same geometry in the coordinates of their format (Proteus y up, DEXPI XML
 y down on a 100 high sheet) and use the same identifiers, without hyphens, which the DEXPI 2.0.1
-schema does not admit in an ``id``. The committed copies are in ``tests/fixtures/synthetic-causes/``;
+schema does not admit in an ``id``. The committed copies are in
+``tests/fixtures/synthetic-causes/``;
 ``test_fixtures_are_current`` checks that they equal what this module writes. No public or
 industrial content: every name is invented.
 """
