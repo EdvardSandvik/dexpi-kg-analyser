@@ -488,7 +488,8 @@ of a finding (brief 091): `report.html#finding=<id>&node=<id>` marks the finding
 ## Amendment 2026-12-26: the Neo4j import was run on Neo4j 5.26
 
 The export was imported with `import.sh` into Neo4j 5.26.35 Community and compared with the in-memory graph:
-the 35 public DEXPI 1.3 files as one graph, C01V04 alone, and the synthetic 1.3 and 1.4 files. Nodes,
+the 35 public DEXPI 1.3 files as one graph, C01V04 alone, the public DEXPI 2.0.1 reference diagram, and the
+synthetic 1.3 and 1.4 files. Nodes,
 relationships, labels, relationship types and every property value were equal, so the header grammar of
 section 7 is confirmed. Quotes, line breaks, backslashes, empty strings and non-Latin text also came through
 unchanged.

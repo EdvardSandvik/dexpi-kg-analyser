@@ -1,0 +1,29 @@
+{
+  "ruleId": "DEXPI-CONF-044",
+  "findings": [
+    {
+      "line": 46,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[1]/AggregatedDataValue[1]/Data[1]/DataReference[1]",
+      "elementId": "Tank1",
+      "evidence": {
+        "property": "Unit",
+        "quantityProperty": "CylinderLength",
+        "reason": "otherEnumeration",
+        "value": "Core/PhysicalQuantities.PressureGaugeUnit.Bar"
+      },
+      "messageContains": "'Tank1' (Tank): the unit of the Data 'CylinderLength' is"
+    },
+    {
+      "line": 56,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[2]/AggregatedDataValue[1]/Data[1]/DataReference[1]",
+      "elementId": "Tank1",
+      "evidence": {
+        "property": "Unit",
+        "quantityProperty": "NominalCapacityVolume",
+        "reason": "unknownLiteral",
+        "value": "Core/PhysicalQuantities.VolumeUnit.Hogshead"
+      },
+      "messageContains": "'Tank1' (Tank): the unit of the Data 'NominalCapacityVolume' is"
+    }
+  ]
+}

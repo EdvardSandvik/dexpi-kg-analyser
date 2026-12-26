@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Broken: the top-level object is no Core/EngineeringModel. See README.md. -->
+<Model name="syntheticPlant" uri="http://example.org/synthetic-plant">
+  <Import prefix="Core" source="https://data.dexpi.org/models/2.0.1/Core.xml"/>
+  <Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>
+  <Object type="Core/Note">
+    <Components property="ConceptualModel">
+      <Object id="PlantModel1" type="Plant/PlantModel">
+        <Components property="MetaData">
+          <Object id="PlantMetaData1" type="Plant/Diagram.PlantMetaData">
+            <Data property="ApprovalDescription">
+              <AggregatedDataValue type="Core/DataTypes.MultiLanguageString">
+                <Data property="SingleLanguageStrings">
+                  <AggregatedDataValue type="Core/DataTypes.SingleLanguageString">
+                    <Data property="Language">
+                      <String>en</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>approved</String>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/DataTypes.SingleLanguageString">
+                    <Data property="Language">
+                      <String>de</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>genehmigt</String>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </AggregatedDataValue>
+            </Data>
+            <Data property="DrawingName">
+              <String>Synthetic plant</String>
+            </Data>
+            <Data property="DrawingNumber">
+              <String>SYN-001</String>
+            </Data>
+            <Data property="RevisionNumber">
+              <Undefined/>
+            </Data>
+            <Data property="TotalNumberOfSheets">
+              <Integer>1</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Components property="PlantStructureItems">
+          <Object id="PlantSection1" type="Plant/PlantStructure.PlantSection"/>
+        </Components>
+        <Components property="Notes">
+          <Object id="Note1" type="Core/Note"/>
+        </Components>
+        <Components property="TaggedPlantItems">
+          <Object id="Tank1" type="Plant/ProcessEquipment.Tank">
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>urn:example:plant</String>
+                </Data>
+                <Data property="Value">
+                  <String>T-0001</String>
+                </Data>
+              </Object>
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>urn:example:other</String>
+                </Data>
+                <Data property="Value">
+                  <String>second</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="Chambers">
+              <Object id="Chamber1" type="Plant/ProcessEquipment.Chamber"/>
+            </Components>
+            <Data property="NominalCapacityVolume">
+              <AggregatedDataValue type="Core/PhysicalQuantities.PhysicalQuantity">
+                <Data property="Unit">
+                  <DataReference data="Core/PhysicalQuantities.VolumeUnit.MetreCubed"/>
+                </Data>
+                <Data property="Value">
+                  <Double>26.0</Double>
+                </Data>
+              </AggregatedDataValue>
+            </Data>
+            <Components property="Nozzles">
+              <Object id="Nozzle1" type="Plant/ProcessEquipment.ProcessNozzle">
+                <Components property="Nodes">
+                  <Object id="PipingNode1" type="Plant/Piping.PipingNode"/>
+                </Components>
+                <Data property="SubTagName">
+                  <String>N1</String>
+                </Data>
+                <References objects="#Chamber1" property="Chamber"/>
+              </Object>
+            </Components>
+            <Data property="TagName">
+              <String>T4750</String>
+            </Data>
+            <Data property="TagNamePrefix">
+              <String>T</String>
+            </Data>
+            <Data property="TagNameSequenceNumber">
+              <String>4750</String>
+            </Data>
+          </Object>
+          <Object id="Pump1" type="Plant/ProcessEquipment.CentrifugalPump">
+            <Components property="Impellers">
+              <Object id="Impeller1" type="Plant/ProcessEquipment.Impeller"/>
+            </Components>
+            <Components property="Nozzles">
+              <Object id="Nozzle2" type="Plant/ProcessEquipment.ProcessNozzle">
+                <Components property="Nodes">
+                  <Object id="PipingNode2" type="Plant/Piping.PipingNode"/>
+                </Components>
+              </Object>
+            </Components>
+            <Data property="TagName">
+              <String>P4711</String>
+            </Data>
+          </Object>
+        </Components>
+        <Components property="PipingNetworkSystems">
+          <Object id="PipingNetworkSystem1" type="Plant/Piping.PipingNetworkSystem">
+            <Data property="FluidCode">
+              <String>MNb</String>
+            </Data>
+            <Data property="LineNumber">
+              <String>47121</String>
+            </Data>
+            <Data property="PipingClassCode">
+              <String>75HB13</String>
+            </Data>
+            <Components property="Segments">
+              <Object id="PipingNetworkSegment1" type="Plant/Piping.PipingNetworkSegment">
+                <Components property="Connections">
+                  <Object id="Pipe2" type="Plant/Piping.Pipe">
+                    <References objects="#PropertyBreak1" property="SourceItem"/>
+                    <References objects="#PipingNode6" property="SourceNode"/>
+                    <References objects="#Nozzle2" property="TargetItem"/>
+                    <References objects="#PipingNode2" property="TargetNode"/>
+                  </Object>
+                  <Object type="Plant/Piping.DirectPipingConnection">
+                    <References objects="#GlobeValve1" property="SourceItem"/>
+                    <References objects="#PipingNode4" property="SourceNode"/>
+                    <References objects="#PropertyBreak1" property="TargetItem"/>
+                    <References objects="#PipingNode5" property="TargetNode"/>
+                  </Object>
+                  <Object id="Pipe1" type="Plant/Piping.Pipe">
+                    <References objects="#Nozzle1" property="SourceItem"/>
+                    <References objects="#PipingNode1" property="SourceNode"/>
+                    <References objects="#GlobeValve1" property="TargetItem"/>
+                    <References objects="#PipingNode3" property="TargetNode"/>
+                  </Object>
+                </Components>
+                <Components property="Items">
+                  <Object id="PropertyBreak1" type="Plant/Piping.PropertyBreak">
+                    <Components property="Nodes">
+                      <Object id="PipingNode5" type="Plant/Piping.PipingNode"/>
+                      <Object id="PipingNode6" type="Plant/Piping.PipingNode"/>
+                    </Components>
+                  </Object>
+                  <Object id="GlobeValve1" type="Plant/Piping.GlobeValve">
+                    <Components property="Nodes">
+                      <Object id="PipingNode3" type="Plant/Piping.PipingNode">
+                        <Data property="NominalDiameterRepresentation">
+                          <String>DN 80</String>
+                        </Data>
+                      </Object>
+                      <Object id="PipingNode4" type="Plant/Piping.PipingNode"/>
+                    </Components>
+                    <Data property="FluidCode">
+                      <String>MNb</String>
+                    </Data>
+                    <Data property="PipingComponentNumber">
+                      <String>V1</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Data property="FlowDirection">
+                  <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.DualFlowPipingNetworkSegment"/>
+                </Data>
+                <Data property="SegmentNumber">
+                  <String>S1</String>
+                </Data>
+                <References objects="#Nozzle1" property="SourceItem"/>
+                <References objects="#PipingNode1" property="SourceNode"/>
+                <References objects="#Nozzle2" property="TargetItem"/>
+                <References objects="#PipingNode2" property="TargetNode"/>
+              </Object>
+              <Object id="PipingNetworkSegment2" type="Plant/Piping.PipingNetworkSegment">
+                <Components property="Items">
+                  <Object id="FlowOutPipeOffPageConnector1" type="Plant/Piping.FlowOutPipeOffPageConnector">
+                    <Components property="ConnectorReference">
+                      <Object type="Plant/Piping.PipeOffPageConnectorReferenceByNumber">
+                        <Data property="ReferencedConnectorNumber">
+                          <String>OPC-7</String>
+                        </Data>
+                        <Data property="ReferencedDrawingNumber">
+                          <String>SYN-002</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <Components property="Nodes">
+                      <Object id="PipingNode7" type="Plant/Piping.PipingNode"/>
+                    </Components>
+                  </Object>
+                </Components>
+                <Components property="Connections">
+                  <Object id="Pipe3" type="Plant/Piping.Pipe">
+                    <References objects="#GlobeValve1" property="SourceItem"/>
+                    <References objects="#FlowOutPipeOffPageConnector1" property="TargetItem"/>
+                    <References objects="#PipingNode7" property="TargetNode"/>
+                  </Object>
+                </Components>
+                <References objects="#FlowOutPipeOffPageConnector1" property="TargetItem"/>
+                <References objects="#PipingNode7" property="TargetNode"/>
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+        <Components property="ProcessInstrumentationFunctions">
+          <Object id="ProcessInstrumentationFunction1" type="Plant/Instrumentation.ProcessInstrumentationFunction">
+            <Components property="ActuatingFunctions">
+              <Object id="ActuatingFunction1" type="Plant/Instrumentation.ActuatingFunction">
+                <Data property="ActuatingFunctionNumber">
+                  <String>AF1</String>
+                </Data>
+                <References objects="#PipingNetworkSegment1" property="ActuatingLocation"/>
+                <References objects="#ActuatingSystem1" property="Systems"/>
+              </Object>
+            </Components>
+            <Data property="ProcessInstrumentationFunctionCategory">
+              <String>F</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctionNumber">
+              <String>4711.01</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctions">
+              <String>IC</String>
+            </Data>
+            <Components property="ProcessSignalGeneratingFunctions">
+              <Object id="ProcessSignalGeneratingFunction1" type="Plant/Instrumentation.ProcessSignalGeneratingFunction">
+                <Data property="ProcessSignalGeneratingFunctionNumber">
+                  <String>FE1</String>
+                </Data>
+                <References objects="#PipingNetworkSegment1" property="SensingLocation"/>
+                <References objects="#MeasuringSystem1" property="Systems"/>
+              </Object>
+            </Components>
+            <Components property="SignalConnectors">
+              <Object id="FlowOutSignalOffPageConnector1" type="Plant/Instrumentation.FlowOutSignalOffPageConnector">
+                <Components property="ConnectorReference">
+                  <Object type="Plant/Instrumentation.SignalOffPageConnectorReferenceByNumber">
+                    <Data property="ReferencedConnectorNumber">
+                      <String>SIG-3</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="SignalConveyingFunctions">
+              <Object id="MeasuringLineFunction1" type="Plant/Instrumentation.MeasuringLineFunction">
+                <References objects="#ProcessSignalGeneratingFunction1" property="Source"/>
+                <References objects="#ProcessInstrumentationFunction1" property="Target"/>
+              </Object>
+              <Object id="SignalLineFunction1" type="Plant/Instrumentation.SignalLineFunction">
+                <References objects="#ProcessInstrumentationFunction1" property="Source"/>
+                <References objects="#ActuatingFunction1" property="Target"/>
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+        <Components property="InstrumentationLoopFunctions">
+          <Object type="Plant/Instrumentation.InstrumentationLoopFunction">
+            <Data property="InstrumentationLoopFunctionNumber">
+              <String>4711</String>
+            </Data>
+            <References objects="#ProcessInstrumentationFunction1" property="ProcessInstrumentationFunctions"/>
+          </Object>
+        </Components>
+        <Components property="ActuatingSystems">
+          <Object id="ActuatingSystem1" type="Plant/Instrumentation.ActuatingSystem">
+            <Data property="ActuatingSystemNumber">
+              <String>FV4711</String>
+            </Data>
+            <Components property="ControlledActuator">
+              <Object id="ControlledActuator1" type="Plant/Instrumentation.ControlledActuator">
+                <Data property="FailAction">
+                  <DataReference data="Plant/Enumerations.FailActionClassification.FailClose"/>
+                </Data>
+                <Data property="SubTagName">
+                  <String>FV4711_YC</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="OperatedValveReference">
+              <Object type="Plant/Instrumentation.OperatedValveReference">
+                <References objects="#GlobeValve1" property="Valve"/>
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+        <Components property="MeasuringSystems">
+          <Object id="MeasuringSystem1" type="Plant/Instrumentation.MeasuringSystem">
+            <Components property="MeasuringElement">
+              <Object id="MeasuringElement1" type="Plant/Instrumentation.MeasuringElement"/>
+            </Components>
+            <Data property="MeasuringSystemNumber">
+              <String>FT4711</String>
+            </Data>
+          </Object>
+        </Components>
+      </Object>
+    </Components>
+    <Components property="Diagram">
+      <Object type="Core/Diagram.Diagram">
+        <Data property="BackgroundColor">
+          <AggregatedDataValue type="Core/Diagram.Color">
+            <Data property="B">
+              <Integer>255</Integer>
+            </Data>
+            <Data property="G">
+              <Integer>255</Integer>
+            </Data>
+            <Data property="R">
+              <Integer>255</Integer>
+            </Data>
+          </AggregatedDataValue>
+        </Data>
+        <Components property="Groups">
+          <Object id="Border1" type="Core/Diagram.Border"/>
+        </Components>
+        <Data property="MaxX">
+          <Double>420.0</Double>
+        </Data>
+        <Data property="MaxY">
+          <Double>297.0</Double>
+        </Data>
+        <Data property="MinX">
+          <Double>0.0</Double>
+        </Data>
+        <Data property="MinY">
+          <Double>0.0</Double>
+        </Data>
+        <Data property="Name">
+          <String>Synthetic plant</String>
+        </Data>
+        <References objects="#PlantModel1" property="Represents"/>
+      </Object>
+    </Components>
+    <Data property="ExportDateTime">
+      <DateTime>2026-12-19T10:30:00</DateTime>
+    </Data>
+    <Data property="OriginatingSystemName">
+      <String>hand-written</String>
+    </Data>
+    <Data property="OriginatingSystemVendorName">
+      <String>dexpi-kg-analyser tests</String>
+    </Data>
+    <Data property="OriginatingSystemVersion">
+      <String>1</String>
+    </Data>
+    <Components property="ShapeCatalogues">
+      <Object type="Core/Diagram.ShapeCatalogue">
+        <Data property="Name">
+          <String>catalogue</String>
+        </Data>
+      </Object>
+    </Components>
+  </Object>
+</Model>

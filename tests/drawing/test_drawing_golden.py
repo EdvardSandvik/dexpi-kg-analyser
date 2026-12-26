@@ -1,4 +1,5 @@
-"""Golden SVGs of the three public graphics files (record 0012 decision 12).
+"""Golden SVGs of the three public Proteus graphics files and of the DEXPI 2.0.1 reference P&ID
+(record 0012 decision 12 and its amendment of 2026-12-20).
 
 The SVG of each file must be byte-identical to the stored golden file, so it is the same across
 runs, processes and machines. After a deliberate change of the writer, regenerate with
@@ -17,12 +18,16 @@ from drawing_helpers import GRAPHICS_FILES, PUBLIC
 from dexpi_kg.drawing import read_drawing_file, render_svg
 
 GOLDEN = Path(__file__).parent / "golden"
+#: The DEXPI 2.0.1 reference P&ID (DEXPI XML), the 2.0 counterpart of C01V04.
+REFERENCE_20 = PUBLIC.parent / "dexpi-2.0.1" / "reference_pid.xml"
 
 
-@pytest.mark.parametrize("name", GRAPHICS_FILES)
-def test_svg_matches_the_golden_file(name: str) -> None:
-    svg = render_svg(read_drawing_file(PUBLIC / name)).encode("utf-8")
-    golden = GOLDEN / (Path(name).stem + ".svg")
+@pytest.mark.parametrize(
+    "path", [*(PUBLIC / name for name in GRAPHICS_FILES), REFERENCE_20], ids=lambda p: p.name
+)
+def test_svg_matches_the_golden_file(path: Path) -> None:
+    svg = render_svg(read_drawing_file(path)).encode("utf-8")
+    golden = GOLDEN / (path.stem + ".svg")
     if os.environ.get("UPDATE_GOLDEN") == "1":
         GOLDEN.mkdir(exist_ok=True)
         golden.write_bytes(svg)

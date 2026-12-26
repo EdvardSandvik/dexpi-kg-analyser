@@ -33,7 +33,7 @@ FIXTURES = ROOT / "tests" / "fixtures"
 SCHEMA_PATH = ROOT / "src" / "dexpi_kg" / "schemas" / "findings.schema.json"
 #: Hash of the schema file at version 1.2.0. If this fails, the output shape changed: bump the
 #: schema version (FR-REP-002) and then update both constants.
-SCHEMA_SNAPSHOT = ("1.2.0", "479f4cdb77b5c96d1d7c3e54ae44abdda4cdfcc8f84a93906371f4e90cd3009a")
+SCHEMA_SNAPSHOT = ("1.3.0", "d9666824194b8eda3d7eae77bf6b07574f8f5ce58cb2f51680eef86d2a01ba64")
 
 
 def make(
@@ -148,14 +148,17 @@ def test_expected_reserved_findings_on_the_broken_directory() -> None:
 def test_public_examples_have_only_the_expected_findings() -> None:
     report = report_for(FIXTURES / "public")
     rules = {(f["location"]["file"], f["ruleId"]) for f in report["findings"]}  # type: ignore[attr-defined]
-    # The DEXPI XML 2.x reference file is the only unsupported file; the 1.3 examples read cleanly.
-    assert ("dexpi-2.0.1/reference_pid.xml", "unsupported-version") in rules
+    # The DEXPI 2.0.1 reference file is read by the DEXPI 2.0 reader; the 1.3 examples read cleanly.
+    assert not [r for f, r in rules if r in {"unsupported-version", "internal-error"}]
+    reference = {r for f, r in rules if f == "dexpi-2.0.1/reference_pid.xml"}
+    applies = {r["id"] for r in catalogue_rules() if "2.0" in r["applies_to_versions"]}
+    assert reference <= applies  # only the rules of the DEXPI 2.0 audit (rules/README.md)
     reserved = {"unsupported-version", "xsd-unavailable"}
     catalogue_ids = {rule["id"] for rule in catalogue_rules()}
     assert {r for _, r in rules} <= reserved | catalogue_ids  # reserved findings and rule findings
     critical = [f for f in report["findings"] if f["severity"] == "critical"]  # type: ignore[attr-defined]
     assert not [f for f in critical if f["ruleId"] in catalogue_ids]
-    assert report["dexpiVersions"] == ["1.3"]
+    assert report["dexpiVersions"] == ["1.3", "2.0"]
     files = report["files"]
     assert len(files) == 36  # type: ignore[arg-type]
     assert [f["path"] for f in files] == sorted(f["path"] for f in files)  # type: ignore[attr-defined]

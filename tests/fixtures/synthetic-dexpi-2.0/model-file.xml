@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic: a DEXPI XML model file (classes, no objects); not a plant. See README.md. -->
+<Model name="Extension" uri="http://example.org/extension">
+  <Import prefix="Core" source="https://data.dexpi.org/models/2.0.1/Core.xml"/>
+  <Package name="Extension">
+    <ConcreteClass name="Teleporter" superTypes="Core/ConceptualObject"/>
+  </Package>
+</Model>

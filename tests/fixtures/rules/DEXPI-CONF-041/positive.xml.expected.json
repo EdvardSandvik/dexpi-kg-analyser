@@ -1,0 +1,40 @@
+{
+  "ruleId": "DEXPI-CONF-041",
+  "findings": [
+    {
+      "line": 6,
+      "xpath": "/Model[1]/Object[1]",
+      "evidence": {
+        "count": 0,
+        "multiplicity": "1..1",
+        "property": "OriginatingSystemVersion",
+        "reason": "missing"
+      },
+      "messageContains": "an object of type EngineeringModel has no value for"
+    },
+    {
+      "line": 44,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[1]/AggregatedDataValue[1]",
+      "elementId": "Tank1",
+      "evidence": {
+        "count": 0,
+        "multiplicity": "1..1",
+        "property": "Unit",
+        "reason": "missing"
+      },
+      "messageContains": "An aggregated value of type PhysicalQuantity has no value for 'Unit',"
+    },
+    {
+      "line": 60,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[2]/Object[1]/Data[3]",
+      "elementId": "Tank1",
+      "evidence": {
+        "count": 2,
+        "multiplicity": "0..1",
+        "property": "TagName",
+        "reason": "tooMany"
+      },
+      "messageContains": "'Tank1' (Tank) has 2 values for 'TagName'; the multiplicity is"
+    }
+  ]
+}

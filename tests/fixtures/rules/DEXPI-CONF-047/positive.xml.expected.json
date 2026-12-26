@@ -1,0 +1,17 @@
+{
+  "ruleId": "DEXPI-CONF-047",
+  "findings": [
+    {
+      "line": 94,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[2]",
+      "elementId": "PipingNetworkSegment2",
+      "messageContains": "The piping network segment 'PipingNetworkSegment2'"
+    },
+    {
+      "line": 100,
+      "xpath": "/Model[1]/Object[1]/Components[1]/Object[1]/Components[3]/Object[1]/Components[1]/Object[3]",
+      "elementId": "PipingNetworkSegment3",
+      "messageContains": "The piping network segment 'PipingNetworkSegment3'"
+    }
+  ]
+}

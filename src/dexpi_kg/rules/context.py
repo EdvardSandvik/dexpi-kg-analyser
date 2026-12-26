@@ -40,6 +40,7 @@ from dexpi_kg.schema.types import Schema
 
 if TYPE_CHECKING:
     from dexpi_kg.drawing.model import DrawingModel
+    from dexpi_kg.readers.dexpi_xml.classes import ClassModel
 
 T = TypeVar("T")
 
@@ -48,13 +49,18 @@ _ANY_WITH_ATTRIBUTE = re.compile(r"//\*\[@([A-Za-z_][A-Za-z0-9_.-]*)\]")
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class XsdLayer:
-    """The result of validating the file against its Proteus schema."""
+    """The result of validating the file against its XML schema.
+
+    The schema is the Proteus schema of a 1.x file's ``SchemaVersion``, or the DEXPI XML schema of
+    a 2.0 file (DEXPI 2.0 and 2.0.1 share one schema; decision record 0003, R-15).
+    """
 
     result: XsdResult
 
     @property
     def schema_name(self) -> str | None:
-        """The ``SchemaVersion`` that selected the schema, for example ``4.2``."""
+        """The release that selected the schema: a ``SchemaVersion`` such as ``4.2``, or a DEXPI
+        XML release such as ``2.0.1``."""
         return self.result.schema_version
 
 
@@ -92,6 +98,18 @@ class RawXmlAccess:
         from dexpi_kg.drawing.reader import has_own_primitives
 
         return has_own_primitives(element)
+
+    @property
+    def class_model(self) -> ClassModel | None:
+        """The DEXPI XML class model of the file, with the classes of the extension models it
+        imports; ``None`` for a Proteus file (its rules read the 1.x class tables)."""
+        return self._view.class_model
+
+    @property
+    def prefixes(self) -> Mapping[str, str]:
+        """The ``Import`` prefixes of a DEXPI XML file -> the models they name (``C`` -> ``Core``,
+        decision record 0003, R-17b), as the reader read them; empty for a Proteus file."""
+        return self._view.prefixes
 
     @property
     def id_index(self) -> Mapping[str, tuple[etree._Element, ...]]:

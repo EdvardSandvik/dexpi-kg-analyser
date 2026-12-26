@@ -1,5 +1,5 @@
 {
-  "configHash": "bda7883318d82ad7d2e1cb16f46c74076a03fa1e41b269a247daf0f17dfd6df6",
+  "configHash": "3eb5aeec5a5ed6aa22a319ca254e1a9c50ebc186811c70f3632e65c3743d793c",
   "configuration": {
     "export": {},
     "limits": {
@@ -18,6 +18,9 @@
       "parameters": {
         "DEXPI-CONF-036": {
           "tolerance_share": 0.002
+        },
+        "DEXPI-CONF-045": {
+          "max_findings": 1000
         },
         "KG-STRUCT-007": {
           "exclude_terms": [
@@ -155,10 +158,11 @@
       "message": "MetaData has no CreationDateRepresentation.",
       "rationale": "Dates in a recognised form can be compared and queried; the spec leaves the format open.",
       "ruleId": "META-FAIR-003",
-      "ruleVersion": "1.0.0",
+      "ruleVersion": "1.1.0",
       "severity": "minor",
       "sources": [
-        "spec13"
+        "spec13",
+        "spec201"
       ],
       "title": "MetaData creation date is missing or not an ISO 8601 date"
     },
@@ -191,7 +195,7 @@
       "title": "Export has no descriptive dataset metadata"
     }
   ],
-  "schemaVersion": "1.2.0",
+  "schemaVersion": "1.3.0",
   "summary": {
     "byCategory": {
       "A": 1,
@@ -216,7 +220,7 @@
   },
   "suppressed": [],
   "tool": {
-    "catalogueVersion": "1.11.0",
+    "catalogueVersion": "1.13.0",
     "name": "dexpi-kg-analyser",
     "version": "1.1.0"
   }

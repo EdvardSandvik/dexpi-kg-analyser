@@ -14,8 +14,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Literal, get_args
 
-DexpiVersion = Literal["1.3", "1.4"]
-"""DEXPI version-family label (schema enumeration ``dexpiVersion``, decision record 0003)."""
+DexpiVersion = Literal["1.3", "1.4", "2.0"]
+"""DEXPI version-family label (schema enumeration ``dexpiVersion``, decision record 0003).
+
+``2.0`` is the DEXPI XML family; it covers DEXPI 2.0 and 2.0.1, as ``1.3`` covers 1.3 and 1.3.1.
+"""
 FileFormat = Literal["proteusXml", "dexpiXml", "unknown"]
 """Serialisation family (schema enumeration ``fileFormat``)."""
 
