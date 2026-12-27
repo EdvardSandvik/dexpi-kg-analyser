@@ -151,7 +151,8 @@ def node_titles(graph: KnowledgeGraph | None, keys: Iterable[str]) -> dict[str, 
 def _compact_nodes(nodes: Mapping[str, LineRange]) -> dict[str, Any]:
     """The node ranges as ``prefix``, sorted ``keys`` (identifiers without it) and ``ranges``."""
     names = sorted(nodes)
-    prefix = os.path.commonprefix(names) if len(names) > 1 else ""
+    # the leading characters the identifiers share, not whole path parts (commonpath)
+    prefix = os.path.commonprefix(names) if len(names) > 1 else ""  # noqa: RUF071
     flat: list[int] = []
     for name in names:
         flat.extend(nodes[name].to_json())
