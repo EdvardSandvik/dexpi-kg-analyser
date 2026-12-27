@@ -192,7 +192,8 @@ def build_route_data(view: GraphView, schema: Schema) -> dict[str, Any]:
         {_text(dict(nodes[iri].properties).get("dexpiClass") or nodes[iri].label) for iri in order}
     )
     class_index = {name: i for i, name in enumerate(classes)}
-    prefix = os.path.commonprefix(order)
+    # the leading characters the identifiers share, not whole path parts (commonpath)
+    prefix = os.path.commonprefix(order)  # noqa: RUF071
     prefix = prefix[: prefix.rfind("/") + 1] if "/" in prefix else ""
     rows: list[list[Any]] = []
     for iri in order:

@@ -78,8 +78,18 @@ def test_sniff_never_raises_on_unreadable_files(name: str) -> None:
     assert signature.root is None and signature.failure is not None
 
 
-def test_sniff_keeps_a_read_error_that_hides_the_header() -> None:
+def test_sniff_reports_a_read_error_near_the_start_without_a_root() -> None:
+    # since lxml 6.2, an error in the first piece read hides the elements before it
     signature = sniff(BROKEN_DIRECTORY / "invalid-utf8.xml")
+    assert signature.root is None and signature.failure is not None
+    assert signature.failure.reason == "encoding"
+    assert signature.failure.line == 4
+
+
+def test_sniff_keeps_a_read_error_that_hides_the_header(tmp_path: Path) -> None:
+    path = tmp_path / "late-error.xml"
+    path.write_bytes(b"<PlantModel><!--" + b"x" * 200_000 + b"--><A B='\xff'/></PlantModel>")
+    signature = sniff(path)
     assert signature.root == "PlantModel" and signature.failure is not None
     assert signature.failure.reason == "encoding"
 
