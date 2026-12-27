@@ -5,6 +5,7 @@ decision record 0012, decision 10)::
 
     input/      the uploaded DEXPI files, under cleaned names
     out/        the outputs of the analyse command (decision record 0009 and ``api.write_outputs``)
+    rules/      the user's own rule file, when the run used one (decision record 0015)
     run.json    files, rule pack, start and end time, analyser version, exit status, counts
 
 The analysis runs the ``analyse`` command itself (:func:`dexpi_kg.cli.main`), so a run gives the
@@ -202,12 +203,14 @@ class RunStore:
         pack: str,
         *,
         before_create: Callable[[str], None] | None = None,
+        my_rules: tuple[str, str] | None = None,
     ) -> tuple[str, list[str]]:
         """A new run folder with an empty ``input/``; returns the run name and the stored names.
 
         ``before_create`` is called with the new run name before the folder exists; the server
         uses it to mark the run busy, so that no request can delete a run whose upload or
-        analysis has not ended.
+        analysis has not ended. ``my_rules`` is the name and the text of the user's rule file;
+        the run keeps a copy.
         """
         if pack not in PACKS:
             raise UploadError(f"unknown rule pack {pack!r}; one of: {', '.join(PACKS)}")
@@ -222,18 +225,21 @@ class RunStore:
         if before_create is not None:
             before_create(run_id)
         (folder / "input").mkdir(parents=True, mode=0o700)
-        self.write(
-            run_id,
-            {
-                "id": run_id,
-                "files": stored,
-                "originalNames": list(names),
-                "pack": pack,
-                "status": "uploading",
-                "created": _now(),
-                "analyserVersion": __version__,
-            },
-        )
+        record = {
+            "id": run_id,
+            "files": stored,
+            "originalNames": list(names),
+            "pack": pack,
+            "status": "uploading",
+            "created": _now(),
+            "analyserVersion": __version__,
+        }
+        if my_rules is not None:
+            name, text = my_rules
+            (folder / "rules").mkdir(mode=0o700)
+            safe_write_text(folder / "rules", name, text)
+            record["myRules"] = name
+        self.write(run_id, record)
         return run_id, stored
 
     def delete(self, run_id: str) -> None:
@@ -366,6 +372,8 @@ def analyse_run(
         "--rules",
         str(record.get("pack", "default")),
     ]
+    if record.get("myRules"):
+        argv += ["--my-rules", str(folder / "rules" / str(record["myRules"]))]
     try:
         code = main(argv, stdout=out, stderr=err)
     except Exception as error:  # main never raises; this keeps the server alive regardless

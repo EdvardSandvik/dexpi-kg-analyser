@@ -507,6 +507,17 @@ finding is in exactly one cause and that the flat list keeps every finding).
 configuration gets a `causes` table only when a known-causes file is given, so `configHash` of a run
 without one is unchanged.
 
+## Amendment 2026-12-26: own rules, findings schema 1.5.0 (record 0015)
+
+Findings of a user's own rule file have the category `own` and the kind `own`. Both values are new, so
+this is a MINOR change and `schemaVersion` is `1.5.0`. `summary.byCategory.own` and `summary.byKind.own`
+are written only when there are such findings. `configuration.rules.ownRules` names the rule file, its
+SHA-256, its rules and the built-in rules it changes, only when a file is used, so `configHash` of a run
+without one is unchanged.
+
+**Migration.** A consumer that switches on `category` or `kind` must accept `own`; one that validates
+against the 1.4.0 schema must take the 1.5.0 schema.
+
 ## Amendment 2026-12-26: the Neo4j import was run on Neo4j 5.26
 
 The export was imported with `import.sh` into Neo4j 5.26.35 Community and compared with the in-memory graph:

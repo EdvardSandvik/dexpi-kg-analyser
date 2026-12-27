@@ -27,8 +27,11 @@ def category_label(key: str, catalogue: Mapping[str, Any] | None = None) -> str:
     """The category with its name, for example ``A: DEXPI conformance (DEXPI-CONF)``.
 
     A rule category adds its rule identifier prefix in brackets; ``parse`` and ``internal`` have
-    none (``parse: reading the file``).
+    none (``parse: reading the file``). ``own`` is no catalogue category: it marks the findings of a
+    user's own rule file (decision record 0015).
     """
+    if key == "own":
+        return "own: rules from your own rule file"
     data = load_catalogue() if catalogue is None else catalogue
     name = category_names(data)[key]
     prefix = data["id_scheme"].get(key)

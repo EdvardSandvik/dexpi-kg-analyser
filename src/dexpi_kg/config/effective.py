@@ -22,12 +22,15 @@ EXTERNAL_PATH = "<external>"
 def rule_enabled(rule: Mapping[str, Any], config: Configuration) -> bool:
     """Whether a catalogue rule is selected (decision record 0011, section 4).
 
-    Precedence, most specific first: the per-rule override, then the disabled categories and kinds,
-    then the pack, then ``enabled_by_default``.
+    A rule of the user's own file is on unless the file switches it off, under every pack.
+    Precedence for the others, most specific first: the per-rule override, then the disabled
+    categories and kinds, then the pack, then ``enabled_by_default``.
     """
     override = config.rules.overrides.get(rule["id"])
     if override is not None and override.enabled is not None:
         return override.enabled
+    if rule["category"] == "own":
+        return bool(rule["enabled_by_default"])
     if rule["category"] in config.rules.disable_categories:
         return False
     if rule["kind"] in config.rules.disable_kinds:
@@ -65,13 +68,18 @@ def _json_value(value: ParameterValue) -> object:
 
 
 def effective_configuration(
-    config: Configuration, input_root: Path, *, known_causes_sha256: str | None = None
+    config: Configuration,
+    input_root: Path,
+    *,
+    known_causes_sha256: str | None = None,
+    own_rules: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """The effective configuration as JSON data with camel-case keys and redacted paths.
 
     The ``causes`` table is written only when a known-causes file is set, with its redacted path
     and ``known_causes_sha256``, the SHA-256 of its bytes, so that the default hash stays the same
-    and a changed file changes the hash.
+    and a changed file changes the hash. ``own_rules`` describes the user's rule file and is
+    written as ``rules.ownRules``, likewise only when there is one.
     """
     resolved: dict[str, dict[str, object]] = {}
     for rule in catalogue_rules():
@@ -100,6 +108,8 @@ def effective_configuration(
         },
         "parameters": resolved,
     }
+    if own_rules is not None:
+        rules["ownRules"] = dict(own_rules)
     xsd: dict[str, Any] = {
         "paths": {
             version: redact_path(path, input_root)

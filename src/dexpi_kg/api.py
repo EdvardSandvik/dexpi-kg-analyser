@@ -66,6 +66,8 @@ from dexpi_kg.model.entities import SignalConveyingFunction
 from dexpi_kg.model.findings import RUN_SCOPE_FILE, Finding, FindingLocation
 from dexpi_kg.model.provenance import BuildTimestampError, resolve_build_timestamp
 from dexpi_kg.model.references import ResolvedReference
+from dexpi_kg.ownrules import OwnRuleFile, load_own_rules
+from dexpi_kg.ownrules.evaluate import with_built_in_changes, with_own_rules
 from dexpi_kg.readers import coverage_of, default_context, read_file, sniff
 from dexpi_kg.readers.coverage import RawXmlView
 from dexpi_kg.readers.dexpi_xml.imports import imported_model_files
@@ -73,6 +75,7 @@ from dexpi_kg.readers.xmlsafe import file_sha256
 from dexpi_kg.rules import (
     RuleEngineError,
     SuppressedFinding,
+    default_rule_set,
     run_rule_engine,
 )
 from dexpi_kg.source import (
@@ -283,6 +286,17 @@ def _file_record(path: Path, relative: str, read: ReadResult) -> FileRecord:
     )
 
 
+def _own_rules_record(own: OwnRuleFile) -> dict[str, Any]:
+    """What the effective configuration says about the rule file: enough to know which it was."""
+    return {
+        "file": own.file_name,
+        "name": own.name,
+        "sha256": own.sha256,
+        "rules": [rule.id for rule in own.rules if rule.enabled],
+        "builtIn": sorted(own.built_in),
+    }
+
+
 def analyse(
     path: Path,
     config: Configuration | None = None,
@@ -294,9 +308,10 @@ def analyse(
 
     The enabled catalogue rules run on every file after reading and building; ``with_rules=False``
     skips that stage (the ``build-kg`` command does). Raises :class:`FileNotFoundError` for a
-    missing path, :class:`ConfigurationError` for a malformed ``SOURCE_DATE_EPOCH`` or an unknown
-    rule or parameter in the configuration, and :class:`~dexpi_kg.rules.RuleEngineError` when the
-    catalogue and the rule implementations do not fit together (a packaging error, exit code 3).
+    missing path, :class:`ConfigurationError` for a malformed ``SOURCE_DATE_EPOCH``, an unknown
+    rule or parameter in the configuration or a mistake in the user's own rule file, and
+    :class:`~dexpi_kg.rules.RuleEngineError` when the catalogue and the rule implementations do not
+    fit together (a packaging error, exit code 3).
     Problems in the input files never raise: they are findings, and an unexpected exception in
     the rule stage becomes one ``internal-error`` finding at ``run:``.
     """
@@ -310,8 +325,15 @@ def analyse(
     known: KnownCauses | None = None
     if configuration.causes.known_causes is not None:
         known = load_known_causes(configuration.causes.known_causes)
+    own: OwnRuleFile | None = None
+    if configuration.rules.my_rules is not None:
+        own = load_own_rules(configuration.rules.my_rules)
+        configuration = with_built_in_changes(configuration, own)
     effective = effective_configuration(
-        configuration, root, known_causes_sha256=known.sha256 if known is not None else None
+        configuration,
+        root,
+        known_causes_sha256=known.sha256 if known is not None else None,
+        own_rules=_own_rules_record(own) if own is not None else None,
     )
     config_hash = configuration_hash(effective)
     build_info = make_build_info(build_timestamp=timestamp, config_hash=config_hash)
@@ -365,7 +387,12 @@ def analyse(
     rdf_views = RdfViews()
     if with_rules:
         try:
-            outcome = run_rule_engine(analyses, configuration, rdf_views=rdf_views)
+            rule_set = default_rule_set()
+            if own is not None:
+                rule_set = with_own_rules(rule_set, own)
+            outcome = run_rule_engine(
+                analyses, configuration, rule_set=rule_set, rdf_views=rdf_views
+            )
             all_findings.extend(outcome.findings)
             suppressed = outcome.suppressed
         except (ConfigurationError, RuleEngineError):

@@ -15,6 +15,7 @@ from typing import NoReturn, TextIO
 
 from dexpi_kg import __version__
 from dexpi_kg.api import (
+    EXIT_FINDINGS,
     EXIT_INTERNAL,
     EXIT_USAGE,
     AnalysisResult,
@@ -28,11 +29,13 @@ from dexpi_kg.config import (
     CommandLineOverrides,
     Configuration,
     ConfigurationError,
-    catalogue_rules,
     load_configuration,
     rule_enabled,
 )
 from dexpi_kg.export import OutputDirectoryError, UnsafePathError, check_output_directory
+from dexpi_kg.ownrules import OwnRulesError, load_own_rules, starter_text
+from dexpi_kg.ownrules.evaluate import with_built_in_changes, with_own_rules
+from dexpi_kg.ownrules.names import names
 from dexpi_kg.rules import default_rule_set
 from dexpi_kg.ui.settings import (
     DEFAULT_MAX_UPLOAD_MB,
@@ -141,6 +144,7 @@ def _add_common(parser: argparse.ArgumentParser, *, with_rules: bool) -> None:
             metavar="PACK",
             help=f"rule pack, one of: {', '.join(PACKS)} (default: default)",
         )
+        _add_my_rules(parser)
         parser.add_argument(
             "--known-causes",
             type=Path,
@@ -170,6 +174,51 @@ def _add_common(parser: argparse.ArgumentParser, *, with_rules: bool) -> None:
     )
 
 
+def _add_my_rules(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--my-rules",
+        type=Path,
+        metavar="FILE",
+        help="YAML file with your own rules, which run beside the built-in ones; it can also "
+        "switch built-in rules on or off (my_rules in the [rules] table of the configuration "
+        "file). See docs/own-rules.md",
+    )
+
+
+def _add_own_rule_commands(commands: argparse._SubParsersAction[_Parser]) -> None:
+    check = commands.add_parser(
+        "check",
+        help="check a file with your own rules and try it on drawings",
+        description="Check a file with your own rules (docs/own-rules.md) and list every mistake "
+        "with its line. With drawings, also show for each rule how many elements it looked at "
+        "and what it found. The tests written in the file run as well. Nothing is written.",
+        epilog="exit codes: 0 the file is valid and its tests pass; 1 a test failed or a drawing "
+        "could not be read; 2 the file has mistakes.",
+    )
+    check.add_argument("file", type=Path, metavar="FILE", help="the rule file (YAML)")
+    check.add_argument(
+        "drawings", type=Path, nargs="*", metavar="DRAWING", help="DEXPI files to try the rules on"
+    )
+    names_parser = commands.add_parser(
+        "names",
+        help="search the class, property and link names that your own rules may use",
+        description="List the names that a rule file may use, or only those that contain TEXT.",
+    )
+    names_parser.add_argument(
+        "text",
+        nargs="?",
+        default="",
+        metavar="TEXT",
+        help="a part of the name, in any letter case (default: list every name)",
+    )
+    new = commands.add_parser(
+        "new",
+        help="write a commented example file to start your own rules from",
+        description="Write a commented example rule file. An existing file is never overwritten.",
+    )
+    new.add_argument("file", type=Path, metavar="FILE", help="the file to create")
+
+
 def build_parser() -> argparse.ArgumentParser:
     """The argument parser; its help text uses full names."""
     parser = _Parser(prog="dexpi-kg", description=DESCRIPTION, epilog=EXIT_CODES_HELP)
@@ -196,7 +245,9 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=BUILD_EXIT_CODES_HELP,
     )
     _add_common(build_parser_, with_rules=False)
-    rules_parser = commands.add_parser("rules", help="show the rule catalogue")
+    rules_parser = commands.add_parser(
+        "rules", help="show the rule catalogue, and check your own rules"
+    )
     rules_commands = rules_parser.add_subparsers(
         dest="rules_command", metavar="RULES_COMMAND", parser_class=_Parser, required=True
     )
@@ -212,6 +263,8 @@ def build_parser() -> argparse.ArgumentParser:
     rules_list.add_argument(
         "--rules", choices=PACKS, metavar="PACK", help=f"rule pack, one of: {', '.join(PACKS)}"
     )
+    _add_my_rules(rules_list)
+    _add_own_rule_commands(rules_commands)
     _add_serve(commands)
     return parser
 
@@ -299,6 +352,7 @@ def _configuration(args: argparse.Namespace, *, with_rules: bool) -> Configurati
         drawing=False if getattr(args, "no_drawing", False) else None,
         source=False if getattr(args, "no_source", False) else None,
         known_causes=getattr(args, "known_causes", None),
+        my_rules=getattr(args, "my_rules", None),
     )
     return load_configuration(args.config, overrides)
 
@@ -343,9 +397,16 @@ def _run_analysis(args: argparse.Namespace, *, full: bool, stdout: TextIO, stder
 
 
 def _rules_list(args: argparse.Namespace) -> int:
-    config = load_configuration(args.config, CommandLineOverrides(pack=args.rules))
-    rules = catalogue_rules()
-    implemented = default_rule_set().registry.ids()
+    config = load_configuration(
+        args.config, CommandLineOverrides(pack=args.rules, my_rules=args.my_rules)
+    )
+    rule_set = default_rule_set()
+    if config.rules.my_rules is not None:
+        own = load_own_rules(config.rules.my_rules)
+        config = with_built_in_changes(config, own)
+        rule_set = with_own_rules(rule_set, own)
+    rules = rule_set.catalogue
+    implemented = rule_set.registry.ids()
     print("id\tcategory\tkind\tseverity\tselected\timplemented\ttitle")
     selected = 0
     for rule in rules:
@@ -362,6 +423,89 @@ def _rules_list(args: argparse.Namespace) -> int:
         "selected and implemented: these run)."
     )
     return 0
+
+
+def _rules_check(args: argparse.Namespace, *, stdout: TextIO) -> int:
+    from dexpi_kg.ownrules.trial import run_tests, try_on
+
+    def say(text: str) -> None:
+        print(text, file=stdout)
+
+    try:
+        own = load_own_rules(args.file)
+    except OwnRulesError as error:
+        say(f"{args.file}: {len(error.problems)} mistake(s)")
+        for problem in error.problems:
+            say(f"  {problem}")
+        return EXIT_USAGE
+    say(
+        f"{args.file}: valid; {len(own.rules)} own rule(s), "
+        f"{len(own.built_in)} change(s) to built-in rules."
+    )
+    failed = False
+    for drawing in args.drawings:
+        trial = try_on(own.rules, drawing)
+        say(f"\n{drawing}")
+        if trial.problem is not None:
+            failed = True
+            say(f"  {trial.problem}")
+        for rule in trial.rules:
+            say(
+                f"  {rule.rule.id} {rule.rule.title}: looked at {rule.looked_at}, "
+                f"{rule.findings} finding(s)"
+            )
+            for note in rule.notes:
+                say(f"    note: {note}")
+            for message, line in rule.shown:
+                say(f"    {'' if line is None else f'line {line}: '}{message}")
+            if rule.findings > len(rule.shown):
+                say(f"    and {rule.findings - len(rule.shown)} more")
+    results = run_tests(own, args.file.resolve().parent)
+    if results:
+        say("\nTests in the file")
+    for result in results:
+        outcome = "passed" if result.passed else "FAILED"
+        detail = result.problem or f"expected {result.expected}, found {result.found}"
+        say(f"  {outcome}: {result.rule_id} on {result.file}: {detail}")
+        failed = failed or not result.passed
+    return EXIT_FINDINGS if failed else 0
+
+
+def _rules_names(text: str, *, stdout: TextIO) -> int:
+    known = names()
+    wanted = text.lower()
+    for heading, group in (
+        ("Classes (for_each, to)", known.classes),
+        ("Properties (property, unique)", dict.fromkeys(known.properties, "")),
+        ("Links (link)", known.links),
+    ):
+        found = {name: note for name, note in group.items() if wanted in name.lower()}
+        print(f"{heading}: {len(found)}", file=stdout)
+        for name, note in found.items():
+            print(f"  {name}{f'  {note}' if note else ''}", file=stdout)
+    return 0
+
+
+def _rules_new(path: Path, *, stdout: TextIO) -> int:
+    try:
+        with path.open("x", encoding="utf-8", newline="\n") as target:
+            target.write(starter_text())
+    except FileExistsError:
+        raise ConfigurationError(f"{path} exists already; choose another name") from None
+    except OSError as error:
+        raise ConfigurationError(f"cannot write {path}: {error.strerror or error}") from error
+    print(f"Wrote {path}. Edit it, then run: dexpi-kg rules check {path}", file=stdout)
+    return 0
+
+
+def _rules(args: argparse.Namespace, *, stdout: TextIO) -> int:
+    if args.rules_command == "check":
+        return _rules_check(args, stdout=stdout)
+    if args.rules_command == "names":
+        return _rules_names(args.text, stdout=stdout)
+    if args.rules_command == "new":
+        return _rules_new(args.file, stdout=stdout)
+    return _rules_list(args)
 
 
 def main(
@@ -385,7 +529,7 @@ def main(
             parser.print_help()
             return 0
         if args.command == "rules":
-            return _rules_list(args)
+            return _rules(args, stdout=out)
         if args.command == "serve":
             return _serve(args, stdout=out)
         return _run_analysis(args, full=args.command == "analyse", stdout=out, stderr=err)

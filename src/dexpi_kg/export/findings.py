@@ -39,7 +39,7 @@ if TYPE_CHECKING:  # the rules package imports this module, so the import is for
     from dexpi_kg.rules.suppression import SuppressedFinding
 
 #: Version of the findings JSON Schema (``schemas/findings.schema.json``).
-FINDINGS_SCHEMA_VERSION = "1.4.0"
+FINDINGS_SCHEMA_VERSION = "1.5.0"
 TOOL_NAME = "dexpi-kg-analyser"
 
 
@@ -149,15 +149,19 @@ def ordered_findings(findings: Sequence[Finding]) -> list[tuple[str, Finding]]:
 
 
 def summarise(findings: Sequence[Finding]) -> dict[str, Any]:
-    """Counts by severity, category and kind; every key is always present."""
+    """Counts by severity, category and kind.
+
+    Every key is always present, except ``own``: it is there only when own rules gave findings, so
+    the report of a run without a rule file is the same as before (decision record 0015).
+    """
     by_severity: Counter[str] = Counter(f.severity for f in findings)
     by_category: Counter[str] = Counter(f.category for f in findings)
     by_kind: Counter[str] = Counter(f.kind for f in findings if f.kind is not None)
     return {
         "total": len(findings),
         "bySeverity": {key: by_severity[key] for key in SEVERITY_ORDER},
-        "byCategory": {key: by_category[key] for key in CATEGORIES},
-        "byKind": {key: by_kind[key] for key in KINDS},
+        "byCategory": {k: by_category[k] for k in CATEGORIES if k != "own" or by_category[k]},
+        "byKind": {k: by_kind[k] for k in KINDS if k != "own" or by_kind[k]},
         "suppressed": 0,
     }
 

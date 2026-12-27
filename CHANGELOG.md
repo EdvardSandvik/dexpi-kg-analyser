@@ -17,6 +17,12 @@ All notable changes to this project are documented here. The format follows
   `CONTRIBUTING.md` describes the automated reviews.
 
 ### Added
+- Own rules: a YAML file with rules that users write without Python (decision record 0015, guide `docs/own-rules.md`).
+  - `analyse --my-rules FILE`, or `my_rules` in the `[rules]` table, runs them beside the built-in rules. The same file can switch built-in rules on or off or change their severity.
+  - `rules new`, `rules check` and `rules names` write an example file, check a file and try it on drawings, and search the names that a rule may use.
+  - `dexpi-kg serve` has a Rules page to edit, check, try, download and remove the rule file. The home screen offers to use it for new analyses.
+  - The findings have the new category and kind `own` (findings schema 1.5.0). Without a rule file the outputs change only in the schema version.
+  - Patterns in a rule file cannot hang the analyser: they have their own matcher, whose time grows only with the length of the text. No new dependency.
 - DEXPI 2.0 and 2.0.1 reader (`dexpi-xml-2`, FR-ING-014). It replaces the stub that returned `unsupported-version`. DEXPI XML files (root `Model`) are now read into the version-neutral canonical model: equipment, nozzles, chambers, piping systems, segments, pipes and nodes with their connectivity, instrumentation functions, actuating and measuring systems, off-page connectors, metadata and the drawing. The modules are `src/dexpi_kg/readers/dexpi_xml/` and `src/dexpi_kg/readers/common/`; no 1.x reader module changed.
   - The version family is `2.0`, and the exact release from `Import@source` is `DexpiModel.schema_version`.
   - Files are validated against the vendored 2.0.1 schema, using an entity-expanded copy.

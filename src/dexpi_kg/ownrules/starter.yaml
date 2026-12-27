@@ -1,0 +1,57 @@
+# Your own rules for the DEXPI analyser.
+#
+# 1. Change 'prefix' and 'name', then the example rules below. A line that starts with # is a note.
+# 2. Check the file and try it on a drawing: use the Rules page of 'dexpi-kg serve',
+#    or run: dexpi-kg rules check my-rules.yaml drawing.xml
+# 3. Use it: choose it on the home screen, or run:
+#    dexpi-kg analyse drawing.xml --out results --my-rules my-rules.yaml
+#
+# The guide docs/own-rules.md explains every word and has more examples to copy.
+
+version: 1
+prefix: MYCO             # 2 to 20 capital letters and digits; every rule id starts with it
+name: My company's drawing rules
+
+rules:
+  # A tag must follow a pattern. ^P[0-9]{4}$ means: the letter P, then exactly four digits.
+  - id: MYCO-001
+    title: Pump tags follow our convention
+    severity: important  # critical, important or minor
+    for_each: Pump       # every pump, also centrifugal pumps and other kinds
+    require:
+      property: TagName
+      matches: '^P[0-9]{4}$'
+    message: "Pump {name} has the tag '{TagName}'. Our pumps are tagged like P4711."
+    fix: Correct the tag in the drawing tool and export again.
+    source: Our tagging standard, section 3.1
+
+  # Something must be connected. A nozzle may lead to a pipe or hold an instrument.
+  - id: MYCO-002
+    title: Every nozzle is connected
+    severity: minor
+    for_each: Nozzle
+    require:
+      any:
+        - link: CONNECTED_TO
+          direction: any
+        - link: HAS_SENSING_LOCATION
+          direction: in
+    message: "Nozzle {name} on {owner} is not connected to anything."
+
+  # A rule for some elements only: 'when' chooses them, 'require' says what must be true.
+  - id: MYCO-003
+    title: Large lines have a piping class
+    severity: important
+    for_each: PipingNetworkSegment
+    when:
+      property: NominalDiameterNumericalValueRepresentation
+      at_least: 50
+    require:
+      property: PipingClassCode
+      present: true
+    message: "Line segment {name} (DN {NominalDiameterNumericalValueRepresentation}) has no piping class."
+
+# Switch built-in rules off, or change how serious they are. Remove the # signs to use it.
+# built_in:
+#   META-FAIR-007:
+#     enabled: false

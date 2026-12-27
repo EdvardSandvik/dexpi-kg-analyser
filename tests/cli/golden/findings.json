@@ -285,7 +285,7 @@
       "title": "Export has no descriptive dataset metadata"
     }
   ],
-  "schemaVersion": "1.4.0",
+  "schemaVersion": "1.5.0",
   "summary": {
     "byCategory": {
       "A": 1,

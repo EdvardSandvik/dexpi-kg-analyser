@@ -17,6 +17,9 @@ ParameterValue: TypeAlias = bool | int | float | str | tuple[str, ...] | None
 PACKS: tuple[str, ...] = ("default", "conformance", "kg-quality", "minimal", "full")
 #: Rule categories a user may disable (the reserved categories are not rules).
 RULE_CATEGORIES: tuple[str, ...] = ("A", "C", "D", "E")
+#: The kinds of catalogue rules a user may disable. Own rules (decision record 0015) have the kind
+#: ``own``; they are switched off in their rule file.
+RULE_KINDS: tuple[str, ...] = ("standard", "best-practice", "heuristic")
 #: Severities from the most to the least severe; the index is the severity rank.
 SEVERITY_ORDER: tuple[str, ...] = ("critical", "important", "minor")
 
@@ -35,13 +38,17 @@ class RuleOverride:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class RulesConfig:
-    """Rule selection: pack, disabled categories and kinds, overrides and parameters."""
+    """Rule selection: pack, disabled categories and kinds, overrides and parameters.
+
+    ``my_rules`` is the user's own rule file (decision record 0015), absolute once loaded.
+    """
 
     pack: str = "default"
     disable_categories: tuple[str, ...] = ()
     disable_kinds: tuple[str, ...] = ()
     overrides: dict[str, RuleOverride] = field(default_factory=dict)
     parameters: dict[str, dict[str, ParameterValue]] = field(default_factory=dict)
+    my_rules: Path | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
