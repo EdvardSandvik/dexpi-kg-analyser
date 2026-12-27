@@ -170,8 +170,8 @@ def content_security_policy(
 
     Scripts run only when their hash is listed (no ``'unsafe-inline'``, no ``'unsafe-eval'``).
     For an output page the caller lists the hash of every inline script the page holds, so there
-    the defence against injected script is the escaping of the page, not this policy (README,
-    "Known limitations"). Styles are restricted to the given hashes when
+    the defence against injected script is the escaping of the page, not this policy (see
+    ``docs/limitations.md``). Styles are restricted to the given hashes when
     ``style_hashes`` is given; the analyser's own output pages set ``style`` attributes and so get
     inline styles. Nothing may be loaded from or sent to another address.
     """

@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The README is a short introduction with a quick start. Its reference text moved to `docs/usage.md`, `docs/limitations.md`, `docs/performance.md`, `docs/releases.md` and `CONTRIBUTING.md`.
+
 ### Build
 - The actions in the CI workflow are pinned to full commit SHAs, with the version in a comment; behaviour unchanged.
 - CodeQL analysis of the Python code and of the workflow files, on pull requests, on `main` and weekly
